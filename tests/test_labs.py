@@ -37,3 +37,20 @@ class Package(unittest.TestCase):
     def test_market(self):
         self.assertEqual(market.markdown(),(labs.ROOT/'docs/catalog.md').read_text())
         self.assertEqual(market.build(),(labs.ROOT/'index.html').read_text())
+
+
+class SharedRanking(unittest.TestCase):
+    def test_cli_search_uses_measured_selection(self):
+        # Floors recorded 2026-12-13 after unifying with orchestration.retrieval.
+        from orchestration.benchmark import SUITE
+        catalog = labs.read()
+        hits = 0
+        for query, targets in SUITE['holdout']:
+            names = [e['name'] for e in labs.select(query, catalog)
+                     if e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"]
+            hits += any(n in targets for n in names[:3])
+        self.assertGreaterEqual(hits, 25)
+
+    def test_other_categories_still_listed(self):
+        found = {e['category'] for e in labs.select('release', labs.read())}
+        self.assertGreater(len(found), 1)

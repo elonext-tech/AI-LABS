@@ -1,20 +1,23 @@
 """Offline library operations. Use from a reviewed, pinned checkout."""
 import argparse
-if __package__:
-    from .trust import screen
-else:
-    from trust import screen
 import hashlib
 import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 import time
 import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from .trust import screen
+else:
+    from trust import screen
+    sys.path.insert(1, str(ROOT))
+from orchestration.retrieval import scores
 
 
 def read():
@@ -26,11 +29,15 @@ def words(s):
 
 
 def select(query, catalog, platform=None):
+    """Keyword match for every category plus the measured BM25 score for
+    first-party skills (orchestration.retrieval), so both entry points agree."""
     tokens = words(query)
+    relevance = scores(query) if tokens else {}
     def rank(e):
         name = words(e['name']+' '+e.get('title','')+' '+e.get('area',''))
         body = words(' '.join(e['description'].values()))
-        return 10*len(name & tokens) + len(tokens & body)
+        own = e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"
+        return 10*len(name & tokens) + len(tokens & body) + (relevance.get(e['name'], 0) if own else 0)
     candidates = [e for e in catalog if (not platform or platform.casefold() in e['platform'].casefold())
                   and (not tokens or rank(e)) and e['status'] != 'Deprecated']
     return sorted(candidates, key=lambda e: (-rank(e), e['name']))
