@@ -44,7 +44,8 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'mozilla\.org|libreoffice\.org|support\.microsoft\.com|'
                       r'pymupdf\.readthedocs\.io|pypdf\.readthedocs\.io|'
                       r'stripe\.com/docs|docs\.stripe\.com|json-schema\.org|spec\.openapis\.org|'
-                      r'openapis\.org|cloudevents\.io|opentelemetry\.io)\S*')
+                      r'openapis\.org|cloudevents\.io|opentelemetry\.io|developer\.chrome\.com|nist\.gov|'
+                      r'reproducible-builds\.org|sre\.google|reactjs\.org|kotlinlang\.org|android-developers\.googleblog\.com)\S*')
 PROVIDER_SPECIFIC = re.compile(r'\b(?:TodoWrite|apply_patch|Bash tool|Read tool|Edit tool|'
                                r'\$ARGUMENTS|allowed-tools)\b')
 TOKEN = re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|'

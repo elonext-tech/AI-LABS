@@ -1,42 +1,83 @@
 ---
 name: security-audit
-description: "Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança."
+description: "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Segurança · revisão defensiva"
+  reviewed: "2026-12-13"
 ---
-
 # Revisão defensiva de segurança
 
-> Escopo: revisão defensiva durante o desenvolvimento (autorização, autenticação, dados pessoais, configuração). Para revisar só o diff de uma entrega e seus workflows, use `security-auditor`.
->
-> Scope: defensive review during development (authorization, authentication, personal data, configuration). To review only a delivery diff and its workflows, use `security-auditor`.
+## Ativação
 
-## Ferramentas
+Use antes de lançar uma funcionalidade sensível (login, pagamento, upload, painel administrativo, API pública) ou quando pedirem uma revisão de segurança do sistema.
+Não use para revisar apenas o diff de um PR, permissões de workflow e origem de pacotes da entrega: use `security-auditor`.
 
-Código local autorizado, testes de políticas, analisador estático já configurado e dados sintéticos. Preserve o sigilo de qualquer evidência.
+## Entrada
+
+- Escopo autorizado (repositório, ambiente local ou de teste) e o que está fora.
+- Ativos (dados pessoais, dinheiro, contas administrativas), atores (anônimo, usuário, administrador, serviço) e fronteiras de confiança.
+- Ferramentas já configuradas no projeto: testes, analisador estático (CodeQL, Semgrep), auditoria de dependências do gerenciador.
 
 ## Procedimento
 
-1. Mapeie entradas, dados pessoais, papéis e operações sensíveis. Para cada fronteira de confiança, identifique o componente que valida a ação e registre quem deve ter acesso.
-2. Verifique validação no servidor, separação entre contas, menor privilégio e término de sessão. Para formulários autenticados por cookies, confira SameSite e proteção CSRF.
-3. Confirme consultas parametrizadas, codificação adequada ao contexto contra XSS, hashes apropriados para senhas, proteção de segredos, políticas de retenção e minimização dos logs.
-4. Revise avisos das dependências. Em testes locais isolados, compare operações permitidas e negadas. Registre impacto, evidência redigida, correção e teste de regressão.
+1. Modele ameaças por fluxo de dados (STRIDE): para cada entrada que cruza uma fronteira, quem pode chamar, o que valida e o que acontece se falhar.
+2. Autorização: cada operação verifica no servidor se o usuário pode agir sobre aquele recurso (IDOR/BOLA). Teste com o usuário B tentando ler e alterar dados do usuário A.
+3. Autenticação e sessão: cookies `HttpOnly`, `Secure`, `SameSite`; proteção CSRF em formulários com cookie; expiração e revogação; limite de tentativas.
+4. Injeção e saída: consultas parametrizadas; codificação conforme o contexto (HTML, atributo, URL, JS) contra XSS; Content-Security-Policy; sem `innerHTML` com dado do usuário.
+5. Requisições do servidor para URLs fornecidas: lista de destinos permitidos e bloqueio de endereços internos (SSRF).
+6. Upload: tipo verificado pelo conteúdo, tamanho máximo, nome gerado, armazenamento fora da raiz pública.
+7. Segredos e dados: nada no código, logs ou respostas; senhas com Argon2id, scrypt ou bcrypt; minimização e retenção dos dados pessoais (LGPD).
+8. Dependências e configuração: avisos conhecidos, cabeçalhos de segurança, modo de depuração desligado.
+9. Para cada achado: impacto, evidência redigida, correção, teste de regressão e risco residual.
 
 ## Exemplo
 
-Um teste unitário do serviço passa um usuário comum à operação administrativa com armazenamento em memória. Verifique a recusa e que nenhuma gravação ocorreu. Repita com o papel autorizado.
+```python
+def test_usuario_nao_altera_pedido_de_outro(client, pedido_de_ana, token_de_bruno):
+    r = client.patch(f"/pedidos/{pedido_de_ana.id}", json={"status": "pago"},
+                     headers={"Authorization": f"Bearer {token_de_bruno}"})
+    assert r.status_code in (403, 404)
+    assert pedido_de_ana.recarregar().status == "aberto"
+```
 
-## Critérios de aprovação
+## Erros e alternativas
 
-Os controles afetados têm casos positivos e negativos. Nenhum segredo aparece no relatório. Toda lacuna relevante registra risco residual e responsável ou próximo passo.
+- Alerta do analisador estático: confirme alcançabilidade antes de classificar; falso positivo é registrado com justificativa.
+- Sem ambiente de teste: revise o código e marque os itens não executados.
+- Achado crítico em produção: pare a análise, informe o responsável pelo canal seguro e não o reproduza além do necessário.
 
-## Tratamento de erros
+## Segurança
 
-Se encontrar material sensível, interrompa sua reprodução e identifique apenas o local e tipo. Oriente a rotação pelo canal seguro. Verifique alertas estáticos antes de classificá-los.
+- Permissões: apenas revisão defensiva no escopo autorizado; nada de varreduras ofensivas, terceiros ou contas reais.
+- Dados privados: material sensível encontrado é reportado só por tipo e local; a rotação é orientada pelo canal seguro.
+- Valide as entradas dos testes (dados sintéticos) e as saídas do relatório (sem segredos, tokens ou dados pessoais).
+- Não aplique correções destrutivas (apagar dados, revogar acessos) sem aprovação; cada correção tem rollback.
 
-## Limitações
+## Aprovação
 
-Mantenha o trabalho na revisão defensiva autorizada. Não faça sondagens ofensivas, testes em terceiros ou operações com contas reais. O resultado cobre apenas o escopo analisado.
+- [ ] Modelo de ameaças cobre todas as entradas do escopo.
+- [ ] Cada controle tem caso positivo e negativo executado ou marcado como não executado.
+- [ ] Achados com severidade, evidência redigida, correção e teste.
+- [ ] Nenhum segredo ou dado pessoal no relatório; risco residual declarado.
 
-## Referências oficiais
+## Colaboração
+
+- `authentication-security` — quando o foco for login, OAuth, sessão ou recuperação de conta.
+- `security-auditor` — quando a revisão terminar num PR que precisa de auditoria da entrega.
+- `firebase-engineering` — quando as regras de acesso forem regras do Firebase.
+
+## Validação
+
+- Reproduzível: testes de autorização como o exemplo, na suíte do projeto.
+- Sucesso: o usuário B recebe 403/404 e o dado de A não muda.
+- Falha esperada: sem a verificação de dono no handler, o teste falha.
+- Limites: cobre o escopo analisado; não substitui teste de intrusão autorizado.
+
+## Referências
 
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Cheat Sheets](https://cheatsheetseries.owasp.org/)
+- [OWASP API Security Top 10](https://owasp.org/API-Security/)
+- Origem: EloNext, MIT.

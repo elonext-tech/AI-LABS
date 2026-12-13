@@ -67,8 +67,8 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Contratos entre Worker e clientes](../skills/cloudflare-engineer/SKILL.md) | skills | Contratos entre Worker e clientes. Compare métodos, rotas, autorização e erros de dois consumidores com o Worker local.
-[Cloudflare Workers e Pages](../skills/cloudflare-engineering/SKILL.md) | skills | Use em mudanças de Workers, Pages, cache de borda e bindings de armazenamento do Cloudflare, incluindo análise de custo e compatibilidade do runtime.
+[Contrato entre Worker e clientes](../skills/cloudflare-engineer/SKILL.md) | skills | Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).
+[Cloudflare Workers e Pages](../skills/cloudflare-engineering/SKILL.md) | skills | Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).
 [Custos e cotas](../skills/cost-optimization/SKILL.md) | skills | Use antes de adotar um serviço externo ou ao reduzir consumo de infraestrutura, armazenamento, rede, banco, CI e recursos compartilhados.
 [Implantação verificável](../skills/deployment-engineering/SKILL.md) | skills | Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.
 [Firebase em ambiente isolado](../skills/firebase-engineering/SKILL.md) | skills | Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.
@@ -158,7 +158,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Preservação de código e dados](../skills/code-preservation/SKILL.md) | skills | Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar.
-[Medição e otimização de desempenho](../skills/performance-engineering/SKILL.md) | skills | Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals.
+[Medição e otimização de desempenho](../skills/performance-engineering/SKILL.md) | skills | Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).
 [Preservação de aplicativos](../skills/project-preservation/SKILL.md) | skills | Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.
 [Diagnóstico da causa de uma falha](../skills/root-cause-analysis/SKILL.md) | skills | Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.
 [codebase-design](../upstream/engineering/skills/engineering/codebase-design/SKILL.md) | skills | Comparar interfaces de módulos
@@ -184,9 +184,9 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Release Check](../skills/release-check/SKILL.md) | skills | Orienta a revisão de mudanças preparadas.
-[Preparação e verificação de entregas](../skills/release-engineering/SKILL.md) | skills | Use ao compilar, empacotar, identificar ou validar uma versão para distribuição, incluindo ZIP, site e aplicativo.
-[Promoção de artefatos](../skills/release-manager/SKILL.md) | skills | Promoção de artefatos. Vincule commit, execução, certificado e hash ao arquivo aprovado.
+[Release Check · Revisão do índice Git](../skills/release-check/SKILL.md) | skills | Use antes de um commit, push ou publicação para varrer com o EloNext Guard os arquivos preparados no índice Git (e, antes de tornar um repositório público, todo o histórico) em busca de credenciais e arquivos privados, relatando apenas contagens. Não use para compilar a entrega (release-engineering) nem para promovê-la (release-manager).
+[Build, versão e empacotamento](../skills/release-engineering/SKILL.md) | skills | Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check).
+[Promoção de artefatos e rollout](../skills/release-manager/SKILL.md) | skills | Use para promover a produção exatamente o artefato aprovado: vincular commit, execução de CI, hash e assinatura, conferir aprovações, publicar de forma gradual (canal de teste, porcentagem), monitorar, escrever notas de versão e executar rollback. Não use para compilar o pacote (release-engineering) nem para checar o índice Git (release-check).
 
 ## Estratégia de produto
 
@@ -331,16 +331,16 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Guard](../scripts/guard.py) | security | Analisa o índice Git e, com --history, todo o histórico, sem exibir os valores encontrados.
 [Autenticação e autorização](../skills/authentication-security/SKILL.md) | skills | Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.
-[Revisão defensiva de segurança](../skills/security-audit/SKILL.md) | skills | Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança.
-[Revisão de uma entrega](../skills/security-auditor/SKILL.md) | skills | Revisão de uma entrega. Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores.
+[Revisão defensiva de segurança](../skills/security-audit/SKILL.md) | skills | Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).
+[Auditoria de segurança de uma entrega](../skills/security-auditor/SKILL.md) | skills | Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).
 
 ## Testes
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Construção de testes automatizados](../skills/automated-testing/SKILL.md) | skills | Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável.
-[Regressão entre dispositivos](../skills/regression-tester/SKILL.md) | skills | Regressão entre dispositivos. Monte uma matriz de origem, destino, versão e rede.
-[Validação contra regressões](../skills/regression-testing/SKILL.md) | skills | Use depois de corrigir falhas, alterar dependências ou refatorar fluxos com consumidores existentes.
+[Regressão entre dispositivos e redes](../skills/regression-tester/SKILL.md) | skills | Use para testar regressão de fluxos com dois lados (chamada, chat, envio de arquivo, pareamento) numa matriz de aparelhos, sistemas, versões do app e redes (Wi-Fi, 4G, perda), com evidência por combinação. Não use para regressão de código após uma correção (regression-testing).
+[Testes de regressão](../skills/regression-testing/SKILL.md) | skills | Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression).
 [Verificação final por evidência](../skills/self-verification/SKILL.md) | skills | Use para integrar resultados de uma tarefa complexa, revisar alegações de conclusão ou resolver uma falha antes da entrega.
 [Regressão visual](../skills/visual-regression/SKILL.md) | skills | Use para detectar regressões de layout por comparação de imagens. Ative antes e depois de alterações em CSS, temas, componentes, tipografia ou animações.
 
@@ -349,7 +349,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.
-[Desempenho de mídia](../skills/performance-engineer/SKILL.md) | skills | Desempenho de mídia. Amostre bytes, framesDecoded e framesDropped com getStats.
+[Desempenho de mídia em tempo real](../skills/performance-engineer/SKILL.md) | skills | Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).
 [Diagnóstico WebRTC](../skills/webrtc-engineer/SKILL.md) | skills | Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.
 
 ## Web

@@ -1,43 +1,82 @@
 ---
 name: release-engineering
-description: "Use ao compilar, empacotar, identificar ou validar uma versão para distribuição, incluindo ZIP, site e aplicativo."
+description: "Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Entrega · build e empacotamento"
+  reviewed: "2026-12-13"
 ---
+# Build, versão e empacotamento
 
-# Preparação e verificação de entregas
+## Ativação
 
-> Escopo: compilar, empacotar, versionar e verificar um pacote para distribuição. Para promover o binário aprovado, use `release-manager`. Para checar vazamentos no índice Git, use `release-check`.
->
-> Scope: build, package, version and verify a distribution package. To promote the approved binary use `release-manager`; to check the Git index for leaks use `release-check`.
+Use quando for preciso gerar a versão a ser distribuída, definir o número de versão, montar o pacote e provar que ele corresponde ao commit.
+Não use para publicar ou promover um artefato já aprovado (`release-manager`) nem para checar segredos no índice (`release-check`).
 
-## Ferramentas
+## Entrada
 
-Git, ferramenta de build da plataforma, verificador do formato, gerador de SHA-256 e diretório de saída controlado.
+- Commit de origem (`git rev-parse HEAD`), estado limpo (`git status --short` vazio) e a versão anterior publicada.
+- Tipo de mudança desde a última versão (quebra, funcionalidade, correção) para SemVer.
+- Plataforma de destino, ferramenta de build fixada no lockfile e requisitos de assinatura.
 
 ## Procedimento
 
-1. Registre `git rev-parse HEAD`, `git status --short`, versão, plataforma, perfil e requisitos de assinatura. Diferencie um pacote com edições locais de uma compilação do commit.
-2. Use o lockfile e as versões do projeto. Compile em destino isolado. Confira o código de saída, a presença do artefato certo e a conclusão das verificações exigidas.
-3. Liste os arquivos permitidos antes de compactar. Exclua credenciais, dados pessoais, caches, logs e chaves. Inspecione também arquivos ocultos e links simbólicos.
-4. Abra e confira o pacote final. Verifique versão, assinatura quando aplicável e hash após qualquer cópia. Registre instruções de uso e retorno à versão anterior compatível.
+1. Número de versão: MAJOR para quebra de contrato, MINOR para funcionalidade compatível, PATCH para correção. Registre no CHANGELOG (seções Adicionado, Alterado, Corrigido, Removido).
+2. Build a partir do commit, em pasta vazia, com dependências travadas (`npm ci`, pip com `--require-hashes` quando o projeto já usa, `./gradlew --offline` se possível). Nunca empacote a pasta de trabalho com edições locais.
+3. Reprodutibilidade: fixe data de build (`SOURCE_DATE_EPOCH`), ordem de arquivos e versões; compare o hash de dois builds do mesmo commit. Diferença = fonte de não determinismo a documentar.
+4. Lista de inclusão explícita antes de compactar. Exclua credenciais, `.env`, chaves, caches, logs, dados pessoais, arquivos ocultos e links simbólicos que saiam da pasta.
+5. Verifique o pacote final: abra, liste, teste a integridade, confira versão embutida e assinatura quando houver.
+6. Gere `SHA256SUMS` e, quando a plataforma permitir, atestação de proveniência (por exemplo, atestações de artefato do GitHub) e SBOM.
+7. Tag anotada no commit (`git tag -a vX.Y.Z`) só depois das verificações; empurrar a tag é publicação e exige autorização.
 
 ## Exemplo
 
-Para um ZIP já criado no Linux, rode `unzip -Z1 entrega.zip`, `unzip -tq entrega.zip`, `sha256sum entrega.zip > entrega.zip.sha256` e `sha256sum -c entrega.zip.sha256` em uma pasta nova. Teste o conteúdo em isolamento.
+```sh
+git status --short && git rev-parse HEAD
+git archive --format=zip --prefix=app-1.4.0/ -o app-1.4.0.zip HEAD
+unzip -Z1 app-1.4.0.zip | head && unzip -tq app-1.4.0.zip
+sha256sum app-1.4.0.zip > SHA256SUMS && sha256sum -c SHA256SUMS
+```
 
-## Critérios de aprovação
+`git archive` empacota apenas arquivos versionados no commit, sem edições locais.
 
-O conjunto entregue corresponde à revisão declarada, abre no formato esperado, contém os arquivos necessários e exclui material privado. O teste mínimo da plataforma está identificado.
+## Erros e alternativas
 
-## Tratamento de erros
+- Hashes diferentes entre dois builds: procure datas, caminhos absolutos, ordem de arquivos e dependências flutuantes.
+- Pasta de trabalho suja: faça commit, stash ou um clone limpo; não empacote a cópia local.
+- Sem chave de assinatura disponível: gere o pacote não assinado, marque como não publicável e registre a pendência.
 
-Se houver um artefato antigo, preserve-o fora da entrega e gere outro em pasta vazia. Se uma assinatura divergir, interrompa a distribuição e confira o perfil de build.
+## Segurança
 
-## Limitações
+- Permissões: build local ou em CI sem segredos de produção; chaves de assinatura só no ambiente autorizado.
+- Dados privados: lista de inclusão explícita; inspecione arquivos ocultos antes de compactar.
+- Valide a entrada (commit e lockfile corretos) e a saída (conteúdo, versão, hash, assinatura).
+- Não sobrescreva pacotes publicados; uma versão publicada é imutável. Guarde o pacote anterior para rollback.
 
-Checksum detecta alterações de bytes. A identidade do publicador depende de assinatura confiável. Publicação externa, envio a terceiros e implantação exigem autorização.
+## Aprovação
 
-## Referências oficiais
+- [ ] Pacote gerado do commit declarado, em pasta limpa, com dependências travadas.
+- [ ] Versão SemVer coerente com o CHANGELOG.
+- [ ] Conteúdo listado, sem material privado; integridade e hash verificados.
+- [ ] Assinatura e proveniência quando a plataforma exigir; pendências registradas.
 
-- [Git archive](https://git-scm.com/docs/git-archive)
-- [Android, apksigner](https://developer.android.com/tools/apksigner)
-- [GitHub, atestações de artefatos](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
+## Colaboração
+
+- `release-check` — antes do commit da versão, para varrer o índice.
+- `security-auditor` — quando a versão inclui mudanças em workflows ou dependências.
+- `android-signing` — quando o pacote for APK ou AAB.
+
+## Validação
+
+- Reproduzível: os comandos do exemplo em um clone limpo.
+- Sucesso: `sha256sum -c` retorna OK e a lista não contém arquivos fora do escopo.
+- Falha esperada: alterar um byte do ZIP faz `sha256sum -c` falhar.
+- Limites: checksum prova integridade, não autoria; autoria depende de assinatura confiável.
+
+## Referências
+
+- [Versionamento semântico](https://semver.org/lang/pt-BR/) · [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
+- [git archive](https://git-scm.com/docs/git-archive) · [Builds reproduzíveis](https://reproducible-builds.org/docs/source-date-epoch/)
+- [Atestações de artefatos (GitHub)](https://docs.github.com/en/actions/concepts/security/artifact-attestations) · [SLSA](https://slsa.dev/)
+- Origem: EloNext, MIT.

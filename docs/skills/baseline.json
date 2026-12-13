@@ -1911,7 +1911,7 @@
     },
     "popularity": {
      "points": 3,
-     "evidence": "2 referencias oficiais"
+     "evidence": "3 referencias oficiais"
     },
     "performance": {
      "points": 5,
@@ -2170,7 +2170,7 @@
    "selection": "1/2"
   },
   "performance-engineering": {
-   "points": 34,
+   "points": 36,
    "label": "Rejected",
    "record": {
     "security": {
@@ -2198,8 +2198,8 @@
      "evidence": "versao 4.0.0"
     },
     "popularity": {
-     "points": 1,
-     "evidence": "1 referencias oficiais"
+     "points": 3,
+     "evidence": "2 referencias oficiais"
     },
     "performance": {
      "points": 5,
@@ -2650,7 +2650,7 @@
    "selection": "1/2"
   },
   "root-cause-analysis": {
-   "points": 38,
+   "points": 40,
    "label": "Rejected",
    "record": {
     "security": {
@@ -2678,8 +2678,8 @@
      "evidence": "versao 4.0.0"
     },
     "popularity": {
-     "points": 1,
-     "evidence": "1 referencias oficiais"
+     "points": 3,
+     "evidence": "2 referencias oficiais"
     },
     "performance": {
      "points": 5,
