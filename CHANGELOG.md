@@ -6,6 +6,8 @@
 - BM25 skill selection over hash-verified procedure text, measured on 52 labeled queries (holdout top-3 from 22 to 27 of 28). MCP server works with SDK 2.x. A Docker daemon failure is no longer read as a rejection. Progress log in `docs/progress.md`.
 - Pausa por limite de uso por provedor, sem chamadas antecipadas, com retomada pelo provedor original após o horário informado. `GEMINI.md` aponta para AGENTS.md.
 - Per-provider pause after usage limits, no early calls, and resumption by the original provider after the stated time. `GEMINI.md` points to AGENTS.md.
+- `labs.py search` usa a mesma pontuação BM25 do controlador e do MCP (validação: top-3 de 19 para 25 de 28).
+- `labs.py search` shares the BM25 score used by the controller and MCP (holdout top-3 from 19 to 25 of 28).
 
 # 0.1.0
 

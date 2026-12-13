@@ -93,7 +93,16 @@ def _index(digest):
     return docs, idf, lengths, average
 
 
+def scores(query):
+    """BM25 score per first-party skill with a positive match."""
+    return {name: value for value, name in _bm25_pairs(query)}
+
+
 def _bm25(query):
+    return [name for _, name in _bm25_pairs(query)]
+
+
+def _bm25_pairs(query):
     docs, idf, lengths, average = _index(_catalog()[1])
     terms = set(stems(query))
     results = []
@@ -108,7 +117,7 @@ def _bm25(query):
                 value += weight * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * length / average))
         if value > 0:
             results.append((value, name))
-    return [name for _, name in sorted(results, key=lambda x: (-x[0], x[1]))]
+    return sorted(results, key=lambda x: (-x[0], x[1]))
 
 
 def rank(query, concepts=True, method=None):

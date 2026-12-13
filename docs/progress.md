@@ -26,6 +26,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
   - #16 `feat/runtime-evidence` · Busca por conceitos, memória por tarefa, MCP local, isolamento Docker e avaliação de transferência (Codex).
   - #17 `claude/project-thread-mfyou0` (base #16) · Seleção BM25 medida, correções de MCP e Docker, este registro.
   - #18 `claude/provider-cooldown` (base #17) · Pausa por limite de uso e retomada pelo provedor original, `GEMINI.md`.
+  - #19 `claude/unified-search` (base #18) · `labs.py search` passa a usar a pontuação BM25 compartilhada.
   - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
@@ -52,12 +53,13 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #19: busca do CLI unificada; holdout top-3 de 19 para 25 de 28, MRR de 0.602 para 0.847 (só skills próprias).
 - #18: pausa por provedor após `quota`/`budget`, provedor em pausa nunca é chamado antes da hora, retomada pelo original por prioridade, painel mostra as pausas, `GEMINI.md`.
 
 ## Tarefas pendentes / Pending (por prioridade)
 
 1. Revisão humana e merge de #14, #15, #16 e deste PR (ordem sugerida: #15, #14, #16, este).
-2. Unificar a busca do CLI (`scripts/labs.py select`) com `orchestration.retrieval` para eliminar a duplicação. Hoje são dois rankings diferentes. Cuidado: o CLI cobre todas as categorias e filtro de plataforma.
+2. Concluído no #19: `labs.select` soma a pontuação BM25 de `orchestration.retrieval` às skills próprias e mantém a busca por palavras nas demais categorias. O portal (JavaScript) ainda tem busca própria no navegador.
 3. Skills duplicadas ou sobrepostas sem remoção: `cloudflare-engineer`/`cloudflare-engineering`, `performance-engineer`/`performance-engineering`, `regression-tester`/`regression-testing`, `security-audit`/`security-auditor`, `release-manager`/`release-engineering`/`release-check`. Propor descrições que deixem clara a diferença ou marcar como `Deprecated` com aprovação, nunca apagar.
 4. Descrições em inglês das skills são genéricas ("X · Follow the procedure..."). Escrever descrições reais melhora a seleção em inglês.
 5. Ensaio real Codex ↔ Claude (`--authorize-live-usd`) exige credenciais, Docker e autorização de gasto do mantenedor. Não executado. As integrações com provedores continuam testadas apenas com simulações.
@@ -73,7 +75,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Testes executados / Tests run
 
-- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18, OK (1 pulado), Python 3.13, Linux.
+- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19, OK (1 pulado), Python 3.13, Linux.
 - `python3 scripts/check.py` e `python3 .github/verify.py` · OK.
 - `python3 -m orchestration.benchmark` · holdout BM25 top-3 27/28, MRR 0.893 (conceitos: 22/28, 0.729).
 - `python3 -m tests.runtime_integrations --mcp-only` · MCP stdio OK com `mcp` 2.3.0.
