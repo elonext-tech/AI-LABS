@@ -92,3 +92,4 @@ h1{font-size:clamp(27px,7.6vw,46px);margin:18px 0}.hero p{font-size:15px;max-wid
 .row{grid-template-columns:36px minmax(0,1fr);gap:12px}.arrow{display:none}.icon{width:36px;height:36px}.tabs button{font-size:14px}.filters{display:grid;grid-template-columns:1fr 1fr;width:100%}select{width:100%;max-width:none;padding:10px 4px}.bar{gap:12px}strong{font-size:16px}.desc{font-size:13px}.heading h2{font-size:25px}article{gap:3px}#acervo{padding-top:50px}}
 .sky:has(canvas[hidden]){background:radial-gradient(ellipse 95% 85% at 38% -31%,transparent 98%,#6463fa88 99%,transparent 100%),radial-gradient(ellipse at 97% 36%,#4044b4,transparent 36%),radial-gradient(ellipse at 5% 64%,#312682,transparent 36%),#080919}
 @media(max-width:450px){canvas{opacity:.7}.hero p{color:#dadbed}.hero .actions>*{padding-inline:11px}.hero p br{display:none}}
+canvas[hidden]{display:none}
