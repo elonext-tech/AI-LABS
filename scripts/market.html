@@ -22,7 +22,7 @@
 </head><body>
 
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
-<nav><a href="#acervo">Biblioteca</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
+<nav aria-label="Principal"><a href="#acervo">Biblioteca</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
 <div class="actions"><a class="git" href="https://github.com/elonext-tech/AI-LABS">GitHub →</a><button id="favorites">Favoritos</button></div></header>
 <section class="hero">
 <div class="intro"><div class="eyebrow">EloNext Labs</div>
@@ -57,9 +57,17 @@
 </section>
 <section id="empresa"><div class="eyebrow">Empresa</div><h2>Produtos EloNext</h2>
 <div class="products">
-<a href="https://elonext-tech.github.io/ANALISTA-PRO.github.io/"><strong>Analista Pro ↗</strong><span>Organize campeonatos, publique tabelas e acompanhe o check-in das equipes.</span></a>
-<div><strong>Analista Pro Live</strong><span>Transmita partidas no Android com autorização do responsável pelo aplicativo.</span></div>
-<a href="https://github.com/elonext-tech/LINE-VOZ"><strong>LineVoz ↗</strong><span>Reúna a equipe em uma sala de voz e compartilhe a tela durante a partida.</span></a>
+<section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>
+<div><span>Organize times, registre resultados e publique a classificação.</span>
+<details><summary>Como funciona o check-in?</summary>O organizador envia o link da rodada. Cada capitão usa o código da equipe para confirmar a escalação.</details>
+<a href="https://elonext-tech.github.io/ANALISTA-PRO.github.io/">Abrir Analista Pro ↗</a></div></section>
+<section><div><small>Transmissão · Android</small><strong>Analista Pro Live</strong></div>
+<div><span>Compartilhe a partida com quem acompanha a tabela pública.</span>
+<details><summary>Quem pode transmitir?</summary>O organizador precisa de autorização do dono do aplicativo. Acesse a aba Ao vivo no Analista Pro para solicitar acesso.</details></div></section>
+<section><div><small>Comunicação em equipe</small><strong>LineVoz</strong></div>
+<div><span>Converse por voz e compartilhe a tela durante a partida.</span>
+<details><summary>Como entrar na sala?</summary>O responsável libera a conta do participante e informa o PIN. O compartilhamento de tela depende de permissão própria.</details>
+<a href="https://github.com/elonext-tech/LINE-VOZ">Conhecer o projeto ↗</a></div></section>
 </div>
 <p>A EloNext desenvolve aplicativos e ferramentas para quem trabalha com tecnologia. O Labs reúne as práticas que usamos em projetos de software, design e dados.</p>
 <p>Publicamos procedimentos reutilizáveis com autoria, licença e histórico. As referências externas levam à versão consultada no repositório de origem. O estúdio trabalha no seu navegador e não acessa o núcleo privado da empresa.</p>

@@ -24,6 +24,12 @@ with sync_playwright() as pw:
     for width in [320,360,375,390,450,640,701,768,900,1024,1280,1440,1920]:
         page.set_viewport_size({'width':width,'height':850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+        assert page.evaluate('''[...document.querySelectorAll('header a,header button,.hero .actions>*,aside button,.modes button')].every(el=>{
+            const r=el.getBoundingClientRect()
+            return r.width>0 && r.x>=0 && r.right<=innerWidth && el.scrollWidth<=el.clientWidth+1
+        })'''),width
+        if width<=390:
+            assert page.evaluate("document.querySelector('.primary').offsetWidth===document.querySelector('#demo').offsetWidth")
         page.click('#help')
         page.keyboard.press('Escape')
         page.click('#demo')
@@ -33,6 +39,20 @@ with sync_playwright() as pw:
         page.fill('#goal','Crie 2 exemplos e valide o resultado')
         page.click('#send')
         page.get_by_text('3/3 critérios',exact=False).wait_for()
+    page.set_viewport_size({'width':320,'height':760})
+    page.click('nav a[href="#empresa"]')
+    for item in page.locator('.products details').all():
+        item.locator('summary').click()
+        assert item.evaluate('el=>el.open')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    for panel in ['library','saved','compare','runs','home']:
+        page.click(f'[data-panel="{panel}"]')
+        assert page.locator('aside [aria-current=true]').get_attribute('data-panel')==panel
+        if panel in ['compare','runs']:
+            page.keyboard.press('Escape')
+    page.reload()
+    page.wait_for_selector('.row')
+    page.set_viewport_size({'width':1280,'height':800})
     print('13 viewports OK')
     page.click('[data-mode=chat]')
     page.fill('#goal','Android')
@@ -89,6 +109,10 @@ with sync_playwright() as pw:
     if os.getenv('LAB_CAPTURE'):
         t.evaluate('document.fonts.ready')
         t.screenshot(path=os.environ['LAB_CAPTURE']+'/EloNext-Mobile.png')
+    if os.getenv('LAB_CAPTURE'):
+        t.click('nav a[href="#empresa"]')
+        t.locator('.products summary').first.click()
+        t.locator('#empresa').screenshot(path=os.environ['LAB_CAPTURE']+'/Portfolio.png')
     t.click('a.primary')
     t.click('#load')
     t.get_by_text('Referências indisponíveis.',exact=False).wait_for()

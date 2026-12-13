@@ -156,8 +156,9 @@ for(const [key,label] of Object.entries(kinds)){
 q.oninput=render;scope.onchange=()=>{render();if(scope.value==='external'||scope.value==='fav')loadExternal()};more.onclick=append;
 function reset(value='all'){type='all';scope.value=value;area.value=platform.value=q.value='';render()}
 $('#reset').onclick=()=>{reset();q.focus()};
-$('#favorites').onclick=()=>{reset('fav');$('#acervo').scrollIntoView();loadExternal()};
+$('#favorites').onclick=()=>{selectPanel('saved');reset('fav');$('#acervo').scrollIntoView();loadExternal()};
 $('#compare').onclick=()=>{
+ selectPanel('compare');
  openSheet('Comparar recursos','Até três por vez');
  if(!pair.size)put(detail,'p','Abra uma ficha e escolha “Adicionar à comparação”.');
  for(const id of pair){
@@ -190,7 +191,19 @@ document.querySelectorAll('aside button,.modes button').forEach((b,i)=>{
  svg.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',shapes[i]);svg.append(p);b.prepend(svg)
 });
 const runs=[];
+function selectPanel(name){
+ for(const button of document.querySelectorAll('[data-panel]')){
+  if(button.dataset.panel===name)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ }
+}
+selectPanel('home');
+goal.addEventListener('focus',()=>selectPanel('home'));
+$('nav a[href="#acervo"]').addEventListener('click',()=>selectPanel('library'));
+modal.addEventListener('close',()=>selectPanel('home'));
+
 for(const b of document.querySelectorAll('aside button'))b.onclick=()=>{
+ selectPanel(b.dataset.panel);
  switch(b.dataset.panel){
   case 'home':goal.focus();break;
   case 'library':reset();$('#acervo').scrollIntoView();break;
