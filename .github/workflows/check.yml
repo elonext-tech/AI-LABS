@@ -17,6 +17,10 @@ jobs:
         run: |
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/public.html"
           cmp index.html "$RUNNER_TEMP/public.html"
+          for asset in portal/{style.css,font.css,app.js,lights.js,worker.js,mark.svg} branding/portal.png catalog.json discovery/references.json; do
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/$asset?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live-asset"
+            cmp "$asset" "$RUNNER_TEMP/live-asset"
+          done
   portability:
     strategy:
       fail-fast: false

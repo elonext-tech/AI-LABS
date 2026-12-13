@@ -1,23 +1,14 @@
-"""Build a standalone searchable catalog without remote JavaScript."""
-import json
-import hashlib
+"""Generate a small entry point with integrity checks for local assets."""
 import base64
-from labs import ROOT, read, verified
+import hashlib
+from labs import ROOT, read
 
 
 def build():
-    items=read()
-    for e in items:
-        if e['path'].startswith(('skills/','agents/')):
-            e['body']=verified(e).decode()
-    data=json.dumps(items,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    refs=json.loads((ROOT/'discovery/references.json').read_text())
-    external=json.dumps(refs,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    page=(ROOT/'scripts/market.html').read_text().replace('REFS_HERE',external).replace('DATA_HERE',data)
-    for tag in ('style','script'):
-        raw=page.split('<'+tag+'>',1)[1].split('</'+tag+'>',1)[0]
-        checksum=base64.b64encode(hashlib.sha256(raw.encode()).digest()).decode()
-        page=page.replace(tag.upper()+'_HASH',checksum)
+    page=(ROOT/'scripts/market.html').read_text('utf8')
+    for name in ('style.css','app.js','lights.js','font.css'):
+        data=(ROOT/'portal'/name).read_bytes()
+        page=page.replace('HASH_'+name,base64.b64encode(hashlib.sha384(data).digest()).decode())
     return page
 
 

@@ -55,3 +55,13 @@ Search the local reference index with python3 scripts/references.py TERM. Extern
 O gerador scripts/references.py build DIRETORIO lê clones locais sem checkout em DIRETORIO/autor/projeto. Para repetir a seleção, use clones com HEAD nas revisões de discovery/references.json. Execute python3 scripts/market.py e os testes antes de propor alterações. O site funciona sem login e sem scripts remotos. A busca acontece no navegador. Links externos levam ao GitHub.
 
 To rebuild, provide local no-checkout clones under DIRECTORY/owner/repo at the recorded revisions. Run python3 scripts/references.py build DIRECTORY, then python3 scripts/market.py. Review changes and run the tests. The portal uses no login, tracking or remote scripts. GitHub links open external pages.
+
+## Estúdio no navegador / Browser studio
+
+O portal usa o catálogo público para sugerir até três recursos. A revisão confere ação, restrições e verificação por regras locais. A conversa usa a API LanguageModel somente se o navegador confirmar que o modelo já está disponível para português. Sem esse suporte, o portal identifica a busca por termos. Nenhum serviço remoto de inferência é conectado. O painel Execuções registra até 25 tarefas na memória da aba e permite interromper a tarefa ativa. Não controla o orquestrador privado.
+
+Favoritos e avaliações pessoais ficam no armazenamento deste navegador. Remova uma estrela ou selecione a opção sem nota para desfazer. A comparação é temporária. Cada referência externa aponta para a revisão indicada. As instruções integrais não são embutidas no HTML. Os documentos públicos continuam acessíveis na origem.
+
+Use Python 3.11+ to serve the public checkout locally with `python3 -m http.server 8086 --bind 127.0.0.1`. Open http://127.0.0.1:8086/. With Chromium and Python Playwright installed, run `python3 tests/portal_browser.py`. Local recommendations and checks run in a worker. Browser chat requires a compatible, already available on-device model. There is no access to private controllers. Favorites and ratings are local to the browser.
+
+Typeface / Tipografia — [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), SIL Open Font License, [licença](../portal/Manrope-OFL.txt). The original font is embedded in font.css.

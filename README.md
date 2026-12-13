@@ -7,7 +7,7 @@
 
 [Abrir catálogo](docs/catalog.md) · [Guia por área e IA](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Catálogo JSON](catalog.json) · [English](#quick-start)
 
-Abra [index.html](index.html) localmente para pesquisar o catálogo offline. Comece pela tarefa e leia só o procedimento necessário. Os recursos experimentais precisam de validação no seu ambiente.
+Para consultar o catálogo local, execute `python3 -m http.server 8080 --bind 127.0.0.1` na raiz e abra http://127.0.0.1:8080/. Comece pela tarefa e leia só o procedimento necessário. Os recursos experimentais precisam de validação no seu ambiente.
 
 | Quero… | Começar por |
 |---|---|
