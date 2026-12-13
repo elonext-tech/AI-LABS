@@ -42,7 +42,7 @@ class Runtime(unittest.TestCase):
     def test_offline_benchmark(self):
         with patch.object(providers, 'run', side_effect=AssertionError):
             report = benchmark.local()
-        self.assertEqual(sum(report[s]['bm25']['cases'] for s in ('dev', 'holdout')),
+        self.assertEqual(sum(report[s]['bm25']['cases'] for s in benchmark.SPLITS),
                          len(benchmark.CASES))
 
     def test_selection_regression(self):
@@ -51,8 +51,10 @@ class Runtime(unittest.TestCase):
         holdout = report['holdout']
         self.assertGreaterEqual(holdout['bm25']['top3'], 26)
         self.assertGreaterEqual(holdout['bm25']['mrr'], 0.85)
-        for split in ('dev', 'holdout'):
+        for split in benchmark.SPLITS:
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
+        # holdout2 baseline before the description rewrite: 36/40, MRR 0.782.
+        self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 36)
         self.assertLess(report['context_chars']['top3_average'] * 10,
                         report['context_chars']['all_skills'])
 
