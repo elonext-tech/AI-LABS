@@ -1,5 +1,9 @@
 """Offline library operations. Use from a reviewed, pinned checkout."""
 import argparse
+if __package__:
+    from .trust import screen
+else:
+    from trust import screen
 import hashlib
 import json
 import os
@@ -39,6 +43,8 @@ def verified(e):
     data = p.read_bytes()
     if hashlib.sha256(data).hexdigest() != e['sha256']:
         raise ValueError('Integrity failure')
+    if e["category"]=="skills":
+        screen(e,data)
     return data
 
 

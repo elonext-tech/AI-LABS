@@ -19,7 +19,7 @@
     "path": "scripts/guard.py",
     "area": "Segurança",
     "title": "Guard",
-    "sha256": "6e7b5709d25e2c3c9b3a643b67b4e89e9d246351d8171731c42e06dca72bf001"
+    "sha256": "bd96d69df03669d05787d4395d2f6a208eb55cbcf08e0e7f2bcd6908a7e3101f"
   },
   {
     "name": "release-check",
@@ -2045,7 +2045,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "scripts/labs.py",
-    "sha256": "52264352b26fb28ddcac88459ec7dbe8c7dd561a05f66ad190b458b8bf46eccc"
+    "sha256": "e5eac770e8e099c67709f221637e2e987671930a4917c1c3fb7221906d585221"
   },
   {
     "name": "mission",
@@ -2133,7 +2133,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/check.yml",
-    "sha256": "3cb0f37498e31133213fdc9ab8318f27f187401ea62acff8a41f97d80ec66822"
+    "sha256": "c1efc2b32f6d724d754522c58a5f6b4fefa3d41d01ccd5561653ed77a2ed1b8e"
   },
   {
     "name": "workflow-codeql",

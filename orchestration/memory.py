@@ -38,6 +38,9 @@ class Journal:
         if not re.fullmatch('[A-Za-z0-9_-]{1,64}', task_id):
             raise ValueError('Invalid task ID')
         self.directory = Path(directory).resolve() / task_id
+        for parent in (self.directory, *self.directory.parents):
+            if (parent/'.git').is_file() or (parent/'.git'/'HEAD').is_file() or ((parent/'HEAD').is_file() and (parent/'objects').is_dir()):
+                raise ValueError('Private storage must be outside all Git repositories')
         self.db = self.directory / 'events.sqlite'
         self.task_id = task_id
         if self.directory.is_symlink():

@@ -1,5 +1,6 @@
 """Explicit file selection, trusted catalog lookup and deterministic routing."""
 import hashlib
+from scripts.trust import screen
 import json
 import math
 import os
@@ -61,13 +62,17 @@ def skills(names):
     selected = {}
     for name in names:
         item = next((e for e in entries if e['category'] == 'skills'
-                     and name in (e['name'], Path(e['path']).parent.name)), None)
+                     and e['path'].startswith('skills/') and name == e['name']), None)
         if not item:
             raise ValueError('Unknown skill')
         doc = (BASE/item['path']).resolve()
         if not doc.is_relative_to(BASE/'skills') or doc.name != 'SKILL.md':
             raise ValueError('Invalid skill path')
-        selected[item['name']] = doc.read_text('utf-8')
+        if doc != BASE/'skills'/name/'SKILL.md':
+            raise ValueError('Unexpected skill location')
+        raw=doc.read_bytes()
+        screen(item,raw)
+        selected[item['name']] = raw.decode('utf-8')
     return selected
 
 

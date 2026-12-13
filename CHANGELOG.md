@@ -20,3 +20,7 @@ Added six MIT engineering and productivity guides by Matt Pocock with supporting
 - Pesquisa local, fichas agrupadas, filtros, exemplos e ilustração 3D sem chamadas externas.
 - Offline search, grouped entries, filters, plugin examples and a local 3D illustration.
 - Índice de referências separado dos recursos instaláveis. External references are listed separately from installable resources.
+
+## 2026-12-13 · Isolation / Isolamento
+- Verificação individual de integridade e estrutura das skills, triagem local de instruções e dependências e bloqueio de memória em repositórios Git.
+- Per-skill document checks, input screening and private state isolation. Portability checks run on Linux, macOS and Windows.

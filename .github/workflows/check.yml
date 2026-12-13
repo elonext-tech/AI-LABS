@@ -17,3 +17,17 @@ jobs:
         run: |
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/public.html"
           cmp index.html "$RUNNER_TEMP/public.html"
+  portability:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: python -X utf8 -m unittest discover -s tests -p test_quality.py
+      - run: python -X utf8 -m unittest discover -s tests -p test_orchestrator.py
