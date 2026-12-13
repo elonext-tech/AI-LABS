@@ -4,8 +4,10 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 URL=os.environ.get('PORTAL_URL','http://127.0.0.1:8086/')
+# Set CHROMIUM_PATH when chromium is not on PATH (e.g. a Playwright browser cache).
+CHROMIUM=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=shutil.which('chromium'),
+    browser=pw.chromium.launch(executable_path=CHROMIUM,
                                args=['--enable-unsafe-swiftshader'])
     page=browser.new_page(reduced_motion='reduce')
     errors=[]
@@ -16,6 +18,9 @@ with sync_playwright() as pw:
     page.wait_for_selector('.row')
     assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('references.json'))")
     assert page.locator('.products strong').count()==3
+    assert page.evaluate("document.querySelectorAll('main').length===1 && !!document.querySelector('main #results') && !!document.querySelector('main #studio')")
+    page.keyboard.press('Tab')
+    assert page.evaluate("document.activeElement.className==='skip' && document.activeElement.getBoundingClientRect().top>=0")
     page.evaluate('document.fonts.ready')
     assert page.evaluate("document.fonts.check('16px Manrope')")
     assert page.locator('canvas').is_visible()
@@ -89,7 +94,7 @@ with sync_playwright() as pw:
     page.wait_for_selector('article')
     page.click('#favorites')
     assert page.locator('article').count()==1
-    assert '★ 5' in page.inner_text('main')
+    assert '★ 5' in page.inner_text('#results')
     page.click('#reset')
     page.fill('#query','<script>test</script>')
     assert page.locator('article').count()==0
@@ -100,7 +105,7 @@ with sync_playwright() as pw:
     print('Detail URLs, chat or fallback, dashboard, filters, pagination, comparison, favorites and ratings OK')
     browser.close()
 
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-webgl'])
+    b=pw.chromium.launch(executable_path=CHROMIUM,args=['--disable-webgl'])
     t=b.new_page(viewport={'width':360,'height':800})
     t.set_default_timeout(5000)
     t.route('**/discovery/references.json',lambda r:r.abort())
