@@ -13,6 +13,7 @@ Abra [index.html](index.html) localmente para pesquisar o catálogo offline. Com
 | Corrigir vídeo no celular | [WebRTC](skills/webrtc-engineer/SKILL.md) e [Android](skills/android-engineer/SKILL.md) |
 | Integrar serviços e dados | [Cloud](skills/cloudflare-engineering/SKILL.md) e [Firebase](skills/firebase-engineering/SKILL.md) |
 | Planejar produto e marketing | [PM Skills de Paweł Huryn](upstream/README.md) |
+| Praticar TDD | [TDD de Matt Pocock](upstream/engineering/skills/engineering/tdd/SKILL.md) |
 | Revisar e publicar | [Guard](docs/guide.md), [testes](skills/automated-testing/SKILL.md) e [entrega](skills/release-check/SKILL.md) |
 | Coordenar IAs | [Controlador local](orchestration/README.md) e [transferência](skills/agent-handoff/SKILL.md) |
 | Encontrar e contribuir | [Pesquisa GitHub](discovery/README.md) e [contribuições](CONTRIBUTING.md) |

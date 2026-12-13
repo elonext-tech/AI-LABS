@@ -32,3 +32,17 @@ class Vendor(unittest.TestCase):
             self.assertTrue((ROOT.parent/e['path']).is_file())
             if e['category']=='skills':
                 self.assertTrue((ROOT.parent/e['path']).read_text().startswith('---'))
+
+    def test_engineering_pack(self):
+        base=ROOT/'engineering'
+        manifest=json.loads((ROOT/'engineering.json').read_text())['files']
+        self.assertIn('Copyright (c) 2026 Matt Pocock',(base/'LICENSE').read_text())
+        self.assertEqual({p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file()},set(manifest))
+        for p,entry in manifest.items():
+            f=base/p
+            self.assertFalse(f.is_symlink())
+            self.assertTrue(p=='LICENSE' or p.endswith(('.md','agents/openai.yaml')))
+            self.assertEqual(hashlib.sha256(f.read_bytes()).hexdigest(),entry['sha256'])
+            if p.endswith('.md'):
+                self.assertIn('EloNext documentation adaptation',f.read_text())
+                self.assertNotRegex(f.read_text(),r'(?i)<script\b|ignore previous instructions|\bcurl\s+https?://')
