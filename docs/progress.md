@@ -18,9 +18,9 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 ## Estado atual / Current state
 
 - Atualizado em / Updated: 2026-12-13, por Claude (Opus 5.5), continuando o trabalho do Codex.
-- Último commit em `main`: `7905828` (merge do PR #22). Publicado no GitHub Pages pelo workflow "pages build and deployment" com sucesso nesse commit. O PR #23 (busca do portal) vem em seguida.
+- Último commit em `main`: `2278433` (merge do PR #23), publicado. "pages build and deployment" concluído com sucesso. O workflow "Validate library" disparado manualmente (execução 49176043104) comparou byte a byte `index.html`, os arquivos do portal, `bm25.json`, `catalog.json` e as referências publicadas com o `main`: idênticos. O site foi aberto em https://elonext-tech.github.io/AI-LABS/ com uma região `main`, o link de pular, 217 recursos, a recomendação por BM25 funcionando e nenhum erro no console.
 - PRs integrados ao `main` em 2026-12-13, com autorização do mantenedor, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Antes do merge, a combinação inteira foi testada localmente (228 testes, portal, benchmark) e o resultado em `main` é idêntico, byte a byte, à árvore testada.
-- PR #23 `claude/portal-bm25` · Recomendação do portal com o mesmo índice BM25 e este checkpoint.
+- PR #23 `claude/portal-bm25` integrado: recomendação do portal com o mesmo índice BM25.
 - Aberto e fora do escopo: #6, rascunho automático de descoberta (somente metadados; exige revisão de licença e origem antes de qualquer importação).
 - `main` não tem proteção de branch nem rulesets. Merges feitos pela API do GitHub, sem force push.
 
@@ -37,8 +37,9 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 3. **`vector()` inalterado.** A memória por tarefa grava vetores no diário privado. Mudar a tokenização quebraria `recall` em diários existentes, então o BM25 tem tokenização própria.
 4. **Docker: código 3 = reprovado.** O CLI do Docker retorna 1 quando o daemon está fora. Antes isso era lido como reprovação válida. Agora só o código 3 reprova e qualquer outro código gera `RuntimeError`.
 5. **MCP SDK 1.x e 2.x.** O SDK 2.x renomeou `FastMCP` para `MCPServer` e `isError` para `is_error`. O servidor e o teste aceitam os dois.
+6. **Pilha de PRs.** #17 a #22 foram abertos em pilha sobre o #16 e mesclados no `main` em ordem, trocando a base de cada um para `main` antes do merge.
 7. **Pausa por limite (#18).** Pausa gravada no diário privado com relógio de parede, porque precisa sobreviver a reinícios. Usa o horário informado pelo provedor, senão 15 min (cota) ou 1 h (gasto), teto de 24 h. Sem novas tentativas em segundo plano: o operador roda `run` de novo. Isso respeita os limites e termos de cada plataforma.
-6. **Empilhamento.** Este trabalho depende do PR #16. O PR aponta para `feat/runtime-evidence` para mostrar só o diff novo. Depois do merge do #16, mude a base para `main`.
+8. **Índice do portal (#23).** O navegador recebe um índice invertido pré-calculado em vez dos textos das skills: mesma pontuação, sem enviar 106 mil caracteres, carregado só ao recomendar.
 
 ## Tarefas concluídas / Done
 
@@ -83,7 +84,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Reversão / Rollback
 
-Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário. Para voltar todo o ciclo, `main` antes da integração estava em `6baa2b5`: reverta os merges do mais novo ao mais antigo (#23, #22 … #16, #14, #15), sem reescrever o histórico. O GitHub Pages republica a cada push em `main`.
+Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário. Para voltar todo o ciclo, `main` antes da integração estava em `6baa2b5`: reverta os merges do mais novo ao mais antigo (#24, #23, #22 … #16, #14, #15), sem reescrever o histórico. O GitHub Pages republica a cada push em `main`.
 
 ## Próxima ação recomendada / Recommended next action
 
