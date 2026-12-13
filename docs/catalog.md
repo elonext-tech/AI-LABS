@@ -10,7 +10,7 @@ Search with your browser. Review license and requirements before running a tool.
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).
-[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar, otimizar ou depurar cenas Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).
+[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).
 [Seleção e robustez do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).
 
 ## Agentes
@@ -251,17 +251,17 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Ciclo de vida Android](../skills/android-engineer/SKILL.md) | skills | Ciclo de vida Android. Mapeie Activity, ViewModel e serviço.
-[Assinatura Android](../skills/android-signing/SKILL.md) | skills | Assinatura Android. Use apksigner verify --print-certs no APK final.
-[Atualizações de APK](../skills/android-updater/SKILL.md) | skills | Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote.
-[Aplicativos móveis](../skills/mobile-app-engineering/SKILL.md) | skills | Use ao desenvolver ou corrigir aplicativos móveis nativos ou multiplataforma com permissões, ciclo de vida, armazenamento e empacotamento.
-[Login Google no Android](../skills/udp-android-oauth-check/SKILL.md) | skills | Login Google no Android. Extraia package e SHA-1 do APK instalado.
+[Ciclo de vida Android](../skills/android-engineer/SKILL.md) | skills | Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).
+[Assinatura Android](../skills/android-signing/SKILL.md) | skills | Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check).
+[Atualizações de apps Android](../skills/android-updater/SKILL.md) | skills | Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager).
+[Aplicativos móveis](../skills/mobile-app-engineering/SKILL.md) | skills | Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer).
+[Login com Google no Android](../skills/udp-android-oauth-check/SKILL.md) | skills | Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing).
 
 ## Pesquisa
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Comparação de apps de comunicação](../skills/competitive-benchmarking/SKILL.md) | skills | Comparação de apps de comunicação. Fixe duração, dispositivos, rede e mídia iguais para os produtos permitidos.
+[Benchmark de apps de comunicação](../skills/competitive-benchmarking/SKILL.md) | skills | Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).
 [Pesquisa comparativa orientada à tarefa](../skills/competitive-research/SKILL.md) | skills | Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar.
 [Avaliação de dependências](../skills/dependency-intelligence/SKILL.md) | skills | Use ao propor uma biblioteca, investigar alertas de dependências ou avaliar a troca de versão de um pacote específico.
 [Atualização tecnológica sob demanda](../skills/technology-update-audit/SKILL.md) | skills | Use quando houver pedido de atualização tecnológica ou quando uma decisão depender de versões, suporte, vulnerabilidades, preços ou plugins atuais.
@@ -348,9 +348,9 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.
+[Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).
 [Desempenho de mídia em tempo real](../skills/performance-engineer/SKILL.md) | skills | Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).
-[Diagnóstico WebRTC](../skills/webrtc-engineer/SKILL.md) | skills | Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.
+[WebRTC: sinalização e conectividade](../skills/webrtc-engineer/SKILL.md) | skills | Use para diagnosticar e construir chamadas WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).
 
 ## Web
 

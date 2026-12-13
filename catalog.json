@@ -117,10 +117,10 @@
     "area": "Mobile",
     "title": "Ciclo de vida Android",
     "description": {
-      "pt": "Ciclo de vida Android. Mapeie Activity, ViewModel e serviço.",
-      "en": "Android lifecycle: map Activity, ViewModel and service state across rotation and process death."
+      "pt": "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).",
+      "en": "Native Android lifecycle and state problems: rotation and process death, ViewModel and SavedStateHandle, foreground services with foregroundServiceType, permissions by API level, WorkManager, Play target SDK and adb tests."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -131,7 +131,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-engineer/SKILL.md",
-    "sha256": "162df2fe17528b2d08c6ac05559dd1ef65528824cd5b40e3268c10bd3d6b11f9"
+    "sha256": "515f8ad9c7916a54448485c40053b603e9d2e154c452c080c98876f807e6d85d"
   },
   {
     "name": "android-signing",
@@ -139,10 +139,10 @@
     "area": "Mobile",
     "title": "Assinatura Android",
     "description": {
-      "pt": "Assinatura Android. Use apksigner verify --print-certs no APK final.",
-      "en": "Android signing: verify the final APK certificate with apksigner verify --print-certs."
+      "pt": "Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check).",
+      "en": "Sign and verify APK and AAB: keystore and upload key, Play App Signing, v1–v4 schemes, zipalign before apksigner, apksigner verify --print-certs, SHA-256 and SHA-1 fingerprints, key rotation and secure backup."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -153,18 +153,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-signing/SKILL.md",
-    "sha256": "8035a64e49b3d2b78b69557f54cd534b4ff712f835aecc79b3cc58e76558dea2"
+    "sha256": "82b631fb141a82c47600c246a0d2cd8dfae7fb9a2a817e48bb3f5c5aa82cbea3"
   },
   {
     "name": "android-updater",
     "category": "skills",
     "area": "Mobile",
-    "title": "Atualizações de APK",
+    "title": "Atualizações de apps Android",
     "description": {
-      "pt": "Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote.",
-      "en": "In-app APK updates: check rising versionCode, minSdk, HTTPS source, hash and signing certificate."
+      "pt": "Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager).",
+      "en": "Android app updates: Play In-App Updates for store apps, or out-of-store APK updates with rising versionCode, minSdk, HTTPS download, SHA-256, matching certificate, PackageInstaller and user confirmation."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -175,7 +175,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-updater/SKILL.md",
-    "sha256": "c9e6cf97c8716ce1b87df31c1d586e4b97938c36a674b2e8c49d994fab71dd41"
+    "sha256": "8e279c3954bcd4fdb3a5e6f7748e20549c26f6f20310a7288dea64f1cea38fe3"
   },
   {
     "name": "api-engineering",
@@ -423,12 +423,12 @@
     "name": "competitive-benchmarking",
     "category": "skills",
     "area": "Pesquisa",
-    "title": "Comparação de apps de comunicação",
+    "title": "Benchmark de apps de comunicação",
     "description": {
-      "pt": "Comparação de apps de comunicação. Fixe duração, dispositivos, rede e mídia iguais para os produtos permitidos.",
-      "en": "Benchmark communication apps under equal duration, devices, network and media."
+      "pt": "Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).",
+      "en": "Benchmark a communication app against competitors under equal conditions: same devices, controlled network, media and duration, repeated runs, observable metrics (time to connect, end-to-end latency, loss recovery, CPU and battery), medians and percentiles, within terms of use."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -439,7 +439,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-benchmarking/SKILL.md",
-    "sha256": "015808f1e090be22dc865325230917152e1c8802073f3542317ae826fc2c2836"
+    "sha256": "f9add180677b204412b9f97c11bdef8d3e4b4daa38d15e05445404a31d05345d"
   },
   {
     "name": "competitive-research",
@@ -887,10 +887,10 @@
     "area": "Mobile",
     "title": "Aplicativos móveis",
     "description": {
-      "pt": "Use ao desenvolver ou corrigir aplicativos móveis nativos ou multiplataforma com permissões, ciclo de vida, armazenamento e empacotamento.",
-      "en": "Native or cross-platform mobile apps: permissions, lifecycle, storage and store requirements."
+      "pt": "Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer).",
+      "en": "Build, test and ship native or cross-platform mobile apps (Android, iOS, Flutter, React Native, Capacitor): SDK versions, lifecycle, permissions, secure storage, offline, deep links, notifications, accessibility, real-device tests and store privacy requirements."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -901,7 +901,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-app-engineering/SKILL.md",
-    "sha256": "3f4ab9d2349cbff87bb7e9cb059b6854aa3e978f97759050496983ac64e5f8bd"
+    "sha256": "75131f512306fb641fea5057b00cb0a02f1b695ace6b957e50f5bd2bf8a90a5a"
   },
   {
     "name": "motion-performance",
@@ -953,10 +953,10 @@
     "area": "Vídeo",
     "title": "Grade de transmissões",
     "description": {
-      "pt": "Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.",
-      "en": "Video grid with many streams: stable key and element per source."
+      "pt": "Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).",
+      "en": "Render grids with many videos: stable key per source, one element per track with srcObject, no re-creation on reorder, pause or downscale offscreen tiles with IntersectionObserver, simulcast layers by tile size, decode and memory limits, and track cleanup."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -967,7 +967,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-stream-rendering/SKILL.md",
-    "sha256": "b80651991175eb9a349b6e76e929f33a7a03a26b3f51701c1aff012e29e46bca"
+    "sha256": "1f8762fa3d2dc984938d1b9ee6386b841ee83beee1b454f7f51ae1e251068f65"
   },
   {
     "name": "parallax-engineering",
@@ -1415,7 +1415,7 @@
     "area": "3D",
     "title": "Cenas e ativos Three.js",
     "description": {
-      "pt": "Use para criar, otimizar ou depurar cenas Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).",
+      "pt": "Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).",
       "en": "Build, optimize or debug Three.js and React Three Fiber scenes: version and imports, glTF/GLB with Draco, KTX2 or Meshopt, camera framing, lighting and color space, pixel ratio, draw calls and instancing, GPU memory with dispose and renderer.info, WebGPURenderer and static fallback."
     },
     "version": "5.0.0",
@@ -1429,7 +1429,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threejs-engineering/SKILL.md",
-    "sha256": "f85cb78209e320888cd39fcaa0c7db49d4857298b3818e132e82d28a4f8dc4f1"
+    "sha256": "083eaecd25aa9d417b5fd4591656c995af5fabede172382632d85d9df42d24d3"
   },
   {
     "name": "token-optimization",
@@ -1479,12 +1479,12 @@
     "name": "udp-android-oauth-check",
     "category": "skills",
     "area": "Mobile",
-    "title": "Login Google no Android",
+    "title": "Login com Google no Android",
     "description": {
-      "pt": "Login Google no Android. Extraia package e SHA-1 do APK instalado.",
-      "en": "Google sign-in on Android: extract package and SHA-1 from the installed APK and compare."
+      "pt": "Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing).",
+      "en": "Fix Google sign-in on Android (DEVELOPER_ERROR 10, NoCredentialException, Play-only failures): extract package and SHA-1 from the installed APK, match OAuth Android clients, account for Play App Signing, use the Web client as serverClientId and Credential Manager."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1495,7 +1495,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-android-oauth-check/SKILL.md",
-    "sha256": "ed2cc4761dab31758c19466cab082b75149b2b6c00360110f0026a86dab5f7b8"
+    "sha256": "49e281e34efde502e03f962c7a046bebfc4fb99c63fda83fcf2f00728dc42c2f"
   },
   {
     "name": "udp-learn",
@@ -1633,12 +1633,12 @@
     "name": "webrtc-engineer",
     "category": "skills",
     "area": "Vídeo",
-    "title": "Diagnóstico WebRTC",
+    "title": "WebRTC: sinalização e conectividade",
     "description": {
-      "pt": "Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.",
-      "en": "WebRTC troubleshooting along capture, encoder, RTP, ICE, decoding and playback."
+      "pt": "Use para diagnosticar e construir chamadas WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
+      "en": "Diagnose and build WebRTC calls that fail to connect, drop or do not reconnect: signaling and offer/answer, ICE, STUN and TURN (UDP, TCP, TLS 443), candidates and pairs, NAT and corporate firewalls, restartIce, codecs, getStats and webrtc-internals."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1649,7 +1649,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webrtc-engineer/SKILL.md",
-    "sha256": "2d8fa89f60eea2b5964d1299dfeda015b2e26da801aae0026b2212b1ff6a44e8"
+    "sha256": "e4a590ae9538553a46c3ea6baf8096d78df8c243e8fe5b825106894277d6a0e2"
   },
   {
     "name": "udp_accessibility",

@@ -5,6 +5,7 @@
 - Grupo 2 (web): `frontend-engineering`, `fullstack-development`, `accessibility-engineering`, `responsive-design`, `visual-regression`, `landing-page-builder`, `professional-web-builder`, `interactive-portfolio`.
 - Grupo 3 (design): `premium-web-design`, `design-system`, `typography-engineering`, `liquid-glass-design`, `visual-benchmarking`, `advanced-ui-ux`, `ui-ux-designer`, `image-brief`, `chat-design`.
 - Grupo 4 (3D e animação): `threejs-engineering`, `shader-development`, `webgl-webgpu`, `gsap-motion`, `cinematic-scroll`, `parallax-engineering`, `motion-performance`, `game-loop`. Licença do GSAP atualizada (Standard "No Charge", 2025).
+- Grupo 5 (mobile e vídeo): `webrtc-engineer`, `multi-stream-rendering`, `android-engineer`, `android-signing`, `udp-android-oauth-check`, `android-updater`, `mobile-app-engineering`, `competitive-benchmarking`. Inclui `targetSdk` exigido pela Play desde 31/08/2026 (API 36), `foregroundServiceType` e Credential Manager.
 - Structural audit of the 74 first-party skills with per-criterion evidence scored by `scripts/review.py`. Baseline recorded before the rewrite: mean 34.3. Per-skill cases in `orchestration/skill_cases.json`. MCP `skill_procedure` returns the core sections by default and the rest on request.
 
 ## Runtime
