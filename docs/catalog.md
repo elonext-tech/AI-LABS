@@ -9,9 +9,9 @@ Search with your browser. Review license and requirements before running a tool.
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use quando materiais, iluminação procedural, partículas ou processamento por GPU exigirem escrever, revisar ou depurar shaders.
-[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU.
-[Seleção do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use ao integrar renderização GPU, escolher entre WebGPU e WebGL ou recuperar um canvas após perda de contexto.
+[Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).
+[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar, otimizar ou depurar cenas Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).
+[Seleção e robustez do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).
 
 ## Agentes
 
@@ -38,10 +38,10 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Narrativa guiada pela rolagem](../skills/cinematic-scroll/SKILL.md) | skills | Use para sincronizar capítulos, movimentos de câmera ou revelações com a posição de rolagem.
-[Sequências GSAP](../skills/gsap-motion/SKILL.md) | skills | Use para sequências com sobreposição, timelines reversíveis e transições FLIP quando o projeto usa GSAP ou exige esse controle.
-[Desempenho de animações](../skills/motion-performance/SKILL.md) | skills | Use para investigar travamentos, custo de composição, excesso de repintura, consumo de memória e degradação de animações em aparelhos móveis.
-[Paralaxe com movimento limitado](../skills/parallax-engineering/SKILL.md) | skills | Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação.
+[Narrativa guiada pela rolagem](../skills/cinematic-scroll/SKILL.md) | skills | Use para narrativas guiadas pela rolagem: capítulos, cenas fixadas (pin), movimentos de câmera 3D ou revelações sincronizadas ao scroll com CSS scroll-driven animations (animation-timeline) ou GSAP ScrollTrigger, sem sequestrar a rolagem, com âncoras, teclado, CLS controlado e movimento reduzido. Não use para paralaxe decorativa simples (parallax-engineering).
+[Sequências com GSAP](../skills/gsap-motion/SKILL.md) | skills | Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll).
+[Desempenho de animações](../skills/motion-performance/SKILL.md) | skills | Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).
+[Paralaxe com movimento limitado](../skills/parallax-engineering/SKILL.md) | skills | Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll).
 
 ## Análise de dados de produto
 
@@ -232,7 +232,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Simulação de jogos](../skills/game-loop/SKILL.md) | skills | Simulação de jogos. Separe atualização em passo fixo da renderização.
+[Loop de jogo e simulação](../skills/game-loop/SKILL.md) | skills | Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion).
 
 ## Marketing e crescimento
 

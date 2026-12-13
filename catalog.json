@@ -337,10 +337,10 @@
     "area": "Animação",
     "title": "Narrativa guiada pela rolagem",
     "description": {
-      "pt": "Use para sincronizar capítulos, movimentos de câmera ou revelações com a posição de rolagem.",
-      "en": "Sync chapters, camera moves or reveals with scroll position without breaking reading or access."
+      "pt": "Use para narrativas guiadas pela rolagem: capítulos, cenas fixadas (pin), movimentos de câmera 3D ou revelações sincronizadas ao scroll com CSS scroll-driven animations (animation-timeline) ou GSAP ScrollTrigger, sem sequestrar a rolagem, com âncoras, teclado, CLS controlado e movimento reduzido. Não use para paralaxe decorativa simples (parallax-engineering).",
+      "en": "Scroll-driven storytelling: chapters, pinned scenes, 3D camera moves or reveals synced to scroll with CSS scroll-driven animations or GSAP ScrollTrigger, without scroll hijacking, with anchors, keyboard, controlled CLS and reduced motion."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -351,7 +351,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cinematic-scroll/SKILL.md",
-    "sha256": "1cfefbe1f3cddbbf24c93977a0c1189908be1f37c22536b33122bf20249af51a"
+    "sha256": "ada0ea706a8a1687609cb700bd75e4bb1bdbd36741c91565cd6055acf2bc9682"
   },
   {
     "name": "cloudflare-engineer",
@@ -709,12 +709,12 @@
     "name": "game-loop",
     "category": "skills",
     "area": "Jogos",
-    "title": "Simulação de jogos",
+    "title": "Loop de jogo e simulação",
     "description": {
-      "pt": "Simulação de jogos. Separe atualização em passo fixo da renderização.",
-      "en": "Game simulation: fixed-step updates separated from rendering."
+      "pt": "Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion).",
+      "en": "Structure browser game and simulation loops: requestAnimationFrame, fixed-step updates with an accumulator, render interpolation, spiral-of-death cap, hidden-tab pause, decoupled input, seeded deterministic physics and frame-rate independent tests."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -725,7 +725,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-loop/SKILL.md",
-    "sha256": "9132cc961aa99a2ea1f3463185382ba196c2a5d2c675074585989bfdebd69455"
+    "sha256": "d9929d240173599244c820e68a1f59a94d16af03f339486217115ba4690539f4"
   },
   {
     "name": "github-maintainer",
@@ -753,12 +753,12 @@
     "name": "gsap-motion",
     "category": "skills",
     "area": "Animação",
-    "title": "Sequências GSAP",
+    "title": "Sequências com GSAP",
     "description": {
-      "pt": "Use para sequências com sobreposição, timelines reversíveis e transições FLIP quando o projeto usa GSAP ou exige esse controle.",
-      "en": "GSAP timelines: overlapping sequences, reversible timelines and FLIP transitions."
+      "pt": "Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll).",
+      "en": "GSAP animation: labeled and overlapping timelines, reversal and interruption, Flip layout transitions, ScrollTrigger, gsap.matchMedia for reduced motion, gsap.context or useGSAP cleanup in React, transform and opacity, and the Standard No Charge license."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -769,7 +769,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gsap-motion/SKILL.md",
-    "sha256": "3669543548fcf43beca7d7b324cdc94ab1d23db20708e140011ad815c0992ea3"
+    "sha256": "9f8fe518b77b68291a46de44cda9d197ed4543f46565b553cd118fb97aca30e3"
   },
   {
     "name": "image-brief",
@@ -909,10 +909,10 @@
     "area": "Animação",
     "title": "Desempenho de animações",
     "description": {
-      "pt": "Use para investigar travamentos, custo de composição, excesso de repintura, consumo de memória e degradação de animações em aparelhos móveis.",
-      "en": "Investigate animation jank, compositing cost, excessive repaint and memory in motion."
+      "pt": "Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).",
+      "en": "Investigate and fix janky animation: Performance panel recordings, dropped frames, long tasks and Long Animation Frames, style/layout/paint/composite cost, safe properties, sparing will-change, layers, particles, offscreen scenes and growing memory."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -923,7 +923,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-performance/SKILL.md",
-    "sha256": "fe716fb1eaa177826e95f9e2db6a70b0ee8917514485ccc8bba76294250ed625"
+    "sha256": "7089d44c86436a560c38696a24f0c4126b0f95f9f8198d29bc891feaf3e53414"
   },
   {
     "name": "multi-ai-orchestration",
@@ -975,10 +975,10 @@
     "area": "Animação",
     "title": "Paralaxe com movimento limitado",
     "description": {
-      "pt": "Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação.",
-      "en": "Move decorative layers with pointer or scroll without hurting reading or accessibility."
+      "pt": "Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll).",
+      "en": "Decorative pointer or scroll parallax that keeps content readable and accessible: decorative layers only, bounded amplitude, one transform write per frame, passive listeners, no-hover devices, reduced motion and CSS fallback."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -989,7 +989,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/parallax-engineering/SKILL.md",
-    "sha256": "73cd92e72c7de21a30ac940c42e425afa8fb0e30130b0b80491e5ab916946146"
+    "sha256": "d634a72cde69085961bd4466c38cf7c419695c1713b5d466e247e908e900b4a0"
   },
   {
     "name": "pdf-ocr",
@@ -1349,10 +1349,10 @@
     "area": "3D",
     "title": "Shaders em GLSL ES e WGSL",
     "description": {
-      "pt": "Use quando materiais, iluminação procedural, partículas ou processamento por GPU exigirem escrever, revisar ou depurar shaders.",
-      "en": "Write, review or debug shaders for materials, procedural lighting, particles and GPU processing."
+      "pt": "Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).",
+      "en": "Write, review or debug GLSL ES (WebGL) and WGSL (WebGPU) shaders, including Three.js ShaderMaterial and TSL: stages, uniforms and bindings, buffer alignment, precision, linear vs sRGB color, NaN guards, branching, bounded ray marching and compile diagnostics."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1363,7 +1363,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/shader-development/SKILL.md",
-    "sha256": "6c69f047f5f630cdf4224ed28ad304a9b0b9d7f896f89b9247b57f6d069e757c"
+    "sha256": "54c9d854a196d2bca87b19c8413025a0890c738f07c5ad560586e94c823fae6c"
   },
   {
     "name": "spreadsheet-report",
@@ -1415,10 +1415,10 @@
     "area": "3D",
     "title": "Cenas e ativos Three.js",
     "description": {
-      "pt": "Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU.",
-      "en": "Three.js and React Three Fiber scenes: glTF import, lighting, camera and GPU resources."
+      "pt": "Use para criar, otimizar ou depurar cenas Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).",
+      "en": "Build, optimize or debug Three.js and React Three Fiber scenes: version and imports, glTF/GLB with Draco, KTX2 or Meshopt, camera framing, lighting and color space, pixel ratio, draw calls and instancing, GPU memory with dispose and renderer.info, WebGPURenderer and static fallback."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1429,7 +1429,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threejs-engineering/SKILL.md",
-    "sha256": "c9c67506c80101d1cb8ba9ea8326c5bde644a197ae449d93191ee1d2bf686507"
+    "sha256": "f85cb78209e320888cd39fcaa0c7db49d4857298b3818e132e82d28a4f8dc4f1"
   },
   {
     "name": "token-optimization",
@@ -1611,12 +1611,12 @@
     "name": "webgl-webgpu",
     "category": "skills",
     "area": "3D",
-    "title": "Seleção do caminho de renderização",
+    "title": "Seleção e robustez do caminho de renderização",
     "description": {
-      "pt": "Use ao integrar renderização GPU, escolher entre WebGPU e WebGL ou recuperar um canvas após perda de contexto.",
-      "en": "GPU rendering: choose between WebGPU and WebGL and recover a canvas after context loss."
+      "pt": "Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).",
+      "en": "Choose and initialize the GPU rendering path (WebGPU or WebGL 2) with fallback: requestAdapter and requestDevice with limits and features, device.lost, webglcontextlost and webglcontextrestored, canvas sizing with devicePixelRatio and recovery without duplicate loops."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1627,7 +1627,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webgl-webgpu/SKILL.md",
-    "sha256": "1e6e11c605fec0e96da80c70227b334977eb9f747255cf8314b17590911d034c"
+    "sha256": "c316afe6909516997c59953529a8b534653bad10c5a2ac7cbc82637342924002"
   },
   {
     "name": "webrtc-engineer",

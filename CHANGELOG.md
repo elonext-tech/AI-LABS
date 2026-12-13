@@ -4,6 +4,7 @@
 - Grupo 1 reescrito no padrão 5.0 (ativação, entrada, procedimento, exemplo, erros, segurança, aprovação, colaboração, validação, referências): `cloudflare-engineering`, `cloudflare-engineer`, `performance-engineering`, `performance-engineer`, `regression-testing`, `regression-tester`, `security-audit`, `security-auditor`, `release-check`, `release-engineering`, `release-manager`. Escopos separados e encaminhamentos sem ciclos.
 - Grupo 2 (web): `frontend-engineering`, `fullstack-development`, `accessibility-engineering`, `responsive-design`, `visual-regression`, `landing-page-builder`, `professional-web-builder`, `interactive-portfolio`.
 - Grupo 3 (design): `premium-web-design`, `design-system`, `typography-engineering`, `liquid-glass-design`, `visual-benchmarking`, `advanced-ui-ux`, `ui-ux-designer`, `image-brief`, `chat-design`.
+- Grupo 4 (3D e animação): `threejs-engineering`, `shader-development`, `webgl-webgpu`, `gsap-motion`, `cinematic-scroll`, `parallax-engineering`, `motion-performance`, `game-loop`. Licença do GSAP atualizada (Standard "No Charge", 2025).
 - Structural audit of the 74 first-party skills with per-criterion evidence scored by `scripts/review.py`. Baseline recorded before the rewrite: mean 34.3. Per-skill cases in `orchestration/skill_cases.json`. MCP `skill_procedure` returns the core sections by default and the rest on request.
 
 ## Runtime
