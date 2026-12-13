@@ -20,6 +20,9 @@ def main():
     commands.add_parser('select').add_argument('agent')
     commands.add_parser('accept').add_argument('evidence')
     commands.add_parser('note').add_argument('message')
+    commands.add_parser('remember').add_argument('file', type=Path)
+    commands.add_parser('recall').add_argument('query')
+    commands.add_parser('prioritize').add_argument('query')
     args = parser.parse_args()
     try:
         ctrl = Controller(args.state_dir, args.task)
@@ -35,6 +38,13 @@ def main():
             ctrl.stage()
         elif action == 'rollback':
             ctrl.rollback()
+        elif action == 'remember':
+            ctrl.remember(args.file.read_text(encoding='utf-8'))
+        elif action == 'recall':
+            print(json.dumps(ctrl.recall(args.query)))
+            return 0
+        elif action == 'prioritize':
+            ctrl.prioritize(args.query)
         elif action == 'note':
             ctrl.note(args.message)
         elif action == 'accept':

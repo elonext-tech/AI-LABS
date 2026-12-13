@@ -205,3 +205,42 @@ Controller(sys.argv[1], 'demo').run()
         self.provider.side_effect = pause
         self.assertEqual(self.c.run()['status'],'paused')
         self.assertEqual(self.provider.call_count,1)
+
+    def test_memory_is_private_across_restart(self):
+        self.create()
+        self.c.remember('planilha memorando local')
+        self.c.remember('planilha memorando local')
+        resumed = Controller(self.state, 'demo')
+        self.assertEqual(resumed.recall('xlsx'), ['planilha memorando local'])
+        resumed.run()
+        self.assertNotIn('memorando local', self.provider.call_args.args[1])
+
+    def test_dynamic_order_requires_independence(self):
+        self.create()
+        with self.assertRaises(RuntimeError):
+            self.c.prioritize('verify')
+
+    def test_order_and_optional_skills(self):
+        self.spec.update(plan=['layout', 'planilha'], independent_steps=True,
+                         optional_skills=['spreadsheet-report','threejs-engineering'])
+        self.create()
+        self.c.prioritize('excel')
+        state = self.c.run()
+        self.assertEqual(state['pending'], ['planilha','layout'])
+        self.assertEqual(state['mission']['plan'], self.spec['plan'])
+        prompt = self.provider.call_args.args[1]
+        self.assertIn('spreadsheet-report', prompt)
+        self.assertNotIn('threejs-engineering', prompt)
+        self.assertIn('release-check', prompt)
+        self.assertEqual(state['usage'][0]['chars'],len(prompt))
+
+    def test_private_dashboard_metrics(self):
+        from orchestration.dashboard import Session
+        self.create()
+        self.provider.side_effect = [{'status':'quota'},proposal()]
+        self.c.run()
+        view = Session(lambda:self.c).view()
+        self.assertEqual([r['outcome'] for r in view['metrics']], ['quota','proposal'])
+        self.assertNotIn('tokens',view['metrics'][0])
+        self.assertNotIn('proposal',view)
+        self.assertNotIn('local_vectors',view)

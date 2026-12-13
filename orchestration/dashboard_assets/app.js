@@ -28,6 +28,22 @@ function draw(s) {
       return li;
     }));
   }
+  text('recommendation', s.recommendation);
+  const rows = (s.metrics || []).map(metric => {
+    const row = document.createElement('tr');
+    for (const field of ['provider','model','role','outcome','elapsed_ms','chars','tokens','cost']) {
+      row.insertCell().textContent = metric[field] ?? '—';
+    }
+    return row;
+  });
+  if (!rows.length) {
+    const row = document.createElement('tr');
+    const cell = row.insertCell();
+    cell.colSpan = 8;
+    cell.textContent = 'Nenhuma chamada registrada';
+    rows.push(row);
+  }
+  el('metrics').replaceChildren(...rows);
   text('providers', 'Disponíveis · ' + (s.available.join(', ') || 'Nenhum') +
     '  /  Preferência · ' + (s.selected || 'Automática'));
   el('commands').hidden = !s.controls;

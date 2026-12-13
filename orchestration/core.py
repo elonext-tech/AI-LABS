@@ -4,6 +4,7 @@ import math
 import os
 import time
 import uuid
+from .retrieval import advise, rank, recall, score, vector
 from contextlib import ExitStack, contextmanager
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -48,7 +49,10 @@ class Controller:
         settings = {**DEFAULTS, **(config or {})}
         validate(settings, providers.PROVIDERS)
         check(encode([spec, settings]))
-        selected = skills(spec['skills'])
+        pool = spec.get('optional_skills', [])
+        if not isinstance(pool, list) or not all(isinstance(n, str) for n in pool):
+            raise ValueError('Invalid optional skills')
+        selected = skills(spec['skills'] + pool)
         files = read_files(root, spec['files'])
         for path, value in files.items():
             if value is not None:
@@ -69,6 +73,7 @@ class Controller:
 
     def status(self):
         state = self.log.load()
+        state['recommendation'] = advise(state)
         state['available'] = [n for n in state['providers'] if providers.available(n)]
         state['selected'] = self.log.flag('select')
         state['request'] = self.log.flag('request')
@@ -124,18 +129,34 @@ class Controller:
         return current
 
     def _prompt(self, state, role):
-        selected = skills(state['mission']['skills'])
+        required = state['mission']['skills']
+        selected = skills(required + state['mission'].get('optional_skills', []))
         if fingerprint(selected) != state['skills']:
             raise ValueError('Skill version changed')
         spec = state['mission'].copy()
         del spec['plan']
+        spec.pop('optional_skills', None)
         data = dict(role=role, mission=spec, next_step=state['pending'][0],
                     completed=state['completed'], instructions=state['updates'],
                     tests=state['tests'][-3:], previous_errors=state['errors'][-3:],
-                    skills=selected, files=self._files(state))
+                    skills={n: selected[n] for n in required}, files=self._files(state))
         if role == 'review':
             data.update(candidate=state['proposal'])
-        return CONTRACT + '\n' + check(encode(data))
+        def render():
+            return CONTRACT + '\n' + check(json.dumps(
+                data, ensure_ascii=False, separators=(',', ':'), allow_nan=False))
+
+        # Preserve mandatory context. Only add owner-approved extras that fit.
+        if state['mission'].get('optional_skills'):
+            query = data['next_step'] + ' ' + spec['objective']
+            for name in rank(query):
+                if name in selected and name not in data['skills']:
+                    data['skills'][name] = selected[name]
+                    if len(render()) > state['config']['max_chars']:
+                        del data['skills'][name]
+                    else:
+                        break
+        return render()
 
     def _call(self, state, name, prompt, timeout):
         # Timeouts are enforced in each CLI adapter. While the CLI runs, no
@@ -151,6 +172,8 @@ class Controller:
 
     def _record_usage(self, state, name, result):
         usage = dict(provider=name)
+        if result.get('model'):
+            usage['model'] = result['model']
         for key in ('tokens','cost'):
             value = result.get(key)
             if type(value) in (float, int) and math.isfinite(value) and value >= 0:
@@ -224,12 +247,20 @@ class Controller:
             state['reservations'] += reservation
             state['switches'].append(name)
             self.log.save(state, 'handoff', active=name)
+            request = self._prompt(state, role)
+            if len(request) > min(cfg['max_chars'], routes[name].get('context', cfg['max_chars'])):
+                self.log.save(state, 'context-limit', active=None, status='waiting')
+                return
+            started = time.monotonic()
             try:
-                result = self._call(state, name, self._prompt(state, role),
+                result = self._call(state, name, request,
                                     max(0.01, deadline-time.monotonic()))
             except (TimeoutError, ConnectionError, OSError):
                 result = {'status':'temporary'}
             self._record_usage(state, name, result)
+            metric = state['usage'][-1]
+            metric.update(role=role, elapsed_ms=round((time.monotonic()-started)*1000),
+                          chars=len(request), outcome='proposal' if role=='develop' else 'review')
             status = result.get('status')
             if status == 'ok':
                 self._files(state)
@@ -240,6 +271,7 @@ class Controller:
                     status = 'invalid-output'
             if status not in RETRY | {'denied','error','invalid-output'}:
                 status = 'error'
+            metric['outcome'] = status
             state['errors'].append(name + ':' + status)
             self.log.save(state, 'provider-failed', active=None)
             if status not in RETRY:
@@ -247,6 +279,28 @@ class Controller:
         if not self._interrupt(state):
             self.log.save(state, 'waiting', status='waiting', active=None,
                           next_action='Check availability, policy and remaining budget')
+
+    def prioritize(self, query):
+        # Only reorder steps explicitly declared independent by the owner.
+        with self.locked() as state:
+            if (state['mission'].get('independent_steps') is not True or
+                    state['status'] != 'ready' or state['proposal']):
+                raise RuntimeError('Plan cannot be reordered')
+            q = vector(check(query))
+            pending = sorted(state['pending'], key=lambda step: -score(q, vector(step)))
+            self.log.save(state, 'reprioritized', pending=pending, next_action=pending[0])
+
+    def remember(self, text):
+        if not isinstance(text, str) or not text.strip() or len(text) > 2000:
+            raise ValueError('Invalid local memory')
+        with self.locked() as state:
+            records = state.setdefault('local_vectors', [])
+            if not any(r['text'] == text for r in records):
+                records.append(dict(text=check(text), vector=vector(text)))
+                self.log.save(state, 'local-memory')
+
+    def recall(self, query):
+        return recall(self.log.load().get('local_vectors', []), query)
 
     def note(self, message):
         with self.locked() as state:
