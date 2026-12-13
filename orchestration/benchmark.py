@@ -13,7 +13,8 @@ from .policies import skills
 from .retrieval import _catalog, _entries, rank
 
 SUITE = json.loads((Path(__file__).with_name('benchmark_cases.json')).read_text(encoding='utf-8'))
-CASES = [(query, targets) for split in ('dev', 'holdout') for query, targets in SUITE[split]]
+SPLITS = ('dev', 'holdout', 'holdout2')
+CASES = [(query, targets) for split in SPLITS for query, targets in SUITE[split]]
 METHODS = ('literal', 'concepts', 'bm25')
 
 
@@ -32,7 +33,7 @@ def measure(method, cases):
 def local():
     rank('warm-up', method='bm25')  # build the cached index outside the timing
     report = {split: {method: measure(method, SUITE[split]) for method in METHODS}
-              for split in ('dev', 'holdout')}
+              for split in SPLITS}
     # Context an agent would send when loading every skill versus the top three.
     everything = skills([item['name'] for item in _entries(_catalog()[0])])
     top3 = [sum(len(everything[n]) for n in rank(q, method='bm25')[:3]) for q, _ in CASES]

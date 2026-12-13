@@ -84,7 +84,11 @@ def _index(digest):
         name = item['name']
         head = ' '.join((name.replace('-', ' '),) * 2 + (item['description']['pt'],
                                                        item['description']['en']))
-        docs.append((name, Counter(stems(head)), Counter(stems(bodies[name]))))
+        # Scope notes ('> ...') point to *other* skills; indexing them would
+        # rank a skill for the work it explicitly hands off.
+        body = '\n'.join(line for line in bodies[name].splitlines()
+                         if not line.lstrip().startswith('>'))
+        docs.append((name, Counter(stems(head)), Counter(stems(body))))
     frequency = Counter(term for _, head, body in docs for term in set(head) | set(body))
     size = len(docs)
     idf = {t: math.log(1 + (size - n + 0.5) / (n + 0.5)) for t, n in frequency.items()}

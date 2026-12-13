@@ -21,8 +21,18 @@ async def main(docker=True):
     async with stdio_client(params) as streams:
         async with ClientSession(*streams) as session:
             await session.initialize()
-            if [t.name for t in (await session.list_tools()).tools] != ['find_skills']:
+            names = sorted(t.name for t in (await session.list_tools()).tools)
+            if names != ['find_skills', 'skill_info', 'skill_procedure']:
                 raise RuntimeError('Unexpected MCP tools')
+            info = await session.call_tool('skill_info', {'name': 'pdf-ocr'})
+            if failed(info) or 'pdf-ocr' not in info.content[0].text:
+                raise RuntimeError('Unexpected metadata')
+            body = await session.call_tool('skill_procedure', {'name': 'pdf-ocr'})
+            if failed(body) or 'name: pdf-ocr' not in body.content[0].text:
+                raise RuntimeError('Unexpected procedure')
+            for bad in ('../catalog', 'Guard', 'unknown-skill'):
+                if not failed(await session.call_tool('skill_procedure', {'name': bad})):
+                    raise RuntimeError('Invalid name accepted')
             result = await session.call_tool('find_skills', {'query':'planilha','limit':1})
             if failed(result) or result.content[0].text != 'spreadsheet-report':
                 raise RuntimeError('Unexpected search result')

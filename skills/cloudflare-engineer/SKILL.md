@@ -5,6 +5,10 @@ description: "Contratos entre Worker e clientes. Compare métodos, rotas, autori
 
 # Contratos entre Worker e clientes
 
+> Escopo: só o contrato HTTP entre um Worker e seus clientes (métodos, rotas, autorização, erros, CORS). Para configuração, bindings, cache de borda, custo ou deploy, use `cloudflare-engineering`.
+>
+> Scope: only the HTTP contract between one Worker and its clients. For configuration, bindings, edge cache, cost or deployment, use `cloudflare-engineering`.
+
 ## Procedimento
 
 Compare métodos, rotas, autorização e erros de dois consumidores com o Worker local. Restrinja CORS às origens previstas e proteja operações no servidor.

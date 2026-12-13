@@ -5,6 +5,10 @@ description: "Use depois de corrigir falhas, alterar dependências ou refatorar 
 
 # Validação contra regressões
 
+> Escopo: regressão de código após correções, troca de dependências ou refatorações. Para a matriz entre aparelhos, versões e redes, use `regression-tester`. Para comparação de capturas, use `visual-regression`.
+>
+> Scope: code regression after fixes, dependency changes or refactors. For the device/version/network matrix use `regression-tester`; for screenshot comparison use `visual-regression`.
+
 ## Ferramentas
 
 Comparador Git, suíte do projeto, dados de teste versionados, capturas e artefatos de referência identificados por revisão.

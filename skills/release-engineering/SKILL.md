@@ -5,6 +5,10 @@ description: "Use ao compilar, empacotar, identificar ou validar uma versão par
 
 # Preparação e verificação de entregas
 
+> Escopo: compilar, empacotar, versionar e verificar um pacote para distribuição. Para promover o binário aprovado, use `release-manager`. Para checar vazamentos no índice Git, use `release-check`.
+>
+> Scope: build, package, version and verify a distribution package. To promote the approved binary use `release-manager`; to check the Git index for leaks use `release-check`.
+
 ## Ferramentas
 
 Git, ferramenta de build da plataforma, verificador do formato, gerador de SHA-256 e diretório de saída controlado.

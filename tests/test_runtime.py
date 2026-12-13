@@ -15,6 +15,20 @@ class Runtime(unittest.TestCase):
         self.assertIn('spreadsheet-report',rank('planilha')[:3])
         self.assertEqual(rank(''), [])
 
+    def test_mcp_tools_without_sdk(self):
+        from orchestration import mcp_server as m
+        self.assertEqual(m.find_skills('planilha', 1), ['spreadsheet-report'])
+        info = m.skill_info('pdf-ocr')
+        self.assertEqual(info['path'], 'skills/pdf-ocr/SKILL.md')
+        self.assertNotIn('sha256', info)
+        self.assertIn('name: pdf-ocr', m.skill_procedure('pdf-ocr'))
+        for bad in ('../../etc/passwd', 'Guard', 'x'*65, 'unknown', None):
+            with self.assertRaises(ValueError):
+                m.skill_procedure(bad)
+        for args in (('', 1), ('x', 0), ('x', 75), ('x', True), ('x'*513, 1)):
+            with self.assertRaises(ValueError):
+                m.find_skills(*args)
+
     def test_unknown_tool(self):
         with self.assertRaises(ValueError):
             verify('shell', 'invalid')
@@ -42,7 +56,7 @@ class Runtime(unittest.TestCase):
     def test_offline_benchmark(self):
         with patch.object(providers, 'run', side_effect=AssertionError):
             report = benchmark.local()
-        self.assertEqual(sum(report[s]['bm25']['cases'] for s in ('dev', 'holdout')),
+        self.assertEqual(sum(report[s]['bm25']['cases'] for s in benchmark.SPLITS),
                          len(benchmark.CASES))
 
     def test_selection_regression(self):
@@ -51,8 +65,11 @@ class Runtime(unittest.TestCase):
         holdout = report['holdout']
         self.assertGreaterEqual(holdout['bm25']['top3'], 26)
         self.assertGreaterEqual(holdout['bm25']['mrr'], 0.85)
-        for split in ('dev', 'holdout'):
+        for split in benchmark.SPLITS:
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
+        # holdout2: 36/40 (MRR 0.782) before the description rewrite, 39/40 (0.950) after.
+        self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 39)
+        self.assertGreaterEqual(report['holdout2']['bm25']['mrr'], 0.9)
         self.assertLess(report['context_chars']['top3_average'] * 10,
                         report['context_chars']['all_skills'])
 

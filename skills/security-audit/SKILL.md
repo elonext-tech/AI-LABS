@@ -5,6 +5,10 @@ description: "Use para revisar proteções de dados, autorização, autenticaç�
 
 # Revisão defensiva de segurança
 
+> Escopo: revisão defensiva durante o desenvolvimento (autorização, autenticação, dados pessoais, configuração). Para revisar só o diff de uma entrega e seus workflows, use `security-auditor`.
+>
+> Scope: defensive review during development (authorization, authentication, personal data, configuration). To review only a delivery diff and its workflows, use `security-auditor`.
+
 ## Ferramentas
 
 Código local autorizado, testes de políticas, analisador estático já configurado e dados sintéticos. Preserve o sigilo de qualquer evidência.
