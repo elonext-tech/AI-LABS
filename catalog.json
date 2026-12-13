@@ -2133,7 +2133,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/check.yml",
-    "sha256": "d5f04b159b9733bf987401cbb92855cfd4cd62ee4e19235b27d40dd55d96fe2d"
+    "sha256": "3cb0f37498e31133213fdc9ab8318f27f187401ea62acff8a41f97d80ec66822"
   },
   {
     "name": "workflow-codeql",
@@ -2177,7 +2177,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/discovery.yml",
-    "sha256": "9da50204086ec298a1b8295928e383946157831dd0c9693dfc9d5f765f09d95d"
+    "sha256": "fcc7d3a60e28cdb02265fa324210ac45bd157fdc628d2a0f11287ab4dc4eca40"
   },
   {
     "name": "pm-plugin-data-analytics",
