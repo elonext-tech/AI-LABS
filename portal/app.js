@@ -208,7 +208,11 @@ function setMode(next){
  active?.abort();mode=next;
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
  log.replaceChildren();goal.placeholder=mode==='check'?'Cole o pedido para revisar…':mode==='chat'?'Pergunte sobre o acervo…':'Descreva o que você quer criar…';
- if(mode==='chat')put(log,'p','O chat usa o modelo do navegador se já estiver disponível. Caso contrário, consulta a biblioteca local.')
+ $('#method').textContent={
+  find:'A recomendação usa palavras do acervo e regras locais.',
+  check:'Revisão por regras locais. Três critérios verificam a estrutura do pedido.',
+  chat:'Usa o modelo generativo do navegador quando disponível. Sem modelo, busca termos no acervo.'
+ }[mode]
 }
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{setMode(b.dataset.mode);goal.focus()};
 async function execute(){
@@ -230,7 +234,7 @@ async function execute(){
      control.signal.throwIfAborted();
      session??=await LanguageModel.create({...config,signal:control.signal});
      const answer=await session.prompt(text,{signal:control.signal});
-     control.signal.throwIfAborted();put(out,'p',answer);r.status='Resposta local';return
+     control.signal.throwIfAborted();put(out,'p',answer);r.status='Modelo generativo local';return
     }
    }catch{control.signal.throwIfAborted();session=undefined}
   }
@@ -246,7 +250,7 @@ async function execute(){
   for(const id of result.ids){
    const e=registry.get(id);put(out,'button',(e.title||e.name)+' →').onclick=()=>visit(e)
   }
-  r.status=kind==='check'?'Revisão concluída':result.ids.length+' sugestões'
+  r.status=kind==='check'?'Revisão por regras':'Busca por termos · '+result.ids.length+' sugestões'
  }catch{r.status=control.signal.aborted?'Interrompida':'Falha local';put(out,'p',r.status)}
  finally{
   stop.remove();clearTimeout(timeout);worker?.terminate();r.duration=Math.round(performance.now()-start)+' ms';
@@ -262,7 +266,7 @@ async function start(){
   for(const e of items)register({...e,id:e.category+'/'+e.name,platforms:e.platform.split(' / '),sources:[]});
   options();render();route();
   $('#send').disabled=$('#demo').disabled=false;
-  new IntersectionObserver((entries,observer)=>{if(entries[0].isIntersecting){observer.disconnect();loadExternal()}}).observe($('#acervo'))
+
  }catch{$('#count').textContent='Não foi possível abrir o catálogo. Recarregue a página pelo site.'}
 }
 $('#send').disabled=$('#demo').disabled=true;

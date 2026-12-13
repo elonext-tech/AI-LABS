@@ -28,3 +28,5 @@ Added six MIT engineering and productivity guides by Matt Pocock with supporting
 ## 2026-12-13 · Estúdio / Studio
 - Portal modular com WebGL, favoritos, avaliação local, comparação, demonstração e links individuais por origem.
 - Smaller HTML entry point, deferred external index, browser tasks and optional on-device conversation.
+
+- Portal • Portfólio, fonte compacta, referências sob demanda e exportação estática / Portfolio, compact font, on-demand references and static export.

@@ -14,6 +14,13 @@ with sync_playwright() as pw:
     page.set_default_timeout(6000)
     page.goto(URL)
     page.wait_for_selector('.row')
+    assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('references.json'))")
+    assert page.locator('.products strong').count()==3
+    page.evaluate('document.fonts.ready')
+    assert page.evaluate("document.fonts.check('16px Manrope')")
+    assert page.locator('canvas').is_visible()
+    if os.getenv('LAB_CAPTURE'):
+        page.screenshot(path=os.environ['LAB_CAPTURE']+'/EloNext-Desktop.png')
     for width in [320,360,375,390,450,640,701,768,900,1024,1280,1440,1920]:
         page.set_viewport_size({'width':width,'height':850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
@@ -79,7 +86,11 @@ with sync_playwright() as pw:
     t.route('**/discovery/references.json',lambda r:r.abort())
     t.goto(URL)
     assert t.locator('canvas').is_hidden()
+    if os.getenv('LAB_CAPTURE'):
+        t.evaluate('document.fonts.ready')
+        t.screenshot(path=os.environ['LAB_CAPTURE']+'/EloNext-Mobile.png')
     t.click('a.primary')
+    t.click('#load')
     t.get_by_text('Referências indisponíveis.',exact=False).wait_for()
     t.fill('#query','threejs')
     t.locator('article').first.wait_for()

@@ -39,3 +39,9 @@ python3 scripts/check.py
 Read the [bilingual AI guide](docs/ai-guide.md) for examples, tool limits and manual use. See [Codex installation](docs/library.md) and [orchestration](orchestration/README.md) for setup. Use [Guard](scripts/guard.py) to review the Git index only. Daily discovery is a metadata review pipeline. No automatic third-party execution, release or compliance certification.
 
 [MIT](LICENSE) · [Third-party notices](upstream/README.md) · [Security](SECURITY.md) · [Brand](branding/README.md) · Desenvolvido por EloNext
+
+### Portal estático / Static portal
+
+Execute `python3 scripts/market.py` e depois `python3 scripts/site.py destino` com uma pasta nova. Publique apenas a saída revisada. O catálogo e os links de origem são públicos. Mantenha material privado fora deste repositório. A busca e a revisão usam regras. A conversa só gera texto quando o navegador oferece um modelo local disponível.
+
+Run the commands above with a fresh output directory. Deploy only reviewed output. Catalog metadata and source links are public. Keep confidential material outside this repository. Search and review use rules. Chat generation requires an available browser model.

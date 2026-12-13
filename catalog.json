@@ -19,7 +19,7 @@
     "path": "scripts/guard.py",
     "area": "Segurança",
     "title": "Guard",
-    "sha256": "bd96d69df03669d05787d4395d2f6a208eb55cbcf08e0e7f2bcd6908a7e3101f"
+    "sha256": "d1db994900cb1acbcd9261f358af5c4dceddf9f59fcea2dfd99df1343d4edf88"
   },
   {
     "name": "release-check",
