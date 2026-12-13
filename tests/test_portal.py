@@ -34,7 +34,16 @@ class Portal(unittest.TestCase):
         self.assertIn("default-src 'none'",html)
         self.assertNotIn('unsafe-inline',html)
         self.assertNotIn('innerHTML',html)
-        for tag in ['style','script']:
-            self.assertEqual(html.count('<'+tag+'>'),1)
-            body=html.split('<'+tag+'>')[1].split('</'+tag+'>')[0]
-            self.assertIn('sha256-'+base64.b64encode(hashlib.sha256(body.encode()).digest()).decode(),html)
+        self.assertLess(len(html.encode()),12000)
+        self.assertNotIn('SKILL.md',html)
+        self.assertNotIn('DATA_HERE',html)
+        for name in ('app.js','lights.js','font.css','style.css'):
+            body=(ROOT/'portal'/name).read_bytes()
+            self.assertIn('sha384-'+base64.b64encode(hashlib.sha384(body).digest()).decode(),html)
+            self.assertNotIn(b'innerHTML',body)
+        self.assertIn('rel="icon"',html)
+        self.assertTrue((ROOT/'branding/portal.png').is_file())
+
+    def test_unique_sources(self):
+        rows=json.loads((ROOT/'discovery/references.json').read_text())
+        self.assertEqual(len(rows),len({(r[1],r[4],r[6]) for r in rows}))

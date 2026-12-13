@@ -24,3 +24,7 @@ Added six MIT engineering and productivity guides by Matt Pocock with supporting
 ## 2026-12-13 · Isolation / Isolamento
 - Verificação individual de integridade e estrutura das skills, triagem local de instruções e dependências e bloqueio de memória em repositórios Git.
 - Per-skill document checks, input screening and private state isolation. Portability checks run on Linux, macOS and Windows.
+
+## 2026-12-13 · Estúdio / Studio
+- Portal modular com WebGL, favoritos, avaliação local, comparação, demonstração e links individuais por origem.
+- Smaller HTML entry point, deferred external index, browser tasks and optional on-device conversation.
