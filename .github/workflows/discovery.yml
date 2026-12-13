@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           pages=1
-          if [ "$(date -u +%u)" = 7 ]; then pages=10; fi
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" = 7 ]; then pages=10; fi
           shard=$(( $(date -u +%s) / 86400 % 25 ))
           python3 discovery/discover.py "$RUNNER_TEMP/cache" --pages "$pages" --rotation "$shard" --proposal discovery/review.json
           cat "$RUNNER_TEMP/cache/summary.json" >> "$GITHUB_STEP_SUMMARY"

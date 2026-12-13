@@ -2,7 +2,7 @@
 
 **Biblioteca de IA para projetos reais · A practical AI library**
 
-[Guia por área e IA](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Catálogo JSON](catalog.json) · [English](#quick-start)
+[Abrir catálogo](docs/catalog.md) · [Guia por área e IA](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Catálogo JSON](catalog.json) · [English](#quick-start)
 
 Abra [index.html](index.html) localmente para pesquisar o catálogo offline. Comece pela tarefa e leia só o procedimento necessário. Os recursos experimentais precisam de validação no seu ambiente.
 

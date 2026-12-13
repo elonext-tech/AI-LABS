@@ -296,7 +296,7 @@ def shortlist(ranked, catalog):
         if isinstance(source, dict):
             source = source.get('url')
         if isinstance(source, str):
-            key = source.removeprefix('https://github.com/').removesuffix('.git').casefold()
+            key = '/'.join(source.removeprefix('https://github.com/').split('/')[:2]).removesuffix('.git').casefold()
             known[key] = record.get('upstream_pushed')
     index = {}
     for category, group in ranked.items():
@@ -333,7 +333,7 @@ def main():
     if args.cache.resolve().is_relative_to(root):
         cli.error('Use a private cache outside this repository')
     if not args.report_only:
-        search(args.cache, args.pages)
+        search(args.cache/'pages', args.pages)
         if args.trees or args.rotation is not None:
             inspect_trees(args.cache, rotation=args.rotation)
     report = summarize(args.cache)

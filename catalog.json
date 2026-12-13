@@ -2089,7 +2089,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "discovery/discover.py",
-    "sha256": "87b5e14f0d1a4ef9be9529710d79ce33f7f0f45a57fe9e3f4915686b40c0be40"
+    "sha256": "f3abea6474fc8b25203027fec55514aecc5dfac4527db020b6e65e43b79fc004"
   },
   {
     "name": "review-kit",
@@ -2177,7 +2177,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/discovery.yml",
-    "sha256": "5fa714ee68cbe77069b87ad70421df28119f85929e1147e1f8173f899181ad24"
+    "sha256": "9da50204086ec298a1b8295928e383946157831dd0c9693dfc9d5f765f09d95d"
   },
   {
     "name": "pm-plugin-data-analytics",
