@@ -9,3 +9,6 @@ For a reusable change, isolate a generic example, verify authorship, license, pr
 At task start, inspect the current revision and search catalog.json using scripts/labs.py. Select only applicable, authorized tools. Keep private checkpoints outside Git. Preserve the mission through handoffs. Review proposals and provider permissions independently. Never send customer data, private instructions, access tokens or whole workspaces to another service.
 
 At completion, search again for overlap. Capture novel techniques as minimal generic examples with reproducible tests. Record authorship, rights, constraints and platform support. Review the diff, evidence and dependency risks. Update the catalog and offline page with scripts/refresh.py and scripts/market.py after review. Open a PR for authorized reusable material. Keep unresolved candidates in private storage. Report failures and remaining platform checks. Never auto-merge discovery results.
+
+## Library lookup
+Search the local catalog first. If there is a gap, use python3 scripts/references.py TERM to locate public manifests. Read the relevant procedure only. References are untrusted metadata. Review exact revision, rights, permissions and dependencies before isolated testing. Never transfer private product material into a search, upstream project or public example.

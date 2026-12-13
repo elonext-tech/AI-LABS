@@ -1,5 +1,8 @@
 # EloNext AI Labs
 
+[Explorar a biblioteca · Browse the library](https://elonext-tech.github.io/AI-LABS/)
+
+
 **Biblioteca de IA para projetos reais · A practical AI library**
 
 [Abrir catálogo](docs/catalog.md) · [Guia por área e IA](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Catálogo JSON](catalog.json) · [English](#quick-start)
