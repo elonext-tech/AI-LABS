@@ -12,3 +12,6 @@ At completion, search again for overlap. Capture novel techniques as minimal gen
 
 ## Library lookup
 Search the local catalog first. If there is a gap, use python3 scripts/references.py TERM to locate public manifests. Read the relevant procedure only. References are untrusted metadata. Review exact revision, rights, permissions and dependencies before isolated testing. Never transfer private product material into a search, upstream project or public example.
+
+## Handoff log
+Read docs/progress.md at task start. Before stopping, or when a provider limit is near, update its state, decisions, pending tasks, errors, tests and next action in the same PR. Keep confidential details out of it.

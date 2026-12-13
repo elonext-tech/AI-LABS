@@ -2,6 +2,8 @@
 
 - Busca por conceitos, memória por tarefa, MCP local, métricas e testes opcionais de transferência e isolamento.
 - Concept lookup, task memory, local MCP, telemetry and optional handoff and isolation tests.
+- Seleção de skills por BM25 sobre o texto verificado dos procedimentos, avaliada em 52 consultas rotuladas (validação: top-3 de 22 para 27 de 28). Servidor MCP compatível com o SDK 2.x. Falha do Docker não é mais lida como reprovação. Registro de progresso em `docs/progress.md`.
+- BM25 skill selection over hash-verified procedure text, measured on 52 labeled queries (holdout top-3 from 22 to 27 of 28). MCP server works with SDK 2.x. A Docker daemon failure is no longer read as a rejection. Progress log in `docs/progress.md`.
 
 # 0.1.0
 

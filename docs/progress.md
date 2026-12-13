@@ -1,0 +1,74 @@
+# Registro de progresso · Progress log
+
+Registro público de continuidade entre agentes (Codex, Claude, Gemini e outros). Não contém credenciais, dados de clientes, instruções privadas nem resultados privados. Checkpoints e notas confidenciais ficam fora do Git, em um diretório privado (veja [orquestração](../orchestration/README.md)).
+
+Public handoff log between agents. No credentials, customer data, private instructions or private results. Keep confidential checkpoints outside Git.
+
+**Como usar / How to use** · Ao começar, leia este arquivo, confira `git log -1` e os PRs abertos. Ao terminar ou ao atingir o limite do provedor, atualize as seções abaixo no mesmo PR do trabalho. Read this file at task start; update it in the same PR before you stop.
+
+## Objetivo original / Original goal
+
+Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: catálogo bilíngue de skills e agentes, portal estático minimalista, orquestração local entre provedores com aprovação humana, e segurança e privacidade por padrão. Sem publicação ou merge automáticos.
+
+## Estado atual / Current state
+
+- Atualizado em / Updated: 2026-12-13, por Claude (Opus 5.5), continuando o trabalho do Codex.
+- Último commit em `main`: `6baa2b5` (merge do PR #13, navegação móvel do portal).
+- Branch deste trabalho: `claude/project-thread-mfyou0`, empilhada sobre `feat/runtime-evidence` (PR #16). Primeiro commit próprio: `895d22b`.
+- PRs abertos aguardando revisão humana, todos verdes e sem conflito entre si:
+  - #14 `docs/readme-pt-en` · README em português e inglês (Codex).
+  - #15 `docs/governance` · Conduta, contribuição, segurança e avisos de terceiros bilíngues (Codex).
+  - #16 `feat/runtime-evidence` · Busca por conceitos, memória por tarefa, MCP local, isolamento Docker e avaliação de transferência (Codex).
+  - Este PR · Seleção BM25 medida, correções de MCP e Docker, este registro.
+  - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
+
+## Arquivos modificados neste ciclo / Files changed this cycle
+
+`orchestration/retrieval.py`, `orchestration/benchmark.py`, `orchestration/benchmark_cases.json` (novo), `orchestration/isolate.py`, `orchestration/mcp_server.py`, `orchestration/README.md`, `tests/test_runtime.py`, `tests/runtime_integrations.py`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md` (novo), `docs/progress.md` (novo), `tests/test_progress.py` (novo).
+
+## Decisões técnicas / Technical decisions
+
+1. **BM25 sem rede / Offline BM25.** Seleção de skills por BM25 sobre nome, descrição e texto do `SKILL.md` verificado por hash (`policies.skills`, que também aplica a triagem de injeção). Radicais simples pt/en. Sem embeddings neurais, downloads ou chamadas externas. Os métodos `literal` e `concepts` continuam disponíveis para comparação.
+2. **Benchmark honesto.** 52 consultas rotuladas: 24 de ajuste (`dev`) e 28 de validação (`holdout`) escritas antes de qualquer ajuste. Vocabulário só pode ser ampliado a partir de falhas do `dev`. O teste mantém pisos no holdout.
+3. **`vector()` inalterado.** A memória por tarefa grava vetores no diário privado. Mudar a tokenização quebraria `recall` em diários existentes, então o BM25 tem tokenização própria.
+4. **Docker: código 3 = reprovado.** O CLI do Docker retorna 1 quando o daemon está fora. Antes isso era lido como reprovação válida. Agora só o código 3 reprova e qualquer outro código gera `RuntimeError`.
+5. **MCP SDK 1.x e 2.x.** O SDK 2.x renomeou `FastMCP` para `MCPServer` e `isError` para `is_error`. O servidor e o teste aceitam os dois.
+6. **Empilhamento.** Este trabalho depende do PR #16. O PR aponta para `feat/runtime-evidence` para mostrar só o diff novo. Depois do merge do #16, mude a base para `main`.
+
+## Tarefas concluídas / Done
+
+- Contexto recuperado: AGENTS.md, README, CHANGELOG, docs, 17 branches, PRs #6, #14, #15, #16 e últimas execuções do Actions (todas com sucesso).
+- Testes de todos os PRs abertos executados localmente: 207 (main, #14, #15) e 215 (#16) passam. Merge de #16 com #15 e de #14 com #15 sem conflitos (`git merge-tree`).
+- Benchmark real de seleção de skills com três métodos e medida de contexto.
+- Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
+- Correção da leitura de falha do Docker no validador isolado.
+- Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+
+## Tarefas pendentes / Pending (por prioridade)
+
+1. Revisão humana e merge de #14, #15, #16 e deste PR (ordem sugerida: #15, #14, #16, este).
+2. Unificar a busca do CLI (`scripts/labs.py select`) com `orchestration.retrieval` para eliminar a duplicação. Hoje são dois rankings diferentes. Cuidado: o CLI cobre todas as categorias e filtro de plataforma.
+3. Skills duplicadas ou sobrepostas sem remoção: `cloudflare-engineer`/`cloudflare-engineering`, `performance-engineer`/`performance-engineering`, `regression-tester`/`regression-testing`, `security-audit`/`security-auditor`, `release-manager`/`release-engineering`/`release-check`. Propor descrições que deixem clara a diferença ou marcar como `Deprecated` com aprovação, nunca apagar.
+4. Descrições em inglês das skills são genéricas ("X · Follow the procedure..."). Escrever descrições reais melhora a seleção em inglês.
+5. Ensaio real Codex ↔ Claude (`--authorize-live-usd`) exige credenciais, Docker e autorização de gasto do mantenedor. Não executado. As integrações com provedores continuam testadas apenas com simulações.
+6. Retomada automática após limite de cota: hoje o controlador passa ao próximo provedor autorizado e, se todos falharem, para em `waiting`. Falta agendar a nova tentativa respeitando o horário de liberação informado pelo provedor.
+7. Gemini CLI: avaliar um `GEMINI.md` que aponte para AGENTS.md, como o CLAUDE.md.
+
+## Erros encontrados / Errors found
+
+- `orchestration/mcp_server.py` falhava ao iniciar com o SDK `mcp` 2.x (`ModuleNotFoundError: mcp.server.fastmcp`). Corrigido.
+- `tests/runtime_integrations.py` usava `isError`, ausente no SDK 2.x. Corrigido.
+- `orchestration/isolate.verify` tratava o código 1 do Docker (daemon indisponível) como reprovação. Corrigido.
+- Consulta `site lento no carregamento` (dev) e `chamada de vídeo travando no android` (holdout) ainda não trazem a skill esperada entre as três primeiras. Mantidas como falhas conhecidas.
+
+## Testes executados / Tests run
+
+- `python3 -m unittest discover -s tests` · 222 testes, OK (1 pulado), Python 3.13, Linux.
+- `python3 scripts/check.py` e `python3 .github/verify.py` · OK.
+- `python3 -m orchestration.benchmark` · holdout BM25 top-3 27/28, MRR 0.893 (conceitos: 22/28, 0.729).
+- `python3 -m tests.runtime_integrations --mcp-only` · MCP stdio OK com `mcp` 2.3.0.
+- Não executado: validadores em Docker (sem daemon no ambiente), chamadas reais a provedores, Windows e macOS (cobertos pelo Actions).
+
+## Próxima ação recomendada / Recommended next action
+
+Revisar e mesclar #15, #14 e #16. Em seguida, mesclar este PR e iniciar a pendência 2 (busca unificada) em um PR pequeno, medindo com `python3 -m orchestration.benchmark` antes e depois.

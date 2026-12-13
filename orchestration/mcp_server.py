@@ -3,8 +3,11 @@ from .retrieval import rank
 
 
 def server():
-    from mcp.server.fastmcp import FastMCP
-    service = FastMCP('EloNext Labs')
+    try:  # MCP Python SDK 2.x renamed FastMCP to MCPServer.
+        from mcp.server.mcpserver import MCPServer as Server
+    except ImportError:  # SDK 1.x
+        from mcp.server.fastmcp import FastMCP as Server
+    service = Server('EloNext Labs')
 
     @service.tool()
     def find_skills(query: str, limit: int = 5) -> list[str]:

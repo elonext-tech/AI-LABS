@@ -1,11 +1,13 @@
 """Local concept matching. No network, model download or untrusted skill execution."""
 from collections import Counter
+from functools import lru_cache
+from hashlib import sha256
 import json
 import math
 import re
 import unicodedata
 
-from .policies import BASE
+from .policies import BASE, skills
 
 GROUPS = (
     'webrtc videoconferencia chamada videoconference rtc',
@@ -20,7 +22,7 @@ GROUPS = (
     'typography tipografia fontes',
     'handoff transferencia transicao',
     'firebase firestore',
-    'performance desempenho latencia',
+    'performance desempenho latencia lento lentidao slow',
 )
 ALIASES = {word: group.split()[0] for group in GROUPS for word in group.split()}
 
@@ -41,13 +43,84 @@ def score(query, doc):
     return sum(n * doc.get(w, 0) for w, n in query.items())
 
 
-def rank(query, concepts=True):
+def _catalog():
+    raw = (BASE/'catalog.json').read_bytes()
+    return raw, sha256(raw).hexdigest()
+
+
+def _entries(raw):
+    for item in json.loads(raw.decode('utf-8')):
+        name = item['name']
+        if item['category'] == 'skills' and item['path'] == f'skills/{name}/SKILL.md':
+            yield item
+
+
+def stems(text):
+    """Bilingual light stemming: 'testes', 'tests' and 'teste' share 'test'."""
+    words = re.findall('[a-z0-9]+', unicodedata.normalize('NFKD', text.lower())
+                       .encode('ascii', 'ignore').decode())
+    out = []
+    for word in words:
+        if len(word) < 3 and word != '3d':
+            continue
+        stem = word[:-1] if len(word) > 3 and word.endswith('s') else word
+        stem = stem[:-1] if len(stem) > 3 and stem[-1] in 'aeo' else stem
+        out.append(stem[:7])
+        if word in ALIASES:
+            out.append('@' + ALIASES[word])
+    return out
+
+
+@lru_cache(maxsize=2)
+def _index(digest):
+    """Hash-verified skill names, descriptions and procedure text (BM25 fields)."""
+    raw, current = _catalog()
+    if current != digest:
+        raise RuntimeError('Catalog changed during indexing')
+    items = list(_entries(raw))
+    bodies = skills([item['name'] for item in items])
+    docs = []
+    for item in items:
+        name = item['name']
+        head = ' '.join((name.replace('-', ' '),) * 2 + (item['description']['pt'],
+                                                       item['description']['en']))
+        docs.append((name, Counter(stems(head)), Counter(stems(bodies[name]))))
+    frequency = Counter(term for _, head, body in docs for term in set(head) | set(body))
+    size = len(docs)
+    idf = {t: math.log(1 + (size - n + 0.5) / (n + 0.5)) for t, n in frequency.items()}
+    lengths = [sum(body.values()) for _, _, body in docs]
+    average = sum(lengths) / max(1, size)
+    return docs, idf, lengths, average
+
+
+def _bm25(query):
+    docs, idf, lengths, average = _index(_catalog()[1])
+    terms = set(stems(query))
+    results = []
+    for (name, head, body), length in zip(docs, lengths):
+        value = 0.0
+        for term in terms:
+            weight = idf.get(term, 0)
+            if head[term]:
+                value += 3 * weight
+            n = body[term]
+            if n:
+                value += weight * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * length / average))
+        if value > 0:
+            results.append((value, name))
+    return [name for _, name in sorted(results, key=lambda x: (-x[0], x[1]))]
+
+
+def rank(query, concepts=True, method=None):
+    """method: 'literal', 'concepts' (name and description only) or 'bm25' (default)."""
+    method = method or ('bm25' if concepts else 'literal')
+    if method == 'bm25':
+        return _bm25(query)
+    concepts = method == 'concepts'
     q = vector(query, concepts)
     results = []
-    for item in json.loads((BASE/'catalog.json').read_text(encoding='utf-8')):
+    for item in _entries(_catalog()[0]):
         name = item['name']
-        if item['category'] != 'skills' or item['path'] != f'skills/{name}/SKILL.md':
-            continue
         desc = item['description']
         value = max(score(q, vector(text, concepts)) for text in
                     (name, desc['pt'], desc['en']))
