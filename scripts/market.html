@@ -1,48 +1,200 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>EloNext • Biblioteca de IA</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'sha256-STYLE_HASH'">
+<title>EloNext Labs — Biblioteca de IA</title>
+<meta name="description" content="Encontre skills, plugins e agentes por área e plataforma. Consulte exemplos, compatibilidade e fontes.">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:24px clamp(16px,4vw,56px);font:16px/1.55 system-ui;color:#eef5ff;background:radial-gradient(90% 400px at 85% 0,#133860,transparent),#070f1b}
-a{color:#80e1ff;text-underline-offset:.22em}header,nav,section{display:flex;flex-wrap:wrap;align-items:center;gap:16px}header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #364b64}strong{letter-spacing:3px}strong span,small{color:#70daff}h1{font-size:clamp(32px,5vw,64px);line-height:1.06;letter-spacing:-.04em;margin:50px 0 14px}p{color:#bacbdf}label{display:grid;gap:5px;flex:1;min-width:145px;font-size:14px;color:#c9dcf3}label:first-child{flex:2;min-width:min(255px,100%)}input,select,button{font:inherit;border-radius:10px;background:#102239;color:white;border:1px solid #436180;padding:12px;width:100%;min-width:0}select{max-width:100%}section{margin:30px 0 14px;align-items:end}button{cursor:pointer;width:auto}button:hover{background:#225682}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px;margin-top:18px}article{display:flex;flex-direction:column;border-radius:18px;padding:22px;border:1px solid #263e58;background:#101e30;overflow-wrap:anywhere;min-width:0}article p{flex:1;margin:0 0 18px}h2{font-size:21px;line-height:1.3;margin:14px 0}small{font-weight:600}details{border-top:1px solid #31465f;padding-top:12px}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:14px}textarea{width:100%;height:165px;background:#061122;color:white;padding:10px;font:inherit}footer{padding:40px 0;color:#b6c8de}*:focus-visible{outline:3px solid #ffc466;outline-offset:3px}
-</style>
-<header><strong>ELO<span>NEXT</span> / AI LABS</strong><nav><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia das IAs</a><a href="https://github.com/elonext-tech/AI-LABS">GitHub ↗</a></nav></header>
-<h1>Biblioteca de IA</h1><p>Escolha uma área, leia o procedimento e adapte o pedido ao seu projeto.</p>
-<section><label>Buscar<input id="query" type="search" placeholder="3D, Android, blog, dados…"></label><label>Área<select id="area"></select></label><label>Tipo<select id="category"></select></label><label>Plataforma<select id="platform"></select></label><button id="reset">Limpar</button></section>
-<output id="count" aria-live="polite"></output>
-<main></main>
-<footer>Procedimentos experimentais exigem revisão. Use exemplos sem dados pessoais. · Desenvolvido por EloNext</footer>
+*{box-sizing:border-box}html{color-scheme:dark;--line:#262a32;--soft:#a6aeba;--blue:#8bb6ff}
+body{margin:0;background:#090b0f;color:#f6f7fa;font:15px/1.5 Arial,Helvetica,sans-serif}
+.wrap{width:min(1180px,90%);margin:auto}a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}
+button,select,input{font:inherit;color:inherit;background:none;border:0;min-width:0}button,select{cursor:pointer}button{padding:0}button:hover{color:white}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header,nav,.brand,.bar,.filters,.tabs,footer,.links,.search,.label{display:flex;align-items:center;gap:20px}
+header,footer,.bar{justify-content:space-between}header{height:78px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:21px;letter-spacing:-1px;font-weight:bold}.brand span{color:var(--soft);font-weight:400}.brand svg{width:32px}
+nav,footer{color:#bdc2cd;font-size:14px}nav{gap:30px}
+.hero{position:relative;isolation:isolate;padding:76px 0 70px}
+canvas{position:absolute;z-index:-1;top:0;right:0;width:45%;height:100%;pointer-events:none}
+h1{margin:0;font-size:clamp(52px,5.9vw,86px);font-weight:500;letter-spacing:-.073em;line-height:1.1}
+h1 span{color:#508cff}.hero p{font-size:clamp(16px,1.4vw,20px);color:var(--soft);margin:15px 0 33px;letter-spacing:-.02em;max-width:54%}
+.search{background:#f6f8fb;color:#16191f;border-radius:12px;padding:0 16px 0 20px;width:min(54%,610px);gap:14px;box-shadow:0 5px 26px #0003}
+.search:focus-within{box-shadow:0 0 0 3px #548eff}.search input{height:62px;flex:1;outline:0;font-size:16px}.search input::placeholder{color:#57606d}
+kbd{font:14px monospace;color:#596271;border:1px solid #c5cbd4;border-radius:5px;padding:3px 9px}
+.tabs{gap:28px;border-bottom:1px solid var(--line);color:var(--soft);overflow:auto;scrollbar-width:thin}
+.tabs button{flex:none;white-space:nowrap;padding:14px 0;font-size:16px;border-bottom:2px solid transparent}
+.tabs [aria-pressed=true]{border-color:#629cff;color:white}
+.bar{padding:23px 0;gap:10px}.filters{gap:8px;flex-wrap:wrap}
+select,.light{border:1px solid #333944;background:#101319;border-radius:8px;padding:9px 12px;font-size:14px;max-width:195px}
+#reset,output,.muted{font-size:14px;color:var(--soft)}#reset{padding:9px}output{font-variant-numeric:tabular-nums}
+article{border-top:1px solid var(--line)}article:last-child{border-bottom:1px solid var(--line)}
+.row{display:grid;width:100%;text-align:left;align-items:center;grid-template-columns:46px minmax(0,1fr) 18% 14% 24px;gap:18px;padding:19px 6px}
+.row:hover,.row:focus-visible{background:#10141c}.row:hover .arrow{transform:translateX(4px);color:white}
+.icon{display:grid;place-items:center;width:44px;height:44px;background:#101b2d;color:#86b2ff;border-radius:12px}
+.plugins{background:#1c1830;color:#b7a0ff}.agents{background:#0b2421;color:#75dec4}.commands{background:#282016;color:#f6c383}
+strong{font-weight:500;font-size:18px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.desc{color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;margin-top:3px}
+.area,.kind,.arrow{color:#b8c0cc;font-size:14px;overflow-wrap:anywhere}.arrow{font-size:22px;transition:transform .18s}.kind{color:#d7dce7}
+#more{margin:28px auto;display:block}#more[hidden]{display:none}footer{margin:55px 0 25px;border-top:1px solid var(--line);padding-top:22px}
+dialog{width:min(630px,95%);max-height:86dvh;border:1px solid #37404f;border-radius:18px;color:inherit;background:#11151c;padding:clamp(19px,4vw,36px);overflow-wrap:anywhere}
+dialog::backdrop{background:#030509c9}#close{float:right;font-size:25px;width:40px;height:40px;border:1px solid #3d414c;border-radius:50%}
+h2{line-height:1.2;letter-spacing:-.045em;font-size:30px;margin:22px 0 14px}h3{font-size:17px;margin:24px 0 6px}dialog p{color:#c0c7d2}
+.links{flex-wrap:wrap;color:var(--blue);margin-top:23px;gap:15px}
+textarea{width:100%;height:190px;resize:vertical;background:#080b10;color:#dae3f4;padding:14px;border-radius:9px;border:1px solid #303947;font:14px/1.55 monospace}
+.primary{padding:12px 18px;border-radius:8px;background:#285bd9;color:white;margin-top:12px}
+@media(max-width:850px){.bar{align-items:start;flex-direction:column}.row{grid-template-columns:44px minmax(0,1fr) 15% 20px}.area{display:none}.hero{padding:54px 0}.tabs{gap:18px}}
+@media(max-width:650px){header{height:65px}nav{gap:14px;font-size:13px}.brand{gap:6px;font-size:18px}.brand svg{width:25px}.brand span,nav a:first-child,kbd,.kind{display:none}.hero{padding:46px 0 24px}canvas{width:36%;top:6px;right:-3%;height:140px}h1{font-size:clamp(32px,8.9vw,56px)}.hero p{width:65%;max-width:none;font-size:15px;margin:12px 0 24px}.search{width:100%;gap:9px;padding:0 12px}.search input{height:53px}.filters{display:grid;width:100%;grid-template-columns:1fr 1fr}select{max-width:100%;width:100%;padding:10px 4px}.row{grid-template-columns:38px minmax(0,1fr) 19px;gap:11px;padding:16px 0}.icon{width:38px;height:38px}.tabs button{font-size:15px}.desc{font-size:13px}strong{font-size:16px}.bar{padding:16px 0}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="./" aria-label="EloNext Labs"><svg viewBox="0 0 36 32" fill="#629cff" aria-hidden="true"><path d="M8 1H36L30 8H2ZM8 12H30L24 19H2ZM8 23H36L30 30H2Z"/></svg>EloNext<span>Labs</span></a>
+<nav><a href="#acervo">Acervo</a><button id="help">Como usar</button><a href="https://github.com/elonext-tech/AI-LABS">GitHub →</a></nav></header>
+<section class="hero"><canvas aria-hidden="true"></canvas>
+<h1>Biblioteca de IA<span>.</span></h1><p>Skills, plugins e agentes para os seus projetos.</p>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="query" type="search" placeholder="Buscar no acervo" aria-label="Buscar no acervo"><kbd>/</kbd></label></section>
+<div id="acervo" class="tabs" role="group" aria-label="Tipo de recurso"></div>
+<div class="bar"><div class="filters">
+<select id="scope" aria-label="Coleção"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option></select>
+<select id="area" aria-label="Área"></select><select id="platform" aria-label="Plataforma"></select><button id="reset">Limpar filtros</button></div>
+<output id="count" aria-live="polite"></output></div>
+<main></main><button class="light" id="more">Ver mais</button>
+<footer><span>© EloNext Labs</span><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia de uso →</a></footer>
+</div>
+<dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
 <script>
-const items=DATA_HERE, base='https://github.com/elonext-tech/AI-LABS/blob/main/', $=s=>document.querySelector(s);
+'use strict';
+const items=DATA_HERE, refs=REFS_HERE;
+const $=s=>document.querySelector(s), base='https://github.com/elonext-tech/AI-LABS/blob/main/';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const filters=['area','category','platform'];
-for(const key of filters){
- const field=$('#'+key);field.add(new Option('Todas',''));
- for(const value of [...new Set(items.map(e=>e[key]))].sort())field.add(new Option(value,value));
- field.onchange=render;
+const kinds={all:'Todos',skills:'Skills',plugins:'Plugins',agents:'Agentes',commands:'Comandos',tools:'Ferramentas',workflows:'Workflows',security:'Segurança'};
+const icons={skills:'M8 4 2 12l6 8m8-16 6 8-6 8M14 3l-4 18',plugins:'M9 3v5H4v6h5v6h6v-6h5V8h-5V3Z',agents:'M4 6h16v13H4ZM12 6V2M8 11v3m8-3v3',commands:'m4 5 7 7-7 7m9 0h7',tools:'M12 2 2 7l10 5 10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5'};
+const examples={
+'elonext-labs':'No Codex, escolha uma skill pelo nome. Exemplo — “Use responsive-design para revisar minha página em 360 e 1280 px. Mostre onde o conteúdo fica cortado.”',
+'data-analytics':'Com uma planilha sem identificadores, calcule retenção por semana. Declare como tratou usuários que voltaram mais de uma vez.',
+'execution':'Transforme a meta de reduzir o tempo de cadastro em histórias pequenas. Inclua critérios de aceite e dependências.',
+'go-to-market':'Planeje o lançamento de um editor de fotos para lojas locais. Escolha dois canais, defina o público e uma medida de sucesso.',
+'market-research':'Compare três concorrentes usando as páginas de preços fornecidas. Cite as fontes e separe lacunas de fatos confirmados.',
+'marketing-growth':'Crie duas versões de uma campanha para recuperar carrinhos. Defina a hipótese e a métrica do teste.',
+'product-discovery':'Leia as entrevistas anonimizadas. Agrupe as dificuldades recorrentes e sugira como verificar a mais frequente.',
+'product-strategy':'Compare duas opções de produto considerando custo, impacto e risco. Explique o que mudaria a escolha.',
+'toolkit':'Revise este currículo anonimizado para uma vaga de produto. Indique onde falta evidência sem inventar resultados.'};
+const priority=['premium-web-design','threejs-engineering','elonext-labs','agent-handoff','blog-editor','automated-testing'];
+items.sort((a,b)=>(priority.indexOf(a.name)+1||99)-(priority.indexOf(b.name)+1||99));
+const map=new Map();
+for(const e of items){e.platforms=e.platform.split(' / ').map(p=>p==='Codex CLI'?'Codex':p);e.sources=[];map.set(e.category+'|'+e.name.toLowerCase(),e)}
+for(const [name,category,platform,area,repo,rev,path] of refs){
+ const key=category+'|'+name.toLowerCase();
+ if(!map.has(key))map.set(key,{name,category,area,platforms:[],sources:[],external:true,description:{pt:'Referência externa · '+repo}});
+ const e=map.get(key);if(!e.platforms.includes(platform))e.platforms.push(platform);
+ e.sources.push({platform,repo,rev,path});
 }
-function put(root,tag,text){const node=document.createElement(tag);node.textContent=text;root.append(node);return node}
+const data=[...map.values()];
+for(const e of data)e.search=norm([e.name,e.title,e.area,e.description.pt,e.description.en,kinds[e.category],...e.platforms,...e.sources.map(s=>s.repo)].join(' '));
+function put(root,tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;root.append(n);return n}
+function link(node,label,url){const a=put(node,'a',label+' →');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+function badge(root,k){
+ const box=put(root,'span','','icon '+k),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+ for(const [key,v] of Object.entries({width:23,height:23,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.65,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))svg.setAttribute(key,v);
+ p.setAttribute('d',icons[k]||icons.tools);svg.append(p);box.append(svg)
+}
+const modal=$('dialog'), detail=$('#detail');
+function openSheet(title,label){
+ detail.replaceChildren();put(detail,'small',label,'muted');put(detail,'h2',title).id='title';modal.showModal();modal.scrollTop=0
+}
+$('#close').onclick=()=>modal.close();
+$('#help').onclick=()=>{
+ openSheet('Como usar a biblioteca','EloNext Labs');
+ for(const [h,p] of [
+ ['01   Escolha a tarefa','Busque pelo objetivo ou pressione / para pesquisar. Filtre pela plataforma e pela área. A classificação externa é aproximada.'],
+ ['02   Abra a ficha','Skills orientam tarefas. Agentes definem responsabilidades. Plugins agrupam recursos. Na biblioteca EloNext, leia os requisitos e adapte o exemplo antes de copiar.'],
+ ['03   Confira a origem','As referências externas apontam para arquivos em uma revisão específica. Confira a licença, o código e as permissões em ambiente isolado. Nenhum plugin é executado por esta página.'],
+ ['04   Teste o resultado','Use uma cópia do projeto sem dados pessoais ou chaves. Compare o resultado com um exemplo conhecido antes de aplicar as alterações.']]){
+ put(detail,'h3',h);put(detail,'p',p)}
+ link(detail,'Instalação e remoção',base+'docs/library.md')
+};
+function show(e){
+ openSheet(e.title||e.name,e.area+' / '+kinds[e.category]);
+ put(detail,'p',e.platforms.join(' · '),'muted');
+ if(!e.external){
+ put(detail,'p',e.description.pt);put(detail,'p',[e.author,e.version,e.license,e.status,e.compatibility].join(' · '),'muted');
+ const example=e.category==='plugins'?examples[e.name.replace('pm-plugin-','')]:null;
+ put(detail,'h3','Como usar');
+ put(detail,'p',example?(e.name==='elonext-labs'?'Siga o guia de instalação local. O pacote reúne as skills próprias.':'Edição documental. Abra a fonte, escolha o procedimento e adapte o exemplo aos seus dados.') : e.install);
+ if(example||e.body){
+ const t=put(detail,'textarea','');t.readOnly=true;t.setAttribute('aria-label','Instruções de uso');
+ t.value=example||'Objetivo: [descreva a tarefa]. Preserve o escopo. Informe os testes e as pendências.\n\n'+e.body;
+ const btn=put(detail,'button','Copiar instruções','primary');
+ btn.onclick=async()=>{t.select();try{await navigator.clipboard.writeText(t.value);btn.textContent='Copiado'}catch{btn.textContent='Texto selecionado. Use Copiar'}}}
+ const nav=put(detail,'div','','links');
+ for(const [label,path] of [['Fonte',e.path],['Guia',e.docs],['Histórico',e.history]])link(nav,label,base+path);
+ if(e.source?.startsWith('https://github.com/'))link(nav,'Origem',e.source)
+ }
+ if(e.sources.length){
+ put(detail,'h3','Referências externas');
+ put(detail,'p','Sem validação de execução. '+(e.category==='plugins'?'Leia a descrição no manifesto e confira as dependências, permissões e instruções do autor antes de instalar.':'Abra o arquivo SKILL.md e verifique os requisitos e exemplos antes de usar.')+' Nomes iguais podem ter autores diferentes.');
+ for(const s of e.sources)link(put(detail,'div','','links'),s.platform+' · '+s.repo+' · '+s.rev.slice(0,7),'https://github.com/'+s.repo+'/blob/'+s.rev+'/'+s.path)
+ }
+}
+let type='all',matches=[],offset=0;
+const list=$('main'),more=$('#more'),q=$('#query'),area=$('#area'),platform=$('#platform'),scope=$('#scope');
+function append(){
+ const fragment=document.createDocumentFragment();
+ for(const e of matches.slice(offset,offset+24)){
+ const b=put(put(fragment,'article',''),'button','','row');badge(b,e.category);
+ const title=put(b,'span','');put(title,'strong',e.title||e.name);put(title,'span',e.description.pt,'desc');
+ put(b,'span',e.area,'area');put(b,'span',kinds[e.category],'kind');put(b,'span','→','arrow').setAttribute('aria-hidden','true');b.onclick=()=>show(e)
+ }
+ list.append(fragment);offset+=24;more.hidden=offset>=matches.length
+}
 function render(){
- const q=norm($('#query').value.trim()).split(/\s+/);
- const matches=items.filter(e=>filters.every(k=>!$('#'+k).value||$('#'+k).value===e[k])&&q.every(t=>norm([e.name,e.title,e.area,e.description.pt,e.description.en].join(' ')).includes(t)));
- $('#count').textContent=matches.length+' de '+items.length+' recursos';const main=$('main');main.replaceChildren();
- if(!matches.length)put(main,'p','Tente outra expressão ou limpe os filtros.');
- for(const e of matches){
- const card=put(main,'article','');put(card,'small',e.area+'  /  '+e.category);put(card,'h2',e.title||e.name);
- put(card,'p',e.description.pt);const d=put(card,'details','');put(d,'summary','Como usar');
- put(d,'p',[e.author,e.version,e.license,e.status,e.compatibility].join(' · '));
- put(d,'pre',e.install);
- const nav=put(d,'nav','');
- for(const [label,path] of [['Fonte',e.path],['Guia',e.docs],['Histórico',e.history]])put(nav,'a',label).href=base+path;
- if(e.source&&String(e.source).startsWith('https://github.com/'))put(nav,'a','Origem').href=e.source;
- if(e.body){
- const t=put(d,'textarea','');t.readOnly=true;t.setAttribute('aria-label','Instruções '+e.name);
- t.value='Objetivo: [descreva a tarefa]. Respeite as restrições do projeto. Indique as evidências e o que ficou pendente.\n\n'+e.body;
- const btn=put(d,'button','Copiar instruções');
- btn.onclick=async()=>{t.select();try{await navigator.clipboard.writeText(t.value);btn.textContent='Copiado'}catch{btn.textContent='Texto selecionado. Use Copiar'}};
+ const terms=norm(q.value.trim()).split(/\s+/);
+ matches=data.filter(e=>(type==='all'||type===e.category)&&(!area.value||area.value===e.area)&&(!platform.value||e.platforms.includes(platform.value))&&(scope.value==='all'||(scope.value==='local'?!e.external:e.external))&&terms.every(t=>e.search.includes(t)));
+ const local=matches.filter(e=>!e.external).length;
+ $('#count').textContent=local.toLocaleString('pt-BR')+' na biblioteca · '+(matches.length-local).toLocaleString('pt-BR')+' externas';
+ list.replaceChildren();offset=0;append();
+ if(!matches.length)put(list,'p','Nenhum recurso encontrado. Tente outro termo ou limpe os filtros.');
+ for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.value===type))
+}
+for(const [key,label] of Object.entries(kinds)){const b=put($('#acervo'),'button',label);b.value=key;b.onclick=()=>{type=key;render()}}
+for(const [field,label,values] of [[area,'Todas as áreas',data.map(e=>e.area)],[platform,'Plataformas',data.flatMap(e=>e.platforms)]]){
+ field.add(new Option(label,''));const groups=new Map();
+ for(const s of [...new Set(values)].sort((a,b)=>a.localeCompare(b,'pt'))){
+ const group=field===area?(refs.some(r=>r[3]===s)?'Áreas gerais':'Especialidades'):'Plataformas';
+ if(!groups.has(group)){const g=put(field,'optgroup','');g.label=group;groups.set(group,g)}
+ groups.get(group).append(new Option(s,s))
+ }field.onchange=render
+}
+q.oninput=scope.onchange=render;more.onclick=append;
+$('#reset').onclick=()=>{type=scope.value='all';area.value=platform.value=q.value='';render();q.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open&&document.activeElement!==q){e.preventDefault();q.focus()}});render();
+// Torus knot sampled in 3D, back-to-front projection of polished rings.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let angle=0,target=0,anim=0;
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2),u=Math.min(w/8.4,h/7.6);
+ if(!w||!h||!ctx)return;
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.translate(w/2,h/2);
+ const rings=[],tau=Math.PI*2,c=Math.cos(angle),s=Math.sin(angle);
+ for(let i=0;i<390;i++){
+  const t=i*tau/390,r=2.16+.92*Math.cos(3*t);
+  const x=r*Math.cos(2*t-.46),y=r*Math.sin(2*t-.46),z=1.16*Math.sin(3*t);
+  const a=x*c-z*s,b=x*s+z*c,depth=b*.83+y*.55;
+  rings.push([a*u,(y*.83-b*.55)*u,depth,t])
  }
+ rings.sort((a,b)=>a[2]-b[2]);
+ for(const [x,y,z,t] of rings){
+  const radius=u*(.68+z*.034),v=Math.sin(3*t+.6),l=ctx.createLinearGradient(x-radius,y-radius*.2,x+radius,y+radius*.45);
+  for(const [stop,color] of [[0,'#101c3e'],[.09,'#3766b5'],[.21,'#aecfff'],[.28,'#eff8ff'],[.42,'#6ba6ff'],[.62,'#194be4'],[.84,'#092377'],[1,'#4799ff']])l.addColorStop(stop,color);
+  ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,radius,0,tau);ctx.fillStyle=l;ctx.fill();
+  ctx.strokeStyle='#050f36';ctx.lineWidth=.95;ctx.globalAlpha=.48;ctx.stroke();
+  ctx.fillStyle='#020b27';ctx.globalAlpha=Math.max(0,.25-z*.14+.09*v);ctx.fill()
  }
 }
-$('#query').oninput=render;$('#reset').onclick=()=>{for(const el of document.querySelectorAll('input,select'))el.value='';render()};render();
-</script></html>
+function frame(){angle+=(target-angle)*.18;draw();anim=Math.abs(target-angle)>.002?requestAnimationFrame(frame):0}
+$('.hero').onpointermove=e=>{if(!motion.matches&&e.pointerType==='mouse'){target=(e.clientX/innerWidth-.5)*.55;if(!anim)anim=requestAnimationFrame(frame)}};
+$('.hero').onpointerleave=()=>{target=0;if(!anim&&!motion.matches)anim=requestAnimationFrame(frame)};
+window.addEventListener('resize',draw);draw();
+</script></body></html>

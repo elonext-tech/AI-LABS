@@ -15,3 +15,8 @@ Bilingual library, offline marketplace, selection and composition, Codex bundle,
 Adicionados seis procedimentos de engenharia e produtividade de Matt Pocock em edição documental MIT, com exemplos e proveniência.
 
 Added six MIT engineering and productivity guides by Matt Pocock with supporting materials and per-file provenance.
+
+## 2026-12-13 · Biblioteca / Library
+- Pesquisa local, fichas agrupadas, filtros, exemplos e ilustração 3D sem chamadas externas.
+- Offline search, grouped entries, filters, plugin examples and a local 3D illustration.
+- Índice de referências separado dos recursos instaláveis. External references are listed separately from installable resources.

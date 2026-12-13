@@ -45,3 +45,13 @@ Search first. Submit a reviewed minimal reproduction with a per-file license and
 `python3 scripts/review.py registro.json` calcula a pontuação com evidências fornecidas pelo avaliador. Cada chave de WEIGHTS em [review.py](../scripts/review.py) exige points e evidence. Os campos security_ok, privacy_ok e license_ok precisam ser verdadeiros. Sem evidência, a classificação é bloqueada. Para preparar uma skill própria, adicione name, description, steps, example, validation, limits, origin, license MIT e own_work verdadeiro. Use --draft com uma pasta privada. Os testes do script usam pontuações fictícias somente em fixtures.
 
 The score depends on human review. The draft builder checks required records, obvious duplicates and selected credential patterns. Review similar procedures, rights, privacy and tests independently. Never use a score as authorization to publish. Place reviewed material in its category, add a catalog record, run `python3 scripts/refresh.py` and `python3 scripts/market.py`, then stage changes, run the checks and submit a PR. Use a fresh private draft folder for confidential work.
+
+## Referências externas / External references
+
+Use a aba Plugins e selecione Referências externas. As seis áreas gerais e a seção de outras integrações agrupam nomes por palavras-chave. Especialidades da coleção original têm cobertura variável. A classificação automática pode errar. Cada ficha reúne links por tipo e nome, mesmo quando as fontes são independentes. A plataforma indica o formato ou o acervo de origem. Abra a revisão Git indicada, confira autoria, licença, instruções, permissões, custos e compatibilidade. Teste em ambiente isolado antes de autorizar qualquer acesso.
+
+Search the local reference index with python3 scripts/references.py TERM. External listings contain public identifiers and source links only. Grouping and topic inference are approximate. A listing does not grant redistribution rights or certify compatibility. Inspect each source separately. The daily discovery workflow does not approve new entries.
+
+O gerador scripts/references.py build DIRETORIO lê clones locais sem checkout em DIRETORIO/autor/projeto. Para repetir a seleção, use clones com HEAD nas revisões de discovery/references.json. Execute python3 scripts/market.py e os testes antes de propor alterações. O site funciona sem login e sem scripts remotos. A busca acontece no navegador. Links externos levam ao GitHub.
+
+To rebuild, provide local no-checkout clones under DIRECTORY/owner/repo at the recorded revisions. Run python3 scripts/references.py build DIRECTORY, then python3 scripts/market.py. Review changes and run the tests. The portal uses no login, tracking or remote scripts. GitHub links open external pages.

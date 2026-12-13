@@ -1,5 +1,7 @@
 """Build a standalone searchable catalog without remote JavaScript."""
 import json
+import hashlib
+import base64
 from labs import ROOT, read, verified
 
 
@@ -9,7 +11,14 @@ def build():
         if e['path'].startswith(('skills/','agents/')):
             e['body']=verified(e).decode()
     data=json.dumps(items,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    return (ROOT/'scripts/market.html').read_text().replace('DATA_HERE',data)
+    refs=json.loads((ROOT/'discovery/references.json').read_text())
+    external=json.dumps(refs,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    page=(ROOT/'scripts/market.html').read_text().replace('REFS_HERE',external).replace('DATA_HERE',data)
+    for tag in ('style','script'):
+        raw=page.split('<'+tag+'>',1)[1].split('</'+tag+'>',1)[0]
+        checksum=base64.b64encode(hashlib.sha256(raw.encode()).digest()).decode()
+        page=page.replace(tag.upper()+'_HASH',checksum)
+    return page
 
 
 if __name__=='__main__':
