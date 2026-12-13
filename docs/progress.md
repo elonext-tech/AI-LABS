@@ -33,7 +33,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 3. **`vector()` inalterado.** A memória por tarefa grava vetores no diário privado. Mudar a tokenização quebraria `recall` em diários existentes, então o BM25 tem tokenização própria.
 4. **Docker: código 3 = reprovado.** O CLI do Docker retorna 1 quando o daemon está fora. Antes isso era lido como reprovação válida. Agora só o código 3 reprova e qualquer outro código gera `RuntimeError`.
 5. **MCP SDK 1.x e 2.x.** O SDK 2.x renomeou `FastMCP` para `MCPServer` e `isError` para `is_error`. O servidor e o teste aceitam os dois.
-6. **Empilhamento.** Este trabalho depende do PR #16 e foi aberto contra `main` para facilitar a revisão depois do merge do #16.
+6. **Empilhamento.** Este trabalho depende do PR #16. O PR aponta para `feat/runtime-evidence` para mostrar só o diff novo. Depois do merge do #16, mude a base para `main`.
 
 ## Tarefas concluídas / Done
 
