@@ -1,0 +1,301 @@
+{
+  "about": "Casos por skill escritos antes da reescrita de 2026-12-13, para medir antes e depois com o mesmo critério. queries: pedidos realistas com as skills aceitas. concepts: tópicos que um procedimento especializado deve cobrir; cada item aceita sinônimos (comparação sem diferenciar maiúsculas). A cobertura de conceitos é uma medida estrutural do texto, não uma avaliação com modelo real. Per-skill cases written before the rewrite; concept coverage is a structural text measure, not a live-model result.",
+  "skills": {
+    "accessibility-engineering": {
+      "queries": [["o leitor de tela não anuncia o erro do formulário", ["accessibility-engineering"]], ["keyboard users get stuck inside the modal", ["accessibility-engineering"]]],
+      "concepts": [["WCAG"], ["contraste", "contrast"], ["foco", "focus"], ["aria"], ["leitor de tela", "screen reader"], ["prefers-reduced-motion", "movimento reduzido"], ["axe"], ["teclado", "keyboard"]]
+    },
+    "advanced-ui-ux": {
+      "queries": [["usuários desistem no meio do checkout", ["advanced-ui-ux"]], ["people keep submitting the signup form twice", ["advanced-ui-ux", "frontend-engineering"]]],
+      "concepts": [["funil", "funnel"], ["estado vazio", "empty state"], ["carregamento", "loading"], ["mensagem de erro", "error message"], ["desfazer", "undo"], ["tarefa", "task"], ["teste de usabilidade", "usability"]]
+    },
+    "agent-handoff": {
+      "queries": [["passar a tarefa para o Codex continuar amanhã", ["agent-handoff", "checkpoint-recovery"]], ["write a handoff note so another agent can pick this up", ["agent-handoff"]]],
+      "concepts": [["revisão", "revision", "commit"], ["branch"], ["próximo passo", "next step"], ["teste", "test"], ["decis", "decision"], ["pendên", "pending"], ["segredo", "secret", "credencia"]]
+    },
+    "android-engineer": {
+      "queries": [["o app perde o estado quando giro o celular", ["android-engineer", "mobile-app-engineering"]], ["foreground service gets killed during a call on Android 14", ["android-engineer", "mobile-app-engineering"]]],
+      "concepts": [["ViewModel"], ["SavedStateHandle", "onSaveInstanceState"], ["morte do processo", "process death"], ["foregroundServiceType", "serviço em primeiro plano", "foreground service"], ["targetSdk"], ["adb"], ["permiss", "permission"], ["WorkManager"]]
+    },
+    "android-signing": {
+      "queries": [["conferir com qual certificado o APK foi assinado", ["android-signing"]], ["play console says the upload key does not match", ["android-signing"]]],
+      "concepts": [["apksigner"], ["keystore"], ["Play App Signing"], ["upload key", "chave de upload"], ["SHA-256"], ["v2", "v3", "esquema"], ["zipalign"], ["backup"]]
+    },
+    "android-updater": {
+      "queries": [["atualizar o APK por dentro do app sem a Play Store", ["android-updater"]], ["in-app update installs an older build", ["android-updater"]]],
+      "concepts": [["versionCode"], ["REQUEST_INSTALL_PACKAGES"], ["PackageInstaller"], ["SHA-256", "hash"], ["certificado", "certificate"], ["HTTPS"], ["minSdk"], ["Play"]]
+    },
+    "api-engineering": {
+      "queries": [["mudar o formato da resposta da API sem quebrar o app antigo", ["api-engineering"]], ["design pagination and error codes for a public REST endpoint", ["api-engineering"]]],
+      "concepts": [["OpenAPI"], ["cursor"], ["idempot"], ["versionamento", "versioning"], ["problem+json", "RFC 9457", "formato de erro"], ["429", "rate limit", "limite de taxa"], ["contrato", "contract"], ["deprecat", "descontinua"]]
+    },
+    "authentication-security": {
+      "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]]],
+      "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]]
+    },
+    "automated-testing": {
+      "queries": [["escrever testes para a função de cálculo de pontos", ["automated-testing"]], ["add an end-to-end test for the login flow", ["automated-testing"]]],
+      "concepts": [["unit", "unidade"], ["integração", "integration"], ["end-to-end", "e2e", "ponta a ponta"], ["determin"], ["fixture"], ["mock", "dublê", "fake"], ["falhar primeiro", "fail first", "falha antes"], ["flaky", "instáve"]]
+    },
+    "backend-engineering": {
+      "queries": [["o job da fila processa o mesmo pagamento duas vezes", ["backend-engineering"]], ["make the webhook handler safe to retry", ["backend-engineering", "api-engineering"]]],
+      "concepts": [["idempot"], ["transação", "transaction"], ["fila", "queue"], ["retry", "nova tentativa"], ["backoff"], ["outbox"], ["timeout"], ["dead-letter", "DLQ", "mensagens mortas"]]
+    },
+    "blog-editor": {
+      "queries": [["escrever um artigo técnico com fontes confiáveis", ["blog-editor"]], ["edit this blog post draft and check the claims", ["blog-editor"]]],
+      "concepts": [["leitor", "reader"], ["fonte primária", "primary source"], ["título", "title", "headline"], ["exemplo", "example"], ["revis", "review"], ["data", "date"], ["direito", "licen", "copyright"]]
+    },
+    "chat-design": {
+      "queries": [["desenhar o fluxo do chatbot de atendimento", ["chat-design"]], ["the assistant should hand off to a human agent", ["chat-design"]]],
+      "concepts": [["intenção", "intent"], ["confirma", "confirm"], ["humano", "human"], ["contexto", "context"], ["fallback", "não entend"], ["dados pessoais", "personal data", "privacidade"], ["transcri", "conversa de exemplo"]]
+    },
+    "checkpoint-recovery": {
+      "queries": [["a sessão caiu, como retomar de onde parou", ["checkpoint-recovery", "agent-handoff"]], ["resume work after the agent crashed mid-task", ["checkpoint-recovery"]]],
+      "concepts": [["checkpoint"], ["git status"], ["revisão", "revision", "HEAD"], ["missão", "mission", "objetivo"], ["alterações locais", "local changes", "uncommitted"], ["teste", "test"], ["stash", "preserv"]]
+    },
+    "cinematic-scroll": {
+      "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]]],
+      "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]]
+    },
+    "cloudflare-engineer": {
+      "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]]],
+      "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]]
+    },
+    "cloudflare-engineering": {
+      "queries": [["configurar bindings KV e D1 no wrangler", ["cloudflare-engineering"]], ["deploy a Cloudflare Worker with a staging environment", ["cloudflare-engineering"]]],
+      "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]]
+    },
+    "code-preservation": {
+      "queries": [["mexer no projeto sem perder as alterações que eu fiz à mão", ["code-preservation", "project-preservation"]], ["refactor without breaking the public function signatures", ["code-preservation"]]],
+      "concepts": [["git status"], ["diff"], ["contrato", "contract"], ["teste", "test"], ["backup", "cópia"], ["rollback", "revert"], ["escopo", "scope"]]
+    },
+    "competitive-benchmarking": {
+      "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]]],
+      "concepts": [["mesmo dispositivo", "same device"], ["rede", "network"], ["latência", "latency"], ["repeti", "runs", "amostra"], ["termos", "terms"], ["mediana", "median", "percentil"], ["condições", "conditions"]]
+    },
+    "competitive-research": {
+      "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
+      "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]]
+    },
+    "context-engineering": {
+      "queries": [["o prompt está grande demais e o agente se perde", ["context-engineering", "token-optimization"]], ["separate untrusted web content from the agent instructions", ["context-engineering"]]],
+      "concepts": [["instruç", "instruction"], ["dados externos", "external data", "não confiá", "untrusted"], ["injeção", "injection"], ["resumo", "summary"], ["limite", "budget", "orçamento"], ["fonte", "source"], ["delimit"]]
+    },
+    "cost-optimization": {
+      "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]]],
+      "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]]
+    },
+    "cross-agent-review": {
+      "queries": [["pedir para outro agente revisar meu PR", ["cross-agent-review"]], ["independent model review of a diff before merge", ["cross-agent-review"]]],
+      "concepts": [["diff"], ["contrato", "contract", "critério"], ["independ"], ["segredo", "secret"], ["evidência", "evidence"], ["severidade", "severity"], ["falso positivo", "false positive"]]
+    },
+    "database-architecture": {
+      "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]]],
+      "concepts": [["índice", "index"], ["EXPLAIN"], ["migra"], ["constraint", "restri"], ["transação", "transaction"], ["backup"], ["expand", "contract", "duas fases"], ["CONCURRENTLY", "lock", "bloqueio"]]
+    },
+    "dependency-intelligence": {
+      "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]]],
+      "concepts": [["licença", "license"], ["lockfile"], ["transitiv"], ["CVE", "GHSA", "advisor"], ["manuten", "mainten"], ["changelog"], ["OSV", "audit"], ["SBOM"]]
+    },
+    "deployment-engineering": {
+      "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]]],
+      "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]]
+    },
+    "design-system": {
+      "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]]],
+      "concepts": [["token"], ["componente", "component"], ["variante", "variant"], ["estado", "state"], ["contraste", "contrast"], ["documenta"], ["CSS custom propert", "variáveis CSS", "--"]]
+    },
+    "firebase-engineering": {
+      "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]]],
+      "concepts": [["emulator", "emulador"], ["request.auth"], ["@firebase/rules-unit-testing", "rules-unit-testing"], ["Admin SDK"], ["índice", "index"], ["App Check"], ["Cloud Functions", "funç"], ["custom claim"]]
+    },
+    "firebase-zero-cost": {
+      "queries": [["o Firestore está estourando a cota grátis de leituras", ["firebase-zero-cost"]], ["reduce Firestore reads from realtime listeners", ["firebase-zero-cost"]]],
+      "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]]
+    },
+    "frontend-engineering": {
+      "queries": [["componente React renderiza várias vezes e perde o estado", ["frontend-engineering"]], ["sync the filter state with the URL in a single-page app", ["frontend-engineering"]]],
+      "concepts": [["estado", "state"], ["URL"], ["acessib", "accessib"], ["bundle"], ["hidrata", "hydrat"], ["teste", "test"], ["erro", "error"], ["carregamento", "loading"]]
+    },
+    "fullstack-development": {
+      "queries": [["criar a funcionalidade de comentários do banco até a tela", ["fullstack-development"]], ["build an end-to-end feature with API, database and UI", ["fullstack-development"]]],
+      "concepts": [["contrato", "contract"], ["migra"], ["validação", "validation"], ["autoriza", "authoriz"], ["teste", "test"], ["fatia vertical", "vertical slice"], ["feature flag", "sinalizador"]]
+    },
+    "game-loop": {
+      "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]]],
+      "concepts": [["requestAnimationFrame"], ["passo fixo", "fixed step", "fixed timestep"], ["acumulador", "accumulator"], ["interpola"], ["espiral", "spiral"], ["visibilitychange", "aba oculta", "background tab"], ["determin"]]
+    },
+    "github-maintainer": {
+      "queries": [["arrumar o repositório no GitHub antes de deixar público", ["github-maintainer"]], ["review workflow permissions and branch protection", ["github-maintainer"]]],
+      "concepts": [["git ls-files"], ["permissions"], ["branch"], ["secret scanning", "segredo"], ["Dependabot"], ["CODEOWNERS"], ["SECURITY.md", "política de segurança"], ["pull_request_target"]]
+    },
+    "gsap-motion": {
+      "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]]],
+      "concepts": [["timeline"], ["Flip"], ["gsap.context", "useGSAP", "matchMedia"], ["revert", "kill"], ["prefers-reduced-motion"], ["ScrollTrigger"], ["transform"], ["licen"]]
+    },
+    "image-brief": {
+      "queries": [["preparar o briefing de uma foto para o banner do site", ["image-brief"]], ["write an image prompt for a product hero shot", ["image-brief"]]],
+      "concepts": [["proporção", "aspect ratio"], ["luz", "light"], ["espaço para texto", "space for text", "área livre"], ["texto alternativo", "alt"], ["direito", "licen", "rights"], ["formato", "format"], ["referência", "reference"]]
+    },
+    "interactive-portfolio": {
+      "queries": [["montar um portfólio com projetos interativos", ["interactive-portfolio"]], ["case study pages for a designer portfolio", ["interactive-portfolio"]]],
+      "concepts": [["estudo de caso", "case study"], ["navega"], ["fallback"], ["desempenho", "performance"], ["acessib"], ["imagens", "images"], ["SEO", "metadados"]]
+    },
+    "landing-page-builder": {
+      "queries": [["criar uma página de vendas para o lançamento", ["landing-page-builder"]], ["landing page with one call to action and lead form", ["landing-page-builder"]]],
+      "concepts": [["conversão", "conversion"], ["CTA", "chamada"], ["LCP"], ["formulário", "form"], ["consentimento", "consent", "LGPD"], ["Open Graph"], ["prova", "proof", "depoimento"]]
+    },
+    "lesson-design": {
+      "queries": [["planejar uma aula sobre frações", ["lesson-design"]], ["design a workshop session with a hands-on exercise", ["lesson-design"]]],
+      "concepts": [["objetivo", "objective"], ["observável", "observable"], ["avalia", "assessment"], ["exemplo", "example"], ["prática", "practice"], ["tempo", "time"], ["pré-requisito", "prerequisite"]]
+    },
+    "liquid-glass-design": {
+      "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]]],
+      "concepts": [["backdrop-filter"], ["@supports"], ["contraste", "contrast"], ["prefers-reduced-transparency", "transparência reduzida"], ["fallback"], ["desempenho", "performance", "GPU"], ["camada", "layer"]]
+    },
+    "mobile-app-engineering": {
+      "queries": [["publicar o app na Play Store e na App Store", ["mobile-app-engineering"]], ["React Native app crashes when the camera permission is denied", ["mobile-app-engineering"]]],
+      "concepts": [["permiss", "permission"], ["ciclo de vida", "lifecycle"], ["armazenamento", "storage"], ["deep link"], ["offline"], ["loja", "store"], ["privacidade", "privacy", "Data safety"], ["dispositivo real", "real device"]]
+    },
+    "motion-performance": {
+      "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
+      "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]]
+    },
+    "multi-ai-orchestration": {
+      "queries": [["dividir o trabalho entre Codex e Claude sem conflito", ["multi-ai-orchestration"]], ["split a large feature across several AI agents", ["multi-ai-orchestration"]]],
+      "concepts": [["arquivo", "file", "dono", "owner"], ["dependên", "dependen"], ["branch", "worktree"], ["revis", "review"], ["integra"], ["contrato", "contract", "critério"], ["custo", "budget", "orçamento"]]
+    },
+    "multi-stream-rendering": {
+      "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]]],
+      "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]]
+    },
+    "parallax-engineering": {
+      "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]]],
+      "concepts": [["transform"], ["prefers-reduced-motion"], ["requestAnimationFrame"], ["passive"], ["decorativ"], ["touch", "toque"], ["will-change"]]
+    },
+    "pdf-ocr": {
+      "queries": [["extrair texto de PDF escaneado", ["pdf-ocr"]], ["pull tables out of a PDF invoice", ["pdf-ocr"]]],
+      "concepts": [["camada de texto", "text layer"], ["OCR"], ["Tesseract", "OCRmyPDF"], ["DPI", "resolução"], ["idioma", "language"], ["tabela", "table"], ["confiança", "confidence"], ["pdftotext", "pdfplumber", "pypdf"]]
+    },
+    "performance-engineer": {
+      "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]]],
+      "concepts": [["getStats"], ["framesDropped"], ["framesDecoded"], ["jitter"], ["qualityLimitationReason"], ["CPU"], ["delta"], ["inbound-rtp", "outbound-rtp"]]
+    },
+    "performance-engineering": {
+      "queries": [["o site ficou lento depois da última versão", ["performance-engineering"]], ["improve LCP and INP on the product page", ["performance-engineering"]]],
+      "concepts": [["LCP"], ["INP"], ["CLS"], ["Lighthouse"], ["bundle"], ["profil"], ["linha de base", "baseline"], ["dados de campo", "field data", "CrUX", "RUM"]]
+    },
+    "premium-web-design": {
+      "queries": [["criar uma identidade visual sofisticada para o site novo", ["premium-web-design"]], ["redesign the site so it looks premium, not generic", ["premium-web-design"]]],
+      "concepts": [["hierarquia", "hierarchy"], ["tipografia", "typography"], ["paleta", "palette"], ["grid", "grade"], ["espaço", "spacing", "whitespace"], ["contraste", "contrast"], ["genéric"]]
+    },
+    "professional-web-builder": {
+      "queries": [["fazer o site institucional completo da empresa", ["professional-web-builder"]], ["build a multi-page business website with SEO", ["professional-web-builder"]]],
+      "concepts": [["arquitetura de informação", "information architecture", "mapa do site", "sitemap"], ["SEO"], ["acessib"], ["desempenho", "performance"], ["conteúdo", "content"], ["formulário", "form"], ["analytics", "métrica"]]
+    },
+    "project-preservation": {
+      "queries": [["antes de mexer, registrar como o app está funcionando", ["project-preservation", "code-preservation"]], ["snapshot the app behaviour and data before a risky change", ["project-preservation"]]],
+      "concepts": [["revisão", "revision", "commit"], ["backup"], ["dados", "data"], ["invariante", "invariant"], ["restaura", "restore"], ["teste", "test"], ["inventário", "inventory"]]
+    },
+    "regression-tester": {
+      "queries": [["testar a chamada entre Android e iPhone em redes diferentes", ["regression-tester"]], ["cross-device test matrix for a video call release", ["regression-tester"]]],
+      "concepts": [["matriz", "matrix"], ["origem", "source", "remetente"], ["destino", "target", "receptor"], ["rede", "network"], ["versão", "version"], ["4G", "Wi-Fi", "celular"], ["evidência", "evidence"]]
+    },
+    "regression-testing": {
+      "queries": [["garantir que a correção não quebrou outra parte", ["regression-testing"]], ["which tests should I run after upgrading this dependency", ["regression-testing"]]],
+      "concepts": [["teste que falha", "failing test", "reproduz"], ["consumidor", "consumer"], ["impacto", "impact"], ["linha de base", "baseline"], ["bisect"], ["flaky", "instáve"], ["contrato", "contract"]]
+    },
+    "release-check": {
+      "queries": [["conferir se não tem segredo nos arquivos antes do commit", ["release-check"]], ["scan the staged files for credentials", ["release-check"]]],
+      "concepts": [["guard"], ["staged", "índice", "index"], ["segredo", "secret", "credencia"], ["contagem", "count"], ["valor", "value"], ["git diff --cached", "git add"], ["rotação", "rotate"]]
+    },
+    "release-engineering": {
+      "queries": [["gerar o pacote da versão com checksum", ["release-engineering"]], ["make the build reproducible and versioned", ["release-engineering"]]],
+      "concepts": [["SemVer", "versão semântica"], ["checksum", "SHA-256"], ["reprodu"], ["changelog"], ["tag"], ["SBOM", "proveniência", "provenance"], ["artefato", "artifact"], ["assinatura", "sign"]]
+    },
+    "release-manager": {
+      "queries": [["publicar exatamente o build que passou nos testes", ["release-manager"]], ["promote the approved artifact to production", ["release-manager"]]],
+      "concepts": [["promo"], ["hash"], ["CI"], ["aprova", "approval"], ["rollback"], ["notas", "release notes"], ["gradual", "staged rollout", "porcentagem"], ["monitor"]]
+    },
+    "responsive-design": {
+      "queries": [["o site quebra no celular pequeno", ["responsive-design"]], ["fix the layout between 320px and 1920px", ["responsive-design"]]],
+      "concepts": [["container quer", "@container"], ["clamp("], ["zoom", "200%", "400%"], ["320"], ["viewport"], ["toque", "touch", "24", "44"], ["imagens", "srcset", "images"], ["orienta"]]
+    },
+    "root-cause-analysis": {
+      "queries": [["o erro aparece de vez em quando e ninguém sabe por quê", ["root-cause-analysis"]], ["find the root cause of an intermittent production failure", ["root-cause-analysis"]]],
+      "concepts": [["reproduz", "reproduc"], ["hipótese", "hypothes"], ["linha do tempo", "timeline"], ["bisect"], ["log"], ["causa raiz", "root cause"], ["sintoma", "symptom"], ["teste de regressão", "regression test"]]
+    },
+    "saas-development": {
+      "queries": [["sistema com várias empresas e papéis de usuário", ["saas-development"]], ["tenant isolation and invitations in a B2B app", ["saas-development"]]],
+      "concepts": [["tenant", "inquilino"], ["isolamento", "isolation"], ["papel", "role"], ["convite", "invitation"], ["cobrança", "billing"], ["limite de uso", "usage limit", "quota"], ["auditoria", "audit"], ["row-level", "RLS"]]
+    },
+    "security-audit": {
+      "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]]],
+      "concepts": [["ameaça", "threat"], ["OWASP"], ["autoriza", "authoriz"], ["XSS"], ["CSRF"], ["SSRF"], ["segredo", "secret"], ["menor privilégio", "least privilege"]]
+    },
+    "security-auditor": {
+      "queries": [["revisar o PR procurando risco de segurança", ["security-auditor"]], ["audit GitHub Actions permissions in this pull request", ["security-auditor"]]],
+      "concepts": [["diff"], ["permissions"], ["pull_request_target"], ["log"], ["fixar", "pin", "SHA"], ["segredo", "secret"], ["origem", "provenance", "instalador"]]
+    },
+    "self-verification": {
+      "queries": [["confirmar que a tarefa foi mesmo concluída antes de entregar", ["self-verification"]], ["verify my claims against actual test output", ["self-verification"]]],
+      "concepts": [["evidência", "evidence"], ["critério", "criteria"], ["comando", "command"], ["saída", "output"], ["pendên", "pending"], ["não verificado", "unverified"], ["reexecut", "rerun"]]
+    },
+    "shader-development": {
+      "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]]],
+      "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]]
+    },
+    "spreadsheet-report": {
+      "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
+      "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]]
+    },
+    "technology-update-audit": {
+      "queries": [["vale atualizar o Next.js para a versão nova?", ["technology-update-audit", "dependency-intelligence"]], ["check which framework versions are end of life", ["technology-update-audit"]]],
+      "concepts": [["fim de vida", "end of life", "EOL"], ["changelog", "notas de versão", "release notes"], ["breaking"], ["fonte oficial", "official source"], ["data", "date"], ["migra"], ["LTS"]]
+    },
+    "threejs-engineering": {
+      "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]]],
+      "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]]
+    },
+    "token-optimization": {
+      "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]]],
+      "concepts": [["BM25"], ["descrição", "description"], ["carregamento progressivo", "progressive"], ["cache"], ["resumo", "summary"], ["medi", "measure"], ["contexto", "context"]]
+    },
+    "typography-engineering": {
+      "queries": [["a fonte demora a carregar e o texto pula", ["typography-engineering"]], ["choose line length and font sizes for long articles", ["typography-engineering"]]],
+      "concepts": [["font-display"], ["preload"], ["size-adjust", "métricas", "metric"], ["subset"], ["clamp("], ["medida", "measure", "ch"], ["line-height", "entrelinha"], ["WOFF2"]]
+    },
+    "udp-android-oauth-check": {
+      "queries": [["login com Google no Android dá erro 10", ["udp-android-oauth-check"]], ["DEVELOPER_ERROR on Google Sign-In after Play signing", ["udp-android-oauth-check"]]],
+      "concepts": [["SHA-1"], ["package", "pacote"], ["apksigner"], ["Play App Signing"], ["OAuth client", "cliente OAuth"], ["Credential Manager"], ["DEVELOPER_ERROR", "10"]]
+    },
+    "udp-learn": {
+      "queries": [["guardar essa técnica para reutilizar em outros projetos", ["udp-learn"]], ["add a new reusable procedure to the library", ["udp-learn"]]],
+      "concepts": [["catálogo", "catalog"], ["lacuna", "gap"], ["exemplo mínimo", "minimal example"], ["licença", "license"], ["teste", "test"], ["privad", "private"], ["duplica"]]
+    },
+    "udp-universal-v6": {
+      "queries": [["não sei quais especialistas usar para esse pedido", ["udp-universal-v6"]], ["route this request to the right specialist skills", ["udp-universal-v6"]]],
+      "concepts": [["critério", "criteria"], ["especialista", "specialist"], ["seleção", "select"], ["conflito", "conflict"], ["orçamento", "budget"], ["evidência", "evidence"], ["escopo", "scope"]]
+    },
+    "ui-ux-designer": {
+      "queries": [["organizar os botões da tela de chamada", ["ui-ux-designer"]], ["design the in-call controls for a video app", ["ui-ux-designer"]]],
+      "concepts": [["mudo", "mute"], ["câmera", "camera"], ["encerrar", "hang up", "end call"], ["alvo de toque", "touch target", "44", "48"], ["estado", "state"], ["leitor de tela", "screen reader", "aria"], ["picture-in-picture", "PiP"]]
+    },
+    "visual-benchmarking": {
+      "queries": [["analisar o visual dos sites de referência para escolher um estilo", ["visual-benchmarking"]], ["build a mood board comparing competitor interfaces", ["visual-benchmarking"]]],
+      "concepts": [["captura", "screenshot"], ["critério", "criteria"], ["tipografia", "typography"], ["direito", "licen", "copy"], ["padrão", "pattern"], ["viewport"], ["decisão", "decision"]]
+    },
+    "visual-regression": {
+      "queries": [["comparar screenshots antes e depois da mudança de CSS", ["visual-regression"]], ["set up screenshot diff tests in CI", ["visual-regression"]]],
+      "concepts": [["toHaveScreenshot", "Playwright"], ["baseline", "linha de base"], ["threshold", "limiar", "maxDiffPixel"], ["fonte", "font"], ["animação", "animation"], ["viewport"], ["mascar", "mask"]]
+    },
+    "webgl-webgpu": {
+      "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]]],
+      "concepts": [["navigator.gpu"], ["requestAdapter"], ["webglcontextlost"], ["webglcontextrestored"], ["device.lost", "lost"], ["fallback"], ["limits", "limites"], ["MAX_TEXTURE_SIZE", "maxTextureDimension"]]
+    },
+    "webrtc-engineer": {
+      "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
+      "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]]
+    }
+  }
+}

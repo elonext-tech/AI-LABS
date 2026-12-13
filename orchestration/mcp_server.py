@@ -7,6 +7,7 @@ import re
 
 from .policies import BASE, skills
 from .retrieval import rank
+from .skillparts import select
 
 FIELDS = ('name', 'description', 'area', 'platform', 'compatibility', 'version',
           'license', 'status', 'path')
@@ -37,11 +38,14 @@ def skill_info(name):
     return {key: entry[key] for key in FIELDS if key in entry}
 
 
-def skill_procedure(name):
-    """Hash-verified, screened SKILL.md text of one skill, so an agent loads
-    only the procedure it needs instead of the whole library."""
+def skill_procedure(name, sections='core'):
+    """Hash-verified, screened SKILL.md text of one skill. By default only the
+    core (activation, procedure, security, approval); ask for 'all' or a
+    comma-separated list such as 'example,errors,references' when needed."""
     skill_info(name)
-    return skills([name])[name]
+    if not isinstance(sections, str) or not re.fullmatch(r'core|all|[a-z]+(?:,[a-z]+){0,10}', sections):
+        raise ValueError('Invalid sections')
+    return select(skills([name])[name], sections)
 
 
 def server():

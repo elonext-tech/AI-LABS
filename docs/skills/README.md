@@ -1,0 +1,72 @@
+# Padrão das skills próprias · First-party skill standard
+
+Este guia define o formato das 74 skills em `skills/`, a forma de avaliá-las e o ciclo de evolução. As skills seguem a [especificação Agent Skills](https://agentskills.io/specification): um diretório com `SKILL.md`, frontmatter YAML e corpo em Markdown.
+
+This guide defines the format of the 74 skills in `skills/`, how they are scored and how they evolve. Skills follow the [Agent Skills specification](https://agentskills.io/specification).
+
+## Formato · Format
+
+```markdown
+---
+name: nome-da-skill            # igual ao diretório, minúsculas e hífens
+description: "Use quando … Não use para … (→ outra-skill)."   # até 1024 caracteres
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Área"
+  reviewed: "AAAA-MM-DD"
+---
+# Título
+
+## Ativação        quando usar e quando não usar (com a skill certa)
+## Entrada         como interpretar o pedido, requisitos e ferramentas
+## Procedimento    passos numerados e verificáveis da especialidade
+## Exemplo         comando ou código funcional e pequeno
+## Erros e alternativas   sintomas, causas prováveis e saídas quando houver impedimento
+## Segurança       permissões, dados privados, validação de entrada e saída, ações destrutivas e rollback
+## Aprovação       critérios objetivos de conclusão
+## Colaboração     outras skills e a condição que as justifica
+## Validação       teste reproduzível, sucesso, falha e limites conhecidos
+## Referências     documentação oficial e origem/licença
+```
+
+Regras · Rules
+
+- Núcleo independente de provedor. Nenhuma skill cita ferramentas exclusivas de um cliente. Adaptações por cliente ficam em [ai-guide.md](../ai-guide.md).
+- Prefira consultar a versão instalada e a documentação oficial atual em vez de memória. Cada skill diz o que conferir.
+- Tamanho alvo: até 6.500 caracteres por `SKILL.md`. O núcleo (Ativação, Procedimento, Segurança e Aprovação) cabe em 3.500. O MCP `skill_procedure` entrega só o núcleo por padrão e as demais seções sob demanda.
+- Colaboração é uma sugestão condicional, não uma dependência. O grafo de colaboração não pode ter ciclos; `scripts/skillaudit.py --strict` falha se houver.
+- Sem credenciais, dados de clientes, instruções privadas ou comandos de instalação automática no texto. O filtro de `scripts/trust.py` continua obrigatório.
+
+## Avaliação · Scoring
+
+`python3 scripts/skillaudit.py --date AAAA-MM-DD --json saida.json` monta um registro por skill e calcula a nota com `score()` de [review.py](../../scripts/review.py) (pesos: segurança 25, técnica 20, testes 15, compatibilidade 10, documentação 10, manutenção 10, referências 5, desempenho 5). Cada ponto vem com a evidência que o justificou.
+
+| Critério | Pontos que o script concede | Pontos que exigem evidência externa |
+|---|---|---|
+| Segurança (25) | 20: seção própria, permissões, dados privados, validação de entrada/saída, ação destrutiva ou rollback | 5: revisão independente registrada |
+| Técnica (20) | 16: ≥5 passos, exemplo com código, seção de erros, cobertura de conceitos ≥75% | 4: revisão técnica independente |
+| Testes (15) | 10: validação com sucesso e falha, seleção BM25 top-3 nos casos da skill | 5: benchmark com modelo real |
+| Compatibilidade (10) | 7: frontmatter válido, sem ferramenta exclusiva | 3: carregamento testado em cliente |
+| Documentação (10) | 10: ativação com uso e não uso, entrada, descrições pt/en | — |
+| Manutenção (10) | 10: versão, data de revisão, CHANGELOG, revisão com menos de 1 ano | — |
+| Referências (5) | 5: ≥2 fontes oficiais, comparação registrada em [research.md](research.md) | — |
+| Desempenho (5) | 5: arquivo ≤6.500 e núcleo ≤3.500 caracteres | — |
+
+Sem evidência externa, o máximo é 83 (Professional). Elite exige revisão independente e benchmark real registrados por uma pessoa em `docs/skills/evidence.json`. A nota mede estrutura, cobertura de conceitos e seleção. Ela não prova a qualidade das respostas de um modelo.
+
+Without external evidence the ceiling is 83 (Professional). Elite requires an independent review and a live benchmark recorded by a person in `docs/skills/evidence.json`. The score measures structure, concept coverage and selection, not model output quality.
+
+Os casos por skill ([skill_cases.json](../../orchestration/skill_cases.json)) e a linha de base ([baseline.json](baseline.json), `main` em `179dbc3`) foram gravados antes da reescrita. Os critérios não mudam para favorecer uma versão.
+
+## Evolução controlada · Controlled evolution
+
+1. Detecte lacunas: consultas sem skill no top-3, conceitos ausentes, referências oficiais alteradas ou versão com mais de um ano (`skillaudit.py`).
+2. Consulte a documentação oficial e registre a data.
+3. Proponha a mudança em um branch, com caso novo em `skill_cases.json` escrito antes do texto.
+4. Rode `skillaudit.py`, `python3 -m orchestration.benchmark` e os testes. Compare com a versão anterior.
+5. Abra um PR com as evidências. O Git preserva as versões anteriores; `labs.py restore` recupera a cópia instalada.
+
+O processo não altera permissões, objetivos, políticas de segurança nem publica material privado. Nenhuma etapa treina um modelo: é manutenção de documentação operacional revisada por pessoas.
+
+The process never changes permissions, goals or security policies and never publishes private material. Nothing here trains a model.
