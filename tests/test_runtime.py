@@ -15,6 +15,20 @@ class Runtime(unittest.TestCase):
         self.assertIn('spreadsheet-report',rank('planilha')[:3])
         self.assertEqual(rank(''), [])
 
+    def test_mcp_tools_without_sdk(self):
+        from orchestration import mcp_server as m
+        self.assertEqual(m.find_skills('planilha', 1), ['spreadsheet-report'])
+        info = m.skill_info('pdf-ocr')
+        self.assertEqual(info['path'], 'skills/pdf-ocr/SKILL.md')
+        self.assertNotIn('sha256', info)
+        self.assertIn('name: pdf-ocr', m.skill_procedure('pdf-ocr'))
+        for bad in ('../../etc/passwd', 'Guard', 'x'*65, 'unknown', None):
+            with self.assertRaises(ValueError):
+                m.skill_procedure(bad)
+        for args in (('', 1), ('x', 0), ('x', 75), ('x', True), ('x'*513, 1)):
+            with self.assertRaises(ValueError):
+                m.find_skills(*args)
+
     def test_unknown_tool(self):
         with self.assertRaises(ValueError):
             verify('shell', 'invalid')
