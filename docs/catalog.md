@@ -1,0 +1,352 @@
+# EloNext • Índice por área / Topic index
+
+[Como usar / How to use](ai-guide.md) · [Instalação / Install](library.md) · [Créditos / Credits](../upstream/README.md)
+
+Use a busca do navegador. Confira a licença e os requisitos antes de executar uma ferramenta.
+Search with your browser. Review license and requirements before running a tool.
+
+## 3D
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use quando materiais, iluminação procedural, partículas ou processamento por GPU exigirem escrever, revisar ou depurar shaders.
+[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU.
+[Seleção do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use ao integrar renderização GPU, escolher entre WebGPU e WebGL ou recuperar um canvas após perda de contexto.
+
+## Agentes
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Accessibility](../agents/udp_accessibility.toml) | agents | Especialista em acessibilidade. Percorra o fluxo por teclado, verifique foco, nomes, contraste, zoom e redução de movimento.
+[Architecture](../agents/udp_architecture.toml) | agents | Arquiteto de software. Compare uma opção mínima e uma alternativa com fronteiras, contratos, dependências e reversão.
+[Backend](../agents/udp_backend.toml) | agents | Engenheiro back-end. Defina validação e autorização no servidor.
+[Database](../agents/udp_database.toml) | agents | Especialista em banco de dados. Revise invariantes, índices e concorrência.
+[Frontend](../agents/udp_frontend.toml) | agents | Engenheiro front-end. Implemente estados e componentes conforme o contrato visual.
+[Graphics](../agents/udp_graphics.toml) | agents | Especialista WebGL, WebGPU e 3D. Compare custo de GPU, memória e desenho por frame.
+[Infrastructure](../agents/udp_infrastructure.toml) | agents | Engenheiro de infraestrutura. Revise CI, permissões mínimas, variáveis por nome, custos e rollback.
+[Motion](../agents/udp_motion.toml) | agents | Especialista em animações. Defina gatilhos, tempo, cancelamento, redução de movimento e custo de atualização.
+[Performance](../agents/udp_performance.toml) | agents | Especialista em desempenho. Defina cenário e medição repetível.
+[Release](../agents/udp_release.toml) | agents | Responsável pela entrega final. Confira origem da revisão, integridade, instruções e resultados dos critérios aplicáveis.
+[Research](../agents/udp_research.toml) | agents | Pesquisador de tecnologias. Consulte fontes primárias, versões, datas, suporte, licença, compatibilidade e preço.
+[Review](../agents/udp_review.toml) | agents | Revisor independente. Leia a especificação e o diff sem alterá-los.
+[Security](../agents/udp_security.toml) | agents | Especialista em segurança. Revise o diff defensivamente, autorização, sessões, validação e proteção de segredos.
+[Seo](../agents/udp_seo.toml) | agents | Especialista em SEO. Confira título, descrição, indexação, canonical, status HTTP, conteúdo sem scripts e dados estruturados.
+[Testing](../agents/udp_testing.toml) | agents | Engenheiro de testes. Reproduza o comportamento em ambiente isolado.
+[Ux](../agents/udp_ux.toml) | agents | Designer UI/UX. Mapeie a tarefa principal, hierarquia, estados e fricção.
+
+## Animação
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Narrativa guiada pela rolagem](../skills/cinematic-scroll/SKILL.md) | skills | Use para sincronizar capítulos, movimentos de câmera ou revelações com a posição de rolagem.
+[Sequências GSAP](../skills/gsap-motion/SKILL.md) | skills | Use para sequências com sobreposição, timelines reversíveis e transições FLIP quando o projeto usa GSAP ou exige esse controle.
+[Desempenho de animações](../skills/motion-performance/SKILL.md) | skills | Use para investigar travamentos, custo de composição, excesso de repintura, consumo de memória e degradação de animações em aparelhos móveis.
+[Paralaxe com movimento limitado](../skills/parallax-engineering/SKILL.md) | skills | Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação.
+
+## Análise de dados de produto
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-data-analytics](../upstream/pm-skills/pm-data-analytics/README.md) | plugins | Análise de dados de produto
+[analyze-cohorts](../upstream/pm-skills/pm-data-analytics/commands/analyze-cohorts.md) | commands | Analisar coortes
+[analyze-test](../upstream/pm-skills/pm-data-analytics/commands/analyze-test.md) | commands | Avaliar teste A/B
+[write-query](../upstream/pm-skills/pm-data-analytics/commands/write-query.md) | commands | Escrever consulta SQL
+[ab-test-analysis](../upstream/pm-skills/pm-data-analytics/skills/ab-test-analysis/SKILL.md) | skills | Experimentos A/B
+[cohort-analysis](../upstream/pm-skills/pm-data-analytics/skills/cohort-analysis/SKILL.md) | skills | Retenção por coortes
+[sql-queries](../upstream/pm-skills/pm-data-analytics/skills/sql-queries/SKILL.md) | skills | Consultas SQL
+
+## Backend
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Contratos de API](../skills/api-engineering/SKILL.md) | skills | Use para definir, consumir ou evoluir contratos de API, paginação, formatos de erro, compatibilidade e limites de requisição.
+[Serviços e processamento assíncrono](../skills/backend-engineering/SKILL.md) | skills | Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas.
+[SaaS e isolamento de organizações](../skills/saas-development/SKILL.md) | skills | Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente.
+
+## Cloud
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Contratos entre Worker e clientes](../skills/cloudflare-engineer/SKILL.md) | skills | Contratos entre Worker e clientes. Compare métodos, rotas, autorização e erros de dois consumidores com o Worker local.
+[Cloudflare Workers e Pages](../skills/cloudflare-engineering/SKILL.md) | skills | Use em mudanças de Workers, Pages, cache de borda e bindings de armazenamento do Cloudflare, incluindo análise de custo e compatibilidade do runtime.
+[Custos e cotas](../skills/cost-optimization/SKILL.md) | skills | Use antes de adotar um serviço externo ou ao reduzir consumo de infraestrutura, armazenamento, rede, banco, CI e recursos compartilhados.
+[Implantação verificável](../skills/deployment-engineering/SKILL.md) | skills | Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.
+[Firebase em ambiente isolado](../skills/firebase-engineering/SKILL.md) | skills | Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.
+[Cotas do Firebase](../skills/firebase-zero-cost/SKILL.md) | skills | Cotas do Firebase. Conte leituras por sessão, reconexões e listeners.
+[Organização do GitHub](../skills/github-maintainer/SKILL.md) | skills | Organização do GitHub. Examine git ls-files, referências, workflows e arquivos públicos.
+[check](../.github/workflows/check.yml) | workflows | Fluxo de trabalho no GitHub Actions.
+[codeql](../.github/workflows/codeql.yml) | workflows | Fluxo de trabalho no GitHub Actions.
+[discovery](../.github/workflows/discovery.yml) | workflows | Fluxo de trabalho no GitHub Actions.
+
+## Conteúdo
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Blog com fontes](../skills/blog-editor/SKILL.md) | skills | Blog com fontes. Defina leitor, problema, pergunta e fontes primárias.
+[Fluxos de chat](../skills/chat-design/SKILL.md) | skills | Fluxos de chat. Modele intenção, contexto indispensável, confirmação de ações e saída para atendimento humano.
+
+## Dados
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Arquitetura e migrações de dados](../skills/database-architecture/SKILL.md) | skills | Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes.
+[Leitura de PDFs](../skills/pdf-ocr/SKILL.md) | skills | Leitura de PDFs. Extraia primeiro a camada de texto.
+[Relatórios em planilhas](../skills/spreadsheet-report/SKILL.md) | skills | Relatórios em planilhas. Defina unidade, período, chave exclusiva e política de nulos.
+
+## Descoberta de produto
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-product-discovery](../upstream/pm-skills/pm-product-discovery/README.md) | plugins | Descoberta de produto
+[brainstorm](../upstream/pm-skills/pm-product-discovery/commands/brainstorm.md) | commands | Gerar ideias
+[discover](../upstream/pm-skills/pm-product-discovery/commands/discover.md) | commands | Descobrir oportunidades
+[interview](../upstream/pm-skills/pm-product-discovery/commands/interview.md) | commands | Preparar entrevista
+[setup-metrics](../upstream/pm-skills/pm-product-discovery/commands/setup-metrics.md) | commands | Definir métricas
+[triage-requests](../upstream/pm-skills/pm-product-discovery/commands/triage-requests.md) | commands | Classificar pedidos
+[analyze-feature-requests](../upstream/pm-skills/pm-product-discovery/skills/analyze-feature-requests/SKILL.md) | skills | Solicitações de recursos
+[brainstorm-experiments-existing](../upstream/pm-skills/pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md) | skills | Experimentos com produtos existentes
+[brainstorm-experiments-new](../upstream/pm-skills/pm-product-discovery/skills/brainstorm-experiments-new/SKILL.md) | skills | Experimentos com novos produtos
+[brainstorm-ideas-existing](../upstream/pm-skills/pm-product-discovery/skills/brainstorm-ideas-existing/SKILL.md) | skills | Ideias para produtos existentes
+[brainstorm-ideas-new](../upstream/pm-skills/pm-product-discovery/skills/brainstorm-ideas-new/SKILL.md) | skills | Ideias para novos produtos
+[identify-assumptions-existing](../upstream/pm-skills/pm-product-discovery/skills/identify-assumptions-existing/SKILL.md) | skills | Hipóteses sobre produtos existentes
+[identify-assumptions-new](../upstream/pm-skills/pm-product-discovery/skills/identify-assumptions-new/SKILL.md) | skills | Hipóteses sobre novos produtos
+[interview-script](../upstream/pm-skills/pm-product-discovery/skills/interview-script/SKILL.md) | skills | Roteiro de entrevista
+[metrics-dashboard](../upstream/pm-skills/pm-product-discovery/skills/metrics-dashboard/SKILL.md) | skills | Painel de métricas
+[opportunity-solution-tree](../upstream/pm-skills/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md) | skills | Árvore de oportunidades e soluções
+[prioritize-assumptions](../upstream/pm-skills/pm-product-discovery/skills/prioritize-assumptions/SKILL.md) | skills | Priorização de hipóteses
+[prioritize-features](../upstream/pm-skills/pm-product-discovery/skills/prioritize-features/SKILL.md) | skills | Priorização de funcionalidades
+[summarize-interview](../upstream/pm-skills/pm-product-discovery/skills/summarize-interview/SKILL.md) | skills | Síntese de entrevistas
+
+## Design
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Acessibilidade aplicada](../skills/accessibility-engineering/SKILL.md) | skills | Use para auditar e corrigir barreiras de acesso na interface. Ative em páginas, navegação, formulários, diálogos e componentes interativos que exigem acessibilidade.
+[Fluxos e interação](../skills/advanced-ui-ux/SKILL.md) | skills | Use para corrigir navegação, formulários e recuperação de erros. Ative quando usuários abandonam uma tarefa, perdem dados ou encontram estados ambíguos.
+[Sistema de design](../skills/design-system/SKILL.md) | skills | Use para consolidar tokens e componentes compartilhados. Ative diante de inconsistências repetidas entre telas, temas ou bibliotecas de componentes.
+[Direção de imagem](../skills/image-brief/SKILL.md) | skills | Direção de imagem. Defina objetivo, proporção, assunto, luz e espaço para texto.
+[Vidro e superfícies translúcidas](../skills/liquid-glass-design/SKILL.md) | skills | Use para construir painéis translúcidos, vidro fosco ou materiais refrativos com texto legível e custo de composição controlado.
+[Direção visual para web](../skills/premium-web-design/SKILL.md) | skills | Use para definir uma identidade visual original e coerente. Ative em sites novos ou em revisão visual autorizada, quando a composição e a hierarquia são centrais.
+[Design responsivo](../skills/responsive-design/SKILL.md) | skills | Use para implementar ou corrigir layout fluido, navegação móvel, orientação, zoom e adaptação de componentes ao espaço disponível.
+[Tipografia e leitura](../skills/typography-engineering/SKILL.md) | skills | Use para ajustar fontes, medidas de texto e estabilidade visual. Ative em problemas de legibilidade, carregamento de fontes, recorte e hierarquia de títulos.
+[Controles de chamada](../skills/ui-ux-designer/SKILL.md) | skills | Controles de chamada. Priorize vídeo e áudio, agrupe ajustes secundários e use alvos de toque consistentes.
+[Comparação visual](../skills/visual-benchmarking/SKILL.md) | skills | Use para comparar padrões visuais de produtos de referência. Ative para escolher uma direção por evidências ou avaliar lacunas de composição e interação.
+
+## Documentos e carreira
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-toolkit](../upstream/pm-skills/pm-toolkit/README.md) | plugins | Documentos e carreira
+[draft-nda](../upstream/pm-skills/pm-toolkit/commands/draft-nda.md) | commands | Preparar minuta de confidencialidade
+[privacy-policy](../upstream/pm-skills/pm-toolkit/commands/privacy-policy.md) | commands | Preparar minuta de privacidade
+[proofread](../upstream/pm-skills/pm-toolkit/commands/proofread.md) | commands | Revisar texto
+[review-resume](../upstream/pm-skills/pm-toolkit/commands/review-resume.md) | commands | Revisar currículo
+[tailor-resume](../upstream/pm-skills/pm-toolkit/commands/tailor-resume.md) | commands | Adaptar currículo
+[draft-nda](../upstream/pm-skills/pm-toolkit/skills/draft-nda/SKILL.md) | skills | Minuta de confidencialidade
+[grammar-check](../upstream/pm-skills/pm-toolkit/skills/grammar-check/SKILL.md) | skills | Revisão gramatical
+[privacy-policy](../upstream/pm-skills/pm-toolkit/skills/privacy-policy/SKILL.md) | skills | Minuta de política de privacidade
+[review-resume](../upstream/pm-skills/pm-toolkit/skills/review-resume/SKILL.md) | skills | Revisão de currículo
+
+## Educação
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Plano de aula](../skills/lesson-design/SKILL.md) | skills | Plano de aula. Defina uma habilidade observável.
+
+## Engenharia
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Preservação de código e dados](../skills/code-preservation/SKILL.md) | skills | Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar.
+[Medição e otimização de desempenho](../skills/performance-engineering/SKILL.md) | skills | Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals.
+[Preservação de aplicativos](../skills/project-preservation/SKILL.md) | skills | Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.
+[Diagnóstico da causa de uma falha](../skills/root-cause-analysis/SKILL.md) | skills | Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.
+
+## Entrada no mercado
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-go-to-market](../upstream/pm-skills/pm-go-to-market/README.md) | plugins | Entrada no mercado
+[battlecard](../upstream/pm-skills/pm-go-to-market/commands/battlecard.md) | commands | Comparar alternativas
+[growth-strategy](../upstream/pm-skills/pm-go-to-market/commands/growth-strategy.md) | commands | Planejar crescimento
+[plan-launch](../upstream/pm-skills/pm-go-to-market/commands/plan-launch.md) | commands | Organizar lançamento
+[beachhead-segment](../upstream/pm-skills/pm-go-to-market/skills/beachhead-segment/SKILL.md) | skills | Segmento inicial
+[competitive-battlecard](../upstream/pm-skills/pm-go-to-market/skills/competitive-battlecard/SKILL.md) | skills | Ficha competitiva
+[growth-loops](../upstream/pm-skills/pm-go-to-market/skills/growth-loops/SKILL.md) | skills | Ciclos de crescimento
+[gtm-motions](../upstream/pm-skills/pm-go-to-market/skills/gtm-motions/SKILL.md) | skills | Modelos de entrada no mercado
+[gtm-strategy](../upstream/pm-skills/pm-go-to-market/skills/gtm-strategy/SKILL.md) | skills | Plano de lançamento
+[ideal-customer-profile](../upstream/pm-skills/pm-go-to-market/skills/ideal-customer-profile/SKILL.md) | skills | Perfil de cliente ideal
+
+## Entrega
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Release Check](../skills/release-check/SKILL.md) | skills | Orienta a revisão de mudanças preparadas.
+[Preparação e verificação de entregas](../skills/release-engineering/SKILL.md) | skills | Use ao compilar, empacotar, identificar ou validar uma versão para distribuição, incluindo ZIP, site e aplicativo.
+[Promoção de artefatos](../skills/release-manager/SKILL.md) | skills | Promoção de artefatos. Vincule commit, execução, certificado e hash ao arquivo aprovado.
+
+## Estratégia de produto
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-product-strategy](../upstream/pm-skills/pm-product-strategy/README.md) | plugins | Estratégia de produto
+[business-model](../upstream/pm-skills/pm-product-strategy/commands/business-model.md) | commands | Desenhar modelo de negócio
+[market-scan](../upstream/pm-skills/pm-product-strategy/commands/market-scan.md) | commands | Pesquisar mercado
+[pricing](../upstream/pm-skills/pm-product-strategy/commands/pricing.md) | commands | Avaliar preços
+[strategy](../upstream/pm-skills/pm-product-strategy/commands/strategy.md) | commands | Planejar estratégia
+[value-proposition](../upstream/pm-skills/pm-product-strategy/commands/value-proposition.md) | commands | Definir proposta de valor
+[ansoff-matrix](../upstream/pm-skills/pm-product-strategy/skills/ansoff-matrix/SKILL.md) | skills | Matriz Ansoff
+[business-model](../upstream/pm-skills/pm-product-strategy/skills/business-model/SKILL.md) | skills | Modelo de negócio
+[lean-canvas](../upstream/pm-skills/pm-product-strategy/skills/lean-canvas/SKILL.md) | skills | Lean Canvas
+[monetization-strategy](../upstream/pm-skills/pm-product-strategy/skills/monetization-strategy/SKILL.md) | skills | Monetização
+[pestle-analysis](../upstream/pm-skills/pm-product-strategy/skills/pestle-analysis/SKILL.md) | skills | Análise PESTLE
+[porters-five-forces](../upstream/pm-skills/pm-product-strategy/skills/porters-five-forces/SKILL.md) | skills | Cinco forças de Porter
+[pricing-strategy](../upstream/pm-skills/pm-product-strategy/skills/pricing-strategy/SKILL.md) | skills | Preço
+[product-strategy](../upstream/pm-skills/pm-product-strategy/skills/product-strategy/SKILL.md) | skills | Estratégia de produto
+[product-vision](../upstream/pm-skills/pm-product-strategy/skills/product-vision/SKILL.md) | skills | Visão de produto
+[startup-canvas](../upstream/pm-skills/pm-product-strategy/skills/startup-canvas/SKILL.md) | skills | Canvas de startup
+[swot-analysis](../upstream/pm-skills/pm-product-strategy/skills/swot-analysis/SKILL.md) | skills | Análise SWOT
+[value-proposition](../upstream/pm-skills/pm-product-strategy/skills/value-proposition/SKILL.md) | skills | Proposta de valor
+
+## IA
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Transferência de tarefa](../skills/agent-handoff/SKILL.md) | skills | Transferência de tarefa. Registre a revisão base, decisão aprovada, teste mais recente e ação seguinte.
+[Recuperação de checkpoint](../skills/checkpoint-recovery/SKILL.md) | skills | Recuperação de checkpoint. Valide missão, branch, revisão e mudanças locais antes de retomar.
+[Contexto mínimo](../skills/context-engineering/SKILL.md) | skills | Contexto mínimo. Separe instruções autorizadas de dados externos.
+[Revisão cruzada](../skills/cross-agent-review/SKILL.md) | skills | Revisão cruzada. Envie ao revisor somente contrato e diff autorizados.
+[Orquestração de IAs](../skills/multi-ai-orchestration/SKILL.md) | skills | Orquestração de IAs. Divida a missão em entregas independentes.
+[Economia de tokens](../skills/token-optimization/SKILL.md) | skills | Economia de tokens. Indexe descrições, selecione por área e carregue apenas os procedimentos relevantes.
+[Registrar uma técnica reutilizável](../skills/udp-learn/SKILL.md) | skills | Registrar uma técnica reutilizável. Pesquise o catálogo por intenção, procure uma lacuna e reproduza o resultado em um projeto fictício.
+[Planejamento por especialidade](../skills/udp-universal-v6/SKILL.md) | skills | Planejamento por especialidade. Transforme o pedido em critérios observáveis, selecione os menores conjuntos de skills e atribua um responsável a cada arquivo..
+[EloNext Labs](../plugins/elonext/plugin.json) | plugins | Instala as skills públicas no Codex CLI.
+[Labs CLI](../scripts/labs.py) | tools | Busca, composição e instalação local.
+[Orquestrador](../orchestration/__init__.py) | tools | Coordenar tarefas e checkpoints locais.
+[Avaliação e criação de skills](../scripts/review.py) | tools | Avalia evidências e prepara rascunhos privados.
+
+## Jogos
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Simulação de jogos](../skills/game-loop/SKILL.md) | skills | Simulação de jogos. Separe atualização em passo fixo da renderização.
+
+## Marketing e crescimento
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-marketing-growth](../upstream/pm-skills/pm-marketing-growth/README.md) | plugins | Marketing e crescimento
+[market-product](../upstream/pm-skills/pm-marketing-growth/commands/market-product.md) | commands | Divulgar produto
+[north-star](../upstream/pm-skills/pm-marketing-growth/commands/north-star.md) | commands | Escolher métrica principal
+[marketing-ideas](../upstream/pm-skills/pm-marketing-growth/skills/marketing-ideas/SKILL.md) | skills | Ideias de marketing
+[north-star-metric](../upstream/pm-skills/pm-marketing-growth/skills/north-star-metric/SKILL.md) | skills | Métrica principal
+[positioning-ideas](../upstream/pm-skills/pm-marketing-growth/skills/positioning-ideas/SKILL.md) | skills | Posicionamento
+[product-name](../upstream/pm-skills/pm-marketing-growth/skills/product-name/SKILL.md) | skills | Nome do produto
+[value-prop-statements](../upstream/pm-skills/pm-marketing-growth/skills/value-prop-statements/SKILL.md) | skills | Enunciados de valor
+
+## Mobile
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Ciclo de vida Android](../skills/android-engineer/SKILL.md) | skills | Ciclo de vida Android. Mapeie Activity, ViewModel e serviço.
+[Assinatura Android](../skills/android-signing/SKILL.md) | skills | Assinatura Android. Use apksigner verify --print-certs no APK final.
+[Atualizações de APK](../skills/android-updater/SKILL.md) | skills | Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote.
+[Aplicativos móveis](../skills/mobile-app-engineering/SKILL.md) | skills | Use ao desenvolver ou corrigir aplicativos móveis nativos ou multiplataforma com permissões, ciclo de vida, armazenamento e empacotamento.
+[Login Google no Android](../skills/udp-android-oauth-check/SKILL.md) | skills | Login Google no Android. Extraia package e SHA-1 do APK instalado.
+
+## Pesquisa
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Comparação de apps de comunicação](../skills/competitive-benchmarking/SKILL.md) | skills | Comparação de apps de comunicação. Fixe duração, dispositivos, rede e mídia iguais para os produtos permitidos.
+[Pesquisa comparativa orientada à tarefa](../skills/competitive-research/SKILL.md) | skills | Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar.
+[Avaliação de dependências](../skills/dependency-intelligence/SKILL.md) | skills | Use ao propor uma biblioteca, investigar alertas de dependências ou avaliar a troca de versão de um pacote específico.
+[Atualização tecnológica sob demanda](../skills/technology-update-audit/SKILL.md) | skills | Use quando houver pedido de atualização tecnológica ou quando uma decisão depender de versões, suporte, vulnerabilidades, preços ou plugins atuais.
+[GitHub Discovery](../discovery/discover.py) | tools | Pesquisar e classificar repositórios públicos.
+
+## Pesquisa de mercado
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-market-research](../upstream/pm-skills/pm-market-research/README.md) | plugins | Pesquisa de mercado
+[analyze-feedback](../upstream/pm-skills/pm-market-research/commands/analyze-feedback.md) | commands | Analisar opiniões
+[competitive-analysis](../upstream/pm-skills/pm-market-research/commands/competitive-analysis.md) | commands | Estudar concorrência
+[research-users](../upstream/pm-skills/pm-market-research/commands/research-users.md) | commands | Pesquisar usuários
+[competitor-analysis](../upstream/pm-skills/pm-market-research/skills/competitor-analysis/SKILL.md) | skills | Concorrência
+[customer-journey-map](../upstream/pm-skills/pm-market-research/skills/customer-journey-map/SKILL.md) | skills | Jornada do cliente
+[market-segments](../upstream/pm-skills/pm-market-research/skills/market-segments/SKILL.md) | skills | Segmentos de mercado
+[market-sizing](../upstream/pm-skills/pm-market-research/skills/market-sizing/SKILL.md) | skills | Tamanho do mercado
+[sentiment-analysis](../upstream/pm-skills/pm-market-research/skills/sentiment-analysis/SKILL.md) | skills | Análise de sentimento
+[survey-design](../upstream/pm-skills/pm-market-research/skills/survey-design/SKILL.md) | skills | Questionários
+[user-personas](../upstream/pm-skills/pm-market-research/skills/user-personas/SKILL.md) | skills | Personas de usuário
+[user-segmentation](../upstream/pm-skills/pm-market-research/skills/user-segmentation/SKILL.md) | skills | Segmentação de usuários
+
+## Planejamento e execução
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[pm-execution](../upstream/pm-skills/pm-execution/README.md) | plugins | Planejamento e execução
+[generate-data](../upstream/pm-skills/pm-execution/commands/generate-data.md) | commands | Gerar dados fictícios
+[meeting-notes](../upstream/pm-skills/pm-execution/commands/meeting-notes.md) | commands | Organizar ata
+[plan-okrs](../upstream/pm-skills/pm-execution/commands/plan-okrs.md) | commands | Planejar OKRs
+[pre-mortem](../upstream/pm-skills/pm-execution/commands/pre-mortem.md) | commands | Antecipar falhas
+[red-team-prd](../upstream/pm-skills/pm-execution/commands/red-team-prd.md) | commands | Questionar requisitos
+[sprint](../upstream/pm-skills/pm-execution/commands/sprint.md) | commands | Planejar sprint
+[stakeholder-map](../upstream/pm-skills/pm-execution/commands/stakeholder-map.md) | commands | Mapear interessados
+[test-scenarios](../upstream/pm-skills/pm-execution/commands/test-scenarios.md) | commands | Definir testes
+[transform-roadmap](../upstream/pm-skills/pm-execution/commands/transform-roadmap.md) | commands | Transformar roteiro
+[write-prd](../upstream/pm-skills/pm-execution/commands/write-prd.md) | commands | Escrever especificação
+[write-stories](../upstream/pm-skills/pm-execution/commands/write-stories.md) | commands | Escrever histórias
+[brainstorm-okrs](../upstream/pm-skills/pm-execution/skills/brainstorm-okrs/SKILL.md) | skills | Criação de OKRs
+[create-prd](../upstream/pm-skills/pm-execution/skills/create-prd/SKILL.md) | skills | Requisitos de produto
+[dummy-dataset](../upstream/pm-skills/pm-execution/skills/dummy-dataset/SKILL.md) | skills | Dados sintéticos
+[job-stories](../upstream/pm-skills/pm-execution/skills/job-stories/SKILL.md) | skills | Histórias de tarefas
+[outcome-roadmap](../upstream/pm-skills/pm-execution/skills/outcome-roadmap/SKILL.md) | skills | Roteiro por resultados
+[pre-mortem](../upstream/pm-skills/pm-execution/skills/pre-mortem/SKILL.md) | skills | Riscos antes do lançamento
+[prioritization-frameworks](../upstream/pm-skills/pm-execution/skills/prioritization-frameworks/SKILL.md) | skills | Métodos de priorização
+[release-notes](../upstream/pm-skills/pm-execution/skills/release-notes/SKILL.md) | skills | Notas da versão
+[retro](../upstream/pm-skills/pm-execution/skills/retro/SKILL.md) | skills | Retrospectiva
+[sprint-plan](../upstream/pm-skills/pm-execution/skills/sprint-plan/SKILL.md) | skills | Planejamento da sprint
+[stakeholder-map](../upstream/pm-skills/pm-execution/skills/stakeholder-map/SKILL.md) | skills | Mapa das partes interessadas
+[strategy-red-team](../upstream/pm-skills/pm-execution/skills/strategy-red-team/SKILL.md) | skills | Revisão crítica da estratégia
+[summarize-meeting](../upstream/pm-skills/pm-execution/skills/summarize-meeting/SKILL.md) | skills | Síntese de reuniões
+[test-scenarios](../upstream/pm-skills/pm-execution/skills/test-scenarios/SKILL.md) | skills | Cenários de teste
+[user-stories](../upstream/pm-skills/pm-execution/skills/user-stories/SKILL.md) | skills | Histórias de usuário
+[wwas](../upstream/pm-skills/pm-execution/skills/wwas/SKILL.md) | skills | Por quê, o quê e aceite
+
+## Segurança
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Guard](../scripts/guard.py) | security | Analisa o índice Git sem exibir os valores encontrados.
+[Autenticação e autorização](../skills/authentication-security/SKILL.md) | skills | Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.
+[Revisão defensiva de segurança](../skills/security-audit/SKILL.md) | skills | Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança.
+[Revisão de uma entrega](../skills/security-auditor/SKILL.md) | skills | Revisão de uma entrega. Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores.
+
+## Testes
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Construção de testes automatizados](../skills/automated-testing/SKILL.md) | skills | Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável.
+[Regressão entre dispositivos](../skills/regression-tester/SKILL.md) | skills | Regressão entre dispositivos. Monte uma matriz de origem, destino, versão e rede.
+[Validação contra regressões](../skills/regression-testing/SKILL.md) | skills | Use depois de corrigir falhas, alterar dependências ou refatorar fluxos com consumidores existentes.
+[Verificação final por evidência](../skills/self-verification/SKILL.md) | skills | Use para integrar resultados de uma tarefa complexa, revisar alegações de conclusão ou resolver uma falha antes da entrega.
+[Regressão visual](../skills/visual-regression/SKILL.md) | skills | Use para detectar regressões de layout por comparação de imagens. Ative antes e depois de alterações em CSS, temas, componentes, tipografia ou animações.
+
+## Vídeo
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.
+[Desempenho de mídia](../skills/performance-engineer/SKILL.md) | skills | Desempenho de mídia. Amostre bytes, framesDecoded e framesDropped com getStats.
+[Diagnóstico WebRTC](../skills/webrtc-engineer/SKILL.md) | skills | Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.
+
+## Web
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[Engenharia de interfaces](../skills/frontend-engineering/SKILL.md) | skills | Use para implementar componentes interativos, navegação no cliente e sincronização entre estado da interface e dados remotos.
+[Desenvolvimento integrado](../skills/fullstack-development/SKILL.md) | skills | Use quando uma funcionalidade atravessa interface, serviço e persistência e precisa ser entregue e verificada de ponta a ponta.
+[Portfólio interativo](../skills/interactive-portfolio/SKILL.md) | skills | Use ao criar uma vitrine de projetos com navegação visual, cenas opcionais em 3D ou seleção interativa de estudos de caso.
+[Páginas de conversão](../skills/landing-page-builder/SKILL.md) | skills | Use para páginas de campanha, produto ou serviço com uma conversão principal, divulgação de oferta e formulário ou destino verificável.
+[Construção de sites profissionais](../skills/professional-web-builder/SKILL.md) | skills | Use ao criar ou ampliar um site profissional quando é preciso definir a arquitetura, a hierarquia de conteúdo e a jornada principal.

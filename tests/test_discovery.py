@@ -24,3 +24,20 @@ class Discovery(TestCase):
             for _ in range(2):
                 search(Path(d),queries={'test':'demo'},pause=0)
             self.assertEqual(api.call_count,2)
+
+    def test_cli_persists_ranked_page(self):
+        import json
+        import sys
+        from discovery import discover
+        with tempfile.TemporaryDirectory() as folder:
+            cache=Path(folder)
+            out=cache/'proposal.json'
+            def fake_search(path,pages):
+                path.mkdir(parents=True)
+                discover.save(path/'demo-1.json',{'incomplete':False,'items':[
+                    dict(repo='example/project',stars=15,license='MIT',pushed=None)]})
+            with mock.patch.object(discover,'search',fake_search), \
+                 mock.patch.object(discover,'QUERIES',{'demo':'query'}), \
+                 mock.patch.object(sys,'argv',['discover',folder,'--proposal',str(out)]):
+                discover.main()
+            self.assertEqual(json.loads(out.read_text())[0]['repo'],'example/project')

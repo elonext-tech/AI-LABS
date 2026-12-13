@@ -35,4 +35,5 @@ class Package(unittest.TestCase):
                 labs.managed(dict(item,name='../other'))
 
     def test_market(self):
+        self.assertEqual(market.markdown(),(labs.ROOT/'docs/catalog.md').read_text())
         self.assertEqual(market.build(),(labs.ROOT/'index.html').read_text())
