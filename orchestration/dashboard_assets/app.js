@@ -44,8 +44,11 @@ function draw(s) {
     rows.push(row);
   }
   el('metrics').replaceChildren(...rows);
+  const paused = Object.entries(s.cooldowns || {})
+    .map(([name, t]) => name + ' até ' + new Date(t * 1000).toLocaleTimeString()).join(', ');
   text('providers', 'Disponíveis · ' + (s.available.join(', ') || 'Nenhum') +
-    '  /  Preferência · ' + (s.selected || 'Automática'));
+    '  /  Preferência · ' + (s.selected || 'Automática') +
+    (paused ? '  /  Em pausa por limite · ' + paused : ''));
   el('commands').hidden = !s.controls;
   const agent = el('agent');
   if (JSON.stringify(s.providers) !== agent.dataset.names) {

@@ -92,6 +92,20 @@ def _result(status, text="", tokens=None, cost=None):
                 error="" if status == "ok" else status)
 
 
+# Default pause after a usage limit when the provider does not say when it resets.
+COOLDOWN = {"quota": 900, "budget": 3600}
+
+
+def _retry_after(value):
+    """Seconds from messages such as 'retry after 30', 'try again in 5 minutes'."""
+    match = re.search(r"(?:retry[- _]after|try again in|resets? in)\D{0,4}(\d{1,9})\s*"
+                      r"(s|sec|seconds?|m|min|minutes?|h|hours?)?\b", value)
+    if not match:
+        return None
+    unit = (match.group(2) or "s")[0]
+    return min(int(match.group(1)) * {"s": 1, "m": 60, "h": 3600}[unit], 86400)
+
+
 def _failure(message):
     value = message.casefold()
     for status, markers in (
@@ -103,7 +117,10 @@ def _failure(message):
                        "unavailable", "502", "503", "504", "econnreset", "enotfound")),
     ):
         if any(marker in value for marker in markers):
-            return _result(status)
+            result = _result(status)
+            if status in COOLDOWN:
+                result["retry_after"] = _retry_after(value) or COOLDOWN[status]
+            return result
     return _result("error")
 
 

@@ -19,7 +19,8 @@ PAGES = {
 # Never expose the complete checkpoint or arbitrary new controller fields.
 FIELDS = (
     "project objective active available providers selected completed pending checkpoint "
-    "switches tokens cost budget errors tests status task_id next_action recommendation"
+    "switches tokens cost budget errors tests status task_id next_action recommendation "
+    "cooldowns resume_at"
 ).split()
 
 

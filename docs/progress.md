@@ -10,6 +10,11 @@ Public handoff log between agents. No credentials, customer data, private instru
 
 Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: catálogo bilíngue de skills e agentes, portal estático minimalista, orquestração local entre provedores com aprovação humana, e segurança e privacidade por padrão. Sem publicação ou merge automáticos.
 
+## Identificador e requisitos / Task ID and requirements
+
+- Tarefa: `elonext-continuity-2026-12` (protocolo de continuidade autônoma enviado pelo mantenedor em 2026-12-13).
+- Requisitos fixos: não apagar funcionalidades nem dados; PRs pequenos para revisão humana, sem merge automático nem force push; não declarar integração sem teste real; nada confidencial no Git; design minimalista do portal preservado.
+
 ## Estado atual / Current state
 
 - Atualizado em / Updated: 2026-12-13, por Claude (Opus 5.5), continuando o trabalho do Codex.
@@ -19,12 +24,15 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
   - #14 `docs/readme-pt-en` · README em português e inglês (Codex).
   - #15 `docs/governance` · Conduta, contribuição, segurança e avisos de terceiros bilíngues (Codex).
   - #16 `feat/runtime-evidence` · Busca por conceitos, memória por tarefa, MCP local, isolamento Docker e avaliação de transferência (Codex).
-  - Este PR · Seleção BM25 medida, correções de MCP e Docker, este registro.
+  - #17 `claude/project-thread-mfyou0` (base #16) · Seleção BM25 medida, correções de MCP e Docker, este registro.
+  - #18 `claude/provider-cooldown` (base #17) · Pausa por limite de uso e retomada pelo provedor original, `GEMINI.md`.
   - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
 
 `orchestration/retrieval.py`, `orchestration/benchmark.py`, `orchestration/benchmark_cases.json` (novo), `orchestration/isolate.py`, `orchestration/mcp_server.py`, `orchestration/README.md`, `tests/test_runtime.py`, `tests/runtime_integrations.py`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md` (novo), `docs/progress.md` (novo), `tests/test_progress.py` (novo).
+
+#18: `orchestration/core.py`, `orchestration/providers/__init__.py`, `orchestration/retrieval.py`, `orchestration/dashboard.py`, `orchestration/dashboard_assets/app.js`, `orchestration/README.md`, `tests/test_orchestrator.py`, `tests/test_providers.py`, `GEMINI.md` (novo), `CHANGELOG.md`.
 
 ## Decisões técnicas / Technical decisions
 
@@ -33,6 +41,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 3. **`vector()` inalterado.** A memória por tarefa grava vetores no diário privado. Mudar a tokenização quebraria `recall` em diários existentes, então o BM25 tem tokenização própria.
 4. **Docker: código 3 = reprovado.** O CLI do Docker retorna 1 quando o daemon está fora. Antes isso era lido como reprovação válida. Agora só o código 3 reprova e qualquer outro código gera `RuntimeError`.
 5. **MCP SDK 1.x e 2.x.** O SDK 2.x renomeou `FastMCP` para `MCPServer` e `isError` para `is_error`. O servidor e o teste aceitam os dois.
+7. **Pausa por limite (#18).** Pausa gravada no diário privado com relógio de parede, porque precisa sobreviver a reinícios. Usa o horário informado pelo provedor, senão 15 min (cota) ou 1 h (gasto), teto de 24 h. Sem novas tentativas em segundo plano: o operador roda `run` de novo. Isso respeita os limites e termos de cada plataforma.
 6. **Empilhamento.** Este trabalho depende do PR #16. O PR aponta para `feat/runtime-evidence` para mostrar só o diff novo. Depois do merge do #16, mude a base para `main`.
 
 ## Tarefas concluídas / Done
@@ -43,6 +52,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #18: pausa por provedor após `quota`/`budget`, provedor em pausa nunca é chamado antes da hora, retomada pelo original por prioridade, painel mostra as pausas, `GEMINI.md`.
 
 ## Tarefas pendentes / Pending (por prioridade)
 
@@ -51,8 +61,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 3. Skills duplicadas ou sobrepostas sem remoção: `cloudflare-engineer`/`cloudflare-engineering`, `performance-engineer`/`performance-engineering`, `regression-tester`/`regression-testing`, `security-audit`/`security-auditor`, `release-manager`/`release-engineering`/`release-check`. Propor descrições que deixem clara a diferença ou marcar como `Deprecated` com aprovação, nunca apagar.
 4. Descrições em inglês das skills são genéricas ("X · Follow the procedure..."). Escrever descrições reais melhora a seleção em inglês.
 5. Ensaio real Codex ↔ Claude (`--authorize-live-usd`) exige credenciais, Docker e autorização de gasto do mantenedor. Não executado. As integrações com provedores continuam testadas apenas com simulações.
-6. Retomada automática após limite de cota: hoje o controlador passa ao próximo provedor autorizado e, se todos falharem, para em `waiting`. Falta agendar a nova tentativa respeitando o horário de liberação informado pelo provedor.
-7. Gemini CLI: avaliar um `GEMINI.md` que aponte para AGENTS.md, como o CLAUDE.md.
+6. Validar o horário de liberação com mensagens reais de cada CLI (hoje só simulado).
+7. Copilot, Cursor e OpenCode documentam leitura de `AGENTS.md`; confirmar em cada ferramenta instalada.
 
 ## Erros encontrados / Errors found
 
@@ -63,11 +73,15 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Testes executados / Tests run
 
-- `python3 -m unittest discover -s tests` · 222 testes, OK (1 pulado), Python 3.13, Linux.
+- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18, OK (1 pulado), Python 3.13, Linux.
 - `python3 scripts/check.py` e `python3 .github/verify.py` · OK.
 - `python3 -m orchestration.benchmark` · holdout BM25 top-3 27/28, MRR 0.893 (conceitos: 22/28, 0.729).
 - `python3 -m tests.runtime_integrations --mcp-only` · MCP stdio OK com `mcp` 2.3.0.
 - Não executado: validadores em Docker (sem daemon no ambiente), chamadas reais a provedores, Windows e macOS (cobertos pelo Actions).
+
+## Reversão / Rollback
+
+Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário.
 
 ## Próxima ação recomendada / Recommended next action
 

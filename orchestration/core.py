@@ -73,6 +73,12 @@ class Controller:
 
     def status(self):
         state = self.log.load()
+        now = time.time()
+        cooling = {n: t for n, t in state.get('cooldowns', {}).items() if t > now}
+        state['cooldowns'] = cooling
+        # Earliest time a limited provider may be tried again. The original
+        # provider resumes through normal priority once its pause ends.
+        state['resume_at'] = min(cooling.values()) if cooling else None
         state['recommendation'] = advise(state)
         state['available'] = [n for n in state['providers'] if providers.available(n)]
         state['selected'] = self.log.flag('select')
@@ -243,6 +249,11 @@ class Controller:
             if not providers.available(name):
                 state['errors'].append(name + ':unavailable')
                 continue
+            resume = state.setdefault('cooldowns', {}).get(name, 0)
+            if resume > time.time():
+                # Respect the provider's limit. Never retry it early.
+                state['errors'].append(name + ':cooldown')
+                continue
             attempts += 1
             state['reservations'] += reservation
             state['switches'].append(name)
@@ -258,6 +269,8 @@ class Controller:
             except (TimeoutError, ConnectionError, OSError):
                 result = {'status':'temporary'}
             self._record_usage(state, name, result)
+            if result.get('status') == 'ok':
+                state.setdefault('cooldowns', {}).pop(name, None)
             metric = state['usage'][-1]
             metric.update(role=role, elapsed_ms=round((time.monotonic()-started)*1000),
                           chars=len(request), outcome='proposal' if role=='develop' else 'review')
@@ -273,6 +286,11 @@ class Controller:
                 status = 'error'
             metric['outcome'] = status
             state['errors'].append(name + ':' + status)
+            wait = result.get('retry_after')
+            if status in ('quota', 'budget'):
+                if not (type(wait) in (int, float) and math.isfinite(wait) and 0 < wait <= 86400):
+                    wait = providers.COOLDOWN[status]
+                state['cooldowns'][name] = round(time.time() + wait)
             self.log.save(state, 'provider-failed', active=None)
             if status not in RETRY:
                 break

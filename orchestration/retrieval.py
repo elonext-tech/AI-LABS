@@ -138,6 +138,8 @@ def recall(entries, query):
 def advise(state):
     """Return a suggestion without mutating the locked plan."""
     status = state['status']
+    if status == 'waiting' and state.get('resume_at'):
+        return 'Provedor em pausa por limite de uso. Executar run de novo após resume_at'
     if status == 'waiting':
         return 'Revisar disponibilidade e orçamento antes de retomar'
     if status == 'failed-tests':
