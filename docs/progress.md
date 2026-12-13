@@ -22,7 +22,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - PRs integrados ao `main` em 2026-12-13, com autorização do mantenedor, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Antes do merge, a combinação inteira foi testada localmente (228 testes, portal, benchmark) e o resultado em `main` é idêntico, byte a byte, à árvore testada.
 - PR #23 `claude/portal-bm25` integrado: recomendação do portal com o mesmo índice BM25.
 - Aberto e fora do escopo: #6, rascunho automático de descoberta (somente metadados; exige revisão de licença e origem antes de qualquer importação).
-- `main` não tem proteção de branch nem rulesets. Merges feitos pela API do GitHub, sem force push.
+- `main` não tem proteção de branch nem rulesets. O mantenedor autorizou aplicar a proteção (2026-12-13), mas a API administrativa é bloqueada no ambiente do agente; os comandos estão em [maintenance.md](maintenance.md). Secret scanning e push protection já estão ativos.
+- PR #25 `claude/benchmark-v2`: conjunto `holdout2` (40 consultas escritas antes das mudanças), escopo explícito nas 11 skills sobrepostas, descrições reais em inglês para as 74 skills próprias, MCP `skill_info` e `skill_procedure`, `docs/maintenance.md`.
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
 
@@ -49,6 +50,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #25: holdout2 BM25 top-3 de 36 para 39 de 40, MRR de 0.782 para 0.950; holdout original mantido em 27/28 e 0.893; dev de 0.839 para 0.860. CLI: 25/28 e 39/40. Portal: 27/28 e 39/40. Contexto médio das 3 primeiras: 4.409 caracteres (antes 4.205), porque as notas de escopo aumentaram o texto das skills em ~4%. Notas de escopo (`> `) ficam fora do índice, senão uma skill subia pela tarefa que ela repassa ("video call" caiu para 4º lugar no primeiro ensaio).
 - #23: o portal recebe `portal/bm25.json` (índice invertido gerado por `scripts/market.py`); o worker reproduz a tokenização e soma os mesmos pesos do Python (teste com Node compara todas as consultas, tolerância 0,01). Recomendação do estúdio, holdout top-3 de 24 para 27 de 28. Se o índice falhar, volta à busca por palavras.
 - #22: `ARCHITECTURE.md` (componentes, fluxo de confiança, orquestração, público e privado) e `ROADMAP.md` (prioridades abertas sem datas).
 - #21: auditoria do portal. `tests/portal_browser.py` (Playwright, Chromium) passa em 13 larguras de 320 a 1920 px, com filtros, favoritos, comparação, avaliações, diálogos, demonstração, falha e nova tentativa de referências externas e fundo estático sem WebGL. axe-core 4 (WCAG 2.2 AA + boas práticas) acusava 11 nós fora de regiões porque `<main>` era só a lista de resultados; corrigido. Console sem erros.
@@ -60,8 +62,9 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 1. Concluído: #14 a #22 integrados.
 2. Concluído no #19 e no #23: CLI, controlador, MCP e portal usam a mesma pontuação BM25.
-3. Skills duplicadas ou sobrepostas sem remoção: `cloudflare-engineer`/`cloudflare-engineering`, `performance-engineer`/`performance-engineering`, `regression-tester`/`regression-testing`, `security-audit`/`security-auditor`, `release-manager`/`release-engineering`/`release-check`. Propor descrições que deixem clara a diferença ou marcar como `Deprecated` com aprovação, nunca apagar.
-4. Descrições em inglês das skills são genéricas ("X · Follow the procedure..."). Escrever descrições reais melhora a seleção em inglês.
+3. Concluído no #25: as 11 skills sobrepostas são distintas (mídia vs. páginas, contrato vs. plataforma, matriz de aparelhos vs. código, desenvolvimento vs. entrega, build vs. promoção vs. índice). Cada uma ganhou uma nota de escopo que aponta a outra; nenhuma foi descontinuada nem apagada.
+4. Concluído no #25: descrições reais em inglês. Pendente: padronizar as skills curtas com exemplo, critérios e testes.
+8. Aplicar a proteção do `main`, o relato privado e o Dependabot ([maintenance.md](maintenance.md)).
 5. Ensaio real Codex ↔ Claude (`--authorize-live-usd`) exige credenciais, Docker e autorização de gasto do mantenedor. Não executado. As integrações com provedores continuam testadas apenas com simulações.
 6. Validar o horário de liberação com mensagens reais de cada CLI (hoje só simulado).
 7. Copilot, Cursor e OpenCode documentam leitura de `AGENTS.md`; confirmar em cada ferramenta instalada.
