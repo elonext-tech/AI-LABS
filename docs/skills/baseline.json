@@ -1,0 +1,3565 @@
+{
+ "total": 74,
+ "cycles": [],
+ "distribution": {
+  "Elite": 0,
+  "Professional": 0,
+  "Approved": 0,
+  "Experimental": 1,
+  "Rejected": 73
+ },
+ "skills": {
+  "accessibility-engineering": {
+   "points": 31,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "4 passos numerados, conceitos 8/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1751 caracteres, nucleo 910 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1751,
+   "core_chars": 910,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "8/8",
+   "selection": "2/2"
+  },
+  "advanced-ui-ux": {
+   "points": 31,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "4 passos numerados, conceitos 1/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1550 caracteres, nucleo 768 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1550,
+   "core_chars": 768,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "1/7",
+   "selection": "2/2"
+  },
+  "agent-handoff": {
+   "points": 31,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "598 caracteres, nucleo 143 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 598,
+   "core_chars": 143,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "1/2"
+  },
+  "android-engineer": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "543 caracteres, nucleo 119 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 543,
+   "core_chars": 119,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/8",
+   "selection": "1/2"
+  },
+  "android-signing": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "602 caracteres, nucleo 170 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 602,
+   "core_chars": 170,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/8",
+   "selection": "1/2"
+  },
+  "android-updater": {
+   "points": 30,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 5/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "624 caracteres, nucleo 175 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 624,
+   "core_chars": 175,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "2/2"
+  },
+  "api-engineering": {
+   "points": 47,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2379 caracteres, nucleo 1222 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2379,
+   "core_chars": 1222,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "authentication-security": {
+   "points": 36,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "0 passos numerados, secao de erros, conceitos 5/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1865 caracteres, nucleo 171 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1865,
+   "core_chars": 171,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "1/2"
+  },
+  "automated-testing": {
+   "points": 40,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "validacao de entrada/saida, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1939 caracteres, nucleo 866 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1939,
+   "core_chars": 866,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "1/2"
+  },
+  "backend-engineering": {
+   "points": 42,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 3/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2383 caracteres, nucleo 1160 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2383,
+   "core_chars": 1160,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/8",
+   "selection": "1/2"
+  },
+  "blog-editor": {
+   "points": 27,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "553 caracteres, nucleo 138 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 553,
+   "core_chars": 138,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "chat-design": {
+   "points": 34,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "599 caracteres, nucleo 138 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 599,
+   "core_chars": 138,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "checkpoint-recovery": {
+   "points": 30,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "604 caracteres, nucleo 141 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 604,
+   "core_chars": 141,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "cinematic-scroll": {
+   "points": 41,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1994 caracteres, nucleo 743 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1994,
+   "core_chars": 743,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "cloudflare-engineer": {
+   "points": 30,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1032 caracteres, nucleo 172 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1032,
+   "core_chars": 172,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "cloudflare-engineering": {
+   "points": 45,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 12,
+     "evidence": "permissoes, dados privados, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 8,
+     "evidence": "0 passos numerados, secao de erros, conceitos 6/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2078 caracteres, nucleo 145 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2078,
+   "core_chars": 145,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/8",
+   "selection": "2/2"
+  },
+  "code-preservation": {
+   "points": 40,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "validacao de entrada/saida, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 6/7"
+    },
+    "tests": {
+     "points": 0,
+     "evidence": "selecao BM25 top-3 0/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2031 caracteres, nucleo 1018 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2031,
+   "core_chars": 1018,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/7",
+   "selection": "0/2"
+  },
+  "competitive-benchmarking": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "633 caracteres, nucleo 156 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 633,
+   "core_chars": 156,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/7",
+   "selection": "2/2"
+  },
+  "competitive-research": {
+   "points": 39,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1932 caracteres, nucleo 869 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1932,
+   "core_chars": 869,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "context-engineering": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "568 caracteres, nucleo 149 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 568,
+   "core_chars": 149,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "1/2"
+  },
+  "cost-optimization": {
+   "points": 41,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 8,
+     "evidence": "0 passos numerados, secao de erros, conceitos 6/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1922 caracteres, nucleo 214 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1922,
+   "core_chars": 214,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/7",
+   "selection": "2/2"
+  },
+  "cross-agent-review": {
+   "points": 25,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "584 caracteres, nucleo 158 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 584,
+   "core_chars": 158,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "database-architecture": {
+   "points": 53,
+   "label": "Experimental",
+   "record": {
+    "security": {
+     "points": 12,
+     "evidence": "permissoes, dados privados, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 14,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 5/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2527 caracteres, nucleo 1203 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2527,
+   "core_chars": 1203,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "2/2"
+  },
+  "dependency-intelligence": {
+   "points": 43,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 12,
+     "evidence": "permissoes, dados privados, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 5/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2072 caracteres, nucleo 925 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2072,
+   "core_chars": 925,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "1/2"
+  },
+  "deployment-engineering": {
+   "points": 43,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 12,
+     "evidence": "permissoes, dados privados, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "0 passos numerados, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1706 caracteres, nucleo 135 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1706,
+   "core_chars": 135,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "design-system": {
+   "points": 32,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "4 passos numerados, conceitos 6/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1518 caracteres, nucleo 775 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1518,
+   "core_chars": 775,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/7",
+   "selection": "2/2"
+  },
+  "firebase-engineering": {
+   "points": 39,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "0 passos numerados, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1908 caracteres, nucleo 158 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1908,
+   "core_chars": 158,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "firebase-zero-cost": {
+   "points": 25,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "584 caracteres, nucleo 156 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 584,
+   "core_chars": 156,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/8",
+   "selection": "2/2"
+  },
+  "frontend-engineering": {
+   "points": 43,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "dados privados"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2363 caracteres, nucleo 1146 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2363,
+   "core_chars": 1146,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "fullstack-development": {
+   "points": 45,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 2/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2429 caracteres, nucleo 1174 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2429,
+   "core_chars": 1174,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/7",
+   "selection": "2/2"
+  },
+  "game-loop": {
+   "points": 25,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 1/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "552 caracteres, nucleo 134 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 552,
+   "core_chars": 134,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "1/7",
+   "selection": "2/2"
+  },
+  "github-maintainer": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 1/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "590 caracteres, nucleo 153 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 590,
+   "core_chars": 153,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "1/8",
+   "selection": "2/2"
+  },
+  "gsap-motion": {
+   "points": 45,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 16,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 7/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2107 caracteres, nucleo 826 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2107,
+   "core_chars": 826,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "7/8",
+   "selection": "2/2"
+  },
+  "image-brief": {
+   "points": 27,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "576 caracteres, nucleo 147 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 576,
+   "core_chars": 147,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "1/2"
+  },
+  "interactive-portfolio": {
+   "points": 41,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 2/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2064 caracteres, nucleo 815 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2064,
+   "core_chars": 815,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/7",
+   "selection": "2/2"
+  },
+  "landing-page-builder": {
+   "points": 47,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2357 caracteres, nucleo 1211 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2357,
+   "core_chars": 1211,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "lesson-design": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "524 caracteres, nucleo 133 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 524,
+   "core_chars": 133,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "1/2"
+  },
+  "liquid-glass-design": {
+   "points": 37,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2130 caracteres, nucleo 738 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2130,
+   "core_chars": 738,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "mobile-app-engineering": {
+   "points": 49,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 14,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2668 caracteres, nucleo 1202 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2668,
+   "core_chars": 1202,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "motion-performance": {
+   "points": 32,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 3/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2158 caracteres, nucleo 817 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2158,
+   "core_chars": 817,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/8",
+   "selection": "1/2"
+  },
+  "multi-ai-orchestration": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "570 caracteres, nucleo 138 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 570,
+   "core_chars": 138,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/7",
+   "selection": "1/2"
+  },
+  "multi-stream-rendering": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 1/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "616 caracteres, nucleo 136 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 616,
+   "core_chars": 136,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "1/7",
+   "selection": "2/2"
+  },
+  "parallax-engineering": {
+   "points": 37,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1956 caracteres, nucleo 727 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1956,
+   "core_chars": 727,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "pdf-ocr": {
+   "points": 25,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "538 caracteres, nucleo 141 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 538,
+   "core_chars": 141,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/8",
+   "selection": "2/2"
+  },
+  "performance-engineer": {
+   "points": 24,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 5/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "931 caracteres, nucleo 154 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 931,
+   "core_chars": 154,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "1/2"
+  },
+  "performance-engineering": {
+   "points": 34,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 5/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 1,
+     "evidence": "1 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2384 caracteres, nucleo 919 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2384,
+   "core_chars": 919,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "1/2"
+  },
+  "premium-web-design": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "4 passos numerados, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1585 caracteres, nucleo 843 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1585,
+   "core_chars": 843,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "professional-web-builder": {
+   "points": 47,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2676 caracteres, nucleo 1328 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2676,
+   "core_chars": 1328,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "project-preservation": {
+   "points": 31,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "606 caracteres, nucleo 150 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 606,
+   "core_chars": 150,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "1/2"
+  },
+  "regression-tester": {
+   "points": 29,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 6,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 6/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "973 caracteres, nucleo 128 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 973,
+   "core_chars": 128,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/7",
+   "selection": "1/2"
+  },
+  "regression-testing": {
+   "points": 32,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2317 caracteres, nucleo 899 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2317,
+   "core_chars": 899,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "1/2"
+  },
+  "release-check": {
+   "points": 26,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 0.1.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 3,
+     "evidence": "1468 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1468,
+   "core_chars": 0,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "release-engineering": {
+   "points": 47,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 12,
+     "evidence": "permissoes, dados privados, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 3/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2508 caracteres, nucleo 920 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2508,
+   "core_chars": 920,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/8",
+   "selection": "2/2"
+  },
+  "release-manager": {
+   "points": 31,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1001 caracteres, nucleo 146 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1001,
+   "core_chars": 146,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "1/2"
+  },
+  "responsive-design": {
+   "points": 40,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 16,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 6/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2407 caracteres, nucleo 1164 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2407,
+   "core_chars": 1164,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/8",
+   "selection": "1/2"
+  },
+  "root-cause-analysis": {
+   "points": 38,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 10,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 5/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 1,
+     "evidence": "1 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1881 caracteres, nucleo 814 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1881,
+   "core_chars": 814,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/8",
+   "selection": "1/2"
+  },
+  "saas-development": {
+   "points": 43,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 5,
+     "evidence": "ativacao parcial, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2327 caracteres, nucleo 1159 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2327,
+   "core_chars": 1159,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "security-audit": {
+   "points": 42,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "4 passos numerados, exemplo sem codigo, secao de erros, conceitos 6/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2456 caracteres, nucleo 921 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2456,
+   "core_chars": 921,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/8",
+   "selection": "1/2"
+  },
+  "security-auditor": {
+   "points": 29,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 5/7"
+    },
+    "tests": {
+     "points": 0,
+     "evidence": "selecao BM25 top-3 0/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1151 caracteres, nucleo 150 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1151,
+   "core_chars": 150,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "0/2"
+  },
+  "self-verification": {
+   "points": 41,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo sem codigo, secao de erros, conceitos 5/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2277 caracteres, nucleo 1200 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2277,
+   "core_chars": 1200,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "5/7",
+   "selection": "2/2"
+  },
+  "shader-development": {
+   "points": 37,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 3/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2047 caracteres, nucleo 916 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2047,
+   "core_chars": 916,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/8",
+   "selection": "2/2"
+  },
+  "spreadsheet-report": {
+   "points": 27,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/8"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "568 caracteres, nucleo 138 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 568,
+   "core_chars": 138,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "1/2"
+  },
+  "technology-update-audit": {
+   "points": 47,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 14,
+     "evidence": "6 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2824 caracteres, nucleo 1522 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2824,
+   "core_chars": 1522,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "threejs-engineering": {
+   "points": 41,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 12,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 2/9"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2300 caracteres, nucleo 964 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2300,
+   "core_chars": 964,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/9",
+   "selection": "2/2"
+  },
+  "token-optimization": {
+   "points": 32,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, validacao de entrada/saida"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "617 caracteres, nucleo 163 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 617,
+   "core_chars": 163,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "typography-engineering": {
+   "points": 29,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "4 passos numerados, conceitos 4/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1588 caracteres, nucleo 807 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1588,
+   "core_chars": 807,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/8",
+   "selection": "2/2"
+  },
+  "udp-android-oauth-check": {
+   "points": 25,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 0,
+     "evidence": "sem secao de ativacao"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "605 caracteres, nucleo 162 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 605,
+   "core_chars": 162,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "udp-learn": {
+   "points": 30,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 4,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 4/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "661 caracteres, nucleo 167 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 661,
+   "core_chars": 167,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "4/7",
+   "selection": "2/2"
+  },
+  "udp-universal-v6": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "676 caracteres, nucleo 146 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 676,
+   "core_chars": 146,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "ui-ux-designer": {
+   "points": 28,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "permissoes"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 2/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "608 caracteres, nucleo 138 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 608,
+   "core_chars": 138,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "2/7",
+   "selection": "2/2"
+  },
+  "visual-benchmarking": {
+   "points": 22,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "4 passos numerados, conceitos 3/7"
+    },
+    "tests": {
+     "points": 2,
+     "evidence": "selecao BM25 top-3 1/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 1,
+     "evidence": "1 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1591 caracteres, nucleo 780 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1591,
+   "core_chars": 780,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "1/2"
+  },
+  "visual-regression": {
+   "points": 27,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 0,
+     "evidence": "nenhum elemento encontrado"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "4 passos numerados, conceitos 3/7"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "2 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "1737 caracteres, nucleo 891 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 1737,
+   "core_chars": 891,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "3/7",
+   "selection": "2/2"
+  },
+  "webgl-webgpu": {
+   "points": 45,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 4,
+     "evidence": "acao destrutiva/rollback"
+    },
+    "technical": {
+     "points": 16,
+     "evidence": "5 passos numerados, exemplo com codigo/comando, secao de erros, conceitos 6/8"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 3,
+     "evidence": "3 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "2201 caracteres, nucleo 948 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 2201,
+   "core_chars": 948,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "6/8",
+   "selection": "2/2"
+  },
+  "webrtc-engineer": {
+   "points": 32,
+   "label": "Rejected",
+   "record": {
+    "security": {
+     "points": 8,
+     "evidence": "permissoes, dados privados"
+    },
+    "technical": {
+     "points": 2,
+     "evidence": "0 passos numerados, exemplo sem codigo, conceitos 1/9"
+    },
+    "tests": {
+     "points": 5,
+     "evidence": "selecao BM25 top-3 2/2 consultas"
+    },
+    "compatibility": {
+     "points": 7,
+     "evidence": "frontmatter valido na especificacao Agent Skills, sem ferramenta exclusiva de um provedor"
+    },
+    "docs": {
+     "points": 3,
+     "evidence": "sem secao de ativacao, descricoes pt/en especificas"
+    },
+    "maintenance": {
+     "points": 2,
+     "evidence": "versao 4.0.0"
+    },
+    "popularity": {
+     "points": 0,
+     "evidence": "0 referencias oficiais"
+    },
+    "performance": {
+     "points": 5,
+     "evidence": "619 caracteres, nucleo 174 caracteres"
+    },
+    "security_ok": true,
+    "privacy_ok": true,
+    "license_ok": true
+   },
+   "chars": 619,
+   "core_chars": 174,
+   "spec": [],
+   "collaborators": [],
+   "unknown_collaborators": [],
+   "concept_hits": "1/9",
+   "selection": "2/2"
+  }
+ }
+}

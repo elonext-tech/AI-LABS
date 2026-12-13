@@ -1,3 +1,8 @@
+## Skills 5.0
+
+- Avaliação estrutural das 74 skills próprias (`scripts/skillaudit.py`), com evidências por critério e nota calculada por `scripts/review.py`. Linha de base registrada antes da reescrita: média 34,2 (Experimental 1, Rejected 73). Casos por skill (consultas e conceitos) em `orchestration/skill_cases.json`. MCP `skill_procedure` carrega só o núcleo da skill e as demais seções sob demanda.
+- Structural audit of the 74 first-party skills with per-criterion evidence scored by `scripts/review.py`. Baseline recorded before the rewrite: mean 34.2. Per-skill cases in `orchestration/skill_cases.json`. MCP `skill_procedure` returns the core sections by default and the rest on request.
+
 ## Runtime
 
 - Busca por conceitos, memória por tarefa, MCP local, métricas e testes opcionais de transferência e isolamento.

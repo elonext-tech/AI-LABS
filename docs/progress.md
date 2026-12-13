@@ -12,13 +12,16 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Identificador e requisitos / Task ID and requirements
 
-- Tarefa: `elonext-continuity-2026-12` (protocolo de continuidade autônoma enviado pelo mantenedor em 2026-12-13).
+- Tarefa atual: `elonext-skills-excellence-2026-12` (protocolo de excelência das skills próprias, 2026-12-13). Auditar e reescrever as 74 skills de `skills/` com avaliação inicial registrada antes das mudanças, pontuação com evidências via `scripts/review.py`, colaboração sem ciclos, carregamento progressivo e casos por skill. Sem aumentar a biblioteca, sem apagar conhecimento, sem declarar compatibilidade não testada.
+- Tarefa anterior: `elonext-continuity-2026-12` (protocolo de continuidade autônoma enviado pelo mantenedor em 2026-12-13).
 - Requisitos fixos: não apagar funcionalidades nem dados; PRs pequenos para revisão humana, sem merge automático nem force push; não declarar integração sem teste real; nada confidencial no Git; design minimalista do portal preservado.
 
 ## Estado atual / Current state
 
 - Atualizado em / Updated: 2026-12-13, por Claude (Opus 5.5), continuando o trabalho do Codex.
-- Último commit em `main`: `2278433` (merge do PR #23), publicado. "pages build and deployment" concluído com sucesso. O workflow "Validate library" disparado manualmente (execução 49176043104) comparou byte a byte `index.html`, os arquivos do portal, `bm25.json`, `catalog.json` e as referências publicadas com o `main`: idênticos. O site foi aberto em https://elonext-tech.github.io/AI-LABS/ com uma região `main`, o link de pular, 217 recursos, a recomendação por BM25 funcionando e nenhum erro no console.
+- Último commit em `main`: `179dbc3` (merge do PR #25), publicado e conferido pelo workflow "Validate library" (execução 49178538729).
+- Ciclo das skills, branch `claude/skills-excellence`: avaliação inicial de `179dbc3` em [docs/skills/baseline.md](skills/baseline.md) (média 34,2; Experimental 1, Rejected 73; 110.867 caracteres). Padrão, rubrica e evolução em [docs/skills/README.md](skills/README.md). Casos por skill em `orchestration/skill_cases.json`, gravados antes da reescrita.
+- Histórico do ciclo anterior: `2278433` (merge do PR #23), publicado. "pages build and deployment" concluído com sucesso. O workflow "Validate library" disparado manualmente (execução 49176043104) comparou byte a byte `index.html`, os arquivos do portal, `bm25.json`, `catalog.json` e as referências publicadas com o `main`: idênticos. O site foi aberto em https://elonext-tech.github.io/AI-LABS/ com uma região `main`, o link de pular, 217 recursos, a recomendação por BM25 funcionando e nenhum erro no console.
 - PRs integrados ao `main` em 2026-12-13, com autorização do mantenedor, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Antes do merge, a combinação inteira foi testada localmente (228 testes, portal, benchmark) e o resultado em `main` é idêntico, byte a byte, à árvore testada.
 - PR #23 `claude/portal-bm25` integrado: recomendação do portal com o mesmo índice BM25.
 - Aberto e fora do escopo: #6, rascunho automático de descoberta (somente metadados; exige revisão de licença e origem antes de qualquer importação).
@@ -26,6 +29,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - PR #25 `claude/benchmark-v2`: conjunto `holdout2` (40 consultas escritas antes das mudanças), escopo explícito nas 11 skills sobrepostas, descrições reais em inglês para as 74 skills próprias, MCP `skill_info` e `skill_procedure`, `docs/maintenance.md`.
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
+
+Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/skill_cases.json`, `orchestration/mcp_server.py` (`skill_procedure` com seções), `docs/skills/` (README, research, baseline, evidence), `tests/test_skills.py`; depois `skills/*/SKILL.md` em grupos.
 
 `orchestration/retrieval.py`, `orchestration/benchmark.py`, `orchestration/benchmark_cases.json` (novo), `orchestration/isolate.py`, `orchestration/mcp_server.py`, `orchestration/README.md`, `tests/test_runtime.py`, `tests/runtime_integrations.py`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md` (novo), `docs/progress.md` (novo), `tests/test_progress.py` (novo).
 
@@ -90,5 +95,9 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário. Para voltar todo o ciclo, `main` antes da integração estava em `6baa2b5`: reverta os merges do mais novo ao mais antigo (#24, #23, #22 … #16, #14, #15), sem reescrever o histórico. O GitHub Pages republica a cada push em `main`.
 
 ## Próxima ação recomendada / Recommended next action
+
+Ciclo das skills: reescrever por grupos no padrão de [docs/skills/README.md](skills/README.md), começando pelos pares sobrepostos, e rodar `python3 scripts/skillaudit.py --strict` e `python3 -m orchestration.benchmark` a cada grupo. Revisão independente e benchmark com modelo real só entram com registro de uma pessoa em `docs/skills/evidence.json`.
+
+Ciclo anterior:
 
 Seguir o [ROADMAP.md](../ROADMAP.md): primeiro o item 4 (skills sobrepostas, com aprovação e sem apagar conteúdo) e o item 5 (descrições reais em inglês), medindo com `python3 -m orchestration.benchmark` antes e depois. O item 2 (ensaio real entre provedores) depende de credenciais e limite de gasto do mantenedor.
