@@ -1,42 +1,81 @@
 ---
 name: performance-engineering
-description: "Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals."
+description: "Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Engenharia · desempenho web"
+  reviewed: "2026-12-13"
 ---
-
 # Medição e otimização de desempenho
 
-> Escopo: lentidão de páginas e aplicativos, CPU, GPU, memória e Core Web Vitals. Para métricas de vídeo em chamadas WebRTC, use `performance-engineer`. Para travamentos de animação, use `motion-performance`.
->
-> Scope: page and app slowness, CPU, GPU, memory and Core Web Vitals. For WebRTC call media metrics use `performance-engineer`; for animation jank use `motion-performance`.
+## Ativação
 
-## Ferramentas
+Use quando a página ou o app ficou lento, um Core Web Vital piorou, o bundle cresceu ou é preciso provar ganho de desempenho.
+Não use para quadros perdidos e jitter em chamadas (`performance-engineer`) nem para animação engasgando (`motion-performance`).
 
-Perfilador do runtime, DevTools Performance, Lighthouse ou métricas de campo disponíveis. Registre dispositivo, navegador, rede, versão e modo de compilação.
+## Entrada
+
+- Defina a jornada (por exemplo, primeira visita à página de produto em celular) e a métrica principal. Metas atuais em p75 de campo: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1; confirme em web.dev na data.
+- Colete contexto: dispositivo, navegador, rede, build de produção, versão (commit) e se há dados de campo (CrUX, RUM).
+- Ferramentas: Chrome DevTools Performance, Lighthouse, WebPageTest se disponível, analisador de bundle do build.
 
 ## Procedimento
 
-1. Escolha uma jornada, uma métrica principal e limites aceitáveis para métricas vizinhas. Separe inicialização fria de navegação com cache.
-2. Colete uma linha de base. Para laboratório, repita ao menos três vezes sob as mesmas condições e informe amostras, mediana e dispersão. Para campo, separe mobile e desktop e consulte o percentil 75.
-3. Localize o custo dominante na linha do tempo de rede, execução, layout, composição ou memória. Faça uma mudança reversível por vez. Compare com o mesmo conjunto de entradas.
-4. Verifique a função, acessibilidade e consumo transferido para outras fases. Em cenas animadas, compare quadros perdidos, tamanho de texturas e versão com movimento reduzido.
+1. Linha de base: dados de campo primeiro (p75, separados por mobile e desktop); depois laboratório com ao menos 5 execuções, mesma máquina, limitação de CPU e rede; registre mediana e dispersão.
+2. Localize o custo dominante. LCP: divida em TTFB, atraso de carregamento, duração do carregamento e atraso de renderização. INP: atraso de entrada, processamento e apresentação; procure tarefas longas (> 50 ms). CLS: fontes, imagens sem dimensão, conteúdo injetado.
+3. Escolha uma hipótese por vez, com causa ligada à evidência. Exemplos: imagem LCP descoberta tarde (use `fetchpriority="high"` e sem `loading="lazy"`), JavaScript de terceiros na thread principal, hidratação pesada, fonte sem `font-display`.
+4. Aplique uma mudança pequena e reversível. Meça de novo nas mesmas condições.
+5. Verifique efeitos vizinhos: outras métricas, acessibilidade, funcionalidade e tamanho transferido.
+6. Priorize por impacto estimado e seja específico ("converter hero.png de 450 KB para AVIF", não "otimizar imagens"). Se a métrica já atende à meta, diga isso e não proponha mudanças.
+7. Proteja o ganho: orçamento de bundle ou Lighthouse CI quando o projeto tiver CI.
 
 ## Exemplo
 
-Em uma página com LCP alto, identifique o elemento principal e meça separadamente espera do servidor, descoberta, transferência e renderização da imagem. Teste um tamanho responsivo e valide CLS.
+```js
+// Coleta de campo mínima com a biblioteca web-vitals já presente no projeto
+import { onLCP, onINP, onCLS } from 'web-vitals/attribution';
+const send = (m) => navigator.sendBeacon('/rum', JSON.stringify({
+  name: m.name, value: m.value, rating: m.rating, target: m.attribution?.target
+}));
+onLCP(send); onINP(send); onCLS(send);
+```
 
-## Critérios de aprovação
+## Erros e alternativas
 
-Informe a variação absoluta e percentual, o custo da mudança e os limites do ensaio. Para Web Vitals, confirme na referência os patamares de LCP, INP e CLS aplicáveis na data.
+- Variação entre execuções maior que o ganho: estabilize (feche abas, fixe throttling, aumente amostras) ou declare inconclusivo.
+- Laboratório melhora e campo não: o gargalo de campo é outro (rede real, aparelhos fracos, interações); priorize dados de campo.
+- Sem dados de campo: use laboratório e declare a limitação; TBT de laboratório não substitui INP.
 
-## Tratamento de erros
+## Segurança
 
-Se a variação entre rodadas superar o ganho, estabilize o ambiente ou declare resultado inconclusivo. Reverta apenas as próprias otimizações que comprovadamente piorarem a jornada.
+- Permissões: meça em ambiente local ou de teste; testes de carga contra produção só com autorização.
+- Dados privados: RUM não envia URL com parâmetros pessoais, conteúdo de formulário nem identificadores; respeite consentimento (LGPD).
+- Valide a saída das métricas (valores numéricos, limites) antes de gravar.
+- Cada otimização fica em commit separado para reverter só a que piorou.
 
-## Limitações
+## Aprovação
 
-TBT de laboratório não substitui INP de campo. Emulação de CPU não mede temperatura, bateria ou FPS de um aparelho real.
+- [ ] Linha de base e resultado com mesmo método, amostras e dispersão.
+- [ ] Ganho absoluto e percentual na métrica principal, sem piora significativa nas vizinhas.
+- [ ] Funcionalidade e acessibilidade verificadas após a mudança.
+- [ ] Limites do ensaio declarados (laboratório vs. campo).
 
-## Referências oficiais
+## Colaboração
 
-- [Web Vitals](https://web.dev/articles/vitals)
+- `motion-performance` — quando a tarefa longa vier de animação ou composição.
+- `typography-engineering` — quando o CLS vier de troca de fonte.
+- `performance-engineer` — quando a página for uma chamada de vídeo e o problema for a mídia.
+
+## Validação
+
+- Reproduzível: Lighthouse em modo navegação, 5 execuções, mesma configuração, mediana registrada.
+- Sucesso: LCP mediano cai de forma maior que a dispersão e o CLS não piora.
+- Falha esperada: com a mudança revertida, a métrica volta ao valor da linha de base.
+- Limites: emulação de CPU não reproduz aquecimento, bateria nem GPU de aparelhos reais.
+
+## Referências
+
+- [Web Vitals](https://web.dev/articles/vitals) · [Otimizar LCP](https://web.dev/articles/optimize-lcp) · [Otimizar INP](https://web.dev/articles/optimize-inp)
 - [Chrome DevTools Performance](https://developer.chrome.com/docs/devtools/performance/)
+- Origem: EloNext, MIT. Comparada com cloudflare/skills `web-perf` (Apache-2.0), sem cópia.

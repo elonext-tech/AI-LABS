@@ -25,10 +25,10 @@
     "name": "release-check",
     "category": "skills",
     "description": {
-      "pt": "Orienta a revisão de mudanças preparadas.",
-      "en": "Review the staged Git index with EloNext Guard before commit; reports counts only, never values."
+      "pt": "Use antes de um commit, push ou publicação para varrer com o EloNext Guard os arquivos preparados no índice Git (e, antes de tornar um repositório público, todo o histórico) em busca de credenciais e arquivos privados, relatando apenas contagens. Não use para compilar a entrega (release-engineering) nem para promovê-la (release-manager).",
+      "en": "Scan the staged Git index (and, before going public, all history) with EloNext Guard for credentials and private files, reporting counts only."
     },
-    "version": "0.1.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Linux",
@@ -42,8 +42,8 @@
     "history": "CHANGELOG.md",
     "path": "skills/release-check/SKILL.md",
     "area": "Entrega",
-    "title": "Release Check",
-    "sha256": "40243a4513f23d6a7d1587c94ea471554a3e303184d2b13898c8c501ce693ef4"
+    "title": "Release Check · Revisão do índice Git",
+    "sha256": "89a7c7c4341332f59bd0d82e25fe8f3e40f4404c7046cce1166677a389439923"
   },
   {
     "name": "accessibility-engineering",
@@ -357,12 +357,12 @@
     "name": "cloudflare-engineer",
     "category": "skills",
     "area": "Cloud",
-    "title": "Contratos entre Worker e clientes",
+    "title": "Contrato entre Worker e clientes",
     "description": {
-      "pt": "Contratos entre Worker e clientes. Compare métodos, rotas, autorização e erros de dois consumidores com o Worker local.",
-      "en": "Worker-client contract: compare methods, routes, authorization, errors and CORS for two consumers."
+      "pt": "Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).",
+      "en": "Validate the HTTP contract between a Cloudflare Worker and its clients: methods, routes, authentication, error codes, CORS and preflight, timeouts and version compatibility."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -373,7 +373,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineer/SKILL.md",
-    "sha256": "6602aa3bd828113fe76aac8a01ad1272f9dd71a63cfc9095f30ea8a07b3f1756"
+    "sha256": "fb5cffb89525b81ead338ff1c844e9e6af4e9096690b63afc6f2d50bc038a72e"
   },
   {
     "name": "cloudflare-engineering",
@@ -381,10 +381,10 @@
     "area": "Cloud",
     "title": "Cloudflare Workers e Pages",
     "description": {
-      "pt": "Use em mudanças de Workers, Pages, cache de borda e bindings de armazenamento do Cloudflare, incluindo análise de custo e compatibilidade do runtime.",
-      "en": "Cloudflare Workers and Pages changes: wrangler config, bindings, edge cache, local testing and cost."
+      "pt": "Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).",
+      "en": "Build, configure or review Cloudflare Workers and Pages: wrangler config, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), secrets, edge cache, environments, observability, limits and cost."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -395,7 +395,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineering/SKILL.md",
-    "sha256": "b267b190b3628e552b70a290466a7e9e4af3a1c224fab93b349060bc1aaf5698"
+    "sha256": "aa3d0b18f933b95ff941d7bf7a84761641ac3fc53c698d719f564fb7da785f11"
   },
   {
     "name": "code-preservation",
@@ -1017,12 +1017,12 @@
     "name": "performance-engineer",
     "category": "skills",
     "area": "Vídeo",
-    "title": "Desempenho de mídia",
+    "title": "Desempenho de mídia em tempo real",
     "description": {
-      "pt": "Desempenho de mídia. Amostre bytes, framesDecoded e framesDropped com getStats.",
-      "en": "Real-time media performance: sample bytes, framesDecoded and framesDropped with WebRTC getStats."
+      "pt": "Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).",
+      "en": "Diagnose media performance in WebRTC calls: dropped frames, freezes, FPS, jitter, packet loss and CPU or bandwidth limitation, measured as getStats deltas."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1033,7 +1033,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineer/SKILL.md",
-    "sha256": "e95af0f7b77f9c0bcfc5086907d5f8fe7eb80d8e3c48ea4b963760901ca0253d"
+    "sha256": "81b7d7af67b86ee714789e2783380270654ac8765fff721c10a3182062e7e1a7"
   },
   {
     "name": "performance-engineering",
@@ -1041,10 +1041,10 @@
     "area": "Engenharia",
     "title": "Medição e otimização de desempenho",
     "description": {
-      "pt": "Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals.",
-      "en": "Page and app slowness: CPU, GPU, memory and Core Web Vitals regressions."
+      "pt": "Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).",
+      "en": "Measure and improve web page and app speed: Core Web Vitals (LCP, INP, CLS), loading, bundle size, CPU, memory and performance regressions, with a baseline and field data."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1055,7 +1055,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineering/SKILL.md",
-    "sha256": "badc13d15e8b351c2bdc7954ae0e254f44394531a960447f94e57ac52f517013"
+    "sha256": "1e030c79e01cc5ea775028da3aca65c622307b5cb89f78f9f609a24edb609007"
   },
   {
     "name": "premium-web-design",
@@ -1127,12 +1127,12 @@
     "name": "regression-tester",
     "category": "skills",
     "area": "Testes",
-    "title": "Regressão entre dispositivos",
+    "title": "Regressão entre dispositivos e redes",
     "description": {
-      "pt": "Regressão entre dispositivos. Monte uma matriz de origem, destino, versão e rede.",
-      "en": "Cross-device regression matrix: source, target, version and network for two-sided flows."
+      "pt": "Use para testar regressão de fluxos com dois lados (chamada, chat, envio de arquivo, pareamento) numa matriz de aparelhos, sistemas, versões do app e redes (Wi-Fi, 4G, perda), com evidência por combinação. Não use para regressão de código após uma correção (regression-testing).",
+      "en": "Regression-test two-sided flows (calls, chat, file transfer, pairing) across a matrix of devices, OS and app versions and networks, with evidence per combination."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1143,18 +1143,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-tester/SKILL.md",
-    "sha256": "129af112b368df1ec1f82fc2776d72bb9be8336b1f9e985215c6aacff4bc7f28"
+    "sha256": "d3be841f837f976eb5b7023698b868c080b08cfa587e42f091a20170974d4d16"
   },
   {
     "name": "regression-testing",
     "category": "skills",
     "area": "Testes",
-    "title": "Validação contra regressões",
+    "title": "Testes de regressão",
     "description": {
-      "pt": "Use depois de corrigir falhas, alterar dependências ou refatorar fluxos com consumidores existentes.",
-      "en": "Code regression after fixes, dependency changes or refactors of flows with existing consumers."
+      "pt": "Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression).",
+      "en": "Make sure a fix, refactor or dependency update did not break existing behavior: impact analysis, a failing reproduction test, affected consumers, baseline, git bisect and flaky tests."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1165,18 +1165,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-testing/SKILL.md",
-    "sha256": "3f9e3a079c95c9bc1f10cf19ce4a8f579979d104f154d8b09fa2ec8ef20e9ab1"
+    "sha256": "6384dd44ca9917c013cdb915785ab2e2feb12cfaf5bfb24d0382f41e7650a198"
   },
   {
     "name": "release-engineering",
     "category": "skills",
     "area": "Entrega",
-    "title": "Preparação e verificação de entregas",
+    "title": "Build, versão e empacotamento",
     "description": {
-      "pt": "Use ao compilar, empacotar, identificar ou validar uma versão para distribuição, incluindo ZIP, site e aplicativo.",
-      "en": "Build, package, version and verify a release (ZIP, site or app) with checksums."
+      "pt": "Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check).",
+      "en": "Build, version, package and verify a release from an exact commit: SemVer, changelog, tag, reproducible build, SHA-256 checksums, signing and provenance."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1187,18 +1187,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-engineering/SKILL.md",
-    "sha256": "c3dc5363478e3e4ac67ac7443b162d087c563d50c6d037334640438e1ea0254c"
+    "sha256": "b4435ea9d8f8f9f21534148d5059f373d83992c66e080b30995645af6092dc15"
   },
   {
     "name": "release-manager",
     "category": "skills",
     "area": "Entrega",
-    "title": "Promoção de artefatos",
+    "title": "Promoção de artefatos e rollout",
     "description": {
-      "pt": "Promoção de artefatos. Vincule commit, execução, certificado e hash ao arquivo aprovado.",
-      "en": "Promote an approved artifact: link commit, CI run, certificate and hash; ship exactly what was tested."
+      "pt": "Use para promover a produção exatamente o artefato aprovado: vincular commit, execução de CI, hash e assinatura, conferir aprovações, publicar de forma gradual (canal de teste, porcentagem), monitorar, escrever notas de versão e executar rollback. Não use para compilar o pacote (release-engineering) nem para checar o índice Git (release-check).",
+      "en": "Promote exactly the approved artifact: link commit, CI run, hash and signature, check approvals, roll out gradually, monitor, write release notes and roll back."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1209,7 +1209,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-manager/SKILL.md",
-    "sha256": "7fb01e1ebc6ee9eabeedcd37faf4b86ebae9ef50a0609ab05f98a63a6e3e367e"
+    "sha256": "219e8cc963db772f186d0e453d2782354a793021a8c7548290962ffee7318871"
   },
   {
     "name": "responsive-design",
@@ -1283,10 +1283,10 @@
     "area": "Segurança",
     "title": "Revisão defensiva de segurança",
     "description": {
-      "pt": "Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança.",
-      "en": "Defensive review during development: data protection, authorization, authentication and configuration."
+      "pt": "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).",
+      "en": "Defensive security review of an application or feature during development: threat modeling, authorization, authentication, validation, XSS, CSRF, SSRF, injection, uploads, secrets, personal data and dependencies."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1297,18 +1297,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-audit/SKILL.md",
-    "sha256": "e11edb12d9d891aa650c45105eeb70ae80f835de08128e7107616434e5d5715b"
+    "sha256": "02ef592dd6f446b33641388037343dfb0e1b1077b185f34c3eab5f0c2a48cefb"
   },
   {
     "name": "security-auditor",
     "category": "skills",
     "area": "Segurança",
-    "title": "Revisão de uma entrega",
+    "title": "Auditoria de segurança de uma entrega",
     "description": {
-      "pt": "Revisão de uma entrega. Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores.",
-      "en": "Security review of one delivery: authorized diff, workflow permissions, data in logs and installer origin."
+      "pt": "Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
+      "en": "Security audit of one delivery (PR or authorized diff): changed code, GitHub Actions permissions, pull_request_target, unpinned actions, secrets in logs, installer origin and new dependencies."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1319,7 +1319,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "7ebbc2cded0464300286def92084a57f54df838514a9fc1cffcda83b5a2e74a3"
+    "sha256": "489232c817b682a6a31aae88a881760c4578932c6cb1a84b9208f99dbe9115c0"
   },
   {
     "name": "self-verification",

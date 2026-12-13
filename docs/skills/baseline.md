@@ -1,8 +1,8 @@
 # Linha de base das skills · Skill baseline
 
-Gerado por `python3 scripts/skillaudit.py --date 2026-12-13` em `main` `179dbc3`, antes da reescrita. Nota estrutural com evidências em [baseline.json](baseline.json). Não é avaliação com modelo real.
+Gerado por `python3 scripts/skillaudit.py --date 2026-12-13` sobre as skills de `main` `179dbc3`, antes da reescrita, com a mesma versão do script usada depois. Nota estrutural com evidências em [baseline.json](baseline.json). Não é avaliação com modelo real.
 
-Generated on `main` `179dbc3` before the rewrite. Structural score; not a live-model evaluation.
+Generated over the `179dbc3` skills before the rewrite, with the same script version used afterwards. Structural score; not a live-model evaluation.
 
 | Skill | Nota | Classe | Seg | Téc | Testes | Compat | Docs | Manut | Ref | Desemp | Conceitos | Seleção | Caracteres |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---:|
@@ -51,7 +51,7 @@ Generated on `main` `179dbc3` before the rewrite. Structural score; not a live-m
 | `parallax-engineering` | 37 | Rejected | 0 | 12 | 5 | 7 | 3 | 2 | 3 | 5 | 4/7 | 2/2 | 1956 |
 | `pdf-ocr` | 25 | Rejected | 4 | 2 | 5 | 7 | 0 | 2 | 0 | 5 | 2/8 | 2/2 | 538 |
 | `performance-engineer` | 24 | Rejected | 4 | 4 | 2 | 7 | 0 | 2 | 0 | 5 | 5/8 | 1/2 | 931 |
-| `performance-engineering` | 34 | Rejected | 4 | 10 | 2 | 7 | 3 | 2 | 1 | 5 | 5/8 | 1/2 | 2384 |
+| `performance-engineering` | 36 | Rejected | 4 | 10 | 2 | 7 | 3 | 2 | 3 | 5 | 5/8 | 1/2 | 2384 |
 | `premium-web-design` | 28 | Rejected | 4 | 2 | 5 | 7 | 3 | 2 | 0 | 5 | 3/7 | 2/2 | 1585 |
 | `professional-web-builder` | 47 | Rejected | 8 | 12 | 5 | 7 | 5 | 2 | 3 | 5 | 4/7 | 2/2 | 2676 |
 | `project-preservation` | 31 | Rejected | 8 | 4 | 2 | 7 | 3 | 2 | 0 | 5 | 4/7 | 1/2 | 606 |
@@ -61,7 +61,7 @@ Generated on `main` `179dbc3` before the rewrite. Structural score; not a live-m
 | `release-engineering` | 47 | Rejected | 12 | 10 | 5 | 7 | 3 | 2 | 3 | 5 | 3/8 | 2/2 | 2508 |
 | `release-manager` | 31 | Rejected | 8 | 4 | 2 | 7 | 3 | 2 | 0 | 5 | 4/8 | 1/2 | 1001 |
 | `responsive-design` | 40 | Rejected | 0 | 16 | 2 | 7 | 5 | 2 | 3 | 5 | 6/8 | 1/2 | 2407 |
-| `root-cause-analysis` | 38 | Rejected | 8 | 10 | 2 | 7 | 3 | 2 | 1 | 5 | 5/8 | 1/2 | 1881 |
+| `root-cause-analysis` | 40 | Rejected | 8 | 10 | 2 | 7 | 3 | 2 | 3 | 5 | 5/8 | 1/2 | 1881 |
 | `saas-development` | 43 | Rejected | 4 | 12 | 5 | 7 | 5 | 2 | 3 | 5 | 4/8 | 2/2 | 2327 |
 | `security-audit` | 42 | Rejected | 8 | 12 | 2 | 7 | 3 | 2 | 3 | 5 | 6/8 | 1/2 | 2456 |
 | `security-auditor` | 29 | Rejected | 8 | 4 | 0 | 7 | 3 | 2 | 0 | 5 | 5/7 | 0/2 | 1151 |
@@ -81,4 +81,4 @@ Generated on `main` `179dbc3` before the rewrite. Structural score; not a live-m
 | `webgl-webgpu` | 45 | Rejected | 4 | 16 | 5 | 7 | 3 | 2 | 3 | 5 | 6/8 | 2/2 | 2201 |
 | `webrtc-engineer` | 32 | Rejected | 8 | 2 | 5 | 7 | 3 | 2 | 0 | 5 | 1/9 | 2/2 | 619 |
 
-Distribuição: Elite 0, Professional 0, Approved 0, Experimental 1, Rejected 73. Média 34,2. Total 110.867 caracteres.
+Distribuição: Elite 0, Professional 0, Approved 0, Experimental 1, Rejected 73. Média 34,3. Total 110867 caracteres.

@@ -1,43 +1,81 @@
 ---
 name: regression-testing
-description: "Use depois de corrigir falhas, alterar dependências ou refatorar fluxos com consumidores existentes."
+description: "Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Testes · regressão de código"
+  reviewed: "2026-12-13"
 ---
+# Testes de regressão
 
-# Validação contra regressões
+## Ativação
 
-> Escopo: regressão de código após correções, troca de dependências ou refatorações. Para a matriz entre aparelhos, versões e redes, use `regression-tester`. Para comparação de capturas, use `visual-regression`.
->
-> Scope: code regression after fixes, dependency changes or refactors. For the device/version/network matrix use `regression-tester`; for screenshot comparison use `visual-regression`.
+Use após corrigir um bug, refatorar, atualizar uma dependência ou mudar um contrato com consumidores, e quando algo que funcionava parou de funcionar.
+Não use para combinar aparelhos, versões e redes (`regression-tester`) nem para comparar capturas (`visual-regression`).
 
-## Ferramentas
+## Entrada
 
-Comparador Git, suíte do projeto, dados de teste versionados, capturas e artefatos de referência identificados por revisão.
+- O diff (`git diff base...HEAD --stat` e por arquivo), a descrição do defeito ou da mudança e a revisão em que tudo funcionava.
+- Consumidores: quem chama as funções, rotas, eventos ou formatos alterados (`git grep`, índice do editor, testes existentes).
+- Ferramentas: suíte do projeto, comando de teste por arquivo, dados de teste versionados.
 
 ## Procedimento
 
-1. Mapeie a alteração para contratos, consumidores, estados persistentes e combinações de plataformas. Priorize pelo impacto e probabilidade de regressão.
-2. Registre a linha de base em ambiente comparável. Se a referência não estiver disponível, informe a lacuna e valide contra o contrato documentado.
-3. Rode o caso original e os caminhos vizinhos. Na web, para mudanças de layout, teste 320, 375, 390, 768, 1024, 1440 e 1920 px. Confira foco, rolagem, erros, persistência e requisições.
-4. Compare resultados por caso, ambiente e revisão. Separe falhas anteriores, novas, intermitentes, ignoradas e pendentes. Após corrigir, repita primeiro o caso afetado e depois sua matriz de risco.
+1. Reproduza: escreva um teste que falha na revisão com defeito pelo motivo certo. Ele vira o teste de regressão permanente.
+2. Analise o impacto: para cada símbolo alterado, liste consumidores, estados persistidos (dados antigos, caches, migrações) e plataformas. Priorize por impacto × probabilidade.
+3. Linha de base: rode a suíte na base e guarde o resultado. Falhas que já existiam não são atribuídas à mudança.
+4. Rode o teste novo, os testes dos consumidores e a suíte completa. Classifique cada falha: nova, preexistente, instável ou fora do escopo.
+5. Regressão sem causa conhecida: `git bisect start <ruim> <bom>` e `git bisect run <comando de teste>` para achar o commit.
+6. Instável: repita o teste isolado N vezes; se oscilar, procure dependência de tempo, ordem, rede ou estado compartilhado. Não aumente o timeout sem causa.
+7. Após corrigir, rode primeiro o teste afetado e depois a matriz de risco.
 
 ## Exemplo
 
-Ao mudar o formato de data, inclua usuários com dados antigos, meia-noite em fusos diferentes, campo vazio, salvamento e leitura após recarregar a interface.
+```sh
+git bisect start HEAD v2.3.0
+git bisect run python3 -m pytest tests/test_datas.py -q
+git bisect reset
+```
 
-## Critérios de aprovação
+Mudança de formato de data: inclua dados antigos já gravados, meia-noite em fusos diferentes, campo vazio e ida e volta (gravar e ler).
 
-Os contratos preservados mantêm o comportamento acordado. Cada diferença visual ou funcional tem explicação verificada. Toda exclusão do escopo tem justificativa.
+## Erros e alternativas
 
-## Tratamento de erros
+- Sem revisão boa conhecida: valide contra o contrato documentado e declare que não se pode afirmar que a falha era preexistente.
+- Suíte lenta demais: rode os testes dos arquivos afetados e consumidores; registre o que ficou de fora.
+- O teste novo passa antes da correção: ele não reproduz o defeito; refaça.
 
-Se uma captura divergir, controle fontes, dados, escala e animações antes de atualizar a referência. Não amplie tolerâncias para ocultar falhas.
+## Segurança
 
-## Limitações
+- Permissões: trabalhe na cópia local; não rode testes que escrevem em serviços reais.
+- Dados privados: use fixtures sintéticas; nunca copie dados de produção para fixtures.
+- Valide entradas de borda (vazio, nulo, unicode, limites) e a saída (formato e tipos), não só o caminho feliz.
+- Não apague nem desative testes que falham; registre-os como pendência. `git bisect reset` restaura a branch ao final.
 
-Sem a versão anterior, não conclua que uma falha era preexistente. Emulação não valida navegação em todos os aparelhos.
+## Aprovação
 
-## Referências oficiais
+- [ ] Teste de regressão falha antes e passa depois da correção.
+- [ ] Consumidores identificados testados; resultado comparado com a linha de base.
+- [ ] Nenhuma falha nova sem explicação; instáveis registrados com causa provável.
+- [ ] Nenhum teste removido, pulado ou com tolerância ampliada para passar.
 
-- [Git diff](https://git-scm.com/docs/git-diff)
-- [Playwright, emulação](https://playwright.dev/docs/emulation)
-- [Playwright, comparação de imagens](https://playwright.dev/docs/test-snapshots)
+## Colaboração
+
+- `automated-testing` — quando faltarem testes de unidade ou integração para os consumidores.
+- `visual-regression` — quando a mudança afetar layout.
+- `regression-tester` — quando o fluxo envolver dois aparelhos ou redes diferentes.
+- `root-cause-analysis` — quando o bisect não isolar a causa.
+
+## Validação
+
+- Reproduzível: o teste de regressão com o comando exato e a revisão base registrada.
+- Sucesso: na base com defeito o teste falha; na correção passa; a suíte não tem falhas novas.
+- Falha esperada: reverter só a correção faz o teste de regressão falhar de novo.
+- Limites: cobertura mede linhas executadas, não comportamentos verificados.
+
+## Referências
+
+- [git bisect](https://git-scm.com/docs/git-bisect) · [git diff](https://git-scm.com/docs/git-diff)
+- [Playwright: repetição e testes instáveis](https://playwright.dev/docs/test-retries)
+- Origem: EloNext, MIT. Comparada com obra/superpowers `test-driven-development` (MIT), sem cópia.

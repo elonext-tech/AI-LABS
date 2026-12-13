@@ -26,3 +26,9 @@ Mediana de tamanho dessas 300 skills: 8.671 caracteres. A média das skills EloN
 ## Comparação por skill · Per-skill comparison
 
 As linhas abaixo são acrescentadas quando cada grupo é revisado. Uma skill só aparece aqui depois de comparada com uma referência equivalente lida nesta pesquisa.
+
+| Skill EloNext | Referência lida | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `cloudflare-engineering` | cloudflare/skills `workers-best-practices`, `wrangler` | inspecionar a versão do Wrangler e os tipos gerados antes de agir; streaming em vez de bufferizar; `waitUntil`; `nodejs_compat` só quando necessário | inclui custo, ambientes, rollback por versões e segurança em uma só página; sem arquivos de referência externos |
+| `performance-engineering` | cloudflare/skills `web-perf` | quantificar impacto, ser específico e não recomendar mudança sem ganho | independente de MCP do navegador; exige linha de base com dispersão e dados de campo |
+| `regression-testing` | obra/superpowers `test-driven-development` | o teste de regressão precisa falhar pelo motivo certo antes da correção | foco em impacto sobre consumidores, linha de base e `git bisect`, não no ciclo TDD completo |
