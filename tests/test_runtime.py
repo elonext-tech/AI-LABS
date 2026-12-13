@@ -1,4 +1,7 @@
 import json
+import subprocess
+import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -16,9 +19,57 @@ class Runtime(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify('shell', 'invalid')
 
+    def test_isolated_exit_codes(self):
+        # Docker returns 1 when the daemon is down: never read that as a rejection.
+        from orchestration import isolate
+        for code, expected in ((0, True), (isolate.REJECTED, False)):
+            with patch.object(isolate.subprocess, 'run', return_value=SimpleNamespace(returncode=code)):
+                self.assertIs(verify('sum', '{}'), expected)
+        for code in (1, 125, 127):
+            with patch.object(isolate.subprocess, 'run', return_value=SimpleNamespace(returncode=code)):
+                with self.assertRaises(RuntimeError):
+                    verify('sum', '{}')
+
+    def test_check_programs(self):
+        from orchestration.isolate import CHECKS, REJECTED
+        cases = [('sum', '{"total":42}', 0), ('sum', '{"total":41}', REJECTED),
+                 ('sum', 'invalid', REJECTED), ('json', '[]', 0), ('json', 'invalid', REJECTED)]
+        for name, data, code in cases:
+            result = subprocess.run([sys.executable, '-I', '-B', '-c', CHECKS[name]],
+                                    input=data.encode(), capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, code, (name, data))
+
     def test_offline_benchmark(self):
         with patch.object(providers, 'run', side_effect=AssertionError):
-            self.assertEqual(benchmark.local()['literal']['cases'], len(benchmark.CASES))
+            report = benchmark.local()
+        self.assertEqual(sum(report[s]['bm25']['cases'] for s in ('dev', 'holdout')),
+                         len(benchmark.CASES))
+
+    def test_selection_regression(self):
+        # Floors recorded on 2026-12-13. Lower only with a documented reason.
+        report = benchmark.local()
+        holdout = report['holdout']
+        self.assertGreaterEqual(holdout['bm25']['top3'], 26)
+        self.assertGreaterEqual(holdout['bm25']['mrr'], 0.85)
+        for split in ('dev', 'holdout'):
+            self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
+        self.assertLess(report['context_chars']['top3_average'] * 10,
+                        report['context_chars']['all_skills'])
+
+    def test_labels_are_first_party(self):
+        known = {
+            e['name'] for e in json.loads((benchmark.Path(__file__).resolve().parents[1]
+                                          /'catalog.json').read_text(encoding='utf-8'))
+            if e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"}
+        for query, targets in benchmark.CASES:
+            self.assertTrue(query.strip() and targets)
+            self.assertLessEqual(set(targets), known, query)
+        queries = [q.casefold() for q, _ in benchmark.CASES]
+        self.assertEqual(len(queries), len(set(queries)))
+
+    def test_bm25_ignores_unknown_terms(self):
+        self.assertEqual(rank('zzqx'), [])
+        self.assertEqual(rank('testes unitários')[:1], rank('unit tests')[:1])
 
     def test_handoff_protocol(self):
         outputs = [dict(status='ok',text=json.dumps(dict(

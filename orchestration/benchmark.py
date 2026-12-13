@@ -9,24 +9,36 @@ from time import perf_counter
 
 from . import Controller, providers
 from .isolate import verify
-from .retrieval import rank
+from .policies import skills
+from .retrieval import _catalog, _entries, rank
 
-CASES = [('planilha', 'spreadsheet-report'), ('videoconferência', 'webrtc-engineer'),
-         ('tipografia', 'typography-engineering'), ('glsl', 'shader-development'),
-         ('firestore', 'firebase-engineering'), ('apk', 'android-engineer'),
-         ('3d', 'threejs-engineering'), ('ocr', 'pdf-ocr')]
+SUITE = json.loads((Path(__file__).with_name('benchmark_cases.json')).read_text(encoding='utf-8'))
+CASES = [(query, targets) for split in ('dev', 'holdout') for query, targets in SUITE[split]]
+METHODS = ('literal', 'concepts', 'bm25')
+
+
+def measure(method, cases):
+    """top1, top3 and mean reciprocal rank over hand-labeled accepted answers."""
+    start = perf_counter()
+    results = [rank(query, method=method) for query, _ in cases]
+    positions = [next((i for i, name in enumerate(rows) if name in targets), None)
+                 for rows, (_, targets) in zip(results, cases)]
+    return dict(cases=len(cases), elapsed_ms=round(1000*(perf_counter()-start), 2),
+                top1=sum(p == 0 for p in positions),
+                top3=sum(p is not None and p < 3 for p in positions),
+                mrr=round(sum(1/(p+1) for p in positions if p is not None)/len(cases), 3))
 
 
 def local():
-    output = {}
-    for method in ('literal', 'concepts'):
-        start = perf_counter()
-        results = [rank(query, method == 'concepts') for query, _ in CASES]
-        output[method] = dict(
-            cases=len(CASES), elapsed_ms=round(1000*(perf_counter()-start), 2),
-            top1=sum(rows[:1] == [target] for rows, (_, target) in zip(results, CASES)),
-            top3=sum(target in rows[:3] for rows, (_, target) in zip(results, CASES)))
-    return output
+    rank('warm-up', method='bm25')  # build the cached index outside the timing
+    report = {split: {method: measure(method, SUITE[split]) for method in METHODS}
+              for split in ('dev', 'holdout')}
+    # Context an agent would send when loading every skill versus the top three.
+    everything = skills([item['name'] for item in _entries(_catalog()[0])])
+    top3 = [sum(len(everything[n]) for n in rank(q, method='bm25')[:3]) for q, _ in CASES]
+    report['context_chars'] = dict(all_skills=sum(map(len, everything.values())),
+                                   top3_average=round(sum(top3)/len(top3)))
+    return report
 
 
 def trial(author, reviewer, reserve):

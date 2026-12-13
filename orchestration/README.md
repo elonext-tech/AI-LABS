@@ -34,9 +34,17 @@ Replace status with run, review, stage or rollback. Pause and stop request inter
 
 ## Avaliação local / Local evaluation
 
-Run `python3 -m orchestration.benchmark` from the repository root. This compares keyword and concept retrieval on eight labeled queries and checks local CLI prerequisites. No model request is made by default. The examples exercise a small manually curated bilingual vocabulary, not a held-out evaluation of general intelligence.
+Run `python3 -m orchestration.benchmark` from the repository root. It scores skill selection on 52 hand-labeled queries in Portuguese and English (`orchestration/benchmark_cases.json`), split into a 24-query dev set and a 28-query holdout set written before tuning. It reports top-1, top-3 and mean reciprocal rank for three methods, the context size of loading every skill versus the top three, and local CLI prerequisites. No model request is made by default.
 
-Na raiz, execute `python3 -m orchestration.benchmark`. A comparação padrão mede acertos na primeira posição e nas três primeiras em oito consultas conhecidas. As durações variam. A busca usa vetores esparsos, similaridade de cosseno e termos equivalentes definidos localmente. Não usa embeddings neurais.
+Na raiz, execute `python3 -m orchestration.benchmark`. A avaliação usa 52 consultas rotuladas à mão (24 de ajuste e 28 de validação, escritas antes dos ajustes) e compara três métodos: `literal`, `concepts` (nome e descrição com sinônimos locais) e `bm25` (padrão: nome, descrição e texto verificado do procedimento, com radicais simples em português e inglês). Não usa embeddings neurais nem rede.
+
+| Método / Method | Dev top-3 | Dev MRR | Holdout top-3 | Holdout MRR |
+|---|---|---|---|---|
+| literal | 14/24 | 0.524 | 21/28 | 0.702 |
+| concepts | 21/24 | 0.788 | 22/28 | 0.729 |
+| bm25 | 23/24 | 0.839 | 27/28 | 0.893 |
+
+Carregar as três primeiras skills usa em média 4.205 caracteres, contra 106.602 para todas (cerca de 4%). Loading the top three averages 4,205 characters versus 106,602 for every skill. Characters are not billable tokens. Measured on 2026-12-13 with Python 3.13 on Linux. `tests/test_runtime.py` keeps holdout floors (top-3 ≥ 26, MRR ≥ 0.85) as a regression check. The labels are small and authored by one maintainer, so treat the numbers as a regression signal, not a general quality claim.
 
 ### Contexto e controle / Context and control
 
@@ -49,9 +57,9 @@ Na raiz, execute `python3 -m orchestration.benchmark`. A comparação padrão me
 
 ### MCP e isolamento / MCP and isolation
 
-O SDK Python opcional `mcp` foi testado na versão 1.29.0. Em um ambiente revisado, configure o cliente para iniciar `python3 -m orchestration.mcp_server` na raiz por stdio. A única ferramenta, `find_skills`, recebe query e limit e retorna nomes públicos. Restrinja o ambiente do processo.
+O SDK Python opcional `mcp` foi testado nas versões 1.29.0 e 2.3.0 (`python3 -m tests.runtime_integrations --mcp-only` testa só o MCP, sem Docker). Em um ambiente revisado, configure o cliente para iniciar `python3 -m orchestration.mcp_server` na raiz por stdio. A única ferramenta, `find_skills`, recebe query e limit e retorna nomes públicos. Restrinja o ambiente do processo.
 
-The optional MCP server requires the Python MCP SDK (tested with 1.29.0). Launch the module above over stdio in a trusted checkout with minimal environment variables. It exposes only public first-party skill lookup. The server does not expose shell access, task state or provider controls.
+The optional MCP server requires the Python MCP SDK (tested with 1.29.0 and 2.3.0; add `--mcp-only` to the integration command to skip Docker). Launch the module above over stdio in a trusted checkout with minimal environment variables. It exposes only public first-party skill lookup. The server does not expose shell access, task state or provider controls.
 
 Para a integração opcional, revise a imagem e baixe-a no Docker local com `docker pull python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`. Execute `python3 -m tests.runtime_integrations` para verificar o MCP e os dois validadores fixos em contêineres descartáveis sem rede ou volumes. Somente esses validadores usam Docker.
 
