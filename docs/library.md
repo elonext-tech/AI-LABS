@@ -1,0 +1,47 @@
+# Biblioteca · Library
+
+Use um checkout revisado e Python 3.11+. No Windows troque python3 por py -3.11. No macOS use Terminal. Validação realizada em Linux. O modo padrão mostra a operação. Adicione --apply para gravar no perfil local, fora do seu projeto.
+
+Use a reviewed checkout and Python 3.11+. On Windows use py -3.11 instead of python3. On macOS use Terminal. Tested on Linux. Review the preview before using --apply to write outside your project.
+
+```sh
+python3 scripts/labs.py areas
+python3 scripts/labs.py search 3D
+python3 scripts/labs.py show threejs-engineering
+python3 scripts/labs.py compose threejs-engineering shader-development
+python3 scripts/labs.py install threejs-engineering udp_graphics
+python3 scripts/labs.py install threejs-engineering udp_graphics --apply
+python3 scripts/labs.py verify threejs-engineering
+python3 scripts/labs.py update threejs-engineering --apply
+python3 scripts/labs.py remove threejs-engineering --apply
+python3 scripts/labs.py restore threejs-engineering --apply
+```
+
+O destino padrão é ~/.elonext. Use --home com um diretório absoluto particular. Use --platform Markdown para limitar a seleção. A instalação copia arquivos verificados e guarda versões substituídas localmente. Leia o texto ou anexe ao chat. Para perfis do Codex, confira o TOML e copie apenas os desejados para o diretório de agentes do seu perfil sem sobrescrever arquivos. Os nomes udp_ podem já existir. Escolha um responsável por arquivo e intercale desenvolvimento, testes e revisão. Resolva divergências de escopo antes de combinar instruções.
+
+Default storage is ~/.elonext. Override with --home and a private absolute directory. Use --platform Markdown to restrict selection. The installer verifies files and backs up replaced versions. Read or attach the text manually. Review agent TOML before placing selected files in the Codex agents directory. Avoid overwriting existing profiles. Resolve conflicting instructions before use.
+
+## Plugin Codex
+
+```sh
+python3 scripts/labs.py package ~/elonext-market --apply
+codex plugin marketplace add ~/elonext-market
+codex plugin add elonext-labs@elonext-local
+codex plugin list --marketplace elonext-local
+```
+
+Use uma pasta nova. A versão pública do Universal Development Pro reúne as skills próprias. Não instala conectores, contas, serviços ou conteúdo de terceiros. A instalação foi conferida com Codex CLI 0.172.0-alpha.2 em perfil temporário. A ativação em outros clientes é manual.
+
+Use a new folder. This public edition of Universal Development Pro includes first-party skills only. No connectors, accounts, services or third-party packages are installed. Only the local Codex plugin installation was tested. For other platforms use the [guide](ai-guide.md).
+
+## Contribuições · Contributions
+
+Consulte o catálogo antes de começar. Para uma lacuna, use o procedimento [udp-learn](../skills/udp-learn/SKILL.md) com um exemplo próprio sanitizado e evidência reproduzível. Revise origem, licença e segurança antes de enviar um PR. Registre versões e limitações. Nunca envie dados do usuário ou o histórico de conversas.
+
+Search first. Submit a reviewed minimal reproduction with a per-file license and test evidence. Never forward customer data, internal workflows or chat histories. An index match is not proof of quality.
+
+## Avaliação e evolução / Evaluation and maintenance
+
+`python3 scripts/review.py registro.json` calcula a pontuação com evidências fornecidas pelo avaliador. Cada chave de WEIGHTS em [review.py](../scripts/review.py) exige points e evidence. Os campos security_ok, privacy_ok e license_ok precisam ser verdadeiros. Sem evidência, a classificação é bloqueada. Para preparar uma skill própria, adicione name, description, steps, example, validation, limits, origin, license MIT e own_work verdadeiro. Use --draft com uma pasta privada. Os testes do script usam pontuações fictícias somente em fixtures.
+
+The score depends on human review. The draft builder checks required records, obvious duplicates and selected credential patterns. Review similar procedures, rights, privacy and tests independently. Never use a score as authorization to publish. Place reviewed material in its category, add a catalog record, run `python3 scripts/refresh.py` and `python3 scripts/market.py`, then stage changes, run the checks and submit a PR. Use a fresh private draft folder for confidential work.

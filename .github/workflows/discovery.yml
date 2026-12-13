@@ -1,0 +1,70 @@
+name: Discover public resources
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.repository == 'elonext-tech/AI-LABS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify selector and existing catalog
+        run: |
+          python3 -m unittest discover -s tests -p 'test_discovery.py'
+          python3 scripts/check.py
+      - name: Read public metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pages=1
+          if [ "$(date -u +%u)" = 7 ]; then pages=10; fi
+          shard=$(( $(date -u +%s) / 86400 % 25 ))
+          python3 discovery/discover.py "$RUNNER_TEMP/cache" --pages "$pages" --rotation "$shard" --proposal discovery/review.json
+          cat "$RUNNER_TEMP/cache/summary.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-review
+          path: discovery/review.json
+          if-no-files-found: error
+          retention-days: 7
+  propose:
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-review
+          path: discovery
+      - name: Prepare metadata review only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          open=$(gh pr list --state open --search 'in:title "Public discovery review"' --json number --jq 'length')
+          if [ "$open" -gt 0 ]; then echo 'Review pending. Fresh metadata retained in artifact.'; exit 0; fi
+          git add -- discovery/review.json
+          if git diff --cached --quiet; then exit 0; fi
+          python3 scripts/guard.py
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh external reference candidates' -- discovery/review.json
+          branch="discovery/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --draft --head "$branch" --base main --title 'Public discovery review' --body 'External metadata only. Check origin, per-file license, dependencies, privacy and isolated verification before importing any code. No automatic approval.'

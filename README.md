@@ -1,26 +1,37 @@
 # EloNext AI Labs
 
-Ferramentas abertas para revisar o que entra no Git antes de publicar.
-Open tools for reviewing staged files before publication.
+**Biblioteca de IA para projetos reais · A practical AI library**
 
-[Catálogo · Catalog](catalog.json) · [Guia · Guide](docs/guide.md) · [Segurança · Security](SECURITY.md)
+[Guia por área e IA](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Catálogo JSON](catalog.json) · [English](#quick-start)
 
-| Recurso / Resource | Uso / Use | Estado / Status |
-|---|---|---|
-| [Guard](scripts/guard.py) | Conferir arquivos preparados / Check staged blobs | Beta |
-| [Release Check](skills/release-check/SKILL.md) | Orientar a revisão / Guide a review | Experimental |
+Abra [index.html](index.html) localmente para pesquisar o catálogo offline. Comece pela tarefa e leia só o procedimento necessário. Os recursos experimentais precisam de validação no seu ambiente.
 
-## Início rápido · Quick start
+| Quero… | Começar por |
+|---|---|
+| Montar uma cena 3D | [Three.js](skills/threejs-engineering/SKILL.md) e [Shaders](skills/shader-development/SKILL.md) |
+| Produzir um artigo ou um chat | [Blog](skills/blog-editor/SKILL.md) e [Chat](skills/chat-design/SKILL.md) |
+| Corrigir vídeo no celular | [WebRTC](skills/webrtc-engineer/SKILL.md) e [Android](skills/android-engineer/SKILL.md) |
+| Integrar serviços e dados | [Cloud](skills/cloudflare-engineering/SKILL.md) e [Firebase](skills/firebase-engineering/SKILL.md) |
+| Planejar produto e marketing | [PM Skills de Paweł Huryn](upstream/README.md) |
+| Revisar e publicar | [Guard](docs/guide.md), [testes](skills/automated-testing/SKILL.md) e [entrega](skills/release-check/SKILL.md) |
+| Coordenar IAs | [Controlador local](orchestration/README.md) e [transferência](skills/agent-handoff/SKILL.md) |
+| Encontrar e contribuir | [Pesquisa GitHub](discovery/README.md) e [contribuições](CONTRIBUTING.md) |
 
-Python 3.10+ e Git / Python 3.10+ and Git
+## Quick start
+
+Clone a reviewed revision. Use Python 3.11+ and Git. Local browsing needs no account. The dashboard runs locally only. Provider inference requires explicit opt-in. Do not put secrets in prompts or checkpoints.
 
 ```sh
-python3 scripts/guard.py --product /path/to/product
+git clone https://github.com/elonext-tech/AI-LABS.git
+cd AI-LABS
+python3 scripts/labs.py search 3D
+python3 scripts/labs.py compose threejs-engineering shader-development
+python3 scripts/labs.py show udp_graphics
+python3 scripts/labs.py install threejs-engineering --apply
 python3 -m unittest discover -s tests
 python3 scripts/check.py
 ```
 
-O primeiro comando lê o índice do produto sem copiar arquivos. Os demais validam esta biblioteca.
-The first command checks the product index without copying files. The others validate this library.
+Read the [bilingual AI guide](docs/ai-guide.md) for examples, tool limits and manual use. See [Codex installation](docs/library.md) and [orchestration](orchestration/README.md) for setup. Use [Guard](scripts/guard.py) to review the Git index only. Daily discovery is a metadata review pipeline. No automatic third-party execution, release or compliance certification.
 
-[MIT](LICENSE) · [Marca / Brand](branding/README.md) · Desenvolvido por EloNext.
+[MIT](LICENSE) · [Third-party notices](upstream/README.md) · [Security](SECURITY.md) · [Brand](branding/README.md) · Desenvolvido por EloNext
