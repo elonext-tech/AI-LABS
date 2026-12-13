@@ -10,6 +10,8 @@
 - `labs.py search` shares the BM25 score used by the controller and MCP (holdout top-3 from 19 to 25 of 28).
 - Guard 0.2.0: `--history` examina todo o histórico Git sem exibir valores e roda no CI. CodeQL passa a analisar também JavaScript.
 - Guard 0.2.0: `--history` scans all reachable Git history without printing values and runs in CI. CodeQL now also analyzes JavaScript.
+- Portal: região principal (`main`) envolve o conteúdo, link para pular ao conteúdo, lista de resultados em `#results`. axe-core sem violações em 320 e 1440 px. Visual inalterado.
+- Portal: a single `main` landmark wraps the content, skip link added, results list moved to `#results`. No axe-core violations at 320 and 1440 px. Visual design unchanged.
 
 # 0.1.0
 

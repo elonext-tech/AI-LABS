@@ -28,6 +28,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
   - #18 `claude/provider-cooldown` (base #17) · Pausa por limite de uso e retomada pelo provedor original, `GEMINI.md`.
   - #19 `claude/unified-search` (base #18) · `labs.py search` passa a usar a pontuação BM25 compartilhada.
   - #20 `claude/history-guard` (base #19) · Guard 0.2.0 com `--history` no CI e CodeQL para JavaScript.
+  - #21 `claude/portal-landmarks` (base #20) · Acessibilidade estrutural do portal e caminho do Chromium configurável no teste.
   - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
@@ -54,6 +55,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #21: auditoria do portal. `tests/portal_browser.py` (Playwright, Chromium) passa em 13 larguras de 320 a 1920 px, com filtros, favoritos, comparação, avaliações, diálogos, demonstração, falha e nova tentativa de referências externas e fundo estático sem WebGL. axe-core 4 (WCAG 2.2 AA + boas práticas) acusava 11 nós fora de regiões porque `<main>` era só a lista de resultados; corrigido. Console sem erros.
 - #20: auditoria do histórico: 36 commits e 807 objetos de todas as branches sem credenciais nem arquivos privados (contagens apenas). Workflows já usam ações fixadas por SHA, permissões mínimas e `persist-credentials: false`. Faltava examinar o histórico e o JavaScript do portal no CodeQL.
 - #19: busca do CLI unificada; holdout top-3 de 19 para 25 de 28, MRR de 0.602 para 0.847 (só skills próprias).
 - #18: pausa por provedor após `quota`/`budget`, provedor em pausa nunca é chamado antes da hora, retomada pelo original por prioridade, painel mostra as pausas, `GEMINI.md`.
@@ -77,11 +79,12 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Testes executados / Tests run
 
-- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19 e 228 no #20, OK (1 pulado), Python 3.13, Linux.
+- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19 e 228 no #20 e no #21, OK (1 pulado), Python 3.13, Linux.
 - `python3 scripts/check.py` e `python3 .github/verify.py` · OK.
 - `python3 -m orchestration.benchmark` · holdout BM25 top-3 27/28, MRR 0.893 (conceitos: 22/28, 0.729).
 - `python3 -m tests.runtime_integrations --mcp-only` · MCP stdio OK com `mcp` 2.3.0.
-- Não executado: validadores em Docker (sem daemon no ambiente), chamadas reais a provedores, Windows e macOS (cobertos pelo Actions).
+- Portal: `CHROMIUM_PATH=<chrome> python3 tests/portal_browser.py` com o site servido em 127.0.0.1:8086 · OK. axe-core sem violações.
+- Não executado: validadores em Docker (sem daemon no ambiente), chamadas reais a provedores, Windows e macOS (cobertos pelo Actions), Firefox e WebKit (navegadores não instalados neste ambiente).
 
 ## Reversão / Rollback
 

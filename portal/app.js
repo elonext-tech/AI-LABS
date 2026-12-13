@@ -80,7 +80,7 @@ function show(e){
  score.onchange=()=>{ratings[e.id]=score.value;store('ratings',ratings);render()};
 }
 const registry=new Map(),pair=new Set();
-const tabs=$('#tabs'),list=$('main'),more=$('#more'),q=$('#query'),area=$('#area'),platform=$('#platform'),scope=$('#scope');
+const tabs=$('#tabs'),list=$('#results'),more=$('#more'),q=$('#query'),area=$('#area'),platform=$('#platform'),scope=$('#scope');
 const studio=$('#studio'),goal=$('#goal'),log=$('#log'),state=$('#state');
 let type='all',matches=[],offset=0,loading,external=false,mode='find',active=null;
 function read(key,init){try{return JSON.parse(localStorage.getItem('elo.'+key))||init}catch{return init}}

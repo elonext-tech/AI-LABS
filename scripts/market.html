@@ -20,10 +20,12 @@
 <script defer src="portal/lights.js" integrity="sha384-HASH_lights.js"></script>
 <script defer src="portal/app.js" integrity="sha384-HASH_app.js"></script>
 </head><body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
 <nav aria-label="Principal"><a href="#acervo">Biblioteca</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
 <div class="actions"><a class="git" href="https://github.com/elonext-tech/AI-LABS">GitHub →</a><button id="favorites">Favoritos</button></div></header>
+<main id="conteudo">
 <section class="hero">
 <div class="intro"><div class="eyebrow">EloNext Labs</div>
 <h1>Biblioteca de IA<br>para projetos digitais.</h1>
@@ -53,7 +55,7 @@
 <select id="scope" aria-label="Coleção"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
 <select id="area" aria-label="Área"></select><select id="platform" aria-label="Plataforma"></select><button id="reset">Limpar filtros</button></div>
 <output id="count" aria-live="polite">Carregando biblioteca…</output></div>
-<main></main><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
+<div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
 <section id="empresa"><div class="eyebrow">Empresa</div><h2>Produtos EloNext</h2>
 <div class="products">
@@ -73,6 +75,7 @@
 <p>Publicamos procedimentos reutilizáveis com autoria, licença e histórico. As referências externas levam à versão consultada no repositório de origem. O estúdio trabalha no seu navegador e não acessa o núcleo privado da empresa.</p>
 <div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CONTRIBUTING.md">Como contribuir →</a><a href="https://github.com/elonext-tech/AI-LABS/issues">Contato e sugestões →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/SECURITY.md">Segurança →</a></div>
 </section>
+</div></main>
 <footer><span>© EloNext Labs</span><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia de uso →</a></footer>
-</div><dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
+<dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
 <noscript>Ative JavaScript para consultar o acervo ou abra o índice no GitHub.</noscript></body></html>
