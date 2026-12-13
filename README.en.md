@@ -1,0 +1,134 @@
+# <img src="portal/mark.svg" width="26" alt=""> EloNext AI Labs
+
+[Português](README.md) · English
+
+A collection of task guides, agent profiles and command-line tools from EloNext Tech. Browse the catalog to choose a guide or coordinate proposed changes in a local copy of a Git project.
+
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Topic index](docs/catalog.md) · [Usage guide](docs/ai-guide.md) · [Installation](docs/library.md) · [Orchestrator](orchestration/README.md) · [JSON](catalog.json)
+
+## Overview
+
+Start with a task. A *skill* is an instruction file you can read or supply to a compatible tool. An agent profile defines a role. Review the guide and its examples before deciding what to install. The portal lets you browse, compare and save favorites without an account.
+
+## Components and capabilities
+
+The [catalog](catalog.json) at revision `6baa2b5` contains **217 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
+
+- **99 EloNext entries** include 74 skills, 16 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
+- **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
+- **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
+
+## Platforms
+
+- **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 74 first-party skills. Review and configure the [16 agent profiles](agents/) separately.
+- **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode and Codex CLI** — the controller has experimental adapters tested with simulated responses. Check the client version before authorizing a run.
+- **Cursor and other assistants** — hand off context manually. To use a skill in Claude Code, review the Portuguese text and adapt it to your environment. Codex TOML profiles are platform-specific.
+
+## Requirements
+
+Use Git and Python 3.11 or later. Local lookup uses the standard library. On Windows, replace `python3` with `py -3.11 -X utf8` if that version is installed. Searching the GitHub API requires an authenticated GitHub CLI.
+
+## Installation and quick start
+
+### Lookup and dry run
+
+From the root of a reviewed checkout, these commands query the collection or preview installation.
+
+```sh
+python3 scripts/labs.py search 3D
+python3 scripts/labs.py show udp_graphics
+python3 scripts/labs.py compose threejs-engineering shader-development
+python3 scripts/labs.py install threejs-engineering
+```
+
+### Local checkout
+
+If you need a checkout, the first command creates the `AI-LABS` directory. Enter it and review the revision before running scripts.
+
+```sh
+git clone https://github.com/elonext-tech/AI-LABS.git
+cd AI-LABS
+```
+
+To browse locally, start the server at the repository root and open `http://127.0.0.1:18379/`. It serves the entire directory. Use a checkout free of private files and stop it with Ctrl+C.
+
+```sh
+python3 -m http.server 18379 --bind 127.0.0.1
+```
+
+### Optional installation
+
+After the dry run, `--apply` checks the content against its catalog hash and writes the skill under `~/.elonext/`. Installation refuses to overwrite an existing file. The [guide](docs/library.md) covers updates with backups, restoration and Codex packaging.
+
+```sh
+python3 scripts/labs.py install threejs-engineering --apply
+```
+
+## Practical examples
+
+- **3D** — combine [Three.js](skills/threejs-engineering/SKILL.md) and [shaders](skills/shader-development/SKILL.md). Request a viewer for a supplied model and check framing at 360 and 1280 px.
+- **Mobile video** — use [WebRTC](skills/webrtc-engineer/SKILL.md) and [Android](skills/android-engineer/SKILL.md) to test whether audio continues after video stops.
+- **Content and product** — draft an [article](skills/blog-editor/SKILL.md), design a [chat](skills/chat-design/SKILL.md) or plan market research with [PM Skills](upstream/README.md).
+- **Services and delivery** — review [Cloudflare](skills/cloudflare-engineering/SKILL.md) and [Firebase](skills/firebase-engineering/SKILL.md). Define a failing test with [TDD](upstream/engineering/skills/engineering/tdd/SKILL.md), automate [tests](skills/automated-testing/SKILL.md) and run the [release check](skills/release-check/SKILL.md).
+
+## Repository layout
+
+- [skills/](skills/), [agents/](agents/) and [plugins/](plugins/) contain first-party resources.
+- [upstream/](upstream/) holds third-party files. [discovery/](discovery/) maintains indexes and search tools.
+- [scripts/](scripts/) contains the CLI and the generator for [index.html](index.html). [portal/](portal/) supplies styles, fonts and browser scripts.
+- [orchestration/](orchestration/) controls local tasks. [docs/](docs/), [tests/](tests/) and [.github/workflows/](.github/workflows/) hold guides, tests and automation.
+
+### Static portal
+
+The first command regenerates `index.html` and `docs/catalog.md`. The second creates a new directory named `destino` containing public assets. Review the output before publishing.
+
+```sh
+python3 scripts/market.py
+python3 scripts/site.py destino
+```
+
+## Agent orchestration
+
+The [controller](orchestration/README.md) records the objective, allowed files and progress in SQLite and JSON checkpoints. A task can move to another authorized provider after quota exhaustion or temporary failure. When no route is available, the controller waits. See the [handoff guide](skills/agent-handoff/SKILL.md).
+
+No provider is authorized by default. Approve data sharing and cost before enabling an external client. A local reservation cannot cap provider charges. Review the diff in the separate worktree and run project tests before accepting a proposal. Integration into the original branch is manual.
+
+## External resource discovery
+
+Query the local index without calling the API.
+
+```sh
+python3 scripts/references.py threejs
+```
+
+The [daily discovery workflow](.github/workflows/discovery.yml) prepares metadata for review. Check each file’s [source, revision and license](discovery/README.md) before importing it. Discovery neither executes the resources it finds nor approves publication.
+
+## Tests and validation
+
+The suite creates temporary data. The checker validates the catalog, local links and Git index. Run both commands in a clean checkout.
+
+```sh
+python3 -m unittest discover -s tests
+python3 scripts/check.py
+```
+
+[Continuous integration](.github/workflows/check.yml) runs the full suite on Ubuntu. Windows, macOS and Ubuntu also run the quality and orchestration tests with explicit UTF-8 settings. The [portal tests](tests/portal_browser.py) require separate installations of Playwright and Chromium.
+
+## Security and privacy
+
+This repository is public. Keep credentials, personal data and private instructions out of files, examples and prompts. Store controller state in a private directory outside Git. Proposals can contain plaintext code. [Guard](scripts/guard.py) scans only the Git index. See the [guide](docs/guide.md) and [security policy](SECURITY.md).
+
+## Known limitations
+
+- The studio matches keywords and reviews requests using rules. Chat generates text only when a local browser model is available. Otherwise it searches the catalog.
+- Some guides are short checklists. Compare the scope of similarly named resources before combining instructions. Validate experimental features in the target environment.
+
+## Contributing
+
+Read the [guidelines](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Include authorship, licensing, a reproducible example and test evidence in the pull request.
+
+## Licensing and credits
+
+First-party code is released under the [MIT license](LICENSE). [PM Skills](upstream/pm-skills/LICENSE) by Paweł Huryn and [guides](upstream/engineering/LICENSE) by Matt Pocock retain their licenses. Manrope uses the [SIL Open Font License](portal/Manrope-OFL.txt). See the [third-party notices](upstream/README.md) and [brand guidelines](branding/README.md).
+
+Developed by EloNext Tech.
