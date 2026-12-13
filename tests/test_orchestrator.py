@@ -72,6 +72,41 @@ class Missions(unittest.TestCase):
         self.assertEqual(state['tokens'], 7)
         self.assertEqual(state['cost'], 0.01)
 
+    def test_quota_cooldown_and_original_resumes(self):
+        self.create()
+        self.provider.side_effect = [dict(status='quota', retry_after=60), proposal()]
+        state = self.c.run()
+        self.assertEqual(state['switches'], ['codex', 'claude'])
+        self.assertEqual(set(state['cooldowns']), {'codex'})
+        self.assertIsNotNone(state['resume_at'])
+        self.c.stage()
+        self.c.accept('synthetic test passed')
+        # While codex is paused, the next step goes straight to claude.
+        self.provider.side_effect = [proposal('x = 43\n')]
+        state = self.c.run()
+        self.assertEqual(state['switches'][-1], 'claude')
+        self.assertIn('codex:cooldown', state['errors'])
+        self.assertEqual(self.provider.call_count, 3)
+        self.c.rollback()
+        # After the pause ends, codex (priority) resumes the same task.
+        with patch('orchestration.core.time.time', return_value=state['resume_at'] + 1):
+            self.provider.side_effect = [proposal('x = 44\n')]
+            state = self.c.run()
+        self.assertEqual(state['switches'][-1], 'codex')
+        self.assertNotIn('codex', state['cooldowns'])
+        self.assertEqual(state['completed'], ['replace'])
+
+    def test_all_limited_waits_without_retrying(self):
+        self.create()
+        self.provider.side_effect = [dict(status='quota'), dict(status='budget')]
+        state = self.c.run()
+        self.assertEqual(state['status'], 'waiting')
+        self.assertEqual(set(state['cooldowns']), {'codex', 'claude'})
+        self.provider.side_effect = AssertionError('must not call a paused provider')
+        state = self.c.run()
+        self.assertEqual(state['status'], 'waiting')
+        self.assertIn('Provedor em pausa', state['recommendation'])
+
     def test_offline(self):
         self.create()
         self.provider.side_effect = ConnectionError()

@@ -42,7 +42,16 @@ class Providers(unittest.TestCase):
         for message, status in [("quota exhausted", "quota"), ("network down", "temporary"),
                                 ("context window exceeded", "context"), ("401", "denied"),
                                 ("budget exceeded", "budget"), ("unknown", "error")]:
-            self.assertEqual(p._failure(message + " private data"), p._result(status))
+            result = p._failure(message + " private data")
+            self.assertEqual(result.pop("retry_after", None), p.COOLDOWN.get(status))
+            self.assertEqual(result, p._result(status))
+
+    def test_retry_after(self):
+        for message, seconds in [("429 rate limit, retry after 30", 30),
+                                 ("Usage limit reached. Try again in 5 minutes", 300),
+                                 ("quota resets in 2h", 7200),
+                                 ("quota retry-after: 99999999", 86400)]:
+            self.assertEqual(p._failure(message)["retry_after"], seconds)
 
     def test_filter_and_isolation(self):
         codes = {"ELONEXT_" + x.upper() + "_KEY": "fixture-" + x for x in p.KEYS}

@@ -6,9 +6,9 @@ import unittest
 from orchestration.policies import SECRET
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ('Objetivo original', 'Estado atual', 'Arquivos modificados', 'Decisões técnicas',
+SECTIONS = ('Objetivo original', 'Identificador e requisitos', 'Estado atual', 'Arquivos modificados', 'Decisões técnicas',
             'Tarefas concluídas', 'Tarefas pendentes', 'Erros encontrados',
-            'Testes executados', 'Próxima ação recomendada')
+            'Testes executados', 'Reversão', 'Próxima ação recomendada')
 
 
 class Progress(unittest.TestCase):

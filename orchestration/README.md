@@ -55,6 +55,12 @@ Carregar as três primeiras skills usa em média 4.205 caracteres, contra 106.60
 - Só declare `"independent_steps":true` para etapas sem dependência entre si. Em estado ready, `prioritize planilha` grava a nova ordem das pendências por relevância. Não muda os critérios nem o plano original.
 - Only declare independent steps when their order is immaterial. In ready state, `prioritize spreadsheet` reranks pending steps and saves a checkpoint. The original plan and criteria stay locked.
 
+### Limite de uso e retomada / Usage limits and resuming
+
+Quando um provedor responde com limite de uso (`quota`) ou de gasto (`budget`), o controlador grava no diário privado uma pausa até o horário informado pelo provedor ("retry after", "try again in"). Sem horário, usa 15 minutos para cota e 1 hora para gasto, com teto de 24 horas. A mesma etapa passa ao próximo provedor autorizado com a missão, os critérios e as instruções preservados. Enquanto a pausa vale, o provedor não é chamado. `status` mostra `cooldowns` e `resume_at`. Depois desse horário, um novo `run` devolve a tarefa ao provedor de maior prioridade, normalmente o original. Não há nova tentativa automática em segundo plano.
+
+When a provider reports a usage (`quota`) or spending (`budget`) limit, the controller records a pause until the time the provider states, or 15 minutes for quota and 1 hour for budget, capped at 24 hours. The same step moves to the next authorized provider with the locked mission. A paused provider is never called early. `status` shows `cooldowns` and `resume_at`. After that time, the next `run` returns the task to the highest-priority provider. Nothing retries in the background. Tested with simulated provider responses only.
+
 ### MCP e isolamento / MCP and isolation
 
 O SDK Python opcional `mcp` foi testado nas versões 1.29.0 e 2.3.0 (`python3 -m tests.runtime_integrations --mcp-only` testa só o MCP, sem Docker). Em um ambiente revisado, configure o cliente para iniciar `python3 -m orchestration.mcp_server` na raiz por stdio. A única ferramenta, `find_skills`, recebe query e limit e retorna nomes públicos. Restrinja o ambiente do processo.
