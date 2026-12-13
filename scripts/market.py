@@ -9,6 +9,9 @@ def build():
     for name in ('style.css','app.js','lights.js','font.css'):
         data=(ROOT/'portal'/name).read_bytes()
         page=page.replace('HASH_'+name,base64.b64encode(hashlib.sha384(data).digest()).decode())
+        if name=="app.js":
+            data+=(ROOT/"portal/worker.js").read_bytes()
+        page=page.replace('portal/'+name+'"','portal/'+name+'?v='+hashlib.sha256(data).hexdigest()[:16]+'"')
     return page
 
 
