@@ -51,10 +51,10 @@
     "area": "Design",
     "title": "Acessibilidade aplicada",
     "description": {
-      "pt": "Use para auditar e corrigir barreiras de acesso na interface. Ative em páginas, navegação, formulários, diálogos e componentes interativos que exigem acessibilidade.",
-      "en": "Audit and fix interface barriers: contrast, keyboard focus, screen reader labels and motion."
+      "pt": "Use para auditar e corrigir barreiras de acessibilidade em interfaces web segundo a WCAG 2.2 AA: semântica, nome acessível, teclado e foco, diálogos e menus (ARIA APG), contraste, alvos de toque, refluxo, mensagens de erro, movimento reduzido e leitores de tela. Não use para layout responsivo em geral (responsive-design) nem para redesenho visual (premium-web-design).",
+      "en": "Audit and fix web accessibility barriers against WCAG 2.2 AA: semantics, accessible names, keyboard and focus, ARIA APG dialogs and menus, contrast, target size, reflow, error messages, reduced motion and screen readers."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -65,7 +65,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accessibility-engineering/SKILL.md",
-    "sha256": "a1ef7f603beddac429e8e6b81a68533539bb83ba0aa7983f655340624472844d"
+    "sha256": "d9fb41a576b5c2c26b578fb14f3000ce49968079dbe714d9ebf5cadc75168710"
   },
   {
     "name": "advanced-ui-ux",
@@ -667,10 +667,10 @@
     "area": "Web",
     "title": "Engenharia de interfaces",
     "description": {
-      "pt": "Use para implementar componentes interativos, navegação no cliente e sincronização entre estado da interface e dados remotos.",
-      "en": "Interactive components, client-side navigation and state sync between components and routes."
+      "pt": "Use para implementar ou corrigir componentes interativos e estado no cliente (React, Vue, Svelte ou HTML/JS): fonte de verdade, estado na URL, carregamento, erro e vazio, corrida entre respostas, cancelamento, hidratação, foco e tamanho do bundle. Não use para visual e identidade (premium-web-design) nem para uma funcionalidade inteira com API e banco (fullstack-development).",
+      "en": "Implement or fix interactive components and client state (React, Vue, Svelte or plain JS): single source of truth, URL state, loading/error/empty states, response races, cancellation, hydration, focus and bundle size."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -681,18 +681,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/frontend-engineering/SKILL.md",
-    "sha256": "92870371017acefaa90b6e7b25f951c3ad7f399e55b58a6c8f03658677a85066"
+    "sha256": "93f23fd9097691ef36a50784b944bf52c14f3ccd33d0ad22f9194a5f16d4defb"
   },
   {
     "name": "fullstack-development",
     "category": "skills",
     "area": "Web",
-    "title": "Desenvolvimento integrado",
+    "title": "Desenvolvimento ponta a ponta",
     "description": {
-      "pt": "Use quando uma funcionalidade atravessa interface, serviço e persistência e precisa ser entregue e verificada de ponta a ponta.",
-      "en": "A feature spanning interface, service and persistence, delivered end to end with tests."
+      "pt": "Use para entregar uma funcionalidade de ponta a ponta (tela, API, regra de negócio e banco) em fatias verticais: contrato, migração compatível, validação e autorização no servidor, testes por camada e por fluxo, feature flag e implantação em etapas. Não use quando a mudança fica só no cliente (frontend-engineering) ou só no serviço (backend-engineering).",
+      "en": "Deliver a feature end to end (UI, API, business rule and database) in vertical slices: contract, backward-compatible migration, server-side validation and authorization, tests per layer and flow, feature flags."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -703,7 +703,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/fullstack-development/SKILL.md",
-    "sha256": "c60a18786640bfa44aaee11201c81842f0f31e5de140adeff0b903724fb8cea4"
+    "sha256": "5d79e588b2b844cfcebe1e11d56cc9c023d90633e391c202782d329dd7d792ab"
   },
   {
     "name": "game-loop",
@@ -799,10 +799,10 @@
     "area": "Web",
     "title": "Portfólio interativo",
     "description": {
-      "pt": "Use ao criar uma vitrine de projetos com navegação visual, cenas opcionais em 3D ou seleção interativa de estudos de caso.",
-      "en": "Project showcase with visual navigation, optional 3D scenes or interactive case studies."
+      "pt": "Use para criar um portfólio com projetos interativos ou cena 3D: estudos de caso (papel, problema, processo, resultado), índice HTML navegável sem canvas, links profundos e histórico, carregamento progressivo da cena, alternativa estática, movimento reduzido, SEO e direitos de uso das imagens. Não use para sites institucionais (professional-web-builder).",
+      "en": "Build a portfolio with interactive projects or a 3D scene: case studies (role, problem, process, outcome), HTML index that works without canvas, deep links and history, progressive scene loading, static fallback and image rights."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -813,7 +813,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/interactive-portfolio/SKILL.md",
-    "sha256": "246c6f0c7a056784ef1e310d0088b57744015c679a89f42c21e715ea9630cc3c"
+    "sha256": "844aa293eb3347918723df315927acdf6b6251c16db13b3314330e5eaa92b306"
   },
   {
     "name": "landing-page-builder",
@@ -821,10 +821,10 @@
     "area": "Web",
     "title": "Páginas de conversão",
     "description": {
-      "pt": "Use para páginas de campanha, produto ou serviço com uma conversão principal, divulgação de oferta e formulário ou destino verificável.",
-      "en": "Campaign, product or service pages with one main conversion, disclosure and SEO metadata."
+      "pt": "Use para criar ou melhorar uma landing page de campanha, produto ou serviço com uma conversão principal: proposta clara, CTA único, prova autorizada, objeções, formulário curto com estados, LCP rápido, metadados de busca e compartilhamento, consentimento e medição sem dados pessoais. Não use para sites com várias seções institucionais (professional-web-builder).",
+      "en": "Build or improve a landing page with one conversion goal: clear value proposition, single CTA, authorized proof, objections, short form with states, fast LCP, search and social metadata, consent and privacy-safe measurement."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -835,7 +835,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/landing-page-builder/SKILL.md",
-    "sha256": "fcd946094348f47ada62f5c291cad1b708e132d67eadd1b6ef5e04b986d525b2"
+    "sha256": "c5777941bb2ccae8f200b44e07fd758767f721a114d2622ad96e4502b75a8525"
   },
   {
     "name": "lesson-design",
@@ -1085,10 +1085,10 @@
     "area": "Web",
     "title": "Construção de sites profissionais",
     "description": {
-      "pt": "Use ao criar ou ampliar um site profissional quando é preciso definir a arquitetura, a hierarquia de conteúdo e a jornada principal.",
-      "en": "Build or extend a professional site: architecture, hierarchy, content, SEO and performance."
+      "pt": "Use para criar ou ampliar um site institucional ou profissional com várias páginas: objetivos, arquitetura de informação e mapa do site, escolha de pilha (HTML estático, gerador ou framework), conteúdo, SEO técnico, formulários, desempenho, acessibilidade, analytics com consentimento e publicação. Não use para uma única página de conversão (landing-page-builder) nem só para a direção visual (premium-web-design).",
+      "en": "Build or extend a multi-page business website: goals, information architecture and sitemap, stack choice, content, technical SEO, forms, performance, accessibility, consented analytics and publishing."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1099,7 +1099,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/professional-web-builder/SKILL.md",
-    "sha256": "5009e8635722e8d719328c5bbe675ca9ba21324a306e9554deee81724fefdd88"
+    "sha256": "c29fe1690ff20ababe98a7314fa69b6ad266973e0db99959cb672a0fddd6e299"
   },
   {
     "name": "project-preservation",
@@ -1217,10 +1217,10 @@
     "area": "Design",
     "title": "Design responsivo",
     "description": {
-      "pt": "Use para implementar ou corrigir layout fluido, navegação móvel, orientação, zoom e adaptação de componentes ao espaço disponível.",
-      "en": "Fluid layout, mobile navigation, orientation, zoom and breakpoint fixes."
+      "pt": "Use para implementar ou corrigir layout responsivo de 320 a 1920 px: rolagem horizontal, Grid e Flexbox, consultas ao contêiner, clamp(), imagens com srcset e sizes, navegação móvel, áreas seguras, teclado virtual, orientação, zoom e refluxo. Não use para acessibilidade completa (accessibility-engineering) nem para direção visual (premium-web-design).",
+      "en": "Build or fix responsive layouts from 320 to 1920 px: horizontal overflow, Grid and Flexbox, container queries, clamp(), srcset and sizes, mobile navigation, safe areas, virtual keyboard, orientation, zoom and reflow."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1231,7 +1231,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/responsive-design/SKILL.md",
-    "sha256": "2f1ca15539e84ad9ce07489546b669df9be7efd4afe97450e47cf0290d4bf1b8"
+    "sha256": "4dd6e70eb9bd5f4444be7b66b0030590be4dea62fdf916f3f97b094bd1bdafca"
   },
   {
     "name": "root-cause-analysis",
@@ -1591,10 +1591,10 @@
     "area": "Testes",
     "title": "Regressão visual",
     "description": {
-      "pt": "Use para detectar regressões de layout por comparação de imagens. Ative antes e depois de alterações em CSS, temas, componentes, tipografia ou animações.",
-      "en": "Detect layout regressions by comparing screenshots before and after a change."
+      "pt": "Use para detectar mudanças visuais não intencionais comparando capturas antes e depois (Playwright toHaveScreenshot ou equivalente): ambiente fixo, fontes e dados estáveis, animações desligadas, máscaras, limiares, larguras e estados (foco, erro, modal), revisão das diferenças e atualização justificada das referências. Não use para testes funcionais de regressão (regression-testing).",
+      "en": "Catch unintended visual changes with before/after screenshots (Playwright toHaveScreenshot): pinned environment, stable fonts and data, disabled animations, masks, thresholds, widths and states, reviewed baseline updates."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1605,7 +1605,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-regression/SKILL.md",
-    "sha256": "b7f45a5de385fe3cdcd60078614b85cfabc74f07fa000a2d0af66279d0df2207"
+    "sha256": "d6bad93cca22a86a088046b318181448b886eacf5f6c25c753d7ba5ed66195ed"
   },
   {
     "name": "webgl-webgpu",

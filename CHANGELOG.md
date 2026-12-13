@@ -2,6 +2,7 @@
 
 - Avaliação estrutural das 74 skills próprias (`scripts/skillaudit.py`), com evidências por critério e nota calculada por `scripts/review.py`. Linha de base registrada antes da reescrita: média 34,3 (Experimental 1, Rejected 73). Casos por skill (consultas e conceitos) em `orchestration/skill_cases.json`. MCP `skill_procedure` carrega só o núcleo da skill e as demais seções sob demanda.
 - Grupo 1 reescrito no padrão 5.0 (ativação, entrada, procedimento, exemplo, erros, segurança, aprovação, colaboração, validação, referências): `cloudflare-engineering`, `cloudflare-engineer`, `performance-engineering`, `performance-engineer`, `regression-testing`, `regression-tester`, `security-audit`, `security-auditor`, `release-check`, `release-engineering`, `release-manager`. Escopos separados e encaminhamentos sem ciclos.
+- Grupo 2 (web): `frontend-engineering`, `fullstack-development`, `accessibility-engineering`, `responsive-design`, `visual-regression`, `landing-page-builder`, `professional-web-builder`, `interactive-portfolio`.
 - Structural audit of the 74 first-party skills with per-criterion evidence scored by `scripts/review.py`. Baseline recorded before the rewrite: mean 34.3. Per-skill cases in `orchestration/skill_cases.json`. MCP `skill_procedure` returns the core sections by default and the rest on request.
 
 ## Runtime

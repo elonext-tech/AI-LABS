@@ -1,47 +1,87 @@
 ---
 name: interactive-portfolio
-description: "Use ao criar uma vitrine de projetos com navegação visual, cenas opcionais em 3D ou seleção interativa de estudos de caso."
+description: "Use para criar um portfólio com projetos interativos ou cena 3D: estudos de caso (papel, problema, processo, resultado), índice HTML navegável sem canvas, links profundos e histórico, carregamento progressivo da cena, alternativa estática, movimento reduzido, SEO e direitos de uso das imagens. Não use para sites institucionais (professional-web-builder)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Web · portfólio interativo"
+  reviewed: "2026-12-13"
 ---
-
 # Portfólio interativo
 
-## Ferramentas
+## Ativação
 
-Conteúdo e ativos autorizados, HTML, navegador, teclado, verificador de links e painel de rede.
+Use para portfólio de designer, desenvolvedor, estúdio ou artista com navegação visual, cena 3D ou estudos de caso interativos.
+Não use para site de empresa com várias seções institucionais (`professional-web-builder`) nem para a cena 3D em si (`threejs-engineering`).
 
-## Execução
+## Entrada
 
-1. Identifique público, objetivo e projetos disponíveis. Separe papel do autor, problema, solução e resultados documentados.
-2. Crie um índice HTML com título e link verdadeiro para cada caso. Mantenha essa navegação disponível sem canvas.
-3. Associe cada malha ou miniatura a um identificador estável. Reutilize a mesma ação de navegação para teclado, clique e toque.
-4. Reserve dimensões e carregue prévias leves. Carregue a cena pesada apenas quando necessária. Ofereça versão estática e controle de movimento.
-5. Teste abrir, compartilhar, recarregar, voltar e retornar ao item de origem em telas estreitas e amplas.
+- Público (recrutador, cliente), objetivo (contato, contratação) e projetos disponíveis com material autorizado.
+- Para cada projeto: papel do autor, problema, processo, solução e resultado documentado.
+- Limites: aparelho mais fraco a atender, hospedagem e se há 3D.
+
+## Procedimento
+
+1. Estudo de caso com estrutura fixa: contexto, papel, problema, processo (com imagens), resultado com evidência e o que aprendeu. Resultados sem dado ficam qualitativos, nunca inventados.
+2. Índice HTML com link real para cada caso; ele é a navegação principal e funciona sem canvas, sem JavaScript e por teclado.
+3. Cada caso tem URL própria (rota ou âncora) que pode ser compartilhada, recarregada e aberta direto; voltar retorna ao item de origem.
+4. A cena interativa é melhoria progressiva: carrega depois do conteúdo, quando visível (`IntersectionObserver`) ou por ação; cada objeto clicável dispara a mesma navegação do link.
+5. Pôster estático com dimensões reservadas enquanto a cena carrega e como alternativa se WebGL falhar.
+6. `prefers-reduced-motion` desliga rotação e transições longas; botão para pausar movimento.
+7. Imagens otimizadas (`srcset`, AVIF ou WebP) e metadados por caso (título, descrição, Open Graph com imagem do projeto).
+8. Teste em tela estreita e larga: abrir, compartilhar, recarregar, voltar, navegar só por teclado e com a cena desligada.
 
 ## Exemplo
 
-Em uma página única, atribua a cada objeto o identificador da seção correspondente. Um link equivalente deve estar acessível fora da cena.
-
 ```html
-<a href="#atlas">Ver projeto Atlas</a>
-<section id="atlas" tabindex="-1" aria-labelledby="titulo-atlas">
-  <h2 id="titulo-atlas">Atlas</h2>
-</section>
+<nav aria-label="Projetos">
+  <a href="/projetos/atlas/">Atlas: reservas de coworking</a>
+  <a href="/projetos/orbita/">Órbita: painel de energia</a>
+</nav>
+<canvas id="cena" aria-hidden="true"></canvas>
 ```
 
-Use o conteúdo real do projeto no lugar deste exemplo estrutural.
+```js
+// O clique no objeto 3D usa a mesma rota do link equivalente
+function abrirProjeto(slug) { location.assign(`/projetos/${slug}/`); }
+```
+
+## Erros e alternativas
+
+- Cena pesada no celular: reduza geometria e texturas ou mostre só o pôster abaixo de certo desempenho.
+- Falta material de um projeto: publique sem ele ou marque como em breve; não use imagens de terceiros.
+- Navegação só pela cena: acrescente o índice HTML antes de publicar.
+
+## Segurança
+
+- Permissões: publicar trabalhos de clientes exige autorização deles; confira contratos de confidencialidade.
+- Dados privados: não publique contato pessoal sem confirmação; remova dados de clientes das capturas.
+- Valide a entrada (ativos 3D e imagens de origem conhecida, com licença) e a saída (links profundos funcionando, metadados corretos).
+- Mantenha a versão anterior publicada para reverter.
 
 ## Aprovação
 
-Um visitante encontra todos os estudos de caso e o contato sem usar gestos especiais. Links profundos, histórico e indicador de foco funcionam com a cena desligada.
+- [ ] Todos os casos e o contato acessíveis sem a cena, por teclado e por link direto.
+- [ ] Cada caso com papel, problema, processo e resultado verificável.
+- [ ] Cena opcional com pôster, movimento reduzido e carregamento sob demanda.
+- [ ] Direitos de uso de cada imagem e projeto confirmados.
 
-## Falhas e limites
+## Colaboração
 
-Se a navegação 3D falhar, mantenha o índice HTML funcional. Se faltar material, registre a lacuna e evite publicar dados ou clientes inventados.
+- `threejs-engineering` — para construir ou otimizar a cena 3D.
+- `premium-web-design` — para a direção visual.
+- `performance-engineering` — quando a cena prejudicar o LCP ou o INP.
 
-Não use imagens ou marcas sem autorização. Não assuma que dados de contato podem ser publicados em um portfólio público.
+## Validação
 
-## Referências oficiais
+- Reproduzível: teste Playwright com JavaScript desligado que visita o índice e cada caso.
+- Sucesso: todos os casos abrem com status 200 e `h1` próprio.
+- Falha esperada: com a cena desligada e sem índice HTML, o teste não encontra os links.
+- Limites: impressão do público e efeito em contratações não são medidos por testes.
 
-- [WAI, estrutura de páginas](https://www.w3.org/WAI/tutorials/page-structure/)
-- [MDN, History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API)
-- [Three.js, seleção de objetos](https://threejs.org/manual/en/picking.html)
+## Referências
+
+- [Estrutura de páginas (W3C WAI)](https://www.w3.org/WAI/tutorials/page-structure/)
+- [History API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/History_API)
+- [Seleção de objetos (Three.js)](https://threejs.org/manual/en/picking.html)
+- Origem: EloNext, MIT.

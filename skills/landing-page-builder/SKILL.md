@@ -1,44 +1,83 @@
 ---
 name: landing-page-builder
-description: "Use para páginas de campanha, produto ou serviço com uma conversão principal, divulgação de oferta e formulário ou destino verificável."
+description: "Use para criar ou melhorar uma landing page de campanha, produto ou serviço com uma conversão principal: proposta clara, CTA único, prova autorizada, objeções, formulário curto com estados, LCP rápido, metadados de busca e compartilhamento, consentimento e medição sem dados pessoais. Não use para sites com várias seções institucionais (professional-web-builder)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Web · página de conversão"
+  reviewed: "2026-12-13"
 ---
-
 # Páginas de conversão
 
-## Quando usar
+## Ativação
 
-Use para páginas de campanha, produto ou serviço com uma conversão principal, divulgação de oferta e formulário ou destino verificável.
+Use para uma página com um objetivo de conversão (inscrição, compra, contato, download), lançamento ou campanha.
+Não use para sites com várias páginas e navegação institucional (`professional-web-builder`) nem para portfólio (`interactive-portfolio`).
 
-## Ferramentas
+## Entrada
 
-Navegador, formulário ou destino de homologação, painel de rede e auditor de desempenho disponível. Use apenas dados de teste.
+- Público, de onde ele chega (anúncio, busca, e-mail) e o que ele procura.
+- Oferta, benefício comprovável, objeções e a ação de conversão com seu destino real (formulário, checkout, agenda).
+- Material autorizado: depoimentos, números, logos de clientes, imagens. O que não foi fornecido fica como pendência, nunca inventado.
 
 ## Procedimento
 
-1. Defina público, intenção de chegada, benefício comprovável, objeções e ação de conversão. Separe afirmações verificadas de material ainda não fornecido.
-2. Ordene a página pela decisão do visitante. Apresente a proposta em título claro, uma ação destacada, evidências autorizadas e termos relevantes antes do compromisso.
-3. Ajuste tipografia, contraste e imagens à identidade da campanha. Reserve espaço para mídia e evite carregar conteúdo secundário antes do elemento visual principal.
-4. Implemente links funcionais e os estados de envio, validação, erro e confirmação. Minimize campos e explique o uso dos dados.
-5. Teste com teclado e celular, envio inválido e válido, retorno do servidor indisponível e clique repetido. Se houver medição autorizada, confirme que registra uma conversão por sucesso sem coletar campos pessoais.
+1. Mensagem: título com o benefício concreto, subtítulo com para quem é e como funciona, um CTA principal visível na primeira dobra.
+2. Ordem pela decisão: problema → solução → prova → objeções (preço, prazo, garantia, FAQ) → CTA repetido. Termos relevantes antes do compromisso.
+3. Formulário: o mínimo de campos, `autocomplete` correto, validação junto ao campo, estados de envio, erro e sucesso; sucesso só após confirmação do serviço.
+4. Velocidade: imagem principal otimizada, com dimensões e `fetchpriority="high"`; nada de carrossel pesado ou vídeo automático acima da dobra; scripts de terceiros adiados.
+5. Busca e compartilhamento: `title`, `meta description`, URL canônica, Open Graph (`og:title`, `og:description`, `og:image` 1200×630) e dados estruturados quando aplicável.
+6. Privacidade: aviso de uso dos dados no formulário, consentimento para cookies não essenciais (LGPD), medição da conversão sem enviar campos pessoais.
+7. Teste em celular e teclado: envio válido, inválido, serviço indisponível e clique duplo.
 
 ## Exemplo
 
-Em uma página de inscrição, use uma caixa de entrada de teste. Um e-mail inválido deve produzir instrução junto ao campo. Uma resposta HTTP 503 mantém o conteúdo e permite nova tentativa.
+```html
+<form action="/inscricao" method="post" novalidate>
+  <label for="email">E-mail para receber o acesso</label>
+  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-ajuda">
+  <p id="email-ajuda">Usamos só para enviar o acesso. Sem spam.</p>
+  <button type="submit">Quero meu acesso</button>
+  <p role="status" aria-live="polite"></p>
+</form>
+```
+
+## Erros e alternativas
+
+- Formulário não envia: compare o corpo enviado com o contrato do serviço no painel de rede.
+- Serviço de destino inexistente: entregue a página com o destino marcado como pendente; não simule sucesso.
+- LCP alto: a imagem principal é carregada tarde ou é grande demais; veja `performance-engineering`.
+
+## Segurança
+
+- Permissões: publicar a página e ligar o formulário a serviços reais exige autorização.
+- Dados privados: colete só o necessário, explique o uso e não envie dados pessoais para ferramentas de medição.
+- Valide a entrada no servidor (formato, tamanho, proteção contra envio automatizado) e a saída (mensagens sem detalhes internos).
+- Sem urgência falsa, selos ou depoimentos inventados. Guarde a versão anterior da página para reverter.
 
 ## Aprovação
 
-A oferta é compreensível, os termos estão visíveis e a chamada principal conduz ao destino funcional. O sucesso aparece apenas após confirmação real do serviço ou encaminhamento previsto.
+- [ ] Proposta e CTA compreensíveis em 5 segundos na primeira dobra do celular.
+- [ ] Formulário com validação, erro, nova tentativa e sucesso real.
+- [ ] LCP dentro da meta em laboratório; metadados e Open Graph presentes.
+- [ ] Consentimento e aviso de dados; nenhuma prova social sem autorização.
 
-## Tratamento de erros
+## Colaboração
 
-Quando o formulário não enviar, compare o payload ao contrato e confira a resposta no painel de rede. Se faltar o serviço, relate a integração pendente em vez de apresentar sucesso.
+- `premium-web-design` — quando a identidade visual da campanha ainda não existir.
+- `performance-engineering` — quando o LCP ou o INP não atingirem a meta.
+- `accessibility-engineering` — para o formulário e o contraste.
 
-## Limitações
+## Validação
 
-Não invente urgência, selos ou prova social. Uma melhoria de taxa de conversão exige dados de uso suficientes, além de testes funcionais.
+- Reproduzível: teste Playwright do formulário com o serviço simulado retornando 200 e 503.
+- Sucesso: 200 mostra a confirmação; 503 mantém os dados digitados e permite tentar de novo.
+- Falha esperada: e-mail inválido mostra a instrução junto ao campo e não envia.
+- Limites: ganho de conversão só se prova com dados reais de uso suficientes.
 
-## Referências oficiais
+## Referências
 
-- [Formulários na web](https://web.dev/learn/forms/)
-- [Confirmação e erros acessíveis](https://www.w3.org/WAI/tutorials/forms/notifications/)
-- [Otimização do LCP](https://web.dev/articles/optimize-lcp)
+- [Formulários (web.dev)](https://web.dev/learn/forms/)
+- [Protocolo Open Graph](https://ogp.me/)
+- [Otimizar LCP (web.dev)](https://web.dev/articles/optimize-lcp)
+- Origem: EloNext, MIT.
