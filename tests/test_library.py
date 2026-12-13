@@ -8,7 +8,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from check import validate
-from guard import inspect
+from guard import history, inspect
+
+
+class History(unittest.TestCase):
+    def test_deleted_secret_still_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            def git(*args):
+                subprocess.run(['git', '-C', repo, '-c', 'user.name=CI', '-c',
+                                'user.email=ci@example.org', *args], check=True,
+                               stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            (repo/'a.txt').write_text('clean')
+            git('add', 'a.txt')
+            git('commit', '-qm', 'clean')
+            self.assertEqual(history(repo), {})
+            fake = 'AKIA' + 'Z' * 16  # synthetic, matches the pattern only
+            (repo/'a.txt').write_text(fake)
+            (repo/'.env').write_text('X=1')
+            git('add', '-f', 'a.txt', '.env')
+            git('commit', '-qm', 'leak')
+            (repo/'a.txt').write_text('clean again')
+            git('rm', '-q', '--cached', '.env')
+            git('add', 'a.txt')
+            git('commit', '-qm', 'remove')
+            self.assertEqual(inspect(repo), {})
+            found = history(repo)
+            self.assertEqual(found['history-credential-pattern'], 1)
+            self.assertEqual(found['history-private-path'], 1)
 
 
 class Library(unittest.TestCase):

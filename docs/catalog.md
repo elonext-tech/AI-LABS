@@ -329,7 +329,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Guard](../scripts/guard.py) | security | Analisa o índice Git sem exibir os valores encontrados.
+[Guard](../scripts/guard.py) | security | Analisa o índice Git e, com --history, todo o histórico, sem exibir os valores encontrados.
 [Autenticação e autorização](../skills/authentication-security/SKILL.md) | skills | Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.
 [Revisão defensiva de segurança](../skills/security-audit/SKILL.md) | skills | Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança.
 [Revisão de uma entrega](../skills/security-auditor/SKILL.md) | skills | Revisão de uma entrega. Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores.

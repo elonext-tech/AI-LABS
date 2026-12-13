@@ -51,11 +51,48 @@ def inspect(root, product=False):
     return findings
 
 
+def history(root):
+    """Scan every blob reachable from any local ref. Removing a file does not
+    remove it from history, so a clean index is not enough before publishing."""
+    listing = subprocess.check_output(['git', '-C', str(root), 'rev-list', '--all', '--objects'])
+    names = {}
+    for line in listing.splitlines():
+        oid, _, name = line.partition(b' ')
+        if name:
+            names.setdefault(oid, name)
+    findings = collections.Counter()
+    # One batch process instead of one subprocess per object.
+    query = b''.join(oid + b'\n' for oid in names)
+    output = subprocess.run(['git', '-C', str(root), 'cat-file', '--batch'], input=query,
+                            stdout=subprocess.PIPE, check=True).stdout
+    position = 0
+    while position < len(output):
+        end = output.index(b'\n', position)
+        oid, kind, size = output[position:end].split()
+        size = int(size)
+        blob = output[end + 1:end + 1 + size]
+        position = end + 2 + size
+        if kind != b'blob':
+            continue
+        name = names[oid]
+        if PRIVATE.search(name) or INTERNAL.search(name):
+            findings['history-private-path'] += 1
+        if size > 4 * 1024 * 1024:
+            findings['history-manual-review'] += 1
+        elif TOKEN.search(blob):
+            findings['history-credential-pattern'] += 1
+    return findings
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('root', nargs='?', default='.', type=Path)
     parser.add_argument('--product', action='store_true')
+    parser.add_argument('--history', action='store_true',
+                        help='also scan all reachable commits (counts only, no values)')
     args = parser.parse_args()
     issues = inspect(args.root, args.product)
+    if args.history:
+        issues.update(history(args.root))
     print(dict(issues))
     raise SystemExit(int(bool(issues)))

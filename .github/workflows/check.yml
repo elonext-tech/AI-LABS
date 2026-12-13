@@ -10,7 +10,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/guard.py --history
       - run: python3 scripts/check.py
       - run: python3 .github/verify.py
       - name: Compare public catalog with validated HTML
