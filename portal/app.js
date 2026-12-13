@@ -1,4 +1,5 @@
 'use strict';
+const workerVersion=new URL(document.currentScript.src).searchParams.get('v');
 const $=s=>document.querySelector(s), base='https://github.com/elonext-tech/AI-LABS/blob/main/';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const kinds={all:'Todos',skills:'Skills',plugins:'Plugins',agents:'Agentes',commands:'Comandos',tools:'Ferramentas',workflows:'Workflows',security:'Segurança'};
@@ -236,7 +237,7 @@ async function execute(){
   if(kind==='chat')put(out,'p','Modelo indisponível. Busca local por termos relacionados.');
   const result=await new Promise((resolve,reject)=>{
    control.signal.throwIfAborted();
-   worker=new Worker('portal/worker.js');
+   worker=new Worker('portal/worker.js?v='+workerVersion);
    control.signal.onabort=()=>reject(Error('stop'));
    worker.onmessage=e=>resolve(e.data);worker.onerror=()=>reject(Error('worker'));
    worker.postMessage({text,kind,items:[...registry.values()].filter(e=>!e.external).map(e=>[e.id,e.name,e.title,e.area,e.description.pt])})
