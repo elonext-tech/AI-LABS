@@ -113,7 +113,7 @@ def _usage(usage):
 
 
 def _parse(name, output):
-    tokens = cost = None
+    tokens = cost = model = None
     text = output.strip()
     if name == "codex":
         text = ""
@@ -129,13 +129,18 @@ def _parse(name, output):
             if kind == "turn.completed":
                 finished = True
                 tokens = _usage(event.get("usage", {}))
+                model = event.get("model")
         if not finished:
             return _result("error")
     if name in {"claude", "gemini"}:
         data = json.loads(output)
         if data.get("is_error") or data.get("error"):
             return _failure(output)
+        model = data.get("model")
         if name == "claude":
+            models = data.get("modelUsage")
+            if isinstance(models, dict) and len(models) == 1:
+                model = next(iter(models))
             text = data["result"]
             tokens = _usage(data.get("usage", {}))
             cost = data.get("total_cost_usd")
@@ -149,7 +154,10 @@ def _parse(name, output):
                 tokens = sum(values)
     if not isinstance(text, str) or not text.strip():
         return _result("error")
-    return _result("ok", text.strip(), tokens, cost)
+    result = _result("ok", text.strip(), tokens, cost)
+    if isinstance(model, str) and re.fullmatch(r"[a-zA-Z0-9._:/-]{1,100}", model):
+        result["model"] = model
+    return result
 
 
 def _invoke(argv, root, env, payload, timeout):
@@ -212,10 +220,11 @@ def run(name: str, prompt: str, timeout: float, *, authorized=False) -> dict:
             if isinstance(raw, dict):
                 return raw
             result = _parse(name, raw)
-            if any(key in result["text"] for key in keys):
+            if any(key in result["text"] or key in result.get("model", "") for key in keys):
                 return _result("denied")
             try:
                 check(result["text"])
+                check(result.get("model", ""))
             except ValueError:
                 return _result("denied")
             return result

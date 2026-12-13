@@ -19,7 +19,7 @@ PAGES = {
 # Never expose the complete checkpoint or arbitrary new controller fields.
 FIELDS = (
     "project objective active available providers selected completed pending checkpoint "
-    "switches tokens cost budget errors tests status task_id next_action"
+    "switches tokens cost budget errors tests status task_id next_action recommendation"
 ).split()
 
 
@@ -37,7 +37,9 @@ class Session:
     def view(self):
         with self.lock:
             state = self.factory().status()
-            return dict({k: state.get(k) for k in FIELDS}, controls=self.enabled,
+            metrics = [{k: row[k] for k in ('provider','model','role','elapsed_ms','outcome','chars','cost','tokens')
+                        if k in row} for row in state.get('usage', [])[-30:]]
+            return dict(metrics=metrics, **{k: state.get(k) for k in FIELDS}, controls=self.enabled,
                         worker=self.running(), failed=self.failed)
 
     def _run(self):

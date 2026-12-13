@@ -1,3 +1,8 @@
+## Runtime
+
+- Busca por conceitos, memória por tarefa, MCP local, métricas e testes opcionais de transferência e isolamento.
+- Concept lookup, task memory, local MCP, telemetry and optional handoff and isolation tests.
+
 # 0.1.0
 
 Primeira edição do Guard e do guia Release Check. Validação local do catálogo, documentação e índice Git.

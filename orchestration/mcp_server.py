@@ -1,0 +1,20 @@
+"""Local stdio server with public metadata only. Requires the optional MCP SDK."""
+from .retrieval import rank
+
+
+def server():
+    from mcp.server.fastmcp import FastMCP
+    service = FastMCP('EloNext Labs')
+
+    @service.tool()
+    def find_skills(query: str, limit: int = 5) -> list[str]:
+        """Look up first-party skill names without reading any private tasks."""
+        if not 1 <= limit <= 74 or not 1 <= len(query.strip()) <= 512:
+            raise ValueError('Invalid query or limit')
+        return rank(query)[:limit]
+
+    return service
+
+
+if __name__ == '__main__':
+    server().run(transport='stdio')
