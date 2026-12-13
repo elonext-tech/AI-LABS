@@ -161,6 +161,9 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 [Medição e otimização de desempenho](../skills/performance-engineering/SKILL.md) | skills | Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals.
 [Preservação de aplicativos](../skills/project-preservation/SKILL.md) | skills | Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.
 [Diagnóstico da causa de uma falha](../skills/root-cause-analysis/SKILL.md) | skills | Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.
+[codebase-design](../upstream/engineering/skills/engineering/codebase-design/SKILL.md) | skills | Comparar interfaces de módulos
+[domain-modeling](../upstream/engineering/skills/engineering/domain-modeling/SKILL.md) | skills | Definir vocabulário e decisões de domínio
+[tdd](../upstream/engineering/skills/engineering/tdd/SKILL.md) | skills | Criar testes antes da implementação
 
 ## Entrada no mercado
 
@@ -313,6 +316,14 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 [test-scenarios](../upstream/pm-skills/pm-execution/skills/test-scenarios/SKILL.md) | skills | Cenários de teste
 [user-stories](../upstream/pm-skills/pm-execution/skills/user-stories/SKILL.md) | skills | Histórias de usuário
 [wwas](../upstream/pm-skills/pm-execution/skills/wwas/SKILL.md) | skills | Por quê, o quê e aceite
+
+## Produtividade
+
+Recurso / Resource | Tipo / Type | Uso / Purpose
+---|---|---
+[grilling](../upstream/engineering/skills/productivity/grilling/SKILL.md) | skills | Entrevistar por dependência de decisões
+[to-questionnaire](../upstream/engineering/skills/productivity/to-questionnaire/SKILL.md) | skills | Preparar questionários de descoberta
+[wait-what](../upstream/engineering/skills/productivity/wait-what/SKILL.md) | skills | Reformular uma explicação complexa
 
 ## Segurança
 

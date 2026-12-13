@@ -4754,5 +4754,143 @@
     "source": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-toolkit/skills/review-resume/SKILL.md",
     "title": "review-resume",
     "sha256": "3ffecf2fc181d4549c4466035cc72949dd5e910e911ed6109d65b74853d8e486"
+  },
+  {
+    "name": "mp-codebase-design",
+    "category": "skills",
+    "area": "Engenharia",
+    "description": {
+      "pt": "Comparar interfaces de módulos",
+      "en": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/engineering/codebase-design/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/codebase-design/SKILL.md",
+    "title": "codebase-design",
+    "sha256": "03a80404701640d3f65b72e3bfc3e553fd38765eaab26358b6a24e0efe41e941"
+  },
+  {
+    "name": "mp-domain-modeling",
+    "category": "skills",
+    "area": "Engenharia",
+    "description": {
+      "pt": "Definir vocabulário e decisões de domínio",
+      "en": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/engineering/domain-modeling/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling/SKILL.md",
+    "title": "domain-modeling",
+    "sha256": "3012d924a25328c2ced401da4f65bbf7f354a5794a8ff54a55921f96a2eed6c8"
+  },
+  {
+    "name": "mp-tdd",
+    "category": "skills",
+    "area": "Engenharia",
+    "description": {
+      "pt": "Criar testes antes da implementação",
+      "en": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/engineering/tdd/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md",
+    "title": "tdd",
+    "sha256": "7d858a2639ad9e5005d48f8d5e6304ef4d11955187278d09e32219464bccc735"
+  },
+  {
+    "name": "mp-grilling",
+    "category": "skills",
+    "area": "Produtividade",
+    "description": {
+      "pt": "Entrevistar por dependência de decisões",
+      "en": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/productivity/grilling/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling/SKILL.md",
+    "title": "grilling",
+    "sha256": "860a0fd256a51fdc4316b505fc4ceabb87b2f57431e17e941b33d0baf5361e18"
+  },
+  {
+    "name": "mp-to-questionnaire",
+    "category": "skills",
+    "area": "Produtividade",
+    "description": {
+      "pt": "Preparar questionários de descoberta",
+      "en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/productivity/to-questionnaire/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/to-questionnaire/SKILL.md",
+    "title": "to-questionnaire",
+    "sha256": "991baa325f73b6aa33ddce1c58c92dc54b963b26988de41bd94f0bfde164f95f"
+  },
+  {
+    "name": "mp-wait-what",
+    "category": "skills",
+    "area": "Produtividade",
+    "description": {
+      "pt": "Reformular uma explicação complexa",
+      "en": "Stop. That last message did not land: re-pitch it."
+    },
+    "status": "Experimental",
+    "version": "1.3.2",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Manual review only",
+    "dependencies": [],
+    "install": "Read upstream/README.md",
+    "docs": "upstream/README.md",
+    "history": "upstream/README.md",
+    "path": "upstream/engineering/skills/productivity/wait-what/SKILL.md",
+    "source": "https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/wait-what/SKILL.md",
+    "title": "wait-what",
+    "sha256": "55992eb53dfadab445d7d3c662e4b2791f4e434f90b2d0e26d2f5b49f508b9b3"
   }
 ]

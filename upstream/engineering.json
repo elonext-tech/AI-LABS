@@ -1,0 +1,101 @@
+{
+  "repo": "mattpocock/skills",
+  "revision": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+  "files": {
+    "LICENSE": {
+      "blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "adapted": false,
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "skills/engineering/codebase-design/DEEPENING.md": {
+      "blob": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+      "adapted": true,
+      "sha256": "645383d88b43fc47346e2721b356a92b34f9bca861d93509fb621f43504dbfc6"
+    },
+    "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": {
+      "blob": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+      "adapted": true,
+      "sha256": "c03f099ce2e70005ce7463f176860be12111898102335b7e9fa3097ca1454740"
+    },
+    "skills/engineering/codebase-design/SKILL.md": {
+      "blob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "adapted": true,
+      "sha256": "03a80404701640d3f65b72e3bfc3e553fd38765eaab26358b6a24e0efe41e941"
+    },
+    "skills/engineering/codebase-design/agents/openai.yaml": {
+      "blob": "3180715edb37f6e96bec42f92f00169faa8886ef",
+      "adapted": false,
+      "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+    },
+    "skills/engineering/domain-modeling/ADR-FORMAT.md": {
+      "blob": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+      "adapted": true,
+      "sha256": "aaaadf55b61456d9e067d422c1c80222b3c97a09ed6529dbd02f508327cc9fa5"
+    },
+    "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
+      "blob": "09f5f79d9f625304e51ee93a1940167a582360c1",
+      "adapted": true,
+      "sha256": "1aa8583ffa999b1ba8f1565cb16eefd22a63bb5be3d8d6e8e910636d8dc9eb2b"
+    },
+    "skills/engineering/domain-modeling/SKILL.md": {
+      "blob": "310b16e0b7147a1f566921273829574c11e02b39",
+      "adapted": true,
+      "sha256": "3012d924a25328c2ced401da4f65bbf7f354a5794a8ff54a55921f96a2eed6c8"
+    },
+    "skills/engineering/domain-modeling/agents/openai.yaml": {
+      "blob": "7f1522d2f11506ee205275ab7c282aa52366ecf6",
+      "adapted": false,
+      "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+    },
+    "skills/engineering/tdd/SKILL.md": {
+      "blob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "adapted": true,
+      "sha256": "7d858a2639ad9e5005d48f8d5e6304ef4d11955187278d09e32219464bccc735"
+    },
+    "skills/engineering/tdd/agents/openai.yaml": {
+      "blob": "651b838a7663e027b1b8884491e867f26bb9a021",
+      "adapted": false,
+      "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
+    },
+    "skills/engineering/tdd/mocking.md": {
+      "blob": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+      "adapted": true,
+      "sha256": "03391f93208a41a0d8becce7068e43256d27b49f519cf811324a588e12a6334e"
+    },
+    "skills/engineering/tdd/tests.md": {
+      "blob": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+      "adapted": true,
+      "sha256": "12d4c7dbb9cd5fe064a30e0b0ba4487b3f944d6099b47d446c5223a6f12ddd47"
+    },
+    "skills/productivity/grilling/SKILL.md": {
+      "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+      "adapted": true,
+      "sha256": "860a0fd256a51fdc4316b505fc4ceabb87b2f57431e17e941b33d0baf5361e18"
+    },
+    "skills/productivity/grilling/agents/openai.yaml": {
+      "blob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+      "adapted": false,
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+    },
+    "skills/productivity/to-questionnaire/SKILL.md": {
+      "blob": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "adapted": true,
+      "sha256": "991baa325f73b6aa33ddce1c58c92dc54b963b26988de41bd94f0bfde164f95f"
+    },
+    "skills/productivity/to-questionnaire/agents/openai.yaml": {
+      "blob": "a58d14765beb4acb4c9708b516310558e1308a22",
+      "adapted": false,
+      "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+    },
+    "skills/productivity/wait-what/SKILL.md": {
+      "blob": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "adapted": true,
+      "sha256": "55992eb53dfadab445d7d3c662e4b2791f4e434f90b2d0e26d2f5b49f508b9b3"
+    },
+    "skills/productivity/wait-what/agents/openai.yaml": {
+      "blob": "6f7a9c33f99ec4ba70d986d6fc0de06c8b811bc3",
+      "adapted": false,
+      "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+    }
+  }
+}
