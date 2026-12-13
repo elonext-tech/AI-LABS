@@ -93,6 +93,22 @@ def _index(digest):
     return docs, idf, lengths, average
 
 
+def export_index():
+    """Inverted BM25 index for the static portal: term -> [[doc, weight]].
+    Summing a query's term weights reproduces _bm25 exactly."""
+    docs, idf, lengths, average = _index(_catalog()[1])
+    terms = {}
+    for i, ((_, head, body), length) in enumerate(zip(docs, lengths)):
+        for term in sorted(set(head) | set(body)):
+            weight = 3 * idf[term] if head[term] else 0.0
+            n = body[term]
+            if n:
+                weight += idf[term] * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * length / average))
+            terms.setdefault(term, []).append([i, round(weight, 4)])
+    return dict(names=[name for name, _, _ in docs], aliases=ALIASES,
+                terms=dict(sorted(terms.items())))
+
+
 def scores(query):
     """BM25 score per first-party skill with a positive match."""
     return {name: value for value, name in _bm25_pairs(query)}

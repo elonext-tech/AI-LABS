@@ -18,19 +18,11 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 ## Estado atual / Current state
 
 - Atualizado em / Updated: 2026-12-13, por Claude (Opus 5.5), continuando o trabalho do Codex.
-- Último commit em `main`: `6baa2b5` (merge do PR #13, navegação móvel do portal).
-- Branch deste trabalho: `claude/project-thread-mfyou0`, empilhada sobre `feat/runtime-evidence` (PR #16). Primeiro commit próprio: `895d22b`.
-- PRs abertos aguardando revisão humana, todos verdes e sem conflito entre si:
-  - #14 `docs/readme-pt-en` · README em português e inglês (Codex).
-  - #15 `docs/governance` · Conduta, contribuição, segurança e avisos de terceiros bilíngues (Codex).
-  - #16 `feat/runtime-evidence` · Busca por conceitos, memória por tarefa, MCP local, isolamento Docker e avaliação de transferência (Codex).
-  - #17 `claude/project-thread-mfyou0` (base #16) · Seleção BM25 medida, correções de MCP e Docker, este registro.
-  - #18 `claude/provider-cooldown` (base #17) · Pausa por limite de uso e retomada pelo provedor original, `GEMINI.md`.
-  - #19 `claude/unified-search` (base #18) · `labs.py search` passa a usar a pontuação BM25 compartilhada.
-  - #20 `claude/history-guard` (base #19) · Guard 0.2.0 com `--history` no CI e CodeQL para JavaScript.
-  - #21 `claude/portal-landmarks` (base #20) · Acessibilidade estrutural do portal e caminho do Chromium configurável no teste.
-  - #22 `claude/architecture-docs` (base #21) · `ARCHITECTURE.md` e `ROADMAP.md` bilíngues.
-  - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
+- Último commit em `main`: `7905828` (merge do PR #22). Publicado no GitHub Pages pelo workflow "pages build and deployment" com sucesso nesse commit. O PR #23 (busca do portal) vem em seguida.
+- PRs integrados ao `main` em 2026-12-13, com autorização do mantenedor, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Antes do merge, a combinação inteira foi testada localmente (228 testes, portal, benchmark) e o resultado em `main` é idêntico, byte a byte, à árvore testada.
+- PR #23 `claude/portal-bm25` · Recomendação do portal com o mesmo índice BM25 e este checkpoint.
+- Aberto e fora do escopo: #6, rascunho automático de descoberta (somente metadados; exige revisão de licença e origem antes de qualquer importação).
+- `main` não tem proteção de branch nem rulesets. Merges feitos pela API do GitHub, sem force push.
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
 
@@ -56,6 +48,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #23: o portal recebe `portal/bm25.json` (índice invertido gerado por `scripts/market.py`); o worker reproduz a tokenização e soma os mesmos pesos do Python (teste com Node compara todas as consultas, tolerância 0,01). Recomendação do estúdio, holdout top-3 de 24 para 27 de 28. Se o índice falhar, volta à busca por palavras.
 - #22: `ARCHITECTURE.md` (componentes, fluxo de confiança, orquestração, público e privado) e `ROADMAP.md` (prioridades abertas sem datas).
 - #21: auditoria do portal. `tests/portal_browser.py` (Playwright, Chromium) passa em 13 larguras de 320 a 1920 px, com filtros, favoritos, comparação, avaliações, diálogos, demonstração, falha e nova tentativa de referências externas e fundo estático sem WebGL. axe-core 4 (WCAG 2.2 AA + boas práticas) acusava 11 nós fora de regiões porque `<main>` era só a lista de resultados; corrigido. Console sem erros.
 - #20: auditoria do histórico: 36 commits e 807 objetos de todas as branches sem credenciais nem arquivos privados (contagens apenas). Workflows já usam ações fixadas por SHA, permissões mínimas e `persist-credentials: false`. Faltava examinar o histórico e o JavaScript do portal no CodeQL.
@@ -64,8 +57,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Tarefas pendentes / Pending (por prioridade)
 
-1. Revisão humana e merge de #14, #15, #16 e deste PR (ordem sugerida: #15, #14, #16, este).
-2. Concluído no #19: `labs.select` soma a pontuação BM25 de `orchestration.retrieval` às skills próprias e mantém a busca por palavras nas demais categorias. O portal (JavaScript) ainda tem busca própria no navegador.
+1. Concluído: #14 a #22 integrados.
+2. Concluído no #19 e no #23: CLI, controlador, MCP e portal usam a mesma pontuação BM25.
 3. Skills duplicadas ou sobrepostas sem remoção: `cloudflare-engineer`/`cloudflare-engineering`, `performance-engineer`/`performance-engineering`, `regression-tester`/`regression-testing`, `security-audit`/`security-auditor`, `release-manager`/`release-engineering`/`release-check`. Propor descrições que deixem clara a diferença ou marcar como `Deprecated` com aprovação, nunca apagar.
 4. Descrições em inglês das skills são genéricas ("X · Follow the procedure..."). Escrever descrições reais melhora a seleção em inglês.
 5. Ensaio real Codex ↔ Claude (`--authorize-live-usd`) exige credenciais, Docker e autorização de gasto do mantenedor. Não executado. As integrações com provedores continuam testadas apenas com simulações.
@@ -81,7 +74,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Testes executados / Tests run
 
-- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19 e 228 no #20 e no #21, OK (1 pulado), Python 3.13, Linux.
+- `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19 e 228 no #20, #21 e #22, 230 no #23, OK (1 pulado), Python 3.13, Linux.
 - `python3 scripts/check.py` e `python3 .github/verify.py` · OK.
 - `python3 -m orchestration.benchmark` · holdout BM25 top-3 27/28, MRR 0.893 (conceitos: 22/28, 0.729).
 - `python3 -m tests.runtime_integrations --mcp-only` · MCP stdio OK com `mcp` 2.3.0.
@@ -90,8 +83,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Reversão / Rollback
 
-Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário.
+Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário. Para voltar todo o ciclo, `main` antes da integração estava em `6baa2b5`: reverta os merges do mais novo ao mais antigo (#23, #22 … #16, #14, #15), sem reescrever o histórico. O GitHub Pages republica a cada push em `main`.
 
 ## Próxima ação recomendada / Recommended next action
 
-Revisar e mesclar, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Cada PR da pilha aponta para o anterior; ao mesclar um, troque a base do seguinte para `main` se o GitHub não fizer isso sozinho. Depois, o próximo agente deve seguir o [ROADMAP.md](../ROADMAP.md) a partir do item 4 (skills sobrepostas) ou do item 2, se o mantenedor liberar credenciais e gasto.
+Seguir o [ROADMAP.md](../ROADMAP.md): primeiro o item 4 (skills sobrepostas, com aprovação e sem apagar conteúdo) e o item 5 (descrições reais em inglês), medindo com `python3 -m orchestration.benchmark` antes e depois. O item 2 (ensaio real entre provedores) depende de credenciais e limite de gasto do mantenedor.
