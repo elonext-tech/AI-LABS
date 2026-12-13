@@ -12,6 +12,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check.py
+      - run: python3 .github/verify.py
       - name: Compare public catalog with validated HTML
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'elonext-tech/AI-LABS'
         run: |
