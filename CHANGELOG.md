@@ -8,6 +8,8 @@
 - Per-provider pause after usage limits, no early calls, and resumption by the original provider after the stated time. `GEMINI.md` points to AGENTS.md.
 - `labs.py search` usa a mesma pontuação BM25 do controlador e do MCP (validação: top-3 de 19 para 25 de 28).
 - `labs.py search` shares the BM25 score used by the controller and MCP (holdout top-3 from 19 to 25 of 28).
+- Guard 0.2.0: `--history` examina todo o histórico Git sem exibir valores e roda no CI. CodeQL passa a analisar também JavaScript.
+- Guard 0.2.0: `--history` scans all reachable Git history without printing values and runs in CI. CodeQL now also analyzes JavaScript.
 
 # 0.1.0
 

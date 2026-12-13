@@ -3,10 +3,10 @@
     "name": "Guard",
     "category": "security",
     "description": {
-      "pt": "Analisa o índice Git sem exibir os valores encontrados.",
-      "en": "Checks the Git index without showing matched values."
+      "pt": "Analisa o índice Git e, com --history, todo o histórico, sem exibir os valores encontrados.",
+      "en": "Checks the Git index and, with --history, all reachable history without showing matched values."
     },
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Linux",
@@ -19,7 +19,7 @@
     "path": "scripts/guard.py",
     "area": "Segurança",
     "title": "Guard",
-    "sha256": "d1db994900cb1acbcd9261f358af5c4dceddf9f59fcea2dfd99df1343d4edf88"
+    "sha256": "42701e9607f4336e6d58483d27734cc41fdfbba7bb9ab179dbcbcd7b4fe1d174"
   },
   {
     "name": "release-check",
@@ -2133,7 +2133,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/check.yml",
-    "sha256": "56abad2145299f7bcc3f4a08401aaa95eee54f1d6002ba9aa6fd5fa87fda1571"
+    "sha256": "c374334051e371d1cee9d5800752f91517ac0d232dfef640fd37c853f20eac7f"
   },
   {
     "name": "workflow-codeql",
@@ -2155,7 +2155,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/codeql.yml",
-    "sha256": "a62792497fc6f1fffa144484720f3639885756e49623374f8a9da7ad447b9d3b"
+    "sha256": "7d02ca00b996237d67a582a5d6b737c395db7164244ec5383f6da473b4d840d8"
   },
   {
     "name": "workflow-discovery",
