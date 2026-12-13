@@ -1,0 +1,207 @@
+"""Real Git + SQLite with synthetic, isolated provider responses."""
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from orchestration import Controller
+from orchestration import providers
+
+
+def proposal(text='x = 42\n'):
+    data = {'changes': {'calc.py': text}, 'summary': 'replaced placeholder'}
+    return {'status':'ok','text':json.dumps(data),'tokens':7,'cost':0.01}
+
+
+class Missions(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name).resolve() / 'source'
+        self.repo.mkdir()
+        self.git('init', '-q')
+        (self.repo / 'calc.py').write_text('x = 0\n')
+        (self.repo / 'private.txt').write_text('do not share')
+        self.git('add', '.')
+        self.git('-c', 'user.name=CI', '-c', 'user.email=ci@example.org', 'commit', '-qm', 'init')
+        self.state = self.repo.parent/'state'
+        self.c = Controller(self.state, 'demo')
+        self.spec = dict(objective='Improve calculator', plan=['replace', 'verify'],
+                         files=['calc.py'], criteria=['valid syntax'], skills=['release-check'])
+        self.cfg = dict(budget=5, routes={name:dict(authorized=True, reserve=0.5)
+                                      for name in ('codex','claude')})
+        availability = patch.object(providers, 'available', return_value=True)
+        self.available = availability.start()
+        self.addCleanup(availability.stop)
+        runner = patch.object(providers, 'run', return_value=proposal())
+        self.provider = runner.start()
+        self.addCleanup(runner.stop)
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-C', str(self.repo), *args], text=True).strip()
+
+    def create(self):
+        self.c.create(self.repo, self.spec, self.cfg)
+
+    def test_codex_unavailable(self):
+        self.create()
+        self.available.side_effect = lambda n: n != 'codex'
+        self.assertEqual(self.c.run()['switches'], ['claude'])
+
+    def test_claude_unavailable(self):
+        self.create()
+        self.c.control('select','claude')
+        self.available.side_effect = lambda n: n != 'claude'
+        self.assertEqual(self.c.run()['switches'], ['codex'])
+
+    def test_quota_successor_gets_original_mission(self):
+        self.create()
+        self.c.note('Keep existing scripts')
+        self.provider.side_effect = [{'status':'quota'}, proposal()]
+        state = self.c.run()
+        self.assertEqual(state['switches'], ['codex','claude'])
+        first, second = (call.args[1] for call in self.provider.call_args_list)
+        for text in first, second:
+            self.assertIn(self.spec['objective'], text)
+            self.assertIn('Keep existing scripts', text)
+            self.assertNotIn('do not share', text)
+        self.assertEqual(state['tokens'], 7)
+        self.assertEqual(state['cost'], 0.01)
+
+    def test_offline(self):
+        self.create()
+        self.provider.side_effect = ConnectionError()
+        self.assertEqual(self.c.run()['status'], 'waiting')
+        self.assertEqual(self.provider.call_count, 2)
+
+    def test_retryable_context(self):
+        self.create()
+        self.provider.side_effect = [{'status':'context'},proposal()]
+        self.assertEqual(self.c.run()['status'],'proposal')
+
+    def test_all_unavailable(self):
+        self.create()
+        self.available.return_value = False
+        self.assertEqual(self.c.run()['status'],'waiting')
+        self.provider.assert_not_called()
+
+    def test_no_budget(self):
+        self.cfg['budget'] = 0
+        self.create()
+        self.assertEqual(self.c.run()['status'],'waiting')
+        self.provider.assert_not_called()
+
+    def test_fail_closed(self):
+        self.create()
+        self.provider.return_value = {'status':'denied'}
+        self.c.run()
+        self.assertEqual(self.provider.call_count, 1)
+
+    def test_recovery_after_process_exit(self):
+        self.create()
+        source = """
+import os, sys
+from orchestration import Controller, providers
+providers.available=lambda n: True
+providers.run=lambda *a, **kw: os._exit(47)
+Controller(sys.argv[1], 'demo').run()
+"""
+        code = subprocess.run([sys.executable,'-c',source,str(self.state)], timeout=15).returncode
+        self.assertEqual(code,47)
+        checkpoint = json.loads((self.state/'demo/checkpoint.json').read_text())
+        self.assertEqual(checkpoint['event'],'handoff')
+        self.assertEqual(checkpoint['reservations'],0.5)
+        recovered = Controller(self.state,'demo')
+        recovered.control('select','claude')
+        state = recovered.run()
+        self.assertIn('interrupted',state['errors'])
+        self.assertEqual(state['objective'],self.spec['objective'])
+        self.assertEqual(state['pending'],self.spec['plan'])
+
+    def test_mission_lock(self):
+        self.create()
+        with self.c.log.connect() as db, self.assertRaises(sqlite3.IntegrityError):
+            db.execute("UPDATE mission SET spec='{}'")
+        tampered = self.c.status()
+        tampered['mission']['objective']='different'
+        with self.assertRaises(ValueError):
+            self.c.log.save(tampered,'tampering')
+
+    def test_concurrency(self):
+        self.create()
+        other = Controller(self.state,'another')
+        other.create(self.repo,self.spec,self.cfg)
+        with self.c.locked(), self.assertRaises(RuntimeError):
+            other.run()
+        self.provider.assert_not_called()
+
+    def test_conflict(self):
+        self.create()
+        self.c.run()
+        (self.repo/'calc.py').write_text('y=1')
+        with self.assertRaises(RuntimeError):
+            self.c.stage()
+        self.assertEqual((self.repo/'calc.py').read_text(),'y=1')
+
+    def test_failed_syntax_cannot_be_accepted(self):
+        self.create()
+        self.provider.return_value = proposal('invalid=\n')
+        self.c.run()
+        self.c.stage()
+        self.assertEqual(self.c.status()['status'],'failed-tests')
+        with self.assertRaises(RuntimeError):
+            self.c.accept('ok')
+        self.c.rollback()
+        self.assertIsNone(self.c.status()['worktree'])
+        self.assertEqual(self.git('status','--porcelain'),'')
+
+    def test_review_and_manual_accept(self):
+        self.create()
+        self.c.run()
+        review = self.c.run(review=True)
+        self.assertEqual(review['review']['provider'],'claude')
+        self.assertEqual(review['completed'],[])
+        self.c.stage()
+        state = self.c.status()
+        self.assertEqual((Path(state['worktree'])/'calc.py').read_text(),'x = 42\n')
+        self.assertEqual((self.repo/'calc.py').read_text(),'x = 0\n')
+        self.c.accept('manual test 1')
+        self.assertEqual(self.c.status()['pending'],['verify'])
+        self.c.run()
+        self.c.stage()
+        self.c.accept('manual test 2')
+        self.assertEqual(self.c.status()['status'],'completed')
+
+    def test_credential_blocked(self):
+        (self.repo/'calc.py').write_text("secret = 'synthetic'\n")
+        self.git('add','.')
+        self.git('-c','user.name=CI','-c','user.email=ci@example.org','commit','-qm','fixture')
+        with self.assertRaises(ValueError):
+            self.create()
+        self.provider.assert_not_called()
+
+    def test_credential_in_response(self):
+        self.create()
+        self.provider.return_value = proposal("password = 'synthetic'\n")
+        self.assertEqual(self.c.run()['status'],'waiting')
+        self.assertNotIn('synthetic',self.c.log.db.read_bytes().decode('ascii','ignore'))
+
+    def test_out_of_scope(self):
+        self.create()
+        self.provider.return_value = {'status':'ok','text':json.dumps(
+            {'summary':'test','changes':{'../other':'no'}})}
+        self.assertEqual(self.c.run()['status'],'waiting')
+        self.assertIsNone(self.c.status()['proposal'])
+
+    def test_pause_stops_transfer(self):
+        self.create()
+        def pause(*args, **kwargs):
+            self.c.control('pause')
+            return {'status':'temporary'}
+        self.provider.side_effect = pause
+        self.assertEqual(self.c.run()['status'],'paused')
+        self.assertEqual(self.provider.call_count,1)

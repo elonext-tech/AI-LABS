@@ -1,0 +1,688 @@
+{
+  "repo": "phuryn/pm-skills",
+  "revision": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+  "release": "2.3.0",
+  "tree_entries": 285,
+  "blobs": 161,
+  "files": {
+    "LICENSE": {
+      "blob": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee",
+      "sha256": "a2c922f9b81b4f40347ddfa79c38eda0f1278b5a6d108bd4099b4da254c774ee",
+      "adapted": false
+    },
+    "pm-data-analytics/.claude-plugin/plugin.json": {
+      "blob": "de173d1bde7e30d1ec131d9ddee18c49052133f7",
+      "sha256": "8f61be4d44d07403aa56eeb372dc9539476b048a20f0522b873759369e025112",
+      "adapted": true
+    },
+    "pm-data-analytics/.cursor-plugin/plugin.json": {
+      "blob": "7b3d565a2b53177fd94d1ef3ff8558a908093711",
+      "sha256": "026052b7f7537db61fe7138da6443f1c7f3949ed66550cd90a6b2882730cba36",
+      "adapted": true
+    },
+    "pm-data-analytics/README.md": {
+      "blob": "581e930a14982be3968ad2b1ed4f53bc1b680276",
+      "sha256": "057bec42baf0e6e33660c7b9093a6a4f5fa6f1445d2ed745745d3dfaf13274e8",
+      "adapted": false
+    },
+    "pm-data-analytics/commands/analyze-cohorts.md": {
+      "blob": "947417bd7d5138fd64d39bf58cd3610e526e52af",
+      "sha256": "d99928baf0d9162ba8e380d93530d1d907c3728defe81af47777c21fced4162a",
+      "adapted": true
+    },
+    "pm-data-analytics/commands/analyze-test.md": {
+      "blob": "ed58ab5500bf75dd238ef6a41f8aa5209c85bf44",
+      "sha256": "ea033fc23a76ba76515f9c877a4660a38ffea0c128e82883fbafbb2380bd5e27",
+      "adapted": true
+    },
+    "pm-data-analytics/commands/write-query.md": {
+      "blob": "8bea78695d6d27082dd4f03f03a6a6473d3cda13",
+      "sha256": "30da61178b47cf3e2c796002047b77525adba1a06fab3b7bb2b8f7dbe3a12140",
+      "adapted": true
+    },
+    "pm-data-analytics/skills/ab-test-analysis/SKILL.md": {
+      "blob": "58c239714c0e20e19167fcde3d4cd3a608578754",
+      "sha256": "331f73dc9978ae1d75e939f956a885c627bdfd3e1eade2a230393b192d4882fc",
+      "adapted": true
+    },
+    "pm-data-analytics/skills/cohort-analysis/SKILL.md": {
+      "blob": "e2d7b0e9fb83e04d7ff584747efedd4d0701d6fd",
+      "sha256": "a275442f7515b88921bb1580c75d73c609cd982040ebf953e26e0994ff82700d",
+      "adapted": true
+    },
+    "pm-data-analytics/skills/sql-queries/SKILL.md": {
+      "blob": "7780d95a33f2a493a4a8e66d6b523aa089ef97ed",
+      "sha256": "1522baae2295678d11463ffefc3302a428a3bad0d26d312d68bd1b5d09592861",
+      "adapted": true
+    },
+    "pm-execution/.claude-plugin/plugin.json": {
+      "blob": "931ecb4960727e84695be6033a89d56ec3d8921a",
+      "sha256": "d2d61104b09cc5258eef99969e2e31c96d5d8b475727cd691b845199450f260f",
+      "adapted": true
+    },
+    "pm-execution/.cursor-plugin/plugin.json": {
+      "blob": "d70167967020e2697784b0f1503a7e54d373aedd",
+      "sha256": "54cd5f31e3c9f6622d68108f669683f783a3e09544a5c70bad2cbc63bdb2e334",
+      "adapted": true
+    },
+    "pm-execution/README.md": {
+      "blob": "482f36b33ccd3ea8c9e09e96dae484a6b53a1b9c",
+      "sha256": "b717d68614edadfc42ddde69fd46d29ae0a941ee09069e8d6dda08e2d396b209",
+      "adapted": true
+    },
+    "pm-execution/commands/generate-data.md": {
+      "blob": "b4811d6acafaf45655fc8fe4f22c58675fc6dc7e",
+      "sha256": "61d6b2ade762369cd8db49f2ad25d7a92148982d8b91ddb6d76768a289d58e51",
+      "adapted": true
+    },
+    "pm-execution/commands/meeting-notes.md": {
+      "blob": "227ee464de3f8d35703cf0c95b887b1230321193",
+      "sha256": "9eb1ce9dab16f8bf736de9444f70edbed0706d3d69f0e2a57801034c3745be86",
+      "adapted": true
+    },
+    "pm-execution/commands/plan-okrs.md": {
+      "blob": "cdda1df84044b0b91fbafd3d7a0ddb74fe30f8fb",
+      "sha256": "91b3d4c424b28eab3dae3cbf7cf558b742b4eb8e40776c9e0b3a670b4e218900",
+      "adapted": true
+    },
+    "pm-execution/commands/pre-mortem.md": {
+      "blob": "6b3da2a563115ed92a380fad67dbb47b7d8c97c4",
+      "sha256": "332e06b1a2f3eaf79bb240d3b9235d61e8b85f8b5509f7ece78760e92a607c50",
+      "adapted": true
+    },
+    "pm-execution/commands/red-team-prd.md": {
+      "blob": "c631f9ed9ffa36008b8837aed06af3e0855368c3",
+      "sha256": "af3acf0b862ca219afa20d99d26d2976790e2f5e0fd2df349eafba3bd82b2690",
+      "adapted": true
+    },
+    "pm-execution/commands/sprint.md": {
+      "blob": "5bf71c59da8512eb825bac149a047b45a6b74cf4",
+      "sha256": "6013278ca8c156155f7ae4331075f06ee3d4f554851d413078ed9b78d8893f29",
+      "adapted": true
+    },
+    "pm-execution/commands/stakeholder-map.md": {
+      "blob": "1ec5fd33f6694cf29fb8f272b7a3805bc66d9fb0",
+      "sha256": "78967564416cd01dc92ffe2b8ab0118ffae2724cc3ffb04cb7e5098b30ec69f2",
+      "adapted": true
+    },
+    "pm-execution/commands/test-scenarios.md": {
+      "blob": "12b82591c093d61ddf93547945dd541032c8200d",
+      "sha256": "810aad556220494354e1c0765c3de8edc9f7db7c69e6e3e5ad0cd041e4622b49",
+      "adapted": true
+    },
+    "pm-execution/commands/transform-roadmap.md": {
+      "blob": "03aaaa2ea64b3229f7637c28c7ea1a5b94b6a339",
+      "sha256": "75a1cd8fb4d929f3033b3fa6d639bd1952a92d8a86494021075aa8df5c288adf",
+      "adapted": true
+    },
+    "pm-execution/commands/write-prd.md": {
+      "blob": "004665f6b24602412307e5bbb2384b58a7eb271c",
+      "sha256": "555fefb2a5f2da6a0770021a0ddb9efdd6b9dfad93a95cf7f85be1888053c42c",
+      "adapted": true
+    },
+    "pm-execution/commands/write-stories.md": {
+      "blob": "4be23d90b2265e97ef253b3131c3b61ad42c4b38",
+      "sha256": "12cdb78b2cdef20ef49b5df073267bebb23e9680349d69b42687a9166369e68b",
+      "adapted": true
+    },
+    "pm-execution/skills/brainstorm-okrs/SKILL.md": {
+      "blob": "74709d80c461458ff4dab3712586f90ee5ec8cc1",
+      "sha256": "8fe928ce4fe7a50d8cf27596a41ceec3805c3194665d626920f301a97ce79289",
+      "adapted": true
+    },
+    "pm-execution/skills/create-prd/SKILL.md": {
+      "blob": "9aa4b7a5a19af2fe4ade43da564dd607efdf0488",
+      "sha256": "93b9eba14bed1ce4bf943e18164a238730a8567294fedddd63b73f3870971cf2",
+      "adapted": true
+    },
+    "pm-execution/skills/dummy-dataset/SKILL.md": {
+      "blob": "f324581b591b02762b52d9b9c66df7f4839f9b2c",
+      "sha256": "9e17da4393cf6f248f7a2f37f90a15dd9ef29c724cb849b63db40e8bfa2d7c19",
+      "adapted": true
+    },
+    "pm-execution/skills/job-stories/SKILL.md": {
+      "blob": "767c3f7978ce2fd1c69b566ec665bf9d7ca0235c",
+      "sha256": "6f89a05dca366d1b4734d0c4296e0b50780b0417cb5a87e32e91f2efd66468e5",
+      "adapted": true
+    },
+    "pm-execution/skills/outcome-roadmap/SKILL.md": {
+      "blob": "c51cfa226a50ab9f14367adc4c54af14b2562da9",
+      "sha256": "a3bc7d9935386d1c60eb950302c96d5da976068ac2468d60e8acd8be8bc930ae",
+      "adapted": true
+    },
+    "pm-execution/skills/pre-mortem/SKILL.md": {
+      "blob": "3fc7007114980219fd024b4f7267af795361fdef",
+      "sha256": "4526c2e5ef3f557dd4e0d39f37aefc808bf69cef9e595964e0525a8d9d543431",
+      "adapted": true
+    },
+    "pm-execution/skills/prioritization-frameworks/SKILL.md": {
+      "blob": "9936e085e82829e2424df9d096fcd48b8eafb560",
+      "sha256": "a02e77be4c87a8a5dfca67ad26758bfa08e7ecd5867bb1c8c1d4f8602ebfea02",
+      "adapted": true
+    },
+    "pm-execution/skills/release-notes/SKILL.md": {
+      "blob": "148bf1cb176851d13531a54facc207824b22f493",
+      "sha256": "174d49a84bbc1426d3068500bf13b3c35f17bac21514867d1bb16dda237082c7",
+      "adapted": true
+    },
+    "pm-execution/skills/retro/SKILL.md": {
+      "blob": "4de7fdc1da55c9e1fb039b2837f09fd47ca2de01",
+      "sha256": "bb6b12e7f1bcb834d060bdbe8f5fb7ac7f792d1dd9463f11c981a3c45de88537",
+      "adapted": true
+    },
+    "pm-execution/skills/sprint-plan/SKILL.md": {
+      "blob": "05c49f8c1806e95c3681536cd0e48ca3f2c4d07c",
+      "sha256": "a734b271e92eb3a5f12ab4a9c0f35138169f555e153e3bfe6fc20f8d1c32bc56",
+      "adapted": true
+    },
+    "pm-execution/skills/stakeholder-map/SKILL.md": {
+      "blob": "75e8572f996590f81e9fadd80cb57cf9572a504c",
+      "sha256": "1c079e77525c7b06378c0fad79a9490bf8092678d397f9e80972290b4cb0a7e6",
+      "adapted": true
+    },
+    "pm-execution/skills/strategy-red-team/SKILL.md": {
+      "blob": "fe7b7feaaa7a7662d72aac226d40d3abea7e0596",
+      "sha256": "d89094017fa252dd8b58a067465001ba13894545c7ec64bd2f9dc062d67aad72",
+      "adapted": true
+    },
+    "pm-execution/skills/summarize-meeting/SKILL.md": {
+      "blob": "a103503d8002be02efaff273dcad1777b55f3fd7",
+      "sha256": "c69452bb6c61f27bf84a9d052c8155398bec0131c01f2f4618216c7761e43f05",
+      "adapted": true
+    },
+    "pm-execution/skills/test-scenarios/SKILL.md": {
+      "blob": "d5a25a7185d1681f97c1506d2ff1ccc083a7ce95",
+      "sha256": "d6f4b9af7a4737145fb4a443c34c6b67fb7aea03f8e8ea75bb26a6719313d83e",
+      "adapted": true
+    },
+    "pm-execution/skills/user-stories/SKILL.md": {
+      "blob": "325d74bbe166460bab9f5e5dbfb01f200649a409",
+      "sha256": "54508384972d4d1513385d20cf1d1cac8c0d069029b4c70ae41fd707ffce6506",
+      "adapted": true
+    },
+    "pm-execution/skills/wwas/SKILL.md": {
+      "blob": "75ebf6bc77f4fff3d26b4b5352f58015c2d5e762",
+      "sha256": "c1c2e78edde079f97c3dcbfea2899f4a7290bae14b2bbabdfb67df757a7e87b3",
+      "adapted": true
+    },
+    "pm-go-to-market/.claude-plugin/plugin.json": {
+      "blob": "51f940cf880d81e38cfec66d630bc4acd6310b15",
+      "sha256": "d1c219813deb8a1f34b48fab16264f51899552ca9b1de77d14cd8e7858913b5f",
+      "adapted": true
+    },
+    "pm-go-to-market/.cursor-plugin/plugin.json": {
+      "blob": "3558f74586649824d61878105b2d0fa159177fc2",
+      "sha256": "ae30ed230ea72674d89183ca5c57f8a03bb22f596822355e5f3169cb8cdacda2",
+      "adapted": true
+    },
+    "pm-go-to-market/README.md": {
+      "blob": "51d09a71c01dce8e13cd92bffb48e2e420eac2c3",
+      "sha256": "b389ffdbbf98ef420eb142eb277c6ec328b98c00490c7fe242c18c79bfefda90",
+      "adapted": false
+    },
+    "pm-go-to-market/commands/battlecard.md": {
+      "blob": "b0ab575c530dce7d823199bc0795010091c6e2c9",
+      "sha256": "e0c4ed542569fc5c47730b0cc7a9c6a6e75968d43e65b46b3a65974edac558eb",
+      "adapted": true
+    },
+    "pm-go-to-market/commands/growth-strategy.md": {
+      "blob": "b93177ace3dc8d891031beef14dc8da6824fea09",
+      "sha256": "cd20d03383a4811ab0716483dae1b5ae813a7ea4fbf881ed0cd304fec6bfddde",
+      "adapted": true
+    },
+    "pm-go-to-market/commands/plan-launch.md": {
+      "blob": "946b80f566390a8920bc6def1b15057025dd15e0",
+      "sha256": "a064ba2fdd54515e9d145482ce3580658c26a84c48144f18c2d7186ec2221c40",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/beachhead-segment/SKILL.md": {
+      "blob": "f9062151ea756462de19109d5268a65e046c0fcc",
+      "sha256": "ac11dc3a64476bb301d09c893bbb37c871b941890f9cb3b30084429124c2bc40",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/competitive-battlecard/SKILL.md": {
+      "blob": "cc0d13b0401d26b24db6647ecd4e35829d6769ef",
+      "sha256": "2ab7c192950b1ac658d45a1f5d536499a607992818ed2dccc07cf792efa8fa60",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/growth-loops/SKILL.md": {
+      "blob": "f6ff788a378318d6138ccf865f69882f525e3ae9",
+      "sha256": "9391e64a76916f89a85555c6ed04c50ad67c96a898ccdf854d9e2be3646067fe",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/gtm-motions/SKILL.md": {
+      "blob": "ad4dcdc24141925d2a668376076201be1af3bb3a",
+      "sha256": "c18c7b92980b8eb97326b6fe3faeb78b3eb385118cb4b5b11a9b5f1fce8e2447",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/gtm-strategy/SKILL.md": {
+      "blob": "4cbf41c642b04fc7d8e13f45e65b2159329cf2fb",
+      "sha256": "d0623d00b1ffec0397c52aed94fbb43e143307a9a254755dfa76322d0278c905",
+      "adapted": true
+    },
+    "pm-go-to-market/skills/ideal-customer-profile/SKILL.md": {
+      "blob": "b07c067e84307a14b66f37e0a4633172cdb47ed9",
+      "sha256": "fec0b7233635c980ce44d31e0af739f02a8a16d2739810be6f4e099e1e6a8690",
+      "adapted": true
+    },
+    "pm-market-research/.claude-plugin/plugin.json": {
+      "blob": "930f72bcd0b4e7b234f128ac3931b01f0c087a03",
+      "sha256": "ebba53d1aadd332c0ec4931d480dbd3d842d9f5402175f6ee962e516aa5cd5e8",
+      "adapted": true
+    },
+    "pm-market-research/.cursor-plugin/plugin.json": {
+      "blob": "ef85f857150324b8a1cb3c0c595b85105d26aee9",
+      "sha256": "05bba8d94ec258e063f955e17d0e35c290a3acace66c0c1e4cfa7522ae713bd9",
+      "adapted": true
+    },
+    "pm-market-research/README.md": {
+      "blob": "44a402cf8897e03d45f067d5881046884c193620",
+      "sha256": "6794f8055bbe41578a2100739dec28b9230cc243e1e5cbcf8871f4fc3b2024de",
+      "adapted": false
+    },
+    "pm-market-research/commands/analyze-feedback.md": {
+      "blob": "fdb5599dc14898a25ede07ae845b702689a8e024",
+      "sha256": "0f2073e2713e1f45aeb6b2c73312bacb54ef335c6c25db43a0beb2f36df719d4",
+      "adapted": true
+    },
+    "pm-market-research/commands/competitive-analysis.md": {
+      "blob": "558aabd9a3bf257c331dc91a2d98757147847480",
+      "sha256": "2e4b63ca084ae77c4fdbd411b6d8066e0be904645576182e5d4a0bd5fdfa1836",
+      "adapted": true
+    },
+    "pm-market-research/commands/research-users.md": {
+      "blob": "6900329caef79c5019cf9c27113e2e0ae2b42b1c",
+      "sha256": "48e44d750d7634d17ce70ad38582abb3c427edf50d24baae3317913634cd26a4",
+      "adapted": true
+    },
+    "pm-market-research/skills/competitor-analysis/SKILL.md": {
+      "blob": "b9cafee194fc0e7560781d4538e05081c112282c",
+      "sha256": "a690b64a2d91ce8b49a08ae636773f73a432d75fc65f6f83179ae94f9ad3b6d2",
+      "adapted": true
+    },
+    "pm-market-research/skills/customer-journey-map/SKILL.md": {
+      "blob": "6df20664f09803b20bef6c28ccb1eb435d7fae7f",
+      "sha256": "5b2be1bc0bd81adebcfe3aa5f012c806c8a0e4cf551ccc1934235734d4b93d72",
+      "adapted": true
+    },
+    "pm-market-research/skills/market-segments/SKILL.md": {
+      "blob": "9393012c8a4487e8e13fc037284d209bdfc34fbb",
+      "sha256": "9beb1ab1bf5041d2a5fca4ebf490dff616526dff2a9eccc84dcd58faa7de4ef8",
+      "adapted": true
+    },
+    "pm-market-research/skills/market-sizing/SKILL.md": {
+      "blob": "58cc6c2de00e10cbdc94d976448812a7c6a79feb",
+      "sha256": "09346dd11872fe56828be9b53afde62fbc9d0cf60bc1d811d284a19bb517e1f0",
+      "adapted": true
+    },
+    "pm-market-research/skills/sentiment-analysis/SKILL.md": {
+      "blob": "9368b74ce9d15cb865a704dab3d8d22bca65483d",
+      "sha256": "4875a8b411252ed43dd2536e191e4201149b0b701e1617855cc44140e7df2a0b",
+      "adapted": true
+    },
+    "pm-market-research/skills/survey-design/SKILL.md": {
+      "blob": "4bab363e7ffa13be46302fa71335980cce2a8a5a",
+      "sha256": "dea037a6389e3840b9b5e8f6b1a5f1f68a69a2af228e116810f3c8f2b67b6466",
+      "adapted": true
+    },
+    "pm-market-research/skills/user-personas/SKILL.md": {
+      "blob": "dd486a376020209c3ef62f2e19224e982b731dab",
+      "sha256": "feba4df77c891a56cafdc919572c09ad500325398a73de7360f4df044a088a56",
+      "adapted": true
+    },
+    "pm-market-research/skills/user-segmentation/SKILL.md": {
+      "blob": "cf94ddde154142740113c60b2e559e5a8cc7c68a",
+      "sha256": "b64b2c1ef112241b8f32ee24a3585a9fca664aa2483c5a809dcb42eec0218677",
+      "adapted": true
+    },
+    "pm-marketing-growth/.claude-plugin/plugin.json": {
+      "blob": "d9d7ccc6ce5de3306f68a61eacfc0f7383d526ad",
+      "sha256": "14fac42c564bc478c79d9255d95fc404a74ef83dfe478d92f51b8fa6d3c4a77a",
+      "adapted": true
+    },
+    "pm-marketing-growth/.cursor-plugin/plugin.json": {
+      "blob": "7937285e7efd058e114cdf7b805ac07d2620131f",
+      "sha256": "d6cb3acfb96f141fff8862e57ce728a0970b277011236d57791678bb2a5f98d6",
+      "adapted": true
+    },
+    "pm-marketing-growth/README.md": {
+      "blob": "fd9011ef103e84fffc423531949f58c308069ff6",
+      "sha256": "2e64be47f639d6af0a94680237df7fa40d7d9af0d9ebc62451c470d0b4152c14",
+      "adapted": false
+    },
+    "pm-marketing-growth/commands/market-product.md": {
+      "blob": "6970d005d1ae9afcde41f96381af0714d2394169",
+      "sha256": "79130ac28eca2ced2e5a6ed8d13c138a0146634098423bfb70032ab9920bd23f",
+      "adapted": true
+    },
+    "pm-marketing-growth/commands/north-star.md": {
+      "blob": "8bf5ef0abf6b8dca99a39ef37b2fa45cf48bd707",
+      "sha256": "ea24be6ad85fa845960efe5c4a28c73022a6cdbb0f9355cbd0d137802f2fb5c1",
+      "adapted": true
+    },
+    "pm-marketing-growth/skills/marketing-ideas/SKILL.md": {
+      "blob": "026abcfa1206ba0d5cfcbf738798ccce96c93480",
+      "sha256": "01f339d83f20447d44f10a1d4092a4d9bd269c86507bba36f951906e00ed8a3c",
+      "adapted": true
+    },
+    "pm-marketing-growth/skills/north-star-metric/SKILL.md": {
+      "blob": "e7cf1cc8aa0d49f1718f81dac357fcad2556a8d5",
+      "sha256": "f7af1030bbb11aee3653e629e4e5d7edb34e928de9c7ee0109a942b41b8c86ca",
+      "adapted": true
+    },
+    "pm-marketing-growth/skills/positioning-ideas/SKILL.md": {
+      "blob": "d3f225a0c8b1f5a99cb5ba2b93f7804ab810127d",
+      "sha256": "061ad62adfcf353fc4b36e29b253bd7b1da0c5e72b5df4d12ef862e5563f1545",
+      "adapted": true
+    },
+    "pm-marketing-growth/skills/product-name/SKILL.md": {
+      "blob": "2fff74a3dbbd08309714b53639a8f9906b820275",
+      "sha256": "2376cef8792922747d1eaef438f17f5416015c2296c34d53f7d8badbedc98e72",
+      "adapted": true
+    },
+    "pm-marketing-growth/skills/value-prop-statements/SKILL.md": {
+      "blob": "7f3eae0e8c12712d8470e51b89d6e5e026b4c41a",
+      "sha256": "2207405ba9eebb5f45fbd1c2eb85f1961e0f96b66a67dd650a2adafe6c775dd6",
+      "adapted": true
+    },
+    "pm-product-discovery/.claude-plugin/plugin.json": {
+      "blob": "0586933fa3132d8c13440308090aea14e731c716",
+      "sha256": "769c8f5d9af05162ba605a1d4b444e060ddb998ba3e46bb61d8cee828baf953a",
+      "adapted": true
+    },
+    "pm-product-discovery/.cursor-plugin/plugin.json": {
+      "blob": "831ed4c30518149d972fc67e3c0092788bb0fde0",
+      "sha256": "97c3891c91742b1aa13c55565fb4f42a98afe9d3bd53f2b0c90562661f2624ff",
+      "adapted": true
+    },
+    "pm-product-discovery/README.md": {
+      "blob": "cb36a5f39bfbb93f26c0bc75069c0c42869ca712",
+      "sha256": "50421b33f9c00f7e8823b0b9a2482a435b45e5a55fa449d8b03fb6b9bdb12bc7",
+      "adapted": false
+    },
+    "pm-product-discovery/commands/brainstorm.md": {
+      "blob": "8f6eabd9c5a0c059b635a50a87c2b2e5a293029f",
+      "sha256": "d839a33237d7d32c4a759691a07af2454149bc3b0cce2d0e858725b86a28289c",
+      "adapted": true
+    },
+    "pm-product-discovery/commands/discover.md": {
+      "blob": "c7867a64ffb7d989be069e9f8a01baf4abcff72f",
+      "sha256": "5202cf9cacd7885b786191c9b7888a9a2342d68164ac2813bb35c93a5a59aec4",
+      "adapted": true
+    },
+    "pm-product-discovery/commands/interview.md": {
+      "blob": "a8e228e3c43de5c26dc9930868efe8c1736cba74",
+      "sha256": "b6cd2231bc792b65dc16bb9106e9bdd15be13115f3a2db27061000e02c8339a4",
+      "adapted": true
+    },
+    "pm-product-discovery/commands/setup-metrics.md": {
+      "blob": "c349162c78f0304516802d8c8d6e49500d9f0349",
+      "sha256": "68339211210e9fb7c8ad204e6010cf289f5dfac956a52bc92e16019050469bf0",
+      "adapted": true
+    },
+    "pm-product-discovery/commands/triage-requests.md": {
+      "blob": "d406a8df40d1cd2087312512bea481d3b2524bd1",
+      "sha256": "8fd574a73802e3762661d80effe89aa404972256cd4f6c2b89bee1fc26798e18",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/analyze-feature-requests/SKILL.md": {
+      "blob": "755b5cae934fb0fb8c334fdef10bbb358ed1492d",
+      "sha256": "d5baae7013fb768918083cfaaca822ae79aa3276d5ef2248a8b284af8edceaea",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md": {
+      "blob": "cf151f5c2a8761dfc4bdf5a8c5b326775689437a",
+      "sha256": "6b10c869e9992ee91ddc1c6d63aa141b0a2d005f58e438ccc894caddca611b4a",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/brainstorm-experiments-new/SKILL.md": {
+      "blob": "8c946a51839c85b7ffb666c268ca4b06513166ed",
+      "sha256": "bc959a070b06a60fcc9441a3a15740b02d7ab05ea80e717041dfac2ac1d55ae6",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/brainstorm-ideas-existing/SKILL.md": {
+      "blob": "2228dd7097debad34abd05874d8c709fdac68d54",
+      "sha256": "6343f7d013cf58b09264342acb00c550b498bc766146cab877655be3c7e7fb45",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/brainstorm-ideas-new/SKILL.md": {
+      "blob": "449ef41b53a1218261fb192053c56b233a28e1db",
+      "sha256": "691a0126dc98bd434862440807c93327b0835ef110e91a4079743bcb06f2fe5f",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/identify-assumptions-existing/SKILL.md": {
+      "blob": "66da6c92e1a0722791882f325734d1de3d98e5b2",
+      "sha256": "75b13697dee8f611344de9b2962108d9a639c913867624685ea1031429f3c73b",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/identify-assumptions-new/SKILL.md": {
+      "blob": "3ddc8bc514b2a05cf5f0914635f144940797f5ac",
+      "sha256": "c8a64312975bddc54ea1385889d0ee039e9dd08d15f581ace050bd21801628c5",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/interview-script/SKILL.md": {
+      "blob": "7ec574e0d107507cb6c1926d2620e2ac822c00b6",
+      "sha256": "d2da76a9c7c50a76ea154d7ca70d5e4317bc5822c6293ea2b0fcd28acdf7aad2",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/metrics-dashboard/SKILL.md": {
+      "blob": "636990e363dfdf6204a17ef1325b488d724fcdcc",
+      "sha256": "7bddc2cbf239640c2ee7f15417d254575e3ebe144bb91ae0479e314cb8292f23",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/opportunity-solution-tree/SKILL.md": {
+      "blob": "d62668118be00de5626e08488673ec22e7f83491",
+      "sha256": "dca3ba564c917a7d7a732ca8adaba692770ed1e02809616a5bff97791d5320fe",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/prioritize-assumptions/SKILL.md": {
+      "blob": "bf7ed8a8ba9522cba14a7d5d0080fcfb69282e6b",
+      "sha256": "f5f803d8e40f6ba96ae57f201ff959eee8dc4d9d3e37876f1556427dd8390994",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/prioritize-features/SKILL.md": {
+      "blob": "e58190d88a63f2f429ad04743dc6427751476ba7",
+      "sha256": "70f79df495962f6e77ec69054c84d084e83632365c3554e7b2deca9f0ec6e900",
+      "adapted": true
+    },
+    "pm-product-discovery/skills/summarize-interview/SKILL.md": {
+      "blob": "b4fee4359979f565a785f9ee704ab6d9ee48d54a",
+      "sha256": "986a9ee17819872008e7380724635a1f9e5523ae6aea51507fadeff300b83f5f",
+      "adapted": true
+    },
+    "pm-product-strategy/.claude-plugin/plugin.json": {
+      "blob": "2eebb41ed6bd1d98350e296b46a7b949dc7d1a56",
+      "sha256": "51d9fd8fa53ac3bc8f1e5503c3dab3ce463057a2c872e4d3b525497a86005771",
+      "adapted": true
+    },
+    "pm-product-strategy/.cursor-plugin/plugin.json": {
+      "blob": "2f796313ddad6dc447fed14db3e8674397db48c9",
+      "sha256": "b5decc3c32a6eae5ef0234a6f42d8e897e37e23f38254a2b42d4b5ce192f5046",
+      "adapted": true
+    },
+    "pm-product-strategy/README.md": {
+      "blob": "25d0287d8ebc7f14793215b89f5f0721e0115e65",
+      "sha256": "1985dd5b334804a6d9e9e689e2ccb1ecafa7a8d98094dc82711ad745a9924a2f",
+      "adapted": false
+    },
+    "pm-product-strategy/commands/business-model.md": {
+      "blob": "5bf191b13f03ed618abc9253f5e58817689a2f06",
+      "sha256": "ffd6e794e917a405d49cc6686f205d4d3af1926995e1d237ea0ff6684a354f71",
+      "adapted": true
+    },
+    "pm-product-strategy/commands/market-scan.md": {
+      "blob": "7bd60b9bcc35a124b96f9ce900093877eb7614c8",
+      "sha256": "89fd20428976848393360e0e139062c9903d6626e4f0b616c700b37296822630",
+      "adapted": true
+    },
+    "pm-product-strategy/commands/pricing.md": {
+      "blob": "67a6a1de2c13cfc636cb358a810611fd8b3cb4ab",
+      "sha256": "a89bb38a129bffc97ebbd39edbcfdbf77401a8b937192eeb4ca8f1230964c597",
+      "adapted": true
+    },
+    "pm-product-strategy/commands/strategy.md": {
+      "blob": "eb7588eee7ba6b525717c7a5c33c7664cab8bf02",
+      "sha256": "0a99fef7b262eeb5d0576032575b1b2c81318bd6181423d981cf3d2b5803fbe2",
+      "adapted": true
+    },
+    "pm-product-strategy/commands/value-proposition.md": {
+      "blob": "075c0eff81bf16aeac062d4cc58a604e72259fed",
+      "sha256": "9f50357d226563e0d7fd0a8a3635825fb5f55de347d38d65aa417be131e272d8",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/ansoff-matrix/SKILL.md": {
+      "blob": "19eba3cf58ea03a181c00c7de1bc093f0526f333",
+      "sha256": "0f5ca7fc91f977c08ba57f0a72071e8a2f2feb72adcb51dce5354c0dd3b305b2",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/business-model/SKILL.md": {
+      "blob": "237f1f290ee32464fb7c79bde4583fd9465738fa",
+      "sha256": "f56f35dcc78f13cf47ba698c1b5434058c15f4d79fdbdfd3ec1d1348b37067cc",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/lean-canvas/SKILL.md": {
+      "blob": "482791e799d425c3ffb8581c7bd24cb5397b40da",
+      "sha256": "25e0502c726e47f35c84f629c4fb0e239435a6739228a63014f8e89e19a151e4",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/monetization-strategy/SKILL.md": {
+      "blob": "4a2c486c1305dac79f24e60f7462cc94798b6683",
+      "sha256": "a6e39ba61869445a79ed6bb53fe0df3948d8e72497f0536f282551ec5d629d60",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/pestle-analysis/SKILL.md": {
+      "blob": "bf2636f5cd9af3dd29ee54b8f3bd721444eda556",
+      "sha256": "43228479a3af3c116b84068dc8fd75e50af8249e0685b546742b15e745014e96",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/porters-five-forces/SKILL.md": {
+      "blob": "82fd3592e2af142907674214296ef86cc11d6478",
+      "sha256": "9f6b90b44c8d9c98cea88dbb6ee605df5790535ee43117273bfd2b1810044646",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/pricing-strategy/SKILL.md": {
+      "blob": "26298a3d461e7d218c3a60bdb992d5b9ba03a917",
+      "sha256": "c54512fe4ec1db6ac524cb1e7913802373c517a11410bc065b5413d60d2bf318",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/product-strategy/SKILL.md": {
+      "blob": "b92514e84b3f1c122255628ac48acbc7403913f8",
+      "sha256": "b67e09558de60596981f7f07e83a760f17613952069c1b84c53effd1584c05f7",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/product-vision/SKILL.md": {
+      "blob": "a6443edb2bf108e583ddb339a9163dc6de05b9da",
+      "sha256": "9fbaad0e6461e9fa19327ad75933bc4ea17b989f3c90286057ea45ef163d5546",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/startup-canvas/SKILL.md": {
+      "blob": "7c98302acedf89cd83ea2c119621e031c7e64c39",
+      "sha256": "d351d124e79aa760267d5cda54254d3cf9b8a13738476287453a58e6de425533",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/swot-analysis/SKILL.md": {
+      "blob": "c54dd1963d2bfba02916d21a3a5ae34ef46fd1c2",
+      "sha256": "96d3b3b7c34a4f9b90d8c2c23d15b3e9df7c47f0557471d963c5f190a3df5e57",
+      "adapted": true
+    },
+    "pm-product-strategy/skills/value-proposition/SKILL.md": {
+      "blob": "c96c645ca3a2d3696b7b5b54be0e7abb1ee43bd3",
+      "sha256": "74cd2747a5f05deda2a7bd37a82b283e4f0648708e9a2dada1156293e78bb61d",
+      "adapted": true
+    },
+    "pm-toolkit/.claude-plugin/plugin.json": {
+      "blob": "ca09f4e52741397fa0d06d57cac3b5368c935416",
+      "sha256": "c522cf28317b5f84278ea715d060db511571eedc743b0530d865d240e3b55bb7",
+      "adapted": true
+    },
+    "pm-toolkit/.cursor-plugin/plugin.json": {
+      "blob": "f2bf64581ecf466b27085d101f14c116f22fa5fd",
+      "sha256": "f1c3f563defed21053b410fa7aa8cff9a49dad2b4e1372c70652f0ffadd9f2fb",
+      "adapted": true
+    },
+    "pm-toolkit/README.md": {
+      "blob": "9c01cca7173b50021f78a143de321b84c1c4a4dd",
+      "sha256": "203798f50a0fd8f2d5ec381e08016bacc670f85b6c04d72daabf49fd0e4599e3",
+      "adapted": false
+    },
+    "pm-toolkit/commands/draft-nda.md": {
+      "blob": "c9a2ca49a42da67ffecece75fc6b205ab9ed4f8e",
+      "sha256": "bc06cdaae7c6658d3e1bfb2efdff80c798dddcbab947f3269ab9d30e3f836e17",
+      "adapted": true
+    },
+    "pm-toolkit/commands/privacy-policy.md": {
+      "blob": "70f2765a530c96fc0cbde021fde0e4c54151d1b7",
+      "sha256": "2ffcc60543c9d29c5564fd47a7c1001675c11b34bc1b3058f8660c879ccee4a6",
+      "adapted": true
+    },
+    "pm-toolkit/commands/proofread.md": {
+      "blob": "5b2514fe50838ba342a1cea0dae8ed41e0a3708c",
+      "sha256": "3eca106ba9b8540332a716cd211ac3b0e7ab67c183c5b8243b21334e5ea55ef8",
+      "adapted": true
+    },
+    "pm-toolkit/commands/review-resume.md": {
+      "blob": "b003900d60ff9e5a01ec308a12139e673b1be16d",
+      "sha256": "74aee72e35968f97d0f4fcd32132f532314f9f521b493849605076720dbbfa19",
+      "adapted": true
+    },
+    "pm-toolkit/commands/tailor-resume.md": {
+      "blob": "b3cf323c8fd60a9fe7d97d396b9278bcc7c889f8",
+      "sha256": "f694aa796dc204fa4c1b542910958b76ecace82f0914eebee0b3052d81787172",
+      "adapted": true
+    },
+    "pm-toolkit/skills/draft-nda/SKILL.md": {
+      "blob": "00e4208dd746dd6af5f25ca2843a25e386076376",
+      "sha256": "2bcaf5afbbda97be4d03d65d4aba430973264daf2cf25e55106adc94e7606011",
+      "adapted": true
+    },
+    "pm-toolkit/skills/grammar-check/SKILL.md": {
+      "blob": "2770da59b9ba78faa4c9d170a67b00d64be7f299",
+      "sha256": "875bb038545d009791baba7f4506142b1e24c2d5b140bdbbdcb0381508c19d2a",
+      "adapted": true
+    },
+    "pm-toolkit/skills/privacy-policy/SKILL.md": {
+      "blob": "100a06b4a3f8ccafb36a51e7f710449ec9b729b4",
+      "sha256": "a28271de849dd32cf09bc7ae49180d4ec52fc05067d8a419b20a787d301a08b2",
+      "adapted": true
+    },
+    "pm-toolkit/skills/review-resume/SKILL.md": {
+      "blob": "e4620d5e64261cd453724f3c714791562adabc1a",
+      "sha256": "3ffecf2fc181d4549c4466035cc72949dd5e910e911ed6109d65b74853d8e486",
+      "adapted": true
+    }
+  },
+  "excluded": [
+    ".claude-plugin/marketplace.json",
+    ".cursor-plugin/marketplace.json",
+    ".docs/images/add-marketplace.webp",
+    ".docs/images/examples.png",
+    ".docs/images/plugins.png",
+    ".docs/images/pm-brain-pm-skills.webp",
+    ".docs/images/pm-skills-install.gif",
+    ".gitattributes",
+    ".github/workflows/tag-on-merge.yml",
+    ".github/workflows/tests.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "pm-ai-shipping/.claude-plugin/plugin.json",
+    "pm-ai-shipping/.cursor-plugin/plugin.json",
+    "pm-ai-shipping/README.md",
+    "pm-ai-shipping/commands/derive-tests.md",
+    "pm-ai-shipping/commands/document-app.md",
+    "pm-ai-shipping/commands/performance-audit-static.md",
+    "pm-ai-shipping/commands/security-audit-static.md",
+    "pm-ai-shipping/commands/ship-check.md",
+    "pm-ai-shipping/skills/code-review/SKILL.md",
+    "pm-ai-shipping/skills/intended-vs-implemented/SKILL.md",
+    "pm-ai-shipping/skills/shipping-artifacts/SKILL.md",
+    "pm-execution/skills/live-polls/SKILL.md",
+    "pm-execution/skills/live-qa/SKILL.md",
+    "tests/test_consistency.py",
+    "tests/test_validator.py",
+    "validate_plugins.py"
+  ]
+}

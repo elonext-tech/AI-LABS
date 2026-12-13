@@ -3,3 +3,9 @@
 Primeira edição do Guard e do guia Release Check. Validação local do catálogo, documentação e índice Git.
 
 Initial Guard and Release Check guide. Local validation of the catalog, documentation and Git index.
+
+# 4.0.0 • Experimental
+
+Biblioteca bilíngue, seleção e composição local, pacote Codex, perfis TOML, descoberta diária e coordenação por propostas. Os recursos importados de PM Skills conservam a licença MIT e a versão da origem. Guard permanece na linha 0.1.0.
+
+Bilingual library, offline marketplace, selection and composition, Codex bundle, TOML profiles, daily discovery and proposal-based handoffs. The PM Skills adaptations retain upstream licensing and version information. Guard remains on 0.1.0.

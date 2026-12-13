@@ -1,4 +1,5 @@
 """Validate catalog metadata, local documentation links and the staged tree."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -28,6 +29,8 @@ def validate(items, root=ROOT):
             file = (root / entry[key]).resolve()
             if not file.is_relative_to(root) or not file.is_file():
                 raise ValueError(key)
+        if hashlib.sha256((root/entry['path']).read_bytes()).hexdigest() != entry.get('sha256'):
+            raise ValueError('Integrity mismatch '+entry['name'])
     paths = {e['path'] for e in items}
     for skill in root.glob('skills/*/SKILL.md'):
         if skill.relative_to(root).as_posix() not in paths:
@@ -38,7 +41,7 @@ def validate(items, root=ROOT):
                 continue
             target = (doc.parent / link.split('#')[0]).resolve()
             if not target.is_relative_to(root) or not target.exists():
-                raise ValueError('Invalid local link')
+                raise ValueError(f'Invalid local link {doc.name} {link}')
 
 
 if __name__ == '__main__':

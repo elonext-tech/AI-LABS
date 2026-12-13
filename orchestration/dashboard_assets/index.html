@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EloNext · Controle local</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+<header><strong>Elo<span>Next</span></strong><span>AI Labs / Controle local</span><button id="exit" hidden>Bloquear</button></header>
+<main>
+<section id="login">
+  <small>ORQUESTRAÇÃO DE AGENTES</small>
+  <h1>Acompanhe a missão</h1>
+  <p>Use a chave temporária exibida no terminal deste computador.</p>
+  <form id="auth" autocomplete="off"><label for="key">Chave temporária</label>
+    <div class="row"><input required id="key" type="password" autocomplete="off" maxlength="64"><button class="primary">Abrir painel</button></div>
+  </form>
+</section>
+<p id="feedback" role="status"></p>
+<div id="panel" hidden>
+  <div class="row"><small id="task"></small><b id="status"></b></div>
+  <h1 id="project"></h1><p id="objective"></p>
+  <section>
+    <div class="row"><strong id="progress"></strong><span id="checkpoint"></span></div>
+    <progress aria-label="Etapas concluídas" id="meter"></progress>
+    <div class="columns">
+      <div><small>AGENTE ATIVO</small><p id="active"></p></div>
+      <div><small>PRÓXIMA AÇÃO</small><p id="next_action"></p></div>
+    </div>
+    <p id="providers"></p>
+    <div id="commands" hidden>
+      <div class="row"><label for="agent">Agente preferido</label><select id="agent"></select><button id="select">Selecionar</button></div>
+      <div class="row controls">
+        <button class="primary" id="start">Iniciar</button>
+        <button id="pause">Pausar</button>
+        <button id="resume">Continuar</button>
+        <button id="stop">Interromper</button>
+      </div>
+    </div>
+    <p id="hint"></p>
+  </section>
+  <div class="columns">
+    <section><h2>Pendentes</h2><ul id="pending"></ul></section>
+    <section><h2>Concluídas</h2><ul id="completed"></ul></section>
+    <section><h2>Testes</h2><ul id="tests"></ul></section>
+    <section><h2>Erros</h2><ul id="errors"></ul></section>
+    <section><h2>Trocas de agente</h2><ul id="switches"></ul></section>
+    <section><h2>Consumo informado</h2>
+      <dl><dt>Tokens</dt><dd id="tokens"></dd><dt>Custo</dt><dd id="cost"></dd><dt>Orçamento</dt><dd id="budget"></dd></dl>
+    </section>
+  </div>
+</div>
+</main>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "elonext-labs",
+  "version": "4.0.0",
+  "description": "EloNext public skills for Codex",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "EloNext AI Labs",
+    "shortDescription": "Design, engenharia e testes sob demanda",
+    "category": "Productivity"
+  }
+}
