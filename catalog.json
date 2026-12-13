@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Guard",
+    "category": "security",
+    "description": {
+      "pt": "Analisa o índice Git sem exibir os valores encontrados.",
+      "en": "Checks the Git index without showing matched values."
+    },
+    "version": "0.1.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Linux",
+    "compatibility": "Python 3.10+ / Git",
+    "dependencies": [],
+    "install": "git clone https://github.com/elonext-tech/AI-LABS.git",
+    "docs": "docs/guide.md",
+    "status": "Beta",
+    "history": "CHANGELOG.md",
+    "path": "scripts/guard.py"
+  },
+  {
+    "name": "Release Check",
+    "category": "skills",
+    "description": {
+      "pt": "Orienta a revisão de mudanças preparadas.",
+      "en": "Guides staged change review."
+    },
+    "version": "0.1.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Linux",
+    "compatibility": "Python 3.10+ / Git",
+    "dependencies": [
+      "Guard"
+    ],
+    "install": "git clone https://github.com/elonext-tech/AI-LABS.git",
+    "docs": "docs/guide.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/release-check/SKILL.md"
+  }
+]
