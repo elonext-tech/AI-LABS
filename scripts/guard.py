@@ -1,6 +1,7 @@
 """Check staged Git blobs without printing private paths or matched values."""
 import argparse
 import collections
+import hashlib
 import re
 import subprocess
 from pathlib import Path
@@ -41,6 +42,9 @@ def inspect(root, product=False):
         blob = git('cat-file', 'blob', oid)
         if TOKEN.search(blob) or b'ELONEXT' + b'_PRIVATE_ONLY' in blob:
             findings['credential-pattern'] += 1
+        if (name == b'portal/manrope-latin.woff2' and
+                hashlib.sha256(blob).hexdigest() == '292ea549a95526ab2e262142d011344e009ed846c1e76a214f48b8fb0a333a05'):
+            continue
         if b'\0' in blob and not (name.startswith(b'branding/') and
                                    blob.startswith((b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff'))):
             findings['binary-review'] += 1

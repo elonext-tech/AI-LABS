@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src data:; img-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'">
 <title>EloNext Labs — Biblioteca de skills, plugins e agentes</title>
 <meta name="description" content="Explore a biblioteca EloNext, compare ferramentas e experimente agentes locais para projetos de design, dados e engenharia.">
 <link rel="canonical" href="https://elonext-tech.github.io/AI-LABS/">
@@ -13,22 +13,22 @@
 <meta property="og:url" content="https://elonext-tech.github.io/AI-LABS/">
 <meta property="og:image" content="https://elonext-tech.github.io/AI-LABS/branding/portal.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08091a">
+<meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="portal/mark.svg">
-<link rel="stylesheet" href="portal/font.css?v=767f762f5430797d" integrity="sha384-xcETBSUWnRzaBuAjvcw7FIyCWSK5b4BSFU7IxKAaf0mbJ2lZIW7qaqUWsLuDZujR">
-<link rel="stylesheet" href="portal/style.css?v=864856bf8e8f62be" integrity="sha384-PzWvl+IkbPRxz9aWl3l2auA9OyBvJmG2osY8mdWkZ6IhHUGvRik8NQqXegX4D68M">
-<script defer src="portal/lights.js?v=f15a0c32b928dc19" integrity="sha384-k1pb9voYr2fPBPD6tk8oOSJYK6jm4b30qm2pPElq3j07DeB8vhKNoN0UsV1jPq/i"></script>
-<script defer src="portal/app.js?v=7d6686fe9cfa7c80" integrity="sha384-PIozr7JYDHprVLWCn3XIfisHA8ZTN95q1RA5cCJY5/KNBpBm/NnohyaqFCq7XmYu"></script>
+<link rel="stylesheet" href="portal/font.css?v=42912b0fc4469426" integrity="sha384-LMaK6iVyAgbGY6Rc4g1GgTVzftbBNSAnjJyPr08URwK/HjhfjCGBBSWPwDSaruIs">
+<link rel="stylesheet" href="portal/style.css?v=80816a728df48b33" integrity="sha384-4Nyr0XXz51y2I6K/dge1XkfS5yqCFiXDNZGP6NwccLlaCx+/GZZ9hmCvCl4BsJwY">
+<script defer src="portal/lights.js?v=04ede9e48ea67751" integrity="sha384-QlpJSsSJAJ3YqMsVEBThm3ivlv84GyiGkvjvUKCVBJSSQafJTGAQdTieFWf2WEor"></script>
+<script defer src="portal/app.js?v=7a336f43d977117f" integrity="sha384-29TFiL8G3rwX/ufmbfvpKCjXEODCHsJGW5xp+w7sPXPX1Oj90fNUpciFyg2RlA/5"></script>
 </head><body>
-<div class="sky"><canvas aria-hidden="true"></canvas></div>
+
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
 <nav><a href="#acervo">Biblioteca</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
 <div class="actions"><a class="git" href="https://github.com/elonext-tech/AI-LABS">GitHub →</a><button id="favorites">Favoritos</button></div></header>
 <section class="hero">
-<div class="pill">EloNext Labs</div>
-<h1>Encontre as ferramentas<br>para o <em>seu projeto.</em></h1>
-<p>Explore skills, compare plugins e teste agentes <br>direto no navegador.</p>
-<div class="actions"><a class="primary" href="#acervo">Explorar biblioteca <span>→</span></a><button class="light" id="demo">Ver demonstração</button></div>
+<div class="intro"><div class="eyebrow">EloNext Labs</div>
+<h1>Biblioteca de IA<br>para projetos digitais.</h1>
+<p>Compare skills e plugins ou descreva uma tarefa para encontrar ferramentas no acervo.</p>
+<div class="actions"><a class="primary" href="#acervo">Explorar biblioteca <span>→</span></a><button class="light" id="demo">Ver demonstração</button></div></div><canvas aria-hidden="true" width="480" height="380"></canvas>
 </section>
 <section id="studio" aria-label="Estúdio EloNext">
 <aside><img src="portal/mark.svg" width="28" height="28" alt="EloNext">
@@ -36,11 +36,11 @@
 <div class="desk">
 <div class="status"><span class="pill" id="state" role="status">Modo local</span></div>
 <h2>O que você quer criar?</h2>
-<p>Escolha uma tarefa e descreva seu objetivo.</p>
+<p><span id="method">A recomendação usa palavras do acervo e regras locais.</span></p>
 <div class="modes">
-<button data-mode="find" aria-pressed="true"><b>Recomendar</b><small>Selecionar recursos</small></button>
-<button data-mode="check" aria-pressed="false"><b>Analisar</b><small>Revisar um pedido</small></button>
-<button data-mode="chat" aria-pressed="false"><b>Conversar</b><small>Assistente local</small></button>
+<button data-mode="find" aria-pressed="true"><b>Recomendar</b><small>Busca por termos</small></button>
+<button data-mode="check" aria-pressed="false"><b>Analisar</b><small>Regras locais</small></button>
+<button data-mode="chat" aria-pressed="false"><b>Conversar</b><small>Modelo se disponível</small></button>
 </div>
 <form id="task"><input id="goal" required maxlength="700" aria-label="Objetivo" placeholder="Descreva o que você quer criar…" autocomplete="off"><button id="send" aria-label="Executar tarefa"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3"/></svg></button></form>
 <div id="log" aria-live="polite"></div>
@@ -55,7 +55,12 @@
 <output id="count" aria-live="polite">Carregando biblioteca…</output></div>
 <main></main><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
-<section id="empresa"><h2>Sobre a EloNext</h2>
+<section id="empresa"><div class="eyebrow">Empresa</div><h2>Produtos EloNext</h2>
+<div class="products">
+<a href="https://elonext-tech.github.io/ANALISTA-PRO.github.io/"><strong>Analista Pro ↗</strong><span>Organize campeonatos, publique tabelas e acompanhe o check-in das equipes.</span></a>
+<div><strong>Analista Pro Live</strong><span>Transmita partidas no Android com autorização do responsável pelo aplicativo.</span></div>
+<a href="https://github.com/elonext-tech/LINE-VOZ"><strong>LineVoz ↗</strong><span>Reúna a equipe em uma sala de voz e compartilhe a tela durante a partida.</span></a>
+</div>
 <p>A EloNext desenvolve aplicativos e ferramentas para quem trabalha com tecnologia. O Labs reúne as práticas que usamos em projetos de software, design e dados.</p>
 <p>Publicamos procedimentos reutilizáveis com autoria, licença e histórico. As referências externas levam à versão consultada no repositório de origem. O estúdio trabalha no seu navegador e não acessa o núcleo privado da empresa.</p>
 <div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CONTRIBUTING.md">Como contribuir →</a><a href="https://github.com/elonext-tech/AI-LABS/issues">Contato e sugestões →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/SECURITY.md">Segurança →</a></div>
