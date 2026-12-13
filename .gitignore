@@ -17,3 +17,8 @@ dist/
 private/
 .codex/
 .agents/
+**/private-core/
+**/elo-state/
+**/checkpoints/
+*.sqlite*
+*.db
