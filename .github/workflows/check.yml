@@ -12,3 +12,8 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check.py
+      - name: Compare public catalog with validated HTML
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'elonext-tech/AI-LABS'
+        run: |
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/public.html"
+          cmp index.html "$RUNNER_TEMP/public.html"
