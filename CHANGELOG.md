@@ -30,3 +30,5 @@ Added six MIT engineering and productivity guides by Matt Pocock with supporting
 - Smaller HTML entry point, deferred external index, browser tasks and optional on-device conversation.
 
 - Portal • Portfólio, fonte compacta, referências sob demanda e exportação estática / Portfolio, compact font, on-demand references and static export.
+
+- Navegação móvel completa, painel ativo e detalhes dos produtos / Full mobile navigation, active panel and product details.
