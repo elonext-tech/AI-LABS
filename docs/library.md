@@ -64,4 +64,4 @@ Favoritos e avaliações pessoais ficam no armazenamento deste navegador. Remova
 
 Use Python 3.11+ to serve the public checkout locally with `python3 -m http.server 8086 --bind 127.0.0.1`. Open http://127.0.0.1:8086/. With Chromium and Python Playwright installed, run `python3 tests/portal_browser.py`. Local recommendations and checks run in a worker. Browser chat requires a compatible, already available on-device model. There is no access to private controllers. Favorites and ratings are local to the browser.
 
-Typeface / Tipografia — [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), SIL Open Font License, [licença](../portal/Manrope-OFL.txt). The original font is embedded in font.css.
+Typeface / Tipografia — [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), SIL Open Font License, [licença](../portal/Manrope-OFL.txt). O CSS carrega o subconjunto latino em WOFF2. The stylesheet loads the Latin WOFF2 subset.

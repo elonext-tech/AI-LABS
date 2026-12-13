@@ -32,3 +32,8 @@ Added six MIT engineering and productivity guides by Matt Pocock with supporting
 - Portal • Portfólio, fonte compacta, referências sob demanda e exportação estática / Portfolio, compact font, on-demand references and static export.
 
 - Navegação móvel completa, painel ativo e detalhes dos produtos / Full mobile navigation, active panel and product details.
+
+## Não publicado / Unreleased
+
+- Conduta, contribuição, segurança e avisos de terceiros em português e inglês. Licença MIT preservada.
+- Conduct, contribution, security and third-party notices in Portuguese and English. MIT license unchanged.
