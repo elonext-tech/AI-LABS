@@ -1,29 +1,77 @@
 ---
 name: visual-benchmarking
-description: Use para comparar padrões visuais de produtos de referência. Ative para escolher uma direção por evidências ou avaliar lacunas de composição e interação.
+description: "Use para estudar referências visuais e de interface antes de decidir uma direção: escolha de referências pertinentes, capturas no mesmo estado e viewport, matriz de critérios (hierarquia, tipografia, navegação, feedback, acessibilidade, movimento), padrões observados e tradução em decisões autorais, respeitando direitos. Não use para pesquisa de mercado ou preços (competitive-research)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Design · referências visuais"
+  reviewed: "2026-12-13"
 ---
+# Comparação visual de referências
 
-# Comparação visual
+## Ativação
 
-## Ferramentas
+Use antes de um redesenho, para montar um painel de referências ou para escolher entre padrões de interface com evidência.
+Não use para comparar funcionalidades, preços ou mercado (`competitive-research`) nem para medir desempenho de chamadas (`competitive-benchmarking`).
 
-Navegador, capturas permitidas e tabela de comparação com fonte, data e viewport.
+## Entrada
+
+- A tarefa observável que o design precisa resolver (por exemplo, achar o preço e agendar em menos de 30 s).
+- Público e marca; referências diretas (mesmo setor) e indiretas (mesmo problema em outro setor); sistemas de design oficiais.
+- Limites: telas acessíveis sem login, termos de uso dos sites.
 
 ## Procedimento
 
-1. Defina a tarefa observável e selecione referências pertinentes ao público. Separe padrões de sistemas como Material e Fluent de exemplos editoriais como Codrops.
-2. Registre o mesmo estado, idioma, largura e dispositivo em cada referência acessível. Descreva como hierarquia, navegação e feedback orientam a ação.
-3. Compare também teclado, movimento reduzido e conteúdo longo. Classifique cada achado por benefício, impacto no desempenho, esforço e risco para a marca.
-4. Traduza o princípio em uma solução autoral. Exemplo — se a ação desaparece em telas curtas, compare a ordem do conteúdo antes de considerar uma barra fixa.
+1. Escolha 5 a 8 referências com motivo registrado para cada uma; evite escolher só por popularidade.
+2. Capture o mesmo estado (início, lista, detalhe, formulário com erro) em 375 e 1440 px, mesmo idioma, data registrada.
+3. Matriz de critérios: hierarquia e ação principal, tipografia, cor e contraste, densidade, navegação, feedback de estados, acessibilidade (teclado, foco), movimento e conteúdo longo.
+4. Para cada referência, descreva o padrão e por que ele funciona para a tarefa, com a evidência na captura.
+5. Classifique os achados por benefício para a tarefa, esforço, impacto em desempenho e risco para a marca.
+6. Traduza princípios, não aparência: decisão autoral com justificativa e teste de aceitação.
+7. Registre o que foi descartado e por quê.
 
-## Verificação e recuperação
+## Exemplo
 
-**Aprovação** — Cada recomendação tem fonte rastreável, evidência observada, justificativa e um teste de aceitação reproduzível.
+| Referência | Estado | Padrão | Por que funciona | Decisão |
+|---|---|---|---|---|
+| Sistema A (documentação oficial) | formulário com erro | erro junto ao campo e resumo no topo | o usuário encontra e corrige sem rolar | adotar o princípio com nosso estilo |
+| Site B | lista em 375 px | filtro em folha inferior | mantém a lista visível | testar com 5 usuários |
 
-**Se falhar** — Se houver bloqueio de acesso ou login, registre a limitação e consulte documentação oficial pública. Identifique hipóteses separadamente.
+## Erros e alternativas
 
-**Limite** — Não extrapole conversão ou satisfação a partir de capturas. Não reutilize identidade, código ou material sem licença.
+- Página exige login ou bloqueia captura: use documentação pública ou o sistema de design oficial e registre a limitação.
+- Referências homogêneas demais: inclua uma indireta de outro setor.
+- Achado sem evidência: marque como hipótese, não como padrão.
 
-## Referências oficiais
+## Segurança
 
-[Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) · [Fluent 2](https://fluent2.microsoft.design/)
+- Permissões: apenas páginas públicas; não contorne login, paywall ou termos de uso.
+- Dados privados: capturas sem dados pessoais de terceiros; não publique capturas de concorrentes fora do uso interno.
+- Valide a entrada (fonte, data e viewport de cada captura) e a saída (cada recomendação rastreável a uma evidência).
+- Não reutilize marca, código, ilustração ou texto das referências.
+- Não apague as capturas usadas em decisões: elas sustentam a revisão ou a reversão da decisão.
+
+## Aprovação
+
+- [ ] Cada referência com motivo, data, estado e viewport.
+- [ ] Matriz preenchida com evidência por critério.
+- [ ] Recomendações autorais com justificativa e teste de aceitação.
+- [ ] Hipóteses separadas de padrões observados.
+
+## Colaboração
+
+Não encaminha para outras skills. O resultado alimenta a direção visual, que chama esta skill quando precisa de referências.
+
+## Validação
+
+- Reproduzível: as capturas com data e viewport permitem refazer a comparação.
+- Sucesso: cada decisão aponta para pelo menos uma evidência na matriz.
+- Falha esperada: uma recomendação "porque o site X faz" sem critério ligado à tarefa é recusada.
+- Limites: capturas não medem conversão nem satisfação; isso exige teste com usuários.
+
+## Referências
+
+- [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
+- [Material Design 3](https://m3.material.io/)
+- [Análise competitiva de UX (NN/g)](https://www.nngroup.com/articles/competitive-usability-evaluations/)
+- Origem: EloNext, MIT.
