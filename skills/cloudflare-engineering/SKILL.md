@@ -5,6 +5,10 @@ description: Use em mudanças de Workers, Pages, cache de borda e bindings de ar
 
 # Cloudflare Workers e Pages
 
+> Escopo: mudanças em Workers, Pages, bindings, cache de borda e custo. Para comparar só o contrato entre o Worker e dois clientes, use `cloudflare-engineer`.
+>
+> Scope: Workers, Pages, bindings, edge cache and cost changes. To compare only the Worker-client contract, use `cloudflare-engineer`.
+
 Ferramentas — Wrangler fixado no projeto, cliente HTTP e testes do runtime quando existentes.
 
 1. Leia wrangler.toml ou wrangler.jsonc. Confira main, compatibility_date, ambientes, rotas e bindings. Compare o contrato de entrada e saída com os consumidores. Se o código remoto estiver ausente, registre a lacuna.

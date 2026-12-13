@@ -5,6 +5,10 @@ description: "Revisão de uma entrega. Revise apenas o diff autorizado, permiss�
 
 # Revisão de uma entrega
 
+> Escopo: revisão de segurança de uma entrega específica (diff autorizado, permissões do workflow, logs, instaladores). Para revisar proteções do sistema durante o desenvolvimento, use `security-audit`. Para vazamentos no índice ou no histórico Git, use `release-check`.
+>
+> Scope: security review of one delivery (authorized diff, workflow permissions, logs, installers). For system-wide protections during development use `security-audit`; for leaks in the Git index or history use `release-check`.
+
 ## Procedimento
 
 Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores. Evite acesso a credenciais reais.

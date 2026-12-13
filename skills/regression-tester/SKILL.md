@@ -5,6 +5,10 @@ description: "Regressão entre dispositivos. Monte uma matriz de origem, destino
 
 # Regressão entre dispositivos
 
+> Escopo: matriz de regressão entre dispositivos, versões e redes para fluxos com dois lados (origem e destino). Para a regressão geral de código após correções ou refatorações, use `regression-testing`.
+>
+> Scope: cross-device regression matrix (source, target, version, network) for two-sided flows. For general code regression after fixes or refactors, use `regression-testing`.
+
 ## Procedimento
 
 Monte uma matriz de origem, destino, versão e rede. Inclua uma conta sem permissão e uma sessão interrompida.

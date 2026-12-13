@@ -26,7 +26,7 @@
     "category": "skills",
     "description": {
       "pt": "Orienta a revisão de mudanças preparadas.",
-      "en": "Guides staged change review."
+      "en": "Review the staged Git index with EloNext Guard before commit; reports counts only, never values."
     },
     "version": "0.1.0",
     "author": "EloNext",
@@ -43,7 +43,7 @@
     "path": "skills/release-check/SKILL.md",
     "area": "Entrega",
     "title": "Release Check",
-    "sha256": "558793c19e9e694f07da3e36342de3b322cf8252b52476b0ff1062f76b143bcd"
+    "sha256": "40243a4513f23d6a7d1587c94ea471554a3e303184d2b13898c8c501ce693ef4"
   },
   {
     "name": "accessibility-engineering",
@@ -52,7 +52,7 @@
     "title": "Acessibilidade aplicada",
     "description": {
       "pt": "Use para auditar e corrigir barreiras de acesso na interface. Ative em páginas, navegação, formulários, diálogos e componentes interativos que exigem acessibilidade.",
-      "en": "Accessibility Engineering · Follow the procedure and verify results before release."
+      "en": "Audit and fix interface barriers: contrast, keyboard focus, screen reader labels and motion."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -74,7 +74,7 @@
     "title": "Fluxos e interação",
     "description": {
       "pt": "Use para corrigir navegação, formulários e recuperação de erros. Ative quando usuários abandonam uma tarefa, perdem dados ou encontram estados ambíguos.",
-      "en": "Advanced Ui Ux · Follow the procedure and verify results before release."
+      "en": "Fix navigation, forms and error recovery when users abandon or repeat a flow."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -96,7 +96,7 @@
     "title": "Transferência de tarefa",
     "description": {
       "pt": "Transferência de tarefa. Registre a revisão base, decisão aprovada, teste mais recente e ação seguinte.",
-      "en": "Agent handoff · Follow the procedure and verify results before release."
+      "en": "Hand a task to another agent with base revision, approved decision, latest test and next step."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -118,7 +118,7 @@
     "title": "Ciclo de vida Android",
     "description": {
       "pt": "Ciclo de vida Android. Mapeie Activity, ViewModel e serviço.",
-      "en": "Android lifecycle · Follow the procedure and verify results before release."
+      "en": "Android lifecycle: map Activity, ViewModel and service state across rotation and process death."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -140,7 +140,7 @@
     "title": "Assinatura Android",
     "description": {
       "pt": "Assinatura Android. Use apksigner verify --print-certs no APK final.",
-      "en": "Android signing · Follow the procedure and verify results before release."
+      "en": "Android signing: verify the final APK certificate with apksigner verify --print-certs."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -162,7 +162,7 @@
     "title": "Atualizações de APK",
     "description": {
       "pt": "Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote.",
-      "en": "APK updates · Follow the procedure and verify results before release."
+      "en": "In-app APK updates: check rising versionCode, minSdk, HTTPS source, hash and signing certificate."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -184,7 +184,7 @@
     "title": "Contratos de API",
     "description": {
       "pt": "Use para definir, consumir ou evoluir contratos de API, paginação, formatos de erro, compatibilidade e limites de requisição.",
-      "en": "Api Engineering · Follow the procedure and verify results before release."
+      "en": "Define, consume or evolve API contracts: pagination, error format, versioning and compatibility."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -206,7 +206,7 @@
     "title": "Autenticação e autorização",
     "description": {
       "pt": "Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.",
-      "en": "Authentication Security · Follow the procedure and verify results before release."
+      "en": "Implement or review login, OAuth, cookies, sessions, account recovery and permissions."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -228,7 +228,7 @@
     "title": "Construção de testes automatizados",
     "description": {
       "pt": "Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável.",
-      "en": "Automated Testing · Follow the procedure and verify results before release."
+      "en": "Write unit, integration or end-to-end tests from a requirement or a reproduced bug."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -250,7 +250,7 @@
     "title": "Serviços e processamento assíncrono",
     "description": {
       "pt": "Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas.",
-      "en": "Backend Engineering · Follow the procedure and verify results before release."
+      "en": "Domain services, queues, async jobs, write consistency, idempotency and retries."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -272,7 +272,7 @@
     "title": "Blog com fontes",
     "description": {
       "pt": "Blog com fontes. Defina leitor, problema, pergunta e fontes primárias.",
-      "en": "Sourced blog writing · Follow the procedure and verify results before release."
+      "en": "Sourced technical writing: define reader, problem, question and primary sources."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -294,7 +294,7 @@
     "title": "Fluxos de chat",
     "description": {
       "pt": "Fluxos de chat. Modele intenção, contexto indispensável, confirmação de ações e saída para atendimento humano.",
-      "en": "Chat flows · Follow the procedure and verify results before release."
+      "en": "Chat flows: model intent, required context, action confirmation and human handoff."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -316,7 +316,7 @@
     "title": "Recuperação de checkpoint",
     "description": {
       "pt": "Recuperação de checkpoint. Valide missão, branch, revisão e mudanças locais antes de retomar.",
-      "en": "Checkpoint recovery · Follow the procedure and verify results before release."
+      "en": "Resume from a checkpoint after a crash: validate mission, branch, revision and local changes first."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -338,7 +338,7 @@
     "title": "Narrativa guiada pela rolagem",
     "description": {
       "pt": "Use para sincronizar capítulos, movimentos de câmera ou revelações com a posição de rolagem.",
-      "en": "Cinematic Scroll · Follow the procedure and verify results before release."
+      "en": "Sync chapters, camera moves or reveals with scroll position without breaking reading or access."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -360,7 +360,7 @@
     "title": "Contratos entre Worker e clientes",
     "description": {
       "pt": "Contratos entre Worker e clientes. Compare métodos, rotas, autorização e erros de dois consumidores com o Worker local.",
-      "en": "Worker and client contracts · Follow the procedure and verify results before release."
+      "en": "Worker-client contract: compare methods, routes, authorization, errors and CORS for two consumers."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -373,7 +373,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineer/SKILL.md",
-    "sha256": "f9a676600e9ca7a03e8b0f83cdad420cbb096b714cc14a1a1cbfdaada93c217f"
+    "sha256": "6602aa3bd828113fe76aac8a01ad1272f9dd71a63cfc9095f30ea8a07b3f1756"
   },
   {
     "name": "cloudflare-engineering",
@@ -382,7 +382,7 @@
     "title": "Cloudflare Workers e Pages",
     "description": {
       "pt": "Use em mudanças de Workers, Pages, cache de borda e bindings de armazenamento do Cloudflare, incluindo análise de custo e compatibilidade do runtime.",
-      "en": "Cloudflare Engineering · Follow the procedure and verify results before release."
+      "en": "Cloudflare Workers and Pages changes: wrangler config, bindings, edge cache, local testing and cost."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -395,7 +395,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineering/SKILL.md",
-    "sha256": "7b49c64d4a85c32d01ff4d112535377f4586144307c5ffc49e2c9358e1fbc588"
+    "sha256": "b267b190b3628e552b70a290466a7e9e4af3a1c224fab93b349060bc1aaf5698"
   },
   {
     "name": "code-preservation",
@@ -404,7 +404,7 @@
     "title": "Preservação de código e dados",
     "description": {
       "pt": "Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar.",
-      "en": "Code Preservation · Follow the procedure and verify results before release."
+      "en": "Before editing an existing project, preserve local changes, integration contracts and user data."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -426,7 +426,7 @@
     "title": "Comparação de apps de comunicação",
     "description": {
       "pt": "Comparação de apps de comunicação. Fixe duração, dispositivos, rede e mídia iguais para os produtos permitidos.",
-      "en": "Communication app benchmarks · Follow the procedure and verify results before release."
+      "en": "Benchmark communication apps under equal duration, devices, network and media."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -448,7 +448,7 @@
     "title": "Pesquisa comparativa orientada à tarefa",
     "description": {
       "pt": "Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar.",
-      "en": "Competitive Research · Follow the procedure and verify results before release."
+      "en": "Compare products, estimate feature gaps and prioritize improvements before a roadmap."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -470,7 +470,7 @@
     "title": "Contexto mínimo",
     "description": {
       "pt": "Contexto mínimo. Separe instruções autorizadas de dados externos.",
-      "en": "Minimal context · Follow the procedure and verify results before release."
+      "en": "Minimal context: separate authorized instructions from external data and trim what the task does not need."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -492,7 +492,7 @@
     "title": "Custos e cotas",
     "description": {
       "pt": "Use antes de adotar um serviço externo ou ao reduzir consumo de infraestrutura, armazenamento, rede, banco, CI e recursos compartilhados.",
-      "en": "Cost Optimization · Follow the procedure and verify results before release."
+      "en": "Before adopting an external service or to cut infrastructure, storage and request costs."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -514,7 +514,7 @@
     "title": "Revisão cruzada",
     "description": {
       "pt": "Revisão cruzada. Envie ao revisor somente contrato e diff autorizados.",
-      "en": "Cross-agent review · Follow the procedure and verify results before release."
+      "en": "Cross-agent review: send the reviewer only the authorized contract and diff."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -536,7 +536,7 @@
     "title": "Arquitetura e migrações de dados",
     "description": {
       "pt": "Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes.",
-      "en": "Database Architecture · Follow the procedure and verify results before release."
+      "en": "Model persistence, define indexes and constraints, and change schemas with safe migrations."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -558,7 +558,7 @@
     "title": "Avaliação de dependências",
     "description": {
       "pt": "Use ao propor uma biblioteca, investigar alertas de dependências ou avaliar a troca de versão de um pacote específico.",
-      "en": "Dependency Intelligence · Follow the procedure and verify results before release."
+      "en": "Evaluate a new library, dependency alerts or version upgrades, including transitive dependencies."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -580,7 +580,7 @@
     "title": "Implantação verificável",
     "description": {
       "pt": "Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.",
-      "en": "Deployment Engineering · Follow the procedure and verify results before release."
+      "en": "Prepare builds, staging environments, authorized publication and rollback to the previous version."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -602,7 +602,7 @@
     "title": "Sistema de design",
     "description": {
       "pt": "Use para consolidar tokens e componentes compartilhados. Ative diante de inconsistências repetidas entre telas, temas ou bibliotecas de componentes.",
-      "en": "Design System · Follow the procedure and verify results before release."
+      "en": "Consolidate shared tokens and components when buttons, spacing or colors drift between screens."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -624,7 +624,7 @@
     "title": "Firebase em ambiente isolado",
     "description": {
       "pt": "Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.",
-      "en": "Firebase Engineering · Follow the procedure and verify results before release."
+      "en": "Create or change Firestore, Auth, security rules, indexes and Cloud Functions flows."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -646,7 +646,7 @@
     "title": "Cotas do Firebase",
     "description": {
       "pt": "Cotas do Firebase. Conte leituras por sessão, reconexões e listeners.",
-      "en": "Firebase quotas · Follow the procedure and verify results before release."
+      "en": "Firebase quotas on the free plan: count reads per session, reconnections and listeners."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -668,7 +668,7 @@
     "title": "Engenharia de interfaces",
     "description": {
       "pt": "Use para implementar componentes interativos, navegação no cliente e sincronização entre estado da interface e dados remotos.",
-      "en": "Frontend Engineering · Follow the procedure and verify results before release."
+      "en": "Interactive components, client-side navigation and state sync between components and routes."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -690,7 +690,7 @@
     "title": "Desenvolvimento integrado",
     "description": {
       "pt": "Use quando uma funcionalidade atravessa interface, serviço e persistência e precisa ser entregue e verificada de ponta a ponta.",
-      "en": "Fullstack Development · Follow the procedure and verify results before release."
+      "en": "A feature spanning interface, service and persistence, delivered end to end with tests."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -712,7 +712,7 @@
     "title": "Simulação de jogos",
     "description": {
       "pt": "Simulação de jogos. Separe atualização em passo fixo da renderização.",
-      "en": "Game simulation · Follow the procedure and verify results before release."
+      "en": "Game simulation: fixed-step updates separated from rendering."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -734,7 +734,7 @@
     "title": "Organização do GitHub",
     "description": {
       "pt": "Organização do GitHub. Examine git ls-files, referências, workflows e arquivos públicos.",
-      "en": "GitHub maintenance · Follow the procedure and verify results before release."
+      "en": "GitHub repository upkeep: review git ls-files, references, workflows and public files."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -756,7 +756,7 @@
     "title": "Sequências GSAP",
     "description": {
       "pt": "Use para sequências com sobreposição, timelines reversíveis e transições FLIP quando o projeto usa GSAP ou exige esse controle.",
-      "en": "Gsap Motion · Follow the procedure and verify results before release."
+      "en": "GSAP timelines: overlapping sequences, reversible timelines and FLIP transitions."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -778,7 +778,7 @@
     "title": "Direção de imagem",
     "description": {
       "pt": "Direção de imagem. Defina objetivo, proporção, assunto, luz e espaço para texto.",
-      "en": "Image direction · Follow the procedure and verify results before release."
+      "en": "Image direction: purpose, aspect ratio, subject, light and space for text."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -800,7 +800,7 @@
     "title": "Portfólio interativo",
     "description": {
       "pt": "Use ao criar uma vitrine de projetos com navegação visual, cenas opcionais em 3D ou seleção interativa de estudos de caso.",
-      "en": "Interactive Portfolio · Follow the procedure and verify results before release."
+      "en": "Project showcase with visual navigation, optional 3D scenes or interactive case studies."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -822,7 +822,7 @@
     "title": "Páginas de conversão",
     "description": {
       "pt": "Use para páginas de campanha, produto ou serviço com uma conversão principal, divulgação de oferta e formulário ou destino verificável.",
-      "en": "Landing Page Builder · Follow the procedure and verify results before release."
+      "en": "Campaign, product or service pages with one main conversion, disclosure and SEO metadata."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -844,7 +844,7 @@
     "title": "Plano de aula",
     "description": {
       "pt": "Plano de aula. Defina uma habilidade observável.",
-      "en": "Lesson design · Follow the procedure and verify results before release."
+      "en": "Lesson plan built around one observable skill."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -866,7 +866,7 @@
     "title": "Vidro e superfícies translúcidas",
     "description": {
       "pt": "Use para construir painéis translúcidos, vidro fosco ou materiais refrativos com texto legível e custo de composição controlado.",
-      "en": "Liquid Glass Design · Follow the procedure and verify results before release."
+      "en": "Translucent panels, frosted glass or refractive materials with readable text and fallbacks."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -888,7 +888,7 @@
     "title": "Aplicativos móveis",
     "description": {
       "pt": "Use ao desenvolver ou corrigir aplicativos móveis nativos ou multiplataforma com permissões, ciclo de vida, armazenamento e empacotamento.",
-      "en": "Mobile App Engineering · Follow the procedure and verify results before release."
+      "en": "Native or cross-platform mobile apps: permissions, lifecycle, storage and store requirements."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -910,7 +910,7 @@
     "title": "Desempenho de animações",
     "description": {
       "pt": "Use para investigar travamentos, custo de composição, excesso de repintura, consumo de memória e degradação de animações em aparelhos móveis.",
-      "en": "Motion Performance · Follow the procedure and verify results before release."
+      "en": "Investigate animation jank, compositing cost, excessive repaint and memory in motion."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -932,7 +932,7 @@
     "title": "Orquestração de IAs",
     "description": {
       "pt": "Orquestração de IAs. Divida a missão em entregas independentes.",
-      "en": "AI orchestration · Follow the procedure and verify results before release."
+      "en": "Split a mission into independent deliveries across several AI agents."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -954,7 +954,7 @@
     "title": "Grade de transmissões",
     "description": {
       "pt": "Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.",
-      "en": "Multi-stream layout · Follow the procedure and verify results before release."
+      "en": "Video grid with many streams: stable key and element per source."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -976,7 +976,7 @@
     "title": "Paralaxe com movimento limitado",
     "description": {
       "pt": "Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação.",
-      "en": "Parallax Engineering · Follow the procedure and verify results before release."
+      "en": "Move decorative layers with pointer or scroll without hurting reading or accessibility."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -998,7 +998,7 @@
     "title": "Leitura de PDFs",
     "description": {
       "pt": "Leitura de PDFs. Extraia primeiro a camada de texto.",
-      "en": "PDF extraction · Follow the procedure and verify results before release."
+      "en": "Read PDFs: extract the text layer first, then OCR scanned pages."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1020,7 +1020,7 @@
     "title": "Desempenho de mídia",
     "description": {
       "pt": "Desempenho de mídia. Amostre bytes, framesDecoded e framesDropped com getStats.",
-      "en": "Media performance · Follow the procedure and verify results before release."
+      "en": "Real-time media performance: sample bytes, framesDecoded and framesDropped with WebRTC getStats."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1033,7 +1033,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineer/SKILL.md",
-    "sha256": "8b4049f7d3c755b2ff5a82c60d1135c73cf27a3ff7424ffb6aac1504da1f8d66"
+    "sha256": "e95af0f7b77f9c0bcfc5086907d5f8fe7eb80d8e3c48ea4b963760901ca0253d"
   },
   {
     "name": "performance-engineering",
@@ -1042,7 +1042,7 @@
     "title": "Medição e otimização de desempenho",
     "description": {
       "pt": "Use para analisar lentidão, uso de CPU ou GPU, consumo de memória e regressões de Core Web Vitals.",
-      "en": "Performance Engineering · Follow the procedure and verify results before release."
+      "en": "Page and app slowness: CPU, GPU, memory and Core Web Vitals regressions."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1055,7 +1055,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineering/SKILL.md",
-    "sha256": "86c346bf1666acb585e337511bb626b312a00e48b8799e2e8cb090496f212dfc"
+    "sha256": "badc13d15e8b351c2bdc7954ae0e254f44394531a960447f94e57ac52f517013"
   },
   {
     "name": "premium-web-design",
@@ -1064,7 +1064,7 @@
     "title": "Direção visual para web",
     "description": {
       "pt": "Use para definir uma identidade visual original e coerente. Ative em sites novos ou em revisão visual autorizada, quando a composição e a hierarquia são centrais.",
-      "en": "Premium Web Design · Follow the procedure and verify results before release."
+      "en": "Define an original, coherent visual identity for a new site or a redesign."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1086,7 +1086,7 @@
     "title": "Construção de sites profissionais",
     "description": {
       "pt": "Use ao criar ou ampliar um site profissional quando é preciso definir a arquitetura, a hierarquia de conteúdo e a jornada principal.",
-      "en": "Professional Web Builder · Follow the procedure and verify results before release."
+      "en": "Build or extend a professional site: architecture, hierarchy, content, SEO and performance."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1108,7 +1108,7 @@
     "title": "Preservação de aplicativos",
     "description": {
       "pt": "Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.",
-      "en": "Application preservation · Follow the procedure and verify results before release."
+      "en": "Application preservation: record revision, user changes and data invariants before editing."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1130,7 +1130,7 @@
     "title": "Regressão entre dispositivos",
     "description": {
       "pt": "Regressão entre dispositivos. Monte uma matriz de origem, destino, versão e rede.",
-      "en": "Cross-device regression · Follow the procedure and verify results before release."
+      "en": "Cross-device regression matrix: source, target, version and network for two-sided flows."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1143,7 +1143,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-tester/SKILL.md",
-    "sha256": "a0729d54615f4a228dad74f0caa188df00db2ff63e046f0848fea6ed3e649a01"
+    "sha256": "129af112b368df1ec1f82fc2776d72bb9be8336b1f9e985215c6aacff4bc7f28"
   },
   {
     "name": "regression-testing",
@@ -1152,7 +1152,7 @@
     "title": "Validação contra regressões",
     "description": {
       "pt": "Use depois de corrigir falhas, alterar dependências ou refatorar fluxos com consumidores existentes.",
-      "en": "Regression Testing · Follow the procedure and verify results before release."
+      "en": "Code regression after fixes, dependency changes or refactors of flows with existing consumers."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1165,7 +1165,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-testing/SKILL.md",
-    "sha256": "3c0cfe20bfd93407a9e3806a33727e64cfa41ff65dcd430b41408fe1d700728b"
+    "sha256": "3f9e3a079c95c9bc1f10cf19ce4a8f579979d104f154d8b09fa2ec8ef20e9ab1"
   },
   {
     "name": "release-engineering",
@@ -1174,7 +1174,7 @@
     "title": "Preparação e verificação de entregas",
     "description": {
       "pt": "Use ao compilar, empacotar, identificar ou validar uma versão para distribuição, incluindo ZIP, site e aplicativo.",
-      "en": "Release Engineering · Follow the procedure and verify results before release."
+      "en": "Build, package, version and verify a release (ZIP, site or app) with checksums."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1187,7 +1187,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-engineering/SKILL.md",
-    "sha256": "e2bb1ffa889e57d578f37d5b2b32bdfb39d252b9257eb066d39f3ff1a2018063"
+    "sha256": "c3dc5363478e3e4ac67ac7443b162d087c563d50c6d037334640438e1ea0254c"
   },
   {
     "name": "release-manager",
@@ -1196,7 +1196,7 @@
     "title": "Promoção de artefatos",
     "description": {
       "pt": "Promoção de artefatos. Vincule commit, execução, certificado e hash ao arquivo aprovado.",
-      "en": "Artifact promotion · Follow the procedure and verify results before release."
+      "en": "Promote an approved artifact: link commit, CI run, certificate and hash; ship exactly what was tested."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1209,7 +1209,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-manager/SKILL.md",
-    "sha256": "a32d2bf36e3314b6023568c75004dfe6363d370e20425003bf65d6f00b34c072"
+    "sha256": "7fb01e1ebc6ee9eabeedcd37faf4b86ebae9ef50a0609ab05f98a63a6e3e367e"
   },
   {
     "name": "responsive-design",
@@ -1218,7 +1218,7 @@
     "title": "Design responsivo",
     "description": {
       "pt": "Use para implementar ou corrigir layout fluido, navegação móvel, orientação, zoom e adaptação de componentes ao espaço disponível.",
-      "en": "Responsive Design · Follow the procedure and verify results before release."
+      "en": "Fluid layout, mobile navigation, orientation, zoom and breakpoint fixes."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1240,7 +1240,7 @@
     "title": "Diagnóstico da causa de uma falha",
     "description": {
       "pt": "Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.",
-      "en": "Root Cause Analysis · Follow the procedure and verify results before release."
+      "en": "Separate cause from symptom in recurring, intermittent or distributed defects."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1262,7 +1262,7 @@
     "title": "SaaS e isolamento de organizações",
     "description": {
       "pt": "Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente.",
-      "en": "Saas Development · Follow the procedure and verify results before release."
+      "en": "SaaS systems with organizations, roles, invitations, usage limits and tenant isolation."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1284,7 +1284,7 @@
     "title": "Revisão defensiva de segurança",
     "description": {
       "pt": "Use para revisar proteções de dados, autorização, autenticação e configurações durante desenvolvimento ou revisão de uma mudança.",
-      "en": "Security Audit · Follow the procedure and verify results before release."
+      "en": "Defensive review during development: data protection, authorization, authentication and configuration."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1297,7 +1297,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-audit/SKILL.md",
-    "sha256": "63942eedcf32a7e2f1f4ccaa079c1c65dbdc0a44551b37ad6cfb8dead7ed82cc"
+    "sha256": "e11edb12d9d891aa650c45105eeb70ae80f835de08128e7107616434e5d5715b"
   },
   {
     "name": "security-auditor",
@@ -1306,7 +1306,7 @@
     "title": "Revisão de uma entrega",
     "description": {
       "pt": "Revisão de uma entrega. Revise apenas o diff autorizado, permissões do workflow, dados em logs e origem dos instaladores.",
-      "en": "Release security review · Follow the procedure and verify results before release."
+      "en": "Security review of one delivery: authorized diff, workflow permissions, data in logs and installer origin."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1319,7 +1319,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "db57a519b260ce8c7d3a7435a7767ca99e4b02475b55791b333ced56d1dfb8b5"
+    "sha256": "7ebbc2cded0464300286def92084a57f54df838514a9fc1cffcda83b5a2e74a3"
   },
   {
     "name": "self-verification",
@@ -1328,7 +1328,7 @@
     "title": "Verificação final por evidência",
     "description": {
       "pt": "Use para integrar resultados de uma tarefa complexa, revisar alegações de conclusão ou resolver uma falha antes da entrega.",
-      "en": "Self Verification · Follow the procedure and verify results before release."
+      "en": "Integrate results of a complex task and check completion claims against evidence."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1350,7 +1350,7 @@
     "title": "Shaders em GLSL ES e WGSL",
     "description": {
       "pt": "Use quando materiais, iluminação procedural, partículas ou processamento por GPU exigirem escrever, revisar ou depurar shaders.",
-      "en": "Shader Development · Follow the procedure and verify results before release."
+      "en": "Write, review or debug shaders for materials, procedural lighting, particles and GPU processing."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1372,7 +1372,7 @@
     "title": "Relatórios em planilhas",
     "description": {
       "pt": "Relatórios em planilhas. Defina unidade, período, chave exclusiva e política de nulos.",
-      "en": "Spreadsheet reports · Follow the procedure and verify results before release."
+      "en": "Spreadsheet reports: define unit, period, unique key and null policy; verify totals."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1394,7 +1394,7 @@
     "title": "Atualização tecnológica sob demanda",
     "description": {
       "pt": "Use quando houver pedido de atualização tecnológica ou quando uma decisão depender de versões, suporte, vulnerabilidades, preços ou plugins atuais.",
-      "en": "Technology Update Audit · Follow the procedure and verify results before release."
+      "en": "Check current versions and official sources before a technology update decision."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1416,7 +1416,7 @@
     "title": "Cenas e ativos Three.js",
     "description": {
       "pt": "Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU.",
-      "en": "Threejs Engineering · Follow the procedure and verify results before release."
+      "en": "Three.js and React Three Fiber scenes: glTF import, lighting, camera and GPU resources."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1438,7 +1438,7 @@
     "title": "Economia de tokens",
     "description": {
       "pt": "Economia de tokens. Indexe descrições, selecione por área e carregue apenas os procedimentos relevantes.",
-      "en": "Token efficiency · Follow the procedure and verify results before release."
+      "en": "Token efficiency: index descriptions, select by area and load only the needed procedures."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1460,7 +1460,7 @@
     "title": "Tipografia e leitura",
     "description": {
       "pt": "Use para ajustar fontes, medidas de texto e estabilidade visual. Ative em problemas de legibilidade, carregamento de fontes, recorte e hierarquia de títulos.",
-      "en": "Typography Engineering · Follow the procedure and verify results before release."
+      "en": "Fonts, text measure and layout stability; fix legibility and font loading issues."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1482,7 +1482,7 @@
     "title": "Login Google no Android",
     "description": {
       "pt": "Login Google no Android. Extraia package e SHA-1 do APK instalado.",
-      "en": "Android Google login · Follow the procedure and verify results before release."
+      "en": "Google sign-in on Android: extract package and SHA-1 from the installed APK and compare."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1504,7 +1504,7 @@
     "title": "Registrar uma técnica reutilizável",
     "description": {
       "pt": "Registrar uma técnica reutilizável. Pesquise o catálogo por intenção, procure uma lacuna e reproduza o resultado em um projeto fictício.",
-      "en": "Capture a reusable technique · Follow the procedure and verify results before release."
+      "en": "Capture a reusable technique: search the catalog by intent, find a real gap and add a minimal example."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1526,7 +1526,7 @@
     "title": "Planejamento por especialidade",
     "description": {
       "pt": "Planejamento por especialidade. Transforme o pedido em critérios observáveis, selecione os menores conjuntos de skills e atribua um responsável a cada arquivo..",
-      "en": "Specialist routing · Follow the procedure and verify results before release."
+      "en": "Specialist routing: turn a request into observable criteria and select the right specialists."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1548,7 +1548,7 @@
     "title": "Controles de chamada",
     "description": {
       "pt": "Controles de chamada. Priorize vídeo e áudio, agrupe ajustes secundários e use alvos de toque consistentes.",
-      "en": "Call controls · Follow the procedure and verify results before release."
+      "en": "Call controls: prioritize video and audio, group secondary settings, use adequate touch targets."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1570,7 +1570,7 @@
     "title": "Comparação visual",
     "description": {
       "pt": "Use para comparar padrões visuais de produtos de referência. Ative para escolher uma direção por evidências ou avaliar lacunas de composição e interação.",
-      "en": "Visual Benchmarking · Follow the procedure and verify results before release."
+      "en": "Compare visual patterns of reference products to choose a design direction."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1592,7 +1592,7 @@
     "title": "Regressão visual",
     "description": {
       "pt": "Use para detectar regressões de layout por comparação de imagens. Ative antes e depois de alterações em CSS, temas, componentes, tipografia ou animações.",
-      "en": "Visual Regression · Follow the procedure and verify results before release."
+      "en": "Detect layout regressions by comparing screenshots before and after a change."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1614,7 +1614,7 @@
     "title": "Seleção do caminho de renderização",
     "description": {
       "pt": "Use ao integrar renderização GPU, escolher entre WebGPU e WebGL ou recuperar um canvas após perda de contexto.",
-      "en": "Webgl Webgpu · Follow the procedure and verify results before release."
+      "en": "GPU rendering: choose between WebGPU and WebGL and recover a canvas after context loss."
     },
     "version": "4.0.0",
     "author": "EloNext",
@@ -1636,7 +1636,7 @@
     "title": "Diagnóstico WebRTC",
     "description": {
       "pt": "Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.",
-      "en": "WebRTC troubleshooting · Follow the procedure and verify results before release."
+      "en": "WebRTC troubleshooting along capture, encoder, RTP, ICE, decoding and playback."
     },
     "version": "4.0.0",
     "author": "EloNext",

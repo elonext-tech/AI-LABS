@@ -5,6 +5,10 @@ description: "Use para analisar lentidão, uso de CPU ou GPU, consumo de memóri
 
 # Medição e otimização de desempenho
 
+> Escopo: lentidão de páginas e aplicativos, CPU, GPU, memória e Core Web Vitals. Para métricas de vídeo em chamadas WebRTC, use `performance-engineer`. Para travamentos de animação, use `motion-performance`.
+>
+> Scope: page and app slowness, CPU, GPU, memory and Core Web Vitals. For WebRTC call media metrics use `performance-engineer`; for animation jank use `motion-performance`.
+
 ## Ferramentas
 
 Perfilador do runtime, DevTools Performance, Lighthouse ou métricas de campo disponíveis. Registre dispositivo, navegador, rede, versão e modo de compilação.

@@ -53,8 +53,9 @@ class Runtime(unittest.TestCase):
         self.assertGreaterEqual(holdout['bm25']['mrr'], 0.85)
         for split in benchmark.SPLITS:
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
-        # holdout2 baseline before the description rewrite: 36/40, MRR 0.782.
-        self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 36)
+        # holdout2: 36/40 (MRR 0.782) before the description rewrite, 39/40 (0.950) after.
+        self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 39)
+        self.assertGreaterEqual(report['holdout2']['bm25']['mrr'], 0.9)
         self.assertLess(report['context_chars']['top3_average'] * 10,
                         report['context_chars']['all_skills'])
 
