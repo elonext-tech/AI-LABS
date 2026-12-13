@@ -29,6 +29,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
   - #19 `claude/unified-search` (base #18) · `labs.py search` passa a usar a pontuação BM25 compartilhada.
   - #20 `claude/history-guard` (base #19) · Guard 0.2.0 com `--history` no CI e CodeQL para JavaScript.
   - #21 `claude/portal-landmarks` (base #20) · Acessibilidade estrutural do portal e caminho do Chromium configurável no teste.
+  - #22 `claude/architecture-docs` (base #21) · `ARCHITECTURE.md` e `ROADMAP.md` bilíngues.
   - #6 rascunho de descoberta automática (somente metadados; não mesclar sem revisão).
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
@@ -55,6 +56,7 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 - Correção de compatibilidade do MCP com o SDK 2.3.0, verificada por stdio real.
 - Correção da leitura de falha do Docker no validador isolado.
 - Registro de progresso, ponteiros em AGENTS.md e CLAUDE.md.
+- #22: `ARCHITECTURE.md` (componentes, fluxo de confiança, orquestração, público e privado) e `ROADMAP.md` (prioridades abertas sem datas).
 - #21: auditoria do portal. `tests/portal_browser.py` (Playwright, Chromium) passa em 13 larguras de 320 a 1920 px, com filtros, favoritos, comparação, avaliações, diálogos, demonstração, falha e nova tentativa de referências externas e fundo estático sem WebGL. axe-core 4 (WCAG 2.2 AA + boas práticas) acusava 11 nós fora de regiões porque `<main>` era só a lista de resultados; corrigido. Console sem erros.
 - #20: auditoria do histórico: 36 commits e 807 objetos de todas as branches sem credenciais nem arquivos privados (contagens apenas). Workflows já usam ações fixadas por SHA, permissões mínimas e `persist-credentials: false`. Faltava examinar o histórico e o JavaScript do portal no CodeQL.
 - #19: busca do CLI unificada; holdout top-3 de 19 para 25 de 28, MRR de 0.602 para 0.847 (só skills próprias).
@@ -92,4 +94,4 @@ Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do P
 
 ## Próxima ação recomendada / Recommended next action
 
-Revisar e mesclar #15, #14 e #16. Em seguida, mesclar este PR e iniciar a pendência 2 (busca unificada) em um PR pequeno, medindo com `python3 -m orchestration.benchmark` antes e depois.
+Revisar e mesclar, nesta ordem: #15, #14, #16, #17, #18, #19, #20, #21, #22. Cada PR da pilha aponta para o anterior; ao mesclar um, troque a base do seguinte para `main` se o GitHub não fizer isso sozinho. Depois, o próximo agente deve seguir o [ROADMAP.md](../ROADMAP.md) a partir do item 4 (skills sobrepostas) ou do item 2, se o mantenedor liberar credenciais e gasto.

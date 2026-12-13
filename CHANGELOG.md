@@ -12,6 +12,7 @@
 - Guard 0.2.0: `--history` scans all reachable Git history without printing values and runs in CI. CodeQL now also analyzes JavaScript.
 - Portal: região principal (`main`) envolve o conteúdo, link para pular ao conteúdo, lista de resultados em `#results`. axe-core sem violações em 320 e 1440 px. Visual inalterado.
 - Portal: a single `main` landmark wraps the content, skip link added, results list moved to `#results`. No axe-core violations at 320 and 1440 px. Visual design unchanged.
+- `ARCHITECTURE.md` e `ROADMAP.md` em português e inglês. / Bilingual architecture overview and roadmap.
 
 # 0.1.0
 
