@@ -3462,5 +3462,384 @@
         "bank-reconciliation"
       ]
     ]
+  ],
+  "about13": "Escrito em 2026-12-14 no início da fase 7.0, antes de qualquer mudança no roteamento ou na seleção e sem executar a busca nessas consultas. Três consultas por departamento, com atenção às skills das regressões prioritárias. Written at the start of phase 7.0, before any routing or selection change, without running retrieval on these queries.",
+  "holdout13": [
+    [
+      "dois agentes de IA revisam o trabalho um do outro antes de entregar",
+      [
+        "cross-agent-review"
+      ]
+    ],
+    [
+      "the model answer must come back as valid JSON every time",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "cortar o tamanho do prompt sem perder instruções importantes",
+      [
+        "token-optimization",
+        "context-engineering"
+      ]
+    ],
+    [
+      "desenhar a arquitetura de um sistema novo com módulos e limites claros",
+      [
+        "software-architecture",
+        "modular-design"
+      ]
+    ],
+    [
+      "check whether our frameworks and libraries are outdated before the next release",
+      [
+        "technology-update-audit",
+        "dependency-intelligence"
+      ]
+    ],
+    [
+      "registrar por que escolhemos esse banco de dados para quem chegar depois",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "o layout quebra quando gira o celular para paisagem",
+      [
+        "responsive-design"
+      ]
+    ],
+    [
+      "the landing page loads a dozen tracking scripts and gets slow",
+      [
+        "third-party-scripts"
+      ]
+    ],
+    [
+      "mostrar o progresso do envio de arquivos grandes na tela",
+      [
+        "file-upload-ui"
+      ]
+    ],
+    [
+      "limit which fields each API client can read",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "receber eventos do gateway de pagamento sem processar duas vezes",
+      [
+        "payment-integration",
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "export a million rows to CSV without timing out",
+      [
+        "data-import-export"
+      ]
+    ],
+    [
+      "a tabela de logs cresceu demais e as consultas ficaram lentas",
+      [
+        "table-partitioning",
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "two transactions keep blocking each other at night",
+      [
+        "locking-and-deadlocks"
+      ]
+    ],
+    [
+      "apagar dados pessoais antigos conforme a política de retenção",
+      [
+        "personal-data-retention"
+      ]
+    ],
+    [
+      "compare our product screens with the best apps in the market",
+      [
+        "visual-benchmarking",
+        "competitive-benchmarking"
+      ]
+    ],
+    [
+      "o texto cinza claro não dá para ler em cima do fundo branco",
+      [
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "organizar o menu e as categorias do site para as pessoas acharem as coisas",
+      [
+        "information-architecture"
+      ]
+    ],
+    [
+      "the 3D scene stutters on older laptops",
+      [
+        "motion-performance",
+        "threejs-engineering"
+      ]
+    ],
+    [
+      "efeito de profundidade ao rolar a página",
+      [
+        "parallax-engineering",
+        "cinematic-scroll"
+      ]
+    ],
+    [
+      "character arm bends wrong when the walk animation plays",
+      [
+        "skeletal-animation"
+      ]
+    ],
+    [
+      "the Android app must update itself from our own server",
+      [
+        "android-updater"
+      ]
+    ],
+    [
+      "guardar o token do usuário com segurança no celular",
+      [
+        "mobile-secure-storage"
+      ]
+    ],
+    [
+      "link in the email should open the right screen inside the app",
+      [
+        "mobile-deep-links"
+      ]
+    ],
+    [
+      "como receber relatos de falhas de segurança de pesquisadores externos",
+      [
+        "vulnerability-disclosure"
+      ]
+    ],
+    [
+      "a library we use just had a critical CVE announced",
+      [
+        "vulnerability-management",
+        "dependency-intelligence"
+      ]
+    ],
+    [
+      "ataque de força bruta na tela de login",
+      [
+        "abuse-rate-limiting",
+        "authentication-security"
+      ]
+    ],
+    [
+      "o servidor ficou sem espaço em disco de madrugada",
+      [
+        "linux-server-operations"
+      ]
+    ],
+    [
+      "split traffic between two regions so one failure does not take us down",
+      [
+        "load-balancing",
+        "disaster-recovery-planning"
+      ]
+    ],
+    [
+      "certificado do domínio expirou e o site parou",
+      [
+        "dns-tls-certificates"
+      ]
+    ],
+    [
+      "the audio has echo during the video meeting",
+      [
+        "voice-audio-processing"
+      ]
+    ],
+    [
+      "mostrar vários vídeos de participantes na mesma tela sem travar",
+      [
+        "multi-stream-rendering"
+      ]
+    ],
+    [
+      "medir perda de pacotes e travamentos nas chamadas",
+      [
+        "call-quality-telemetry"
+      ]
+    ],
+    [
+      "controle do personagem demora para responder ao botão",
+      [
+        "game-input-controls"
+      ]
+    ],
+    [
+      "players fall through the floor at high speed",
+      [
+        "game-physics-collision"
+      ]
+    ],
+    [
+      "classificação indicativa antes de lançar o jogo",
+      [
+        "game-release-ratings"
+      ]
+    ],
+    [
+      "preencher formulários num site antigo automaticamente toda manhã",
+      [
+        "browser-automation",
+        "scheduled-jobs"
+      ]
+    ],
+    [
+      "a long workflow must resume where it stopped after a crash",
+      [
+        "temporal-durable-workflows",
+        "automation-error-recovery"
+      ]
+    ],
+    [
+      "expor nossas ferramentas internas para assistentes de IA via protocolo padrão",
+      [
+        "mcp-servers"
+      ]
+    ],
+    [
+      "the site got slower after the last deploy and we need to find why",
+      [
+        "performance-engineering",
+        "backend-performance"
+      ]
+    ],
+    [
+      "memória do app sobe sem parar depois de horas aberto",
+      [
+        "memory-leak-profiling"
+      ]
+    ],
+    [
+      "gerar dados falsos realistas para testar sem usar dados de clientes",
+      [
+        "test-data-management"
+      ]
+    ],
+    [
+      "checklist final antes de publicar a versão",
+      [
+        "release-check",
+        "release-engineering"
+      ]
+    ],
+    [
+      "two teams depend on each other's work and keep blocking",
+      [
+        "cross-team-dependencies"
+      ]
+    ],
+    [
+      "definir quem decide, quem executa e quem só é informado",
+      [
+        "raci-decision-rights"
+      ]
+    ],
+    [
+      "the students copy answers from AI tools in their essays",
+      [
+        "academic-integrity",
+        "ai-in-education"
+      ]
+    ],
+    [
+      "emitir certificado digital verificável ao concluir o curso",
+      [
+        "digital-credentials"
+      ]
+    ],
+    [
+      "medir se o treinamento mudou o comportamento no trabalho",
+      [
+        "training-evaluation"
+      ]
+    ],
+    [
+      "pedir consentimento antes de mandar e-mail promocional",
+      [
+        "marketing-consent"
+      ]
+    ],
+    [
+      "write press release for the product launch",
+      [
+        "press-relations"
+      ]
+    ],
+    [
+      "responder avaliações negativas no Google sem piorar",
+      [
+        "online-reviews"
+      ]
+    ],
+    [
+      "define the process steps so the warehouse always ships correctly",
+      [
+        "standard-operating-procedures"
+      ]
+    ],
+    [
+      "avaliar o desempenho dos funcionários uma vez por ano",
+      [
+        "performance-review"
+      ]
+    ],
+    [
+      "cliente reclamou no SAC e quer resposta formal",
+      [
+        "customer-service-sac"
+      ]
+    ],
+    [
+      "descobrir em quais grupos de clientes vale focar",
+      [
+        "customer-segmentation"
+      ]
+    ],
+    [
+      "is the difference in conversion between the two pages statistically significant",
+      [
+        "hypothesis-testing"
+      ]
+    ],
+    [
+      "documentar o processo de análise para outra pessoa refazer igual",
+      [
+        "reproducible-notebooks"
+      ]
+    ],
+    [
+      "fechar o mês e entregar os números para a contabilidade",
+      [
+        "monthly-financial-close"
+      ]
+    ],
+    [
+      "supplier sent a new bank account by message, is it safe to pay",
+      [
+        "payment-fraud-prevention"
+      ]
+    ],
+    [
+      "quanto preciso de capital de giro para crescer as vendas",
+      [
+        "working-capital-cycle"
+      ]
+    ]
   ]
 }
