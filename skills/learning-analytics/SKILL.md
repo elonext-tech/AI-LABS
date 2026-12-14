@@ -3,7 +3,7 @@ name: learning-analytics
 description: "Use para usar dados da plataforma de ensino para melhorar o curso e apoiar alunos: pergunta pedagógica antes do dado, indicadores (indicator) de engajamento (engagement) e progresso, alerta de risco de evasão (dropout) com intervenção (intervention) humana, painel (dashboard) para professores, verificação de viés (bias) entre grupos, privacidade (privacy) e transparência para o aluno, sem decisões automáticas sobre notas ou matrícula. Não use para proteger dados de alunos em contratos (student-data-privacy) nem para medir treinamento corporativo (training-evaluation)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Dados educacionais"
   department: "education"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ if risco:
 - Sucesso: alunos alertados recebem contato e melhoram.
 - Falha esperada: viés entre grupos é detectado antes do uso.
 - Limites: correlação não é causa; não prevê destino de ninguém.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule os indicadores numa amostra anonimizada.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** a pergunta e os indicadores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de desempenho dos alunos como dados.
+- **Interrompa se:** um modelo opaco decidir sozinho sobre alunos.
 
 ## Referências
 

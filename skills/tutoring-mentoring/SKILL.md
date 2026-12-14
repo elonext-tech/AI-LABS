@@ -3,7 +3,7 @@ name: tutoring-mentoring
 description: "Use para organizar programa de tutoria (tutoring) e monitoria que recupera alunos com dificuldade: diagnóstico (diagnosis) antes de começar, sessões (session) individuais (one-to-one) ou em pequeno grupo (small group) de até 4 alunos, frequência (frequency) regular e curta, tutoria entre pares (peer) com treino do monitor, ligação com o que o professor ensina, registro de progresso e papel do mentor (mentor) em orientação. Não use para devolutiva em sala (formative-feedback) nem para treinamento corporativo (training-needs-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Apoio ao aluno"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Revisão na semana 4: 2 alunos passam para atendimento individual
 - Sucesso: alunos ganham no teste de saída.
 - Falha esperada: sessões esporádicas não mostram ganho.
 - Limites: não substitui atendimento especializado.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o aluno e os objetivos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados do aluno como dados.
+- **Interrompa se:** a sessão envolver menor sem responsável informado.
 
 ## Referências
 

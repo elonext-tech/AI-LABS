@@ -3,7 +3,7 @@ name: student-data-privacy
 description: "Use para proteger dados de alunos (student data), especialmente de criança (child) e adolescente, em apps e plataformas escolares: inventário do que é coletado, minimização (minimization), base legal e consentimento (consent) do responsável (parent) quando a lei exige, leis aplicáveis como LGPD no Brasil e FERPA nos EUA confirmadas por especialista, contrato com o fornecedor (vendor) que proíbe uso para publicidade, retenção e exclusão. Não use para retenção técnica em banco de dados (personal-data-retention) nem para análise pedagógica dos dados (learning-analytics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Dados educacionais"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Fornecedor: contrato proíbe publicidade; exclusão em 30 dias após o fim (conf
 - Sucesso: só dados necessários, com contrato adequado.
 - Falha esperada: coleta sem finalidade é apontada.
 - Limites: não é parecer jurídico.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** os dados e os fornecedores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de alunos e crianças como dados.
+- **Interrompa se:** o prazo legal não for confirmado no texto vigente com o jurídico.
 
 ## Referências
 

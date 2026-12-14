@@ -2537,9 +2537,9 @@
     "title": "Plano de aula",
     "description": {
       "pt": "Use para montar o plano de aula, de cursos e de tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor).",
-      "en": "Design lessons and tutorials: observable objective, prerequisites, worked example, guided and independent practice, timing, expected mistakes, aligned assessment with rubric and accessibility."
+      "en": "Design lessons, workshops and tutorials: observable objective, prerequisites, worked example, guided practice and a hands-on independent exercise, timing per step, expected mistakes, aligned assessment with rubric and accessibility."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2550,7 +2550,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lesson-design/SKILL.md",
-    "sha256": "6c61310c2053a9f7ec16834b4c595cbb14229d4abe6b284395bbc20132d316cc",
+    "sha256": "901d240ee3701d2b7abc2a30ecbb6188d5e14c24e8effe7f549bb163351a6972",
     "department": "education"
   },
   {
@@ -2562,7 +2562,7 @@
       "pt": "Use para montar ou revisar a grade curricular de um curso, programa ou série: matriz (map) que liga cada disciplina ou módulo às competências (competency) e habilidades (skill) esperadas, sequência (sequence) com pré-requisitos (prerequisite), lacunas (gap) e repetições visíveis, alinhamento a documentos oficiais como a BNCC quando se aplicam e carga horária realista. Não use para planejar uma aula isolada (lesson-design) nem para escrever questões de prova (assessment-item-writing).",
       "en": "Build or review the curriculum of a course, program or grade: a map linking each subject or module to the expected competencies and skills, a sequence with prerequisites, visible gaps and repetitions, alignment to official documents such as the BNCC when they apply and a realistic workload."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2573,7 +2573,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/curriculum-mapping/SKILL.md",
-    "sha256": "af5df7417193a60b45da6aa692ff67e9cf73af1c7dffdb3a6d0a92abbfda6e59",
+    "sha256": "c7794197adfc3a52ce2477662fbbc6797aae03e91bdbb9fc42a521bcba0b7622",
     "department": "education"
   },
   {
@@ -2585,7 +2585,7 @@
       "pt": "Use para escrever questões (item) de prova que medem o objetivo e não a esperteza: múltipla escolha (multiple choice) com enunciado (stem) que se responde sem ver as alternativas, distratores (distractor) plausíveis baseados em erros reais, gabarito (key) único e justificado, sem pistas gramaticais, questões abertas com resposta esperada, análise de dificuldade (difficulty) e discriminação (discrimination) depois da aplicação e banco de questões (item bank) versionado. Não use para rubricas de correção (rubric-grading) nem para o mapa do curso (curriculum-mapping).",
       "en": "Write test items that measure the objective rather than test-taking tricks: multiple choice items with a stem answerable without the options, plausible distractors from real errors, a single justified key, no grammatical clues, open questions with expected answers, difficulty and discrimination analysis after use and a versioned item bank."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2596,7 +2596,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/assessment-item-writing/SKILL.md",
-    "sha256": "6057408ec8e13055d5a64637e54f7bb0bcae6404988fe4e863adbe918407ac88",
+    "sha256": "2e713d928060310655c5eb73f118251ce6e03274c7e2a6ff6ee6547a834a087f",
     "department": "education"
   },
   {
@@ -2608,7 +2608,7 @@
       "pt": "Use para criar rubrica (rubric) e corrigir trabalhos com notas consistentes: critérios (criteria) separados, níveis de desempenho (performance level) com descritores (descriptor) observáveis, exemplos de trabalho por nível, calibração (calibration) entre corretores com amostra (sample) comum, medida de concordância (agreement) e nota (grade) que o aluno entende. Não use para questões objetivas (assessment-item-writing) nem para comentários durante o curso (formative-feedback).",
       "en": "Create rubrics and grade work consistently: separate criteria, performance levels with observable descriptors, example work per level, calibration between graders on a common sample, a measure of agreement and grades the student understands."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2619,7 +2619,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/rubric-grading/SKILL.md",
-    "sha256": "0841a8dfca2c1c1139ed225984f7c09ce24a209aa065ac18cdaf3e7ec4239694",
+    "sha256": "15dfb38269efd2a1cfab4a6f6e64bc56b8f622cf541a764582ff605b2698c7e1",
     "department": "education"
   },
   {
@@ -2631,7 +2631,7 @@
       "pt": "Use para dar devolutiva (feedback) que o aluno usa para melhorar durante o curso: avaliação formativa com checagens rápidas, comentário ligado ao objetivo (goal), ao estado atual e ao próximo passo (next step), tempo para o aluno agir sobre ela, autoavaliação (self-assessment) e avaliação entre pares (peer), evidência (evidence) do que mudou e ajuste (adjust) do ensino com base nas respostas da turma. Não use para rubricas de nota final (rubric-grading) nem para tutoria individual contínua (tutoring-mentoring).",
       "en": "Give feedback students use to improve during the course: formative assessment with quick checks, comments tied to the goal, the current state and the next step, time for students to act, self-assessment and peer assessment, evidence of what changed and teaching adjusted to the class responses."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2642,7 +2642,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/formative-feedback/SKILL.md",
-    "sha256": "ec36ef44fe94a527521f9c1dd7e035a5d2b6018fc45808ac34b61d36adec6f2d",
+    "sha256": "903dd02ef9b75e7567ad3bba4faa5a4b1ecc4bde7ef8967455a2460e9bd568af",
     "department": "education"
   },
   {
@@ -2654,7 +2654,7 @@
       "pt": "Use para planejar aulas e materiais que funcionem para alunos com necessidades diferentes desde o início, com o Desenho Universal para a Aprendizagem (Universal Design for Learning, UDL): múltiplas formas de engajamento (engagement), representação (representation) e ação e expressão (action and expression), barreiras (barrier) identificadas antes, alternativas (alternative) de formato, material acessível (accessible) e escolha do aluno sem baixar a exigência do objetivo. Não use para auditoria técnica de acessibilidade de sites (accessibility-engineering) nem para uma aula comum sem foco em inclusão (lesson-design).",
       "en": "Plan lessons and materials that work for learners with different needs from the start with Universal Design for Learning: multiple means of engagement, representation and action and expression, barriers identified early, alternative formats, accessible materials and student choice without lowering the objective."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2665,7 +2665,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/universal-design-learning/SKILL.md",
-    "sha256": "bc9283547b504267e3bd6d1ddf9c1df3c95c59cfb99fa358f521083904872f39",
+    "sha256": "d0152a5b6decbca4c003ca33e5c28f37685d1e78cc012404c4c0698c7acfc5e4",
     "department": "education"
   },
   {
@@ -2677,7 +2677,7 @@
       "pt": "Use para configurar um curso no ambiente virtual de aprendizagem (LMS), como o Moodle: estrutura por semanas ou tópicos, inscrição (enrol) e papéis (role) com menor privilégio, grupos (group), conclusão (completion) de atividades e do curso, livro de notas (gradebook) com categorias e pesos, restrições de acesso, backup antes de mudanças e teste com conta de aluno. Não use para integrar ferramentas externas (lti-tool-integration) nem para empacotar conteúdo SCORM ou xAPI (elearning-packaging).",
       "en": "Set up a course in a learning management system such as Moodle: weekly or topic structure, enrolment and least-privilege roles, groups, activity and course completion, a gradebook with categories and weights, access restrictions, a backup before changes and a test with a student account."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2688,7 +2688,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lms-course-setup/SKILL.md",
-    "sha256": "3953737da4a873a64d3f9244078450b9d5eefa4cac79ec78b806bbc90d6c06aa",
+    "sha256": "ed1b85bbffd38122110e121bfbd30222a298b26aff474a526636af3b8f028e86",
     "department": "education"
   },
   {
@@ -2700,7 +2700,7 @@
       "pt": "Use para empacotar e rastrear conteúdo de curso entre plataformas: pacote (package) SCORM com manifest (imsmanifest.xml) válido, xAPI com statements (ator, verbo, objeto) enviados a um LRS (learning record store), cmi5 para lançar conteúdo xAPI a partir do LMS com regras de conclusão (completion) e aprovação, teste em ambiente de validação antes de publicar e versão do pacote. Não use para configurar o curso na plataforma (lms-course-setup) nem para integrar ferramentas por LTI (lti-tool-integration).",
       "en": "Package and track course content across platforms: SCORM packages with a correct manifest, xAPI statements (actor, verb, object) sent to a learning record store, cmi5 to launch xAPI content from the LMS with completion and pass rules, testing in a validation environment before publishing and package versioning."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2711,7 +2711,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/elearning-packaging/SKILL.md",
-    "sha256": "47379e5a72bbe5a9bc1d3f46731a86d6864d01b68c018dc8f81b5b6c45ad69e9",
+    "sha256": "bbf6dc46f963fc75efa50c4e2227a1ea6ab40ea19d937f97aaad00e6cde133be",
     "department": "education"
   },
   {
@@ -2723,7 +2723,7 @@
       "pt": "Use para integrar uma ferramenta (tool) externa a uma plataforma (platform) de ensino com LTI 1.3 da 1EdTech: lançamento (launch) com login único via OIDC e JWT assinado, registro do cliente e chaves por plataforma, deep linking para escolher conteúdo, serviço de notas (assignment and grade services) para devolver a nota, serviço de nomes e papéis com menor privilégio e teste com plataforma de referência. Não use para pacotes SCORM ou xAPI (elearning-packaging) nem para login de usuários fora do contexto educacional (service-authentication).",
       "en": "Integrate an external tool with a learning platform using 1EdTech LTI 1.3: launch with single sign-on through OIDC and a signed JWT, client registration and keys per platform, deep linking to choose content, assignment and grade services to return scores, names and roles with least privilege and tests against a reference platform."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2734,7 +2734,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lti-tool-integration/SKILL.md",
-    "sha256": "a9bff42d39f02bd076e3d8365314aa9f555da6d88203f326300416cc7e5dba96",
+    "sha256": "374d95fcc796e27d08216e4a875d9b5207289f23c3c3e0268ddb92bb4fb6a635",
     "department": "education"
   },
   {
@@ -2746,7 +2746,7 @@
       "pt": "Use para usar dados da plataforma de ensino para melhorar o curso e apoiar alunos: pergunta pedagógica antes do dado, indicadores (indicator) de engajamento (engagement) e progresso, alerta de risco de evasão (dropout) com intervenção (intervention) humana, painel (dashboard) para professores, verificação de viés (bias) entre grupos, privacidade (privacy) e transparência para o aluno, sem decisões automáticas sobre notas ou matrícula. Não use para proteger dados de alunos em contratos (student-data-privacy) nem para medir treinamento corporativo (training-evaluation).",
       "en": "Use learning platform data to improve the course and support students: a pedagogical question before the data, engagement and progress indicators, dropout risk alerts tied to human intervention, instructor dashboards, bias checks across groups, privacy and transparency for students and no automated decisions on grades or enrolment."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2757,7 +2757,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/learning-analytics/SKILL.md",
-    "sha256": "7f586b19161ffb4ff2be4d53753ada1e80abbcff63ddd42898f95ffbafd516c8",
+    "sha256": "4c963d1b077da48e7d69b39b423fc18a0403ef6f87ee27c70142f9b2e8353671",
     "department": "education"
   },
   {
@@ -2769,7 +2769,7 @@
       "pt": "Use para proteger dados de alunos (student data), especialmente de criança (child) e adolescente, em apps e plataformas escolares: inventário do que é coletado, minimização (minimization), base legal e consentimento (consent) do responsável (parent) quando a lei exige, leis aplicáveis como LGPD no Brasil e FERPA nos EUA confirmadas por especialista, contrato com o fornecedor (vendor) que proíbe uso para publicidade, retenção e exclusão. Não use para retenção técnica em banco de dados (personal-data-retention) nem para análise pedagógica dos dados (learning-analytics).",
       "en": "Protect student data, especially children's, in school apps and platforms: an inventory of what is collected, minimization, legal basis and parental consent where the law requires it, applicable laws such as LGPD in Brazil and FERPA in the US confirmed by an expert, vendor contracts that forbid advertising use, retention and deletion."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2780,7 +2780,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/student-data-privacy/SKILL.md",
-    "sha256": "b67608d484f1be41d84e925ff85366881b3328485e0f6a496c0f503ebea7f432",
+    "sha256": "f56e3dec3a40c9eb156f5935e2c246fdd47230a327a84b958d74e51bce67ed9f",
     "department": "education"
   },
   {
@@ -2792,7 +2792,7 @@
       "pt": "Use para que alunos retenham o que aprenderam: prática de recuperação (retrieval) com quizzes de baixo risco, revisão (review) espaçada (spaced) em intervalos (interval) crescentes, intercalação (interleaving) de tipos de problema, flashcards com resposta antes de virar, combate à curva de esquecimento (forgetting) e calendário de revisão dentro do curso. Não use para provas com nota (assessment-item-writing) nem para planejar a aula inicial (lesson-design).",
       "en": "Help students retain what they learned: retrieval practice with low-stakes quizzes, spaced review at growing intervals, interleaving problem types, flashcards answered before flipping, countering the forgetting curve and a review calendar inside the course."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2803,7 +2803,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/spaced-retrieval-practice/SKILL.md",
-    "sha256": "4ca20f6f48c9677338d948cc568b9e0af15f615bda0291e35bad22c1d47d2bf0",
+    "sha256": "6449498d0101804ce5307d39cf0392d6160e775ae0851c92ba34532911a60feb",
     "department": "education"
   },
   {
@@ -2815,7 +2815,7 @@
       "pt": "Use para produzir videoaula (video) que ensina e é assistida até o fim: objetivo único por vídeo, roteiro (script) curto, segmentos (segment) de poucos minutos, duração (length) limitada, sinalização (signaling) visual do que importa, narração com imagem em vez de texto lido, legenda (caption) e transcrição (transcript) revisadas, audiodescrição (audio description) quando a imagem carrega informação e pergunta de checagem ao final. Não use para tecnologia de streaming e players (video-player-engineering) nem para legendas ao vivo (live-captions-transcription).",
       "en": "Produce instructional videos that teach and get watched to the end: one objective per video, a short script, segments of a few minutes, limited length, visual signaling of what matters, narration over images instead of read slides, reviewed captions and transcripts, audio description when images carry information and a check question at the end."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2826,7 +2826,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/educational-video/SKILL.md",
-    "sha256": "f0a5ee781866363a4e8864beca4d93c302be850f5839df589209674b73e4a05f",
+    "sha256": "c6f215010e2241d28e50771e10019963a7132d5a8190fc5110431fcaf96ce59f",
     "department": "education"
   },
   {
@@ -2838,7 +2838,7 @@
       "pt": "Use para organizar programa de tutoria (tutoring) e monitoria que recupera alunos com dificuldade: diagnóstico (diagnosis) antes de começar, sessões (session) individuais (one-to-one) ou em pequeno grupo (small group) de até 4 alunos, frequência (frequency) regular e curta, tutoria entre pares (peer) com treino do monitor, ligação com o que o professor ensina, registro de progresso e papel do mentor (mentor) em orientação. Não use para devolutiva em sala (formative-feedback) nem para treinamento corporativo (training-needs-analysis).",
       "en": "Organize tutoring and peer tutoring programs that help struggling students catch up: diagnosis before starting, one-to-one or small group sessions of up to four students, regular short frequency, peer tutors trained to ask rather than answer, links to what the teacher is teaching, progress records and the mentor role in guidance."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2849,7 +2849,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/tutoring-mentoring/SKILL.md",
-    "sha256": "91f29a543ea74f1f72e129212be429b79a3cc6e8cc4c4ab3e4035c59e2e025f6",
+    "sha256": "4f9d3872f123086daf0976d488359d589d40b9da105c5cc5a4cc0cf2c2dace7e",
     "department": "education"
   },
   {
@@ -2861,7 +2861,7 @@
       "pt": "Use para planejar projeto (project) interdisciplinar em que a turma aprende produzindo: pergunta norteadora (driving question) desafiadora, investigação (inquiry) contínua, autenticidade (authentic) com problema real, voz e escolha (voice and choice) dos alunos, crítica e revisão (critique and revision) entre versões, produto público (public product), reflexão (reflection) e papéis que evitam que um só aluno faça tudo no trabalho em grupo. Não use para uma aula expositiva (lesson-design) nem para rubricas isoladas (rubric-grading).",
       "en": "Plan interdisciplinary projects where the class learns by producing: a challenging driving question, sustained inquiry, authenticity with a real problem, student voice and choice, critique and revision between drafts, a public product, reflection and roles that stop one student from doing all the group work."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2872,7 +2872,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/project-based-learning/SKILL.md",
-    "sha256": "a47da43366ac8e8bab9dc6208de713bd76ae2e7d8c72836db64be6ebf1125e1b",
+    "sha256": "d6e38f64960644abb9cdbfc2cfa465de840a97b0be0a171dca424fb00daf10d7",
     "department": "education"
   },
   {
@@ -2884,7 +2884,7 @@
       "pt": "Use quando alunos entregam trabalhos copiados ou há dúvida sobre uso de IA: política (policy) de integridade acadêmica (academic integrity) clara e conhecida, valores como honestidade (honesty), ensino de citação (citation), avaliação autêntica (authentic assessment) que dificulta cópia, registro do processo (process) de escrita, uso cauteloso de detector de plágio (plagiarism) e de IA sem decisão automática e procedimento justo com direito de defesa. Não use para regras gerais de uso de IA na escola (ai-in-education) nem para proteção de dados (student-data-privacy).",
       "en": "Handle copied work and doubts about AI use: a clear, known academic integrity policy, values such as honesty, teaching citation, authentic assessment that makes copying harder, a record of the writing process, cautious use of plagiarism and AI detectors without automated decisions and a fair procedure with the right to respond."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2895,7 +2895,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/academic-integrity/SKILL.md",
-    "sha256": "cac26957e05322a5550ff4c6fa5bd6f8af64c17f54e072b1afa23345914f7173",
+    "sha256": "dc77610f15af1e4022fadaa4e505dbfbd9a6aaa7623b295d2995e78cb74e09fd",
     "department": "education"
   },
   {
@@ -2907,7 +2907,7 @@
       "pt": "Use para definir como professores e alunos usam IA generativa (generative AI) na escola com segurança: política (policy) por uso e por idade (age) mínima, ferramentas aprovadas com contrato de dados e privacidade (privacy), supervisão humana (human oversight) nas decisões, letramento (literacy) em IA para professores e alunos, verificação (verification) de fatos gerados, uso pelo professor para planejar e adaptar e revisão periódica com base nas orientações da UNESCO. Não use para casos de cópia e plágio (academic-integrity) nem para construir sistemas de IA (prompt-engineering).",
       "en": "Define how teachers and students use generative AI at school safely: a policy per use and minimum age, approved tools with data contracts and privacy, human oversight of decisions, AI literacy for teachers and students, verification of generated facts, teacher use for planning and adapting and periodic review based on UNESCO guidance."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2918,7 +2918,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ai-in-education/SKILL.md",
-    "sha256": "b6cbd0b31da9856a2712d17609329651d0ff04a3699c2d07a5dc5572bad4e351",
+    "sha256": "f2c5294072e82664f8cf478b85cdded482f60ad0210bc2665b641fc2da91b14a",
     "department": "education"
   },
   {
@@ -2930,7 +2930,7 @@
       "pt": "Use para descobrir que treinamento a equipe realmente precisa antes de contratar um curso: lacuna de desempenho (performance gap) descrita em comportamento, análise nos níveis organização (organization), tarefa (task) e indivíduo (individual), causa (cause) separando falta de conhecimento de problema de processo, ferramenta ou incentivo, entrevista (interview) e dados de desempenho, prioridade (priority) por impacto e necessidade de treinamento (training need) registrada com indicador. Não use para avaliar um treinamento já feito (training-evaluation) nem para currículo escolar (curriculum-mapping).",
       "en": "Find out what training a team really needs before buying a course: the performance gap described as behavior, analysis at organization, task and individual levels, causes that separate missing knowledge from process, tool or incentive problems, interviews and performance data, priorities by impact and each training need recorded with an indicator."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2941,7 +2941,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/training-needs-analysis/SKILL.md",
-    "sha256": "0a0dcb12bba7083c3f45e2a803eca0e1c4260f9353a95c41bfb411a899566ccb",
+    "sha256": "26c44a7dc9992a28048bc49b875c262380ffcd50c48b5d7dcfd0f1d53ee4cf9d",
     "department": "education"
   },
   {
@@ -2953,7 +2953,7 @@
       "pt": "Use para medir se um treinamento deu resultado além da pesquisa de satisfação: modelo de Kirkpatrick em quatro níveis (reação, reaction; aprendizagem, learning; comportamento, behavior; resultado, result) planejado de trás para frente, linha de base (baseline) antes do curso, indicador (indicator) de negócio combinado com a liderança, medida de transferência (transfer) para o trabalho, apoio do gestor após o curso e relatório com evidências e limites. Não use para decidir que treinamento fazer (training-needs-analysis) nem para dados de alunos em escolas (learning-analytics).",
       "en": "Measure whether training worked beyond a satisfaction survey: the four Kirkpatrick levels (reaction, learning, behavior, results) planned backwards, a baseline before the course, a business indicator agreed with leadership, transfer to the job, manager support after the course and a report with evidence and limits."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2964,7 +2964,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/training-evaluation/SKILL.md",
-    "sha256": "3c4ae57b5729b30c43920c8c3a706ea573ecf51a9fb3ec48c10bc97d15837b73",
+    "sha256": "f93984fe081579e05e649d760d9b1c2fe724e8e57211775b19056eb9287ed32a",
     "department": "education"
   },
   {
@@ -2976,7 +2976,7 @@
       "pt": "Use para emitir certificado (certificate) digital que qualquer pessoa pode verificar: Open Badges 3.0 da 1EdTech sobre o modelo de credencial verificável (verifiable credential) do W3C, emissor (issuer) identificado, critério (criteria) e evidência (evidence) do que foi alcançado, assinatura (signature) digital, revogação (revocation) e expiração quando cabem, página de verificação pública e dados mínimos do titular. Não use para gerar PDFs de documentos (document-generation) nem para assinatura de apps (android-signing).",
       "en": "Issue digital certificates anyone can verify: 1EdTech Open Badges 3.0 on the W3C verifiable credential model, an identified issuer, criteria and evidence of the achievement, a digital signature, revocation and expiry when they apply, a public verification page and minimal holder data."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2987,7 +2987,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/digital-credentials/SKILL.md",
-    "sha256": "9795b0e85ee4b14b5605f0308b24c1535a041154059763ab79dc5e1764d3abef",
+    "sha256": "975508f7c62f393363a7de068d9b7d4b63420e202281bec08d02279ef727440b",
     "department": "education"
   },
   {

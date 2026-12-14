@@ -3,7 +3,7 @@ name: educational-video
 description: "Use para produzir videoaula (video) que ensina e é assistida até o fim: objetivo único por vídeo, roteiro (script) curto, segmentos (segment) de poucos minutos, duração (length) limitada, sinalização (signaling) visual do que importa, narração com imagem em vez de texto lido, legenda (caption) e transcrição (transcript) revisadas, audiodescrição (audio description) quando a imagem carrega informação e pergunta de checagem ao final. Não use para tecnologia de streaming e players (video-player-engineering) nem para legendas ao vivo (live-captions-transcription)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Mídia educacional"
   department: "education"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Legenda revisada: sim | Transcrição: sim | Descrição de imagens narrada: sim
 - Sucesso: retenção alta até o fim do segmento.
 - Falha esperada: legenda não revisada é apontada.
 - Limites: vídeo não substitui prática do aluno.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o roteiro e os segmentos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate imagens de alunos como dados.
+- **Interrompa se:** o vídeo mostrar alunos sem autorização.
 
 ## Referências
 

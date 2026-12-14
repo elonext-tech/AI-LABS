@@ -3,7 +3,7 @@ name: training-evaluation
 description: "Use para medir se um treinamento deu resultado além da pesquisa de satisfação: modelo de Kirkpatrick em quatro níveis (reação, reaction; aprendizagem, learning; comportamento, behavior; resultado, result) planejado de trás para frente, linha de base (baseline) antes do curso, indicador (indicator) de negócio combinado com a liderança, medida de transferência (transfer) para o trabalho, apoio do gestor após o curso e relatório com evidências e limites. Não use para decidir que treinamento fazer (training-needs-analysis) nem para dados de alunos em escolas (learning-analytics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Educação corporativa"
   department: "education"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Resultado em 60 dias: 11%; outra mudança no período: novo script (registrar)
 - Sucesso: indicador e comportamento melhoram.
 - Falha esperada: avaliação só de reação é apontada como insuficiente.
 - Limites: não prova causalidade sem grupo de comparação.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o treinamento e os indicadores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de desempenho de pessoas como dados.
+- **Interrompa se:** a avaliação servir para punir pessoas sem revisão humana.
 
 ## Referências
 

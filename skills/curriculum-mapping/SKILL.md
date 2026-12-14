@@ -3,7 +3,7 @@ name: curriculum-mapping
 description: "Use para montar ou revisar a grade curricular de um curso, programa ou série: matriz (map) que liga cada disciplina ou módulo às competências (competency) e habilidades (skill) esperadas, sequência (sequence) com pré-requisitos (prerequisite), lacunas (gap) e repetições visíveis, alinhamento a documentos oficiais como a BNCC quando se aplicam e carga horária realista. Não use para planejar uma aula isolada (lesson-design) nem para escrever questões de prova (assessment-item-writing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Currículo"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Lacuna: C2 sem módulo de desenvolvimento (D) antes do projeto.
 - Sucesso: toda competência consolidada e avaliada.
 - Falha esperada: competência sem módulo de desenvolvimento é apontada.
 - Limites: não substitui o projeto pedagógico aprovado pela instituição.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o curso e as competências.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o código de habilidade não for conferido no documento oficial vigente.
 
 ## Referências
 
