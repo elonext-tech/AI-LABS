@@ -849,6 +849,24 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "backend-engineering|webhook-delivery": {
+   "decision": "boundary",
+   "reason": "fronteira: backend-engineering cobre handlers idempotentes em geral; webhook-delivery é a skill específica de webhooks e é resposta plausível para a consulta. Mudou com o grupo de sinônimos de webhook; caso mantido sem ajuste.",
+   "signals": {
+    "selection": "make the webhook handler safe to retry"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "payment-integration|webhook-delivery": {
+   "decision": "boundary",
+   "reason": "colaboração, não duplicidade: payment-integration confirma pagamentos por webhook verificado e colabora com webhook-delivery, que cuida de assinatura, duplicatas e novas tentativas. Ativação subiu com os sinônimos de pagamento e webhook.",
+   "signals": {
+    "activation": 0.505
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
