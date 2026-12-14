@@ -574,5 +574,259 @@
         "release-check"
       ]
     ]
+  ],
+  "about3": "Escrito em 2026-12-14, depois do lote 4 e antes de qualquer mudança no algoritmo de busca por departamento, sem executar a busca nessas consultas. Serve para validar essa mudança. Written before the department-aware retrieval change, without running retrieval on these queries.",
+  "holdout3": [
+    [
+      "o cliente pagou duas vezes o mesmo pedido",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "checkout com cartão e confirmação pelo provedor",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "a tela demora a abrir no celular",
+      [
+        "performance-engineering",
+        "mobile-app-engineering",
+        "performance-engineer"
+      ]
+    ],
+    [
+      "endpoint de listagem responde em 3 segundos",
+      [
+        "backend-performance"
+      ]
+    ],
+    [
+      "usuário consegue ver a fatura de outro cliente trocando o id",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "quem pode editar o quê em cada papel do sistema",
+      [
+        "api-authorization",
+        "authentication-security"
+      ]
+    ],
+    [
+      "login com senha e recuperação de conta",
+      [
+        "authentication-security"
+      ]
+    ],
+    [
+      "serviço interno chama outro com uma chave fixa no código",
+      [
+        "service-authentication"
+      ]
+    ],
+    [
+      "notificar parceiros quando um pedido muda de status",
+      [
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "e-mails de confirmação caindo no spam",
+      [
+        "notification-delivery"
+      ]
+    ],
+    [
+      "guardar fotos dos usuários sem deixar o bucket público",
+      [
+        "object-storage"
+      ]
+    ],
+    [
+      "barra de progresso ao enviar arquivo grande",
+      [
+        "file-upload-ui"
+      ]
+    ],
+    [
+      "subir planilha de clientes com milhares de linhas",
+      [
+        "data-import-export"
+      ]
+    ],
+    [
+      "montar planilha com resumo mensal de vendas",
+      [
+        "spreadsheet-report"
+      ]
+    ],
+    [
+      "chat ao vivo entre várias instâncias do servidor",
+      [
+        "realtime-backend"
+      ]
+    ],
+    [
+      "placar atualizando sozinho na tela sem recarregar",
+      [
+        "realtime-web-ui"
+      ]
+    ],
+    [
+      "reduzir consultas repetidas ao banco com cache",
+      [
+        "server-caching"
+      ]
+    ],
+    [
+      "modelar tabelas e índices para pedidos",
+      [
+        "database-architecture"
+      ]
+    ],
+    [
+      "fila de eventos com ordem por cliente",
+      [
+        "event-streaming"
+      ]
+    ],
+    [
+      "deploy derruba requisições em andamento",
+      [
+        "service-lifecycle",
+        "deployment-engineering"
+      ]
+    ],
+    [
+      "publish the site to production with rollback",
+      [
+        "deployment-engineering",
+        "release-engineering"
+      ]
+    ],
+    [
+      "contract between mobile app and many microservices",
+      [
+        "backend-for-frontend",
+        "api-engineering"
+      ]
+    ],
+    [
+      "design a REST API with versioning and pagination",
+      [
+        "api-engineering"
+      ]
+    ],
+    [
+      "graphql query too deep crashes the server",
+      [
+        "graphql-api-design"
+      ]
+    ],
+    [
+      "proto field renamed broke the old clients",
+      [
+        "grpc-services"
+      ]
+    ],
+    [
+      "trace one request across services",
+      [
+        "backend-observability"
+      ]
+    ],
+    [
+      "track frontend errors from real users",
+      [
+        "frontend-observability"
+      ]
+    ],
+    [
+      "answer questions over our internal documents",
+      [
+        "rag-engineering"
+      ]
+    ],
+    [
+      "llm returns invalid json sometimes",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "compare two prompts with a test set",
+      [
+        "llm-evaluation",
+        "prompt-engineering"
+      ]
+    ],
+    [
+      "navbar collapses badly on tablets",
+      [
+        "responsive-design"
+      ]
+    ],
+    [
+      "screen reader skips the dialog",
+      [
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "smooth scroll animation stutters",
+      [
+        "motion-performance",
+        "gsap-motion",
+        "cinematic-scroll"
+      ]
+    ],
+    [
+      "rotating 3d product model on the landing page",
+      [
+        "threejs-engineering",
+        "webgl-webgpu"
+      ]
+    ],
+    [
+      "sign the android release build",
+      [
+        "android-signing"
+      ]
+    ],
+    [
+      "translate the app into Spanish with plurals",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "split a huge file into modules without changing behavior",
+      [
+        "safe-refactoring",
+        "modular-design"
+      ]
+    ],
+    [
+      "find the cause of an intermittent crash",
+      [
+        "root-cause-analysis"
+      ]
+    ],
+    [
+      "write unit tests for the scoring function",
+      [
+        "automated-testing"
+      ]
+    ],
+    [
+      "record why we chose postgres over mongo",
+      [
+        "architecture-decision-records"
+      ]
+    ]
   ]
 }
