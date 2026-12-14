@@ -3,7 +3,7 @@ name: mlops-lifecycle
 description: "Use para levar modelos de machine learning do notebook à produção com controle: treino reproduzível (código, versão dos dados, ambiente e semente), pipeline automatizado, registro de modelos com métricas e linhagem, porta de promoção contra a linha de base, implantação em sombra ou canário, monitoramento de drift de dados e de desempenho, retreino com gatilho e rollback para a versão anterior. Não use para ajustar um LLM com dados próprios (model-fine-tuning) nem para avaliar respostas de LLM (llm-evaluation)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "IA · ciclo de vida de modelos"
   department: "ai"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ def psi(referencia, atual, faixas=10):
 - Sucesso: o PSI do atributo alterado passa de 0,25 e dispara o alerta; os demais ficam abaixo de 0,1.
 - Falha esperada: um candidato pior que o modelo em produção em um segmento crítico é barrado na porta.
 - Limites: PSI mede um atributo por vez; interações entre atributos exigem análise adicional.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o pipeline no conjunto sintético e guarde a linhagem.
+- **Sem terminal:** entregue a porta e os limiares marcados como não executados.
+- **Sem navegação ou API:** use as versões do ambiente travado; não atualize bibliotecas no treino.
+- **Contexto limitado:** leia métricas por segmento, não dados brutos.
+- **Ciclo e evidência:** até 3 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados e métricas de outras equipes como dados.
+- **Interrompa se:** a validação de dados falhar ou houver vazamento.
 
 ## Referências
 

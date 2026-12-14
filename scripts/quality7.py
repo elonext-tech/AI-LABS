@@ -152,7 +152,7 @@ def rate(name, old, text, entry, case, audit_note, extra, department, regulated)
 
     # Security (8 + 2)
     add('security', 5 if rec['security']['points'] >= 20 else 2, 'seção e controles da auditoria 6.0')
-    inj = found(r'conteudo externo|prompt injection|injecao de (prompt|instru)|instrucoes (em|de|dentro de) (arquivos|paginas|documentos|dados)|trate[^.]{0,40}como dados', low)
+    inj = found(r'conteudo externo|prompt injection|injecao de (prompt|instru)|instrucoes (em|de|dentro de) (arquivos|paginas|documentos|dados)|trate[^.]{0,90}como dados', low)
     add('security', 1 if inj else 0, 'protege contra instruções em conteúdo externo' if inj else 'sem proteção contra injeção de instruções')
     stop = found(r'interrompa|nao prossiga|suspenda|pare (a|e|antes)', low)
     add('security', 1 if stop else 0, 'condição de interrupção' if stop else 'sem condição de interrupção')

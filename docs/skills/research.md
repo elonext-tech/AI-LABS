@@ -579,3 +579,18 @@ Consulted 2026-12-14. Brazilian regulators, accounting standard setters and bank
 | `payment-fraud-prevention` | Banco Central, *Guia do MED*, *FAQ Pix*; Febraban, *Golpe do falso boleto*, *Dicas para pagar boletos* (2026-12-14) | confirmação por canal conhecido | MED acionado rápido e registro de ocorrência |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Fase 7.0 · IA: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills criadas antes da expansão 6.0 que ainda não tinham linha de comparação. Fontes citadas por título e endereço, sem cópia de texto.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `agent-handoff` | AGENTS.md; Claude Code, *Memória*; Git, *git status* (2026-12-14) | registro curto com revisão e próximo passo | revisão conferida no Git, nunca de memória |
+| `checkpoint-recovery` | Git, *git stash*, *git worktree*, *git status*; Stripe, *Idempotent requests* (2026-12-14) | preservar antes de mexer e repetir só o idempotente | efeito externo consultado no destino |
+| `context-engineering` | OWASP, *LLM01 Prompt Injection*; Anthropic, *Effective context engineering*; Agent Skills (2026-12-14) | dados externos delimitados e hierarquia de instruções | teste de injeção obrigatório |
+| `cross-agent-review` | Google, *Engineering practices: code review*; GitHub, *About pull request reviews*; OWASP, *Code Review Guide* (2026-12-14) | objeções com severidade e reprodução | conteúdo do diff tratado como dado |
+| `multi-ai-orchestration` | Git, *git worktree*; Anthropic, *Multi-agent research system*; OpenAI, *Codex* (2026-12-14) | um dono por arquivo e worktree por agente | integração em ordem topológica e limpeza de worktrees |
+| `token-optimization` | Agent Skills, divulgação progressiva; Anthropic, *Prompt caching*; Robertson e Zaragoza, *BM25 and Beyond* (2026-12-14) | carregar só o necessário e medir antes e depois | tokens só quando medidos pelo provedor |
+| `udp-learn` | Agent Skills; SPDX; REUSE (FSFE), *Specifications* (2026-12-14) | exemplo mínimo genérico com licença por arquivo | técnica externa é hipótese até a fonte oficial |
+| `udp-universal-v6` | AGENTS.md; Agent Skills; Agile Alliance, *Given-When-Then* (2026-12-14) | critérios observáveis antes de escolher skills | menor conjunto de skills por critério |

@@ -41,7 +41,7 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 
 | De → para | Colaborações |
 |---|---:|
-| Inteligência artificial e orquestração → Automação e produtividade | 2 |
+| Inteligência artificial e orquestração → Automação e produtividade | 1 |
 | Inteligência artificial e orquestração → Backend e APIs | 1 |
 | Inteligência artificial e orquestração → Cloud e infraestrutura | 1 |
 | Inteligência artificial e orquestração → Análise de dados e pesquisa de mercado | 1 |
