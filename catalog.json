@@ -28,7 +28,7 @@
       "pt": "Use antes de um commit, push ou publicação para varrer com o EloNext Guard os arquivos preparados no índice Git (e, antes de tornar um repositório público, todo o histórico) em busca de credenciais e arquivos privados, relatando apenas contagens. Não use para compilar a entrega (release-engineering) nem para promovê-la (release-manager).",
       "en": "Scan the staged Git index (and, before going public, all history) with EloNext Guard for credentials and private files, reporting counts only."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Linux",
@@ -43,7 +43,7 @@
     "path": "skills/release-check/SKILL.md",
     "area": "Gestão de projetos e publicação",
     "title": "Release Check · Revisão do índice Git",
-    "sha256": "78bc68e16f02247ed21b03e006626b2e3ec989e65c07e752af98446e6f07fdfb",
+    "sha256": "9bd8dbec02b83a9d23ef6aac391d93a6ebea2f000a794f55c3f4053f491028b8",
     "department": "delivery"
   },
   {
@@ -2424,7 +2424,7 @@
       "pt": "Use para manter um repositório GitHub saudável e seguro: arquivos versionados (git ls-files), README, LICENSE, SECURITY.md e CODEOWNERS, proteção de branch e rulesets, permissões de workflows, Dependabot e secret scanning, revisão antes de tornar público, issues, PRs e releases. Não use para auditar um PR específico (security-auditor).",
       "en": "Keep a GitHub repository healthy and safe: tracked files, README/LICENSE/SECURITY/CODEOWNERS, branch protection, workflow permissions, secret scanning and pre-public review."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2435,7 +2435,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/github-maintainer/SKILL.md",
-    "sha256": "f65e549ca79ad07bff4b18a67d388c3898d4e4f9f74bc8696d94b7823a6de8b5",
+    "sha256": "bc9fffc5ce6a03bbce06c54a65bc28f3307a55e604b919b8a33f248b8fc270a7",
     "department": "delivery"
   },
   {
@@ -3756,9 +3756,9 @@
     "title": "Build, versão e empacotamento",
     "description": {
       "pt": "Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check).",
-      "en": "Build, version, package and verify a release from an exact commit: SemVer, changelog, tag, reproducible build, SHA-256 checksums, signing and provenance."
+      "en": "Build, version, package and verify a release from an exact commit: SemVer versioning, changelog, tag, a reproducible build that makes the same bytes twice, SHA-256 checksums, signing and provenance."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3769,7 +3769,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-engineering/SKILL.md",
-    "sha256": "ac775dbaf4e446c392a2f7bf409a34e0bef677f18211c403b45174c5c4082b19",
+    "sha256": "985fdab407bd7dd53a6e73ed33c30d8f99284dc6d76e2f836b91bcca11405aba",
     "department": "delivery"
   },
   {
@@ -3781,7 +3781,7 @@
       "pt": "Use para promover a produção exatamente o artefato aprovado: vincular commit, execução de CI, hash e assinatura, conferir aprovações, publicar de forma gradual (canal de teste, porcentagem), monitorar, escrever notas de versão e executar rollback. Não use para compilar o pacote (release-engineering) nem para checar o índice Git (release-check).",
       "en": "Promote exactly the approved artifact: link commit, CI run, hash and signature, check approvals, roll out gradually, monitor, write release notes and roll back."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3792,7 +3792,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-manager/SKILL.md",
-    "sha256": "c90ce753e8bdd337e5244c2f658eb4a3c6682ec592332427355eeff97e77cc0b",
+    "sha256": "404a792b7c5eca5d5413cbbf48b3420c4eac50da2ac45a7e176f402751c8273f",
     "department": "delivery"
   },
   {
@@ -3804,7 +3804,7 @@
       "pt": "Use para organizar uma equipe em sprints com Scrum sem burocracia: sprint curta com objetivo da sprint (sprint goal) único, product owner que ordena o backlog, eventos com tempo limitado (planejamento, daily de 15 minutos sobre o objetivo, revisão com o incremento funcionando e retrospectiva), definição de pronto (definition of done) explícita, incremento utilizável ao fim de cada sprint e impedimentos removidos rapidamente. Não use para fluxo contínuo sem sprints (kanban-flow) nem para conduzir a retrospectiva em si (retrospectives).",
       "en": "Organize a team in Scrum sprints without bureaucracy: short sprints with a single sprint goal, a product owner ordering the backlog, timeboxed events (planning, a 15-minute daily about the goal, a review with a working increment and a retrospective), an explicit definition of done, a usable increment every sprint and impediments removed quickly."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3815,7 +3815,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/scrum-practices/SKILL.md",
-    "sha256": "eac3f8d980add2e27dffcc9e2ecfa6c80294165034102adda5fe6493564afc5f",
+    "sha256": "8590efaf5d418a8e893c00c7e6cb42a2905e8c43de8b2add9c054301cba4c43b",
     "department": "delivery"
   },
   {
@@ -3824,10 +3824,10 @@
     "area": "Gestão de projetos e publicação",
     "title": "Fluxo de trabalho com Kanban",
     "description": {
-      "pt": "Use para melhorar o fluxo de trabalho com Kanban quando há trabalho demais começado e pouco terminado: quadro (board) com etapas reais, limite de trabalho em andamento (WIP) por etapa, políticas explícitas de entrada e saída, métricas de fluxo (tempo de ciclo, vazão, idade do item, WIP), gargalo atacado em vez de mais gente, classes de serviço para urgências e revisão regular do sistema. Não use para sprints com objetivo fixo (scrum-practices) nem para previsão de datas (estimation-forecasting).",
+      "pt": "Use para melhorar o fluxo de trabalho com Kanban quando há trabalho demais começado e pouco terminado ou o time (suporte, operação) trabalha em fluxo contínuo sem sprints: quadro (board) com etapas reais, limite de trabalho em andamento (WIP) por etapa, políticas explícitas de entrada e saída, métricas de fluxo (tempo de ciclo, vazão, idade do item, WIP), gargalo atacado em vez de mais gente, classes de serviço para urgências e revisão regular do sistema. Não use para sprints com objetivo fixo (scrum-practices) nem para previsão de datas (estimation-forecasting).",
       "en": "Improve work flow with Kanban when too much is started and little finished: a board with real stages, WIP limits per stage, explicit entry and exit policies, flow metrics (cycle time, throughput, work item age, WIP), attacking the bottleneck instead of adding people, classes of service for urgent work and regular reviews of the system."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3838,7 +3838,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/kanban-flow/SKILL.md",
-    "sha256": "9261bc5f0b48b7af3da299e167be67a6c4c9aaf7a76f9911392cee063b4a13a6",
+    "sha256": "0e55cdf9b30797c28a7099f6c5e0cf91af24788093ded84a0a4a1bf15a6120b9",
     "department": "delivery"
   },
   {
@@ -3850,7 +3850,7 @@
       "pt": "Use para começar um projeto com escopo claro: termo de abertura (charter) de uma página com problema, objetivo e critério de sucesso medível, escopo e fora do escopo explícitos, partes interessadas (stakeholders) e patrocinador, premissas e restrições (prazo, orçamento, regras), entregas principais e processo de mudança de escopo, aprovado antes de começar. Não use para requisitos detalhados (requirements-engineering) nem para riscos do projeto (project-risk-management).",
       "en": "Start a project with a clear scope: a one-page charter with problem, objective and measurable success criteria, explicit scope and out of scope, stakeholders and sponsor, assumptions and constraints (deadline, budget, rules), main deliverables and a scope change process, approved before starting."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3861,7 +3861,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/project-charter-scoping/SKILL.md",
-    "sha256": "a598a0b8348805ccc94b3d1de1609ab59d19498ff08a75097f90bfdc547853dd",
+    "sha256": "85e3e7d97a9bbd2e6a0859bf58bd84dc825aefc4d3d333513a7f15de9097ad40",
     "department": "delivery"
   },
   {
@@ -3873,7 +3873,7 @@
       "pt": "Use para responder quando algo fica pronto sem promessa falsa: previsão (forecast) probabilística a partir da vazão (throughput) histórica, simulação de Monte Carlo com intervalo e nível de confiança, itens fatiados em tamanhos parecidos, incerteza e trabalho não planejado considerados, estimativa como faixa (range), atualização a cada semana com dados novos e comunicação em probabilidade, não em data única. Não use para organizar o fluxo do quadro (kanban-flow) nem para montar o roadmap (roadmap-planning).",
       "en": "Answer when something will be done without false promises: probabilistic forecasts from historical throughput, Monte Carlo simulation with ranges and confidence levels, items sliced to similar sizes, uncertainty and unplanned work accounted for, estimates as ranges, weekly updates with new data and communication in probabilities rather than a single date."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3884,7 +3884,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/estimation-forecasting/SKILL.md",
-    "sha256": "4ca967174ffa36ed672b7ae0f496c32415f4017a90d8fffee7b3a6a198b1b25b",
+    "sha256": "45f59b6f1b5ea675a3662a7ce72a3a3bef1d4b3d35a3ecd781424b0b09b1bff7",
     "department": "delivery"
   },
   {
@@ -3896,7 +3896,7 @@
       "pt": "Use para montar e manter um roadmap de produto que orienta sem prometer datas falsas: roadmap por resultado (outcome) e problema, não por lista de funcionalidades, horizontes agora, próximo e depois (now, next, later) com mais certeza no curto prazo, temas ligados à estratégia, critérios de priorização explícitos, dependências e capacidade visíveis, versão para cada público e revisão (review) trimestral com dados. Não use para ordenar o backlog da sprint (backlog-management) nem para prever datas (estimation-forecasting).",
       "en": "Build and keep a product roadmap that guides without false dates: outcome and problem based rather than a feature list, now, next and later horizons with more certainty in the short term, themes tied to strategy, explicit prioritization criteria, visible dependencies and capacity, versions per audience and quarterly reviews with data."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3907,7 +3907,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/roadmap-planning/SKILL.md",
-    "sha256": "56a3e9dd7b631be969d4a63b55bc924f0eb98f8238c8aeb25b5261d5308f3722",
+    "sha256": "ec9cf401ec296258bd4edd75bbff2b9efb794ac8f08cc9c16ada9dacdb6c0aa4",
     "department": "delivery"
   },
   {
@@ -3919,7 +3919,7 @@
       "pt": "Use para manter o backlog útil e ordenado e priorizar o que a equipe faz primeiro: itens escritos como história (story) com valor e critério de aceite, ordem por valor e custo do atraso (cost of delay) em vez de urgência de quem grita mais, refinamento (refinement) contínuo dos próximos itens, itens grandes cortados em fatias (slice) verticais entregáveis, itens velhos descartados (prune) com regra clara e um único dono da ordem. Não use para requisitos detalhados (requirements-engineering) nem para o roadmap de longo prazo (roadmap-planning).",
       "en": "Keep the backlog useful and ordered and prioritise what the team does first: items written as stories with value and acceptance criteria, ordering by value and cost of delay instead of whoever shouts loudest, continuous refinement of upcoming items, large items cut into deliverable vertical slices, old items pruned by a clear rule and a single owner of the order."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3930,7 +3930,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backlog-management/SKILL.md",
-    "sha256": "40a0041fa3569bec6376feae03c18df1582815e8802a18d2e4b2a64381b00a13",
+    "sha256": "16a7515740d8feff6e9298eb7661067ed2f2a4b6298033fa9c650d479e3a9e73",
     "department": "delivery"
   },
   {
@@ -3942,7 +3942,7 @@
       "pt": "Use para que riscos conhecidos não atrasem o projeto: registro (register) de riscos com descrição causa-evento-efeito, probabilidade e impacto, dono de cada risco, resposta planejada (evitar, reduzir, transferir, aceitar), gatilho (trigger) que indica que o risco está acontecendo, contingência pronta, revisão semanal e riscos novos levantados a cada marco. Não use para riscos de segurança da informação (threat-modeling) nem para plano de testes por risco (risk-based-test-planning).",
       "en": "Keep known risks from delaying the project: a risk register with cause-event-effect descriptions, probability and impact, an owner per risk, planned responses (avoid, reduce, transfer, accept), triggers showing the risk is happening, ready contingencies, weekly reviews and new risks raised at each milestone."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3953,7 +3953,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/project-risk-management/SKILL.md",
-    "sha256": "1c015494b3de2666f3da91b29736a5f3c7376e9eb678a2b1db10a74a7e62bd97",
+    "sha256": "5be0e8a75a2a23125fa70f699b6e488f05f722fecb5e6dab8668caa7d83c8534",
     "department": "delivery"
   },
   {
@@ -3962,10 +3962,10 @@
     "area": "Gestão de projetos e publicação",
     "title": "Comunicação com partes interessadas",
     "description": {
-      "pt": "Use para que diretores, clientes e equipes saibam como está o projeto sem reuniões demais: mapa de partes interessadas (stakeholders) por interesse e influência, relatório de status curto com situação, progresso contra o plano, riscos e decisões necessárias, frequência (cadence) combinada por público, más notícias cedo com opções, linguagem sem jargão e registro das decisões tomadas. Não use para conduzir reuniões (meeting-facilitation) nem para o registro de riscos (project-risk-management).",
+      "pt": "Use para que diretores, clientes e equipes saibam como está o projeto sem reuniões demais: mapa de partes interessadas (stakeholders) por interesse e influência, relatório de status curto com situação, progresso contra o plano, riscos e decisões necessárias, frequência (cadence) combinada por público, más notícias (como comunicar atraso ao cliente) cedo com opções, linguagem sem jargão e registro das decisões tomadas. Não use para conduzir reuniões (meeting-facilitation) nem para o registro de riscos (project-risk-management).",
       "en": "Keep executives, clients and teams informed without too many meetings: a stakeholder map by interest and influence, a short status report with status, progress against plan, risks and decisions needed, an agreed cadence per audience, bad news early with options, plain language and a record of decisions made."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3976,7 +3976,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/stakeholder-communication/SKILL.md",
-    "sha256": "5c92a7f1cc04ee0117c6bacbe8dc691389aaaa3ac352fa4ffcda7d3c3476199f",
+    "sha256": "0372972574271d5ced990ca46177b54b4287c3a0b8a1833b856743ccd487be70",
     "department": "delivery"
   },
   {
@@ -3988,7 +3988,7 @@
       "pt": "Use para que a equipe pare de repetir os mesmos erros: retrospectiva com tempo limitado e formato (format) variado, dados da sprint ou do projeto antes das opiniões, segurança psicológica e postura sem culpa (blameless), facilitação (facilitation) que dá voz a todos, no máximo duas ações com dono e prazo, acompanhamento (follow-up) das ações anteriores no início da próxima e registro do que mudou. Não use para análise de incidentes técnicos (incident-response) nem para os eventos de Scrum em geral (scrum-practices).",
       "en": "Stop the team from repeating the same mistakes: timeboxed retrospectives with varied formats, sprint or project data before opinions, psychological safety and a blameless stance, facilitation that gives everyone a voice, at most two actions with owner and deadline, follow-up of previous actions at the next one and a record of what changed."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3999,7 +3999,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/retrospectives/SKILL.md",
-    "sha256": "21cee934af938f9197de33acb75cfb0506e58b7585f95752b9a5f1686221adf5",
+    "sha256": "f63999472e62f66057520ec0ff9d5ea16ebf8959c4df5b651dd2343322b57da9",
     "department": "delivery"
   },
   {
@@ -4011,7 +4011,7 @@
       "pt": "Use quando uma entrega depende de outra equipe: mapa de dependências (dependency) com quem entrega o quê e quando, quadro (board) visível entre equipes, contrato (contract) de interface combinado cedo, data de necessidade em vez de data de entrega desejada, sincronização (sync) curta e regular, escalonamento (escalation) com regra clara, e redução de dependências futuras desacoplando (decoupling) equipes e sistemas. Não use para dependências de código e pacotes (dependency-intelligence) nem para arquitetura de módulos (modular-design).",
       "en": "Handle deliveries that depend on other teams: a dependency map of who delivers what and when, a board visible across teams, interface contracts agreed early, need-by dates instead of wished delivery dates, short regular syncs, clear escalation rules and fewer future dependencies by decoupling teams and systems."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4022,7 +4022,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cross-team-dependencies/SKILL.md",
-    "sha256": "83bef9b4d242c87e00e948cd9dccc46b4705d12ee2171f5473dbe2999e04387b",
+    "sha256": "75b7c213a3ebb6f72ac1a6fa854448cf7fe4da2ad0b5495a42411b6f276a55c8",
     "department": "delivery"
   },
   {
@@ -4034,7 +4034,7 @@
       "pt": "Use para definir metas trimestrais claras com OKR: poucos objetivos (objective) qualitativos e inspiradores, três a cinco resultados-chave (key result) mensuráveis com linha de base e alvo, resultados e não tarefas, alinhamento (alignment) com a estratégia e entre equipes, acompanhamento (check-in) semanal com confiança, nota no fim do trimestre e OKR separado de avaliação individual. Não use para roadmap de produto (roadmap-planning) nem para métricas de qualidade de software (quality-metrics).",
       "en": "Set clear quarterly goals with OKRs: a few qualitative, inspiring objectives, three to five measurable key results with baseline and target, outcomes rather than tasks, alignment with strategy and across teams, weekly check-ins with confidence, end-of-quarter scoring and OKRs kept separate from individual performance reviews."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4045,7 +4045,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/okr-goal-setting/SKILL.md",
-    "sha256": "4c0e53fd3751212e0641c9ee33cc17ae2037dd33c61799902dab1619d94100ae",
+    "sha256": "a6f5921a792d35a9662748bea17f28cc4df85bf709913ea11bc753a17b557946",
     "department": "delivery"
   },
   {
@@ -4057,7 +4057,7 @@
       "pt": "Use para ligar e desligar funcionalidades sem novo deploy: feature flag com tipo claro (lançamento, experimento, operação, permissão), valor padrão (default) seguro, liberação gradual (rollout) por porcentagem e segmento, kill switch para desligar em segundos, avaliação no servidor para regras sensíveis, padrão OpenFeature para não prender a um fornecedor, dono e data de remoção e limpeza (cleanup) do código depois. Não use para publicar o artefato em produção (release-manager) nem para testes A/B com análise estatística (playtesting-analytics).",
       "en": "Turn features on and off without a new deploy: feature flags with a clear type (release, experiment, ops, permission), a safe default value, gradual rollout by percentage and segment, a kill switch that disables in seconds, server-side evaluation for sensitive rules, the OpenFeature standard to avoid vendor lock-in, an owner and removal date, and code cleanup afterwards."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4068,7 +4068,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/feature-flags/SKILL.md",
-    "sha256": "0369290f7d2224ef28ea607ff97d33ec53bc3d659b0cd736db701c93d5372a64",
+    "sha256": "5da5f430e189caef658c97c04d8d1c2d5ebf3220cab97bfd214334f3f98aceba",
     "department": "delivery"
   },
   {
@@ -4080,7 +4080,7 @@
       "pt": "Use para reuniões curtas que terminam em decisão: objetivo e pauta (agenda) enviados antes, só quem precisa participar, tempo (time) por item, facilitação (facilitation) que dá voz a todos e corta desvios, decisão (decision) explícita com dono, ata (minutes) curta com decisões e ações (action) em até 24 horas, e alternativa assíncrona (async) quando a reunião só informa. Não use para retrospectivas (retrospectives) nem para relatórios de status (stakeholder-communication).",
       "en": "Run short meetings that end in decisions: objective and agenda sent beforehand, only the people needed, time per item, facilitation that gives everyone a voice and cuts detours, explicit decisions with owners, short minutes with decisions and actions within 24 hours, and an async alternative when the meeting only informs."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4091,7 +4091,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/meeting-facilitation/SKILL.md",
-    "sha256": "67bfdefba039881af82d4b595590c7102551e49433ecc29b1a3f291d54c6d145",
+    "sha256": "a5a42eaf08697c11a6175f328641731da42e089b99e9dce507c1fecb7952516e",
     "department": "delivery"
   },
   {
@@ -4103,7 +4103,7 @@
       "pt": "Use para não sobrecarregar a equipe com projetos demais: capacidade (capacity) real descontando férias, feriados, reuniões e plantão, fator de foco (focus factor) medido, reserva para trabalho não planejado (unplanned) e manutenção, alocação (allocation) por prioridade e não por pressão, limite de projetos simultâneos por pessoa, sinais de sobrecarga (overload) acompanhados e replanejamento a cada trimestre (quarter). Não use para capacidade de servidores (autoscaling-capacity) nem para previsão de prazos (estimation-forecasting).",
       "en": "Avoid overloading a team with too many projects: real capacity after vacations, holidays, meetings and on-call, a measured focus factor, a reserve for unplanned work and maintenance, allocation by priority rather than pressure, a limit on simultaneous projects per person, overload signals tracked and quarterly replanning."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4114,7 +4114,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/capacity-planning-teams/SKILL.md",
-    "sha256": "e3cf267844b94ea9e9e73813da862a6092057d822010ecc6d1f6fc695539e436",
+    "sha256": "262359eb4cacbb2aef3f7d30b77d76f6a7968093b3739a41eb52699789acd29e",
     "department": "delivery"
   },
   {
@@ -4126,7 +4126,7 @@
       "pt": "Use para que pessoas adotem de fato um sistema ou processo novo: impacto da mudança (change) por grupo, patrocinador (sponsor) visível, comunicação (communication) do porquê antes do como, multiplicadores (champion) nas áreas, treinamento (training) prático no momento certo, escuta da resistência (resistance) como informação, métricas (metric) de adoção e reforço até virar rotina, seguindo modelos como ADKAR. Não use para publicar software (release-manager) nem para pesquisa com usuários (user-interviews).",
       "en": "Get people to actually adopt a new system or process: change impact per group, a visible sponsor, communicating the reasons before the steps, champions in each area, hands-on training at the right time, listening to resistance as information, adoption metrics and reinforcement until it becomes routine, following models such as ADKAR."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4137,7 +4137,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/change-management-adoption/SKILL.md",
-    "sha256": "b8e8026799615369768763edd17bcc965e4001051d33e061bf29f769b7a4b1a1",
+    "sha256": "30bdb40e1ec43847879d3e4225b4eeb17a8df865854cbceeff3f15909cf78500",
     "department": "delivery"
   },
   {
@@ -4149,7 +4149,7 @@
       "pt": "Use quando ninguém sabe quem decide o quê: matriz RACI com um único aprovador (accountable) por decisão ou entrega, responsável (responsible) por executar, consultado (consulted) antes e informado (informed) depois, alternativa DACI para decisões pontuais, registro de decisões (decision log) com contexto e data, dono (owner) de cada área e caminho de escalonamento (escalation) para conflitos. Não use para permissões técnicas de sistemas (api-authorization) nem para a comunicação de status (stakeholder-communication).",
       "en": "Clarify who decides what: a RACI matrix with a single accountable person per decision or deliverable, responsible people who execute, consulted before and informed after, DACI as an alternative for one-off decisions, a decision log with context and date, an owner for each area and an escalation path for conflicts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4160,7 +4160,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/raci-decision-rights/SKILL.md",
-    "sha256": "309120a22cb833786589f1a1026f0b8435e1bdaeead103c2284b5cedbeedbc53",
+    "sha256": "e0fb0b7f005b0ea5005d16f868fadd28028d01d3c3345108c58a50836c16de2e",
     "department": "delivery"
   },
   {

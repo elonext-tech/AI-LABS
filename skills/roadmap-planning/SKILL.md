@@ -3,7 +3,7 @@ name: roadmap-planning
 description: "Use para montar e manter um roadmap de produto que orienta sem prometer datas falsas: roadmap por resultado (outcome) e problema, não por lista de funcionalidades, horizontes agora, próximo e depois (now, next, later) com mais certeza no curto prazo, temas ligados à estratégia, critérios de priorização explícitos, dependências e capacidade visíveis, versão para cada público e revisão (review) trimestral com dados. Não use para ordenar o backlog da sprint (backlog-management) nem para prever datas (estimation-forecasting)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · roadmap"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Revisão: primeira semana de cada trimestre, com métricas de uso.
 - Sucesso: temas do agora entregues com resultado medido.
 - Falha esperada: tema sem resultado medível não entra.
 - Limites: roadmap muda com aprendizado; isso é esperado.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os objetivos e a capacidade.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o roadmap prometer datas sem previsão.
 
 ## Referências
 

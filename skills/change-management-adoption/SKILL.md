@@ -3,7 +3,7 @@ name: change-management-adoption
 description: "Use para que pessoas adotem de fato um sistema ou processo novo: impacto da mudança (change) por grupo, patrocinador (sponsor) visível, comunicação (communication) do porquê antes do como, multiplicadores (champion) nas áreas, treinamento (training) prático no momento certo, escuta da resistência (resistance) como informação, métricas (metric) de adoção e reforço até virar rotina, seguindo modelos como ADKAR. Não use para publicar software (release-manager) nem para pesquisa com usuários (user-interviews)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · gestão da mudança"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Métricas: % de consultas marcadas no sistema (meta 95% em 4 semanas), uso do ca
 - Sucesso: meta de adoção atingida e processo antigo desligado.
 - Falha esperada: grupo sem treinamento aparece com baixa adoção.
 - Limites: mudança mal desenhada não se resolve com comunicação; ajuste a solução.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a mudança e os grupos afetados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate opiniões individuais como dados.
+- **Interrompa se:** o caminho antigo for desligado sem treinamento.
 
 ## Referências
 

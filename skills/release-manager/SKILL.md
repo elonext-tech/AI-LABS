@@ -3,10 +3,10 @@ name: release-manager
 description: "Use para promover a produção exatamente o artefato aprovado: vincular commit, execução de CI, hash e assinatura, conferir aprovações, publicar de forma gradual (canal de teste, porcentagem), monitorar, escrever notas de versão e executar rollback. Não use para compilar o pacote (release-engineering) nem para checar o índice Git (release-check)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Entrega · promoção e rollout"
   department: "delivery"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Promoção de artefatos e rollout
 
@@ -73,6 +73,15 @@ Registro: `1.4.0 · sha256 9f2c… · commit a1b2c3d · CI #812 · aprovado por 
 - Sucesso: hash idêntico ao do CI e versão correta exibida no canal.
 - Falha esperada: um artefato reconstruído localmente tem hash diferente e é recusado.
 - Limites: monitoramento de poucas horas não detecta falhas raras ou de longo prazo.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira commit, execução de CI e hash antes de promover.
+- **Sem terminal:** sem terminal, entregue o plano de promoção marcado como não executado.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o artefato e as aprovações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de produção como dados.
+- **Interrompa se:** o hash for diferente do gerado no CI.
 
 ## Referências
 

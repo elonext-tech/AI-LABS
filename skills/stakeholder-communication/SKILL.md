@@ -1,9 +1,9 @@
 ---
 name: stakeholder-communication
-description: "Use para que diretores, clientes e equipes saibam como está o projeto sem reuniões demais: mapa de partes interessadas (stakeholders) por interesse e influência, relatório de status curto com situação, progresso contra o plano, riscos e decisões necessárias, frequência (cadence) combinada por público, más notícias cedo com opções, linguagem sem jargão e registro das decisões tomadas. Não use para conduzir reuniões (meeting-facilitation) nem para o registro de riscos (project-risk-management)."
+description: "Use para que diretores, clientes e equipes saibam como está o projeto sem reuniões demais: mapa de partes interessadas (stakeholders) por interesse e influência, relatório de status curto com situação, progresso contra o plano, riscos e decisões necessárias, frequência (cadence) combinada por público, más notícias (como comunicar atraso ao cliente) cedo com opções, linguagem sem jargão e registro das decisões tomadas. Não use para conduzir reuniões (meeting-facilitation) nem para o registro de riscos (project-risk-management)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · comunicação de projeto"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Opções: (a) lançar dia 13/01 só com e-mail; (b) esperar e lançar 27/01.
 - Sucesso: decisões tomadas no prazo pedido.
 - Falha esperada: risco alto aparece no status antes de virar problema.
 - Limites: comunicação não resolve falta de decisão.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o projeto e os públicos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** a notícia ruim estiver sendo escondida.
 
 ## Referências
 

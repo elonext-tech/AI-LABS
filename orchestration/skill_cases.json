@@ -200,8 +200,9 @@
       "scenarios": [{"type": "success", "situation": "passo fixo com interpolação", "expect": [["passo fixo"]]}, {"type": "failure", "situation": "velocidade diferente por monitor", "expect": [["por tempo"]]}, {"type": "invalid", "situation": "atravessa paredes", "expect": [["detecção contínua"]]}, {"type": "ambiguous", "situation": "aba oculta", "expect": [["visibility", "visibilidade"]]}, {"type": "adverse", "situation": "replays divergem", "expect": [["semente"]]}]
     },
     "github-maintainer": {
-      "queries": [["arrumar o repositório no GitHub antes de deixar público", ["github-maintainer"]], ["review workflow permissions and branch protection", ["github-maintainer"]]],
-      "concepts": [["git ls-files"], ["permissions"], ["branch"], ["secret scanning", "segredo"], ["Dependabot"], ["CODEOWNERS"], ["SECURITY.md", "política de segurança"], ["pull_request_target"]]
+      "queries": [["arrumar o repositório no GitHub antes de deixar público", ["github-maintainer"]], ["review workflow permissions and branch protection", ["github-maintainer"]], ["configurar CODEOWNERS e SECURITY.md no repositório", ["github-maintainer"]]],
+      "concepts": [["git ls-files"], ["permissions"], ["branch"], ["secret scanning", "segredo"], ["Dependabot"], ["CODEOWNERS"], ["SECURITY.md", "política de segurança"], ["pull_request_target"]],
+      "scenarios": [{"type": "success", "situation": "proteção de branch", "expect": [["proteção"]]}, {"type": "failure", "situation": "API administrativa negada", "expect": [["comandos ao responsável"]]}, {"type": "invalid", "situation": "segredo no histórico", "expect": [["revogue primeiro"]]}, {"type": "ambiguous", "situation": "exceções", "expect": [["exceções"]]}, {"type": "adverse", "situation": "reescrever histórico", "expect": [["aviso a quem clonou"]]}]
     },
     "gsap-motion": {
       "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]], ["a animação do GSAP roda duas vezes no componente React", ["gsap-motion"]]],
@@ -353,16 +354,19 @@
       "scenarios": [{"type": "success", "situation": "teste que reproduz", "expect": [["reproduz o defeito"]]}, {"type": "failure", "situation": "teste passa antes da correção", "expect": [["passa antes da correção"]]}, {"type": "invalid", "situation": "sem revisão boa", "expect": [["contrato documentado"]]}, {"type": "ambiguous", "situation": "suíte lenta", "expect": [["arquivos afetados"]]}, {"type": "adverse", "situation": "teste instável", "expect": [["instáveis"]]}]
     },
     "release-check": {
-      "queries": [["conferir se não tem segredo nos arquivos antes do commit", ["release-check"]], ["scan the staged files for credentials", ["release-check"]]],
-      "concepts": [["guard"], ["staged", "índice", "index"], ["segredo", "secret", "credencia"], ["contagem", "count"], ["valor", "value"], ["git diff --cached", "git add"], ["rotação", "rotate"]]
+      "queries": [["conferir se não tem segredo nos arquivos antes do commit", ["release-check"]], ["scan the staged files for credentials", ["release-check"]], ["varrer o índice do git atrás de senhas e tokens antes do push", ["release-check"]]],
+      "concepts": [["guard"], ["staged", "índice", "index"], ["segredo", "secret", "credencia"], ["contagem", "count"], ["valor", "value"], ["git diff --cached", "git add"], ["rotação", "rotate"]],
+      "scenarios": [{"type": "success", "situation": "contagens apenas", "expect": [["contagens"]]}, {"type": "failure", "situation": "não é a raiz", "expect": [["raiz do repositório"]]}, {"type": "invalid", "situation": "exceção genérica", "expect": [["exceções genéricas"]]}, {"type": "ambiguous", "situation": "histórico antes de publicar", "expect": [["histórico"]]}, {"type": "adverse", "situation": "guard indisponível", "expect": [["guard indisponível"]]}]
     },
     "release-engineering": {
-      "queries": [["gerar o pacote da versão com checksum", ["release-engineering"]], ["make the build reproducible and versioned", ["release-engineering"]]],
-      "concepts": [["SemVer", "versão semântica"], ["checksum", "SHA-256"], ["reprodu"], ["changelog"], ["tag"], ["SBOM", "proveniência", "provenance"], ["artefato", "artifact"], ["assinatura", "sign"]]
+      "queries": [["gerar o pacote da versão com checksum", ["release-engineering"]], ["make the build reproducible and versioned", ["release-engineering"]], ["gerar o zip da versão a partir da tag", ["release-engineering"]]],
+      "concepts": [["SemVer", "versão semântica"], ["checksum", "SHA-256"], ["reprodu"], ["changelog"], ["tag"], ["SBOM", "proveniência", "provenance"], ["artefato", "artifact"], ["assinatura", "sign"]],
+      "scenarios": [{"type": "success", "situation": "checksums SHA-256", "expect": [["sha-256"]]}, {"type": "failure", "situation": "hashes diferentes", "expect": [["hashes diferentes"]]}, {"type": "invalid", "situation": "pasta suja", "expect": [["clone limpo"]]}, {"type": "ambiguous", "situation": "sem chave", "expect": [["não publicável"]]}, {"type": "adverse", "situation": "datas no build", "expect": [["datas"]]}]
     },
     "release-manager": {
-      "queries": [["publicar exatamente o build que passou nos testes", ["release-manager"]], ["promote the approved artifact to production", ["release-manager"]]],
-      "concepts": [["promo"], ["hash"], ["CI"], ["aprova", "approval"], ["rollback"], ["notas", "release notes"], ["gradual", "staged rollout", "porcentagem"], ["monitor"]]
+      "queries": [["publicar exatamente o build que passou nos testes", ["release-manager"]], ["promote the approved artifact to production", ["release-manager"]], ["subir para produção o mesmo artefato testado no CI", ["release-manager"]]],
+      "concepts": [["promo"], ["hash"], ["CI"], ["aprova", "approval"], ["rollback"], ["notas", "release notes"], ["gradual", "staged rollout", "porcentagem"], ["monitor"]],
+      "scenarios": [{"type": "success", "situation": "mesmo artefato", "expect": [["hash"]]}, {"type": "failure", "situation": "hash diferente", "expect": [["não publique"]]}, {"type": "invalid", "situation": "sem rollout gradual", "expect": [["menor uso"]]}, {"type": "ambiguous", "situation": "migração", "expect": [["dois esquemas"]]}, {"type": "adverse", "situation": "rollback impossível", "expect": [["rollback impossível"]]}]
     },
     "reliability-engineering": {
       "queries": [["definir SLO e orçamento de erro para a API", ["reliability-engineering"]], ["our on-call is drowning in alerts that nobody acts on", ["reliability-engineering"]], ["fazer um postmortem sem culpados depois da queda de ontem", ["reliability-engineering"]]],
@@ -1435,67 +1439,83 @@
     },
     "scrum-practices": {
       "queries": [["como organizar a equipe em sprints", ["scrum-practices"]], ["Scrum events, sprint goal and definition of done", ["scrum-practices"]], ["a daily virou reunião de status e ninguém aguenta", ["scrum-practices"]]],
-      "concepts": [["scrum"], ["sprint"], ["objetivo da sprint", "sprint goal"], ["definição de pronto", "definition of done"], ["daily"], ["revisão", "review"], ["product owner"], ["incremento", "increment"]]
+      "concepts": [["scrum"], ["sprint"], ["objetivo da sprint", "sprint goal"], ["definição de pronto", "definition of done"], ["daily"], ["revisão", "review"], ["product owner"], ["incremento", "increment"]],
+      "scenarios": [{"type": "success", "situation": "objetivo da sprint", "expect": [["objetivo"]]}, {"type": "failure", "situation": "nada pronto", "expect": [["definição de pronto"]]}, {"type": "invalid", "situation": "daily longa", "expect": [["daily"]]}, {"type": "ambiguous", "situation": "revisão", "expect": [["revisão sem usuários"]]}, {"type": "adverse", "situation": "tarefas soltas", "expect": [["tarefas soltas"]]}]
     },
     "kanban-flow": {
       "queries": [["trabalho demais começado e nada termina", ["kanban-flow"]], ["Kanban board with WIP limits and cycle time", ["kanban-flow"]], ["quadro de tarefas para equipe de suporte sem sprints", ["kanban-flow"]]],
-      "concepts": [["kanban"], ["wip"], ["fluxo", "flow"], ["tempo de ciclo", "cycle time"], ["vazão", "throughput"], ["quadro", "board"], ["gargalo", "bottleneck"], ["política", "polic"]]
+      "concepts": [["kanban"], ["wip"], ["fluxo", "flow"], ["tempo de ciclo", "cycle time"], ["vazão", "throughput"], ["quadro", "board"], ["gargalo", "bottleneck"], ["política", "polic"]],
+      "scenarios": [{"type": "success", "situation": "limite de WIP", "expect": [["wip"]]}, {"type": "failure", "situation": "nada pronto", "expect": [["nada pronto"]]}, {"type": "invalid", "situation": "limite ignorado", "expect": [["política explícita"]]}, {"type": "ambiguous", "situation": "classe expressa", "expect": [["classe expressa"]]}, {"type": "adverse", "situation": "gargalo escondido", "expect": [["idade dos itens"]]}]
     },
     "project-charter-scoping": {
       "queries": [["começar um projeto novo sem saber o que entra e o que fica fora", ["project-charter-scoping"]], ["project charter with scope, stakeholders and success criteria", ["project-charter-scoping"]], ["o escopo do projeto não para de crescer", ["project-charter-scoping"]]],
-      "concepts": [["termo de abertura", "charter"], ["escopo", "scope"], ["fora do escopo", "out of scope"], ["partes interessadas", "stakeholder"], ["critério de sucesso", "success criteria"], ["premissa", "assumption"], ["restrição", "constraint"], ["patrocinador", "sponsor"]]
+      "concepts": [["termo de abertura", "charter"], ["escopo", "scope"], ["fora do escopo", "out of scope"], ["partes interessadas", "stakeholder"], ["critério de sucesso", "success criteria"], ["premissa", "assumption"], ["restrição", "constraint"], ["patrocinador", "sponsor"]],
+      "scenarios": [{"type": "success", "situation": "fora do escopo", "expect": [["fora do escopo"]]}, {"type": "failure", "situation": "escopo cresce", "expect": [["escopo cresce"]]}, {"type": "invalid", "situation": "sucesso sem número", "expect": [["sucesso sem número"]]}, {"type": "ambiguous", "situation": "premissas", "expect": [["premissa"]]}, {"type": "adverse", "situation": "decisões travadas", "expect": [["patrocinador"]]}]
     },
     "estimation-forecasting": {
       "queries": [["quando o projeto fica pronto", ["estimation-forecasting"]], ["probabilistic forecasting with Monte Carlo from throughput", ["estimation-forecasting"]], ["estimativas da equipe sempre erram o prazo", ["estimation-forecasting"]]],
-      "concepts": [["estimativa", "estimat"], ["previsão", "forecast"], ["monte carlo"], ["probabilidade", "probabil"], ["intervalo", "range"], ["vazão", "throughput"], ["incerteza", "uncertain"], ["histórico", "historical"]]
+      "concepts": [["estimativa", "estimat"], ["previsão", "forecast"], ["monte carlo"], ["probabilidade", "probabil"], ["intervalo", "range"], ["vazão", "throughput"], ["incerteza", "uncertain"], ["histórico", "historical"]],
+      "scenarios": [{"type": "success", "situation": "previsão com incerteza", "expect": [["incerteza"]]}, {"type": "failure", "situation": "data furada", "expect": [["estimativa única"]]}, {"type": "invalid", "situation": "histórico curto", "expect": [["histórico curto"]]}, {"type": "ambiguous", "situation": "escopo cresce", "expect": [["crescimento"]]}, {"type": "adverse", "situation": "previsão velha", "expect": [["semanalmente"]]}]
     },
     "roadmap-planning": {
       "queries": [["montar o roadmap do produto para o próximo ano", ["roadmap-planning"]], ["outcome-based roadmap with now, next, later", ["roadmap-planning"]], ["roadmap cheio de datas que nunca se cumprem", ["roadmap-planning"]]],
-      "concepts": [["roadmap"], ["resultado", "outcome"], ["agora", "now"], ["próximo", "next"], ["depois", "later"], ["prioriza", "priorit"], ["tema", "theme"], ["revisão", "review"]]
+      "concepts": [["roadmap"], ["resultado", "outcome"], ["agora", "now"], ["próximo", "next"], ["depois", "later"], ["prioriza", "priorit"], ["tema", "theme"], ["revisão", "review"]],
+      "scenarios": [{"type": "success", "situation": "critérios explícitos", "expect": [["critérios explícitos"]]}, {"type": "failure", "situation": "lista de promessas", "expect": [["promessas"]]}, {"type": "invalid", "situation": "roadmap irreal", "expect": [["capacidade e dependências"]]}, {"type": "ambiguous", "situation": "tudo é prioridade", "expect": [["tudo é prioridade"]]}, {"type": "adverse", "situation": "documento morto", "expect": [["revisão periódica"]]}]
     },
     "backlog-management": {
       "queries": [["backlog com centenas de itens velhos", ["backlog-management"]], ["backlog refinement and ordering by value and cost of delay", ["backlog-management"]], ["como priorizar o que a equipe faz primeiro", ["backlog-management"]]],
-      "concepts": [["backlog"], ["refinamento", "refinement"], ["ordem", "order"], ["custo do atraso", "cost of delay"], ["valor", "value"], ["história", "story"], ["fatia", "slice"], ["descarte", "prune"]]
+      "concepts": [["backlog"], ["refinamento", "refinement"], ["ordem", "order"], ["custo do atraso", "cost of delay"], ["valor", "value"], ["história", "story"], ["fatia", "slice"], ["descarte", "prune"]],
+      "scenarios": [{"type": "success", "situation": "fatias verticais", "expect": [["fatias verticais"]]}, {"type": "failure", "situation": "backlog infinito", "expect": [["regra de descarte"]]}, {"type": "invalid", "situation": "quem grita mais", "expect": [["custo do atraso"]]}, {"type": "ambiguous", "situation": "refinamento", "expect": [["itens distantes"]]}, {"type": "adverse", "situation": "item não cabe", "expect": [["não cabe na sprint"]]}]
     },
     "project-risk-management": {
       "queries": [["o projeto atrasou por um risco que todo mundo conhecia", ["project-risk-management"]], ["project risk register with owners and responses", ["project-risk-management"]], ["mapear riscos do projeto antes de começar", ["project-risk-management"]]],
-      "concepts": [["risco", "risk"], ["registro", "register"], ["probabilidade", "probability"], ["impacto", "impact"], ["resposta", "response"], ["dono", "owner"], ["gatilho", "trigger"], ["contingência", "contingency"]]
+      "concepts": [["risco", "risk"], ["registro", "register"], ["probabilidade", "probability"], ["impacto", "impact"], ["resposta", "response"], ["dono", "owner"], ["gatilho", "trigger"], ["contingência", "contingency"]],
+      "scenarios": [{"type": "success", "situation": "dono e resposta", "expect": [["dono"]]}, {"type": "failure", "situation": "risco virou problema", "expect": [["virou problema"]]}, {"type": "invalid", "situation": "risco vago", "expect": [["causa e efeito"]]}, {"type": "ambiguous", "situation": "gatilho", "expect": [["gatilho"]]}, {"type": "adverse", "situation": "registro esquecido", "expect": [["revisão semanal"]]}]
     },
     "stakeholder-communication": {
       "queries": [["os diretores reclamam que nunca sabem como está o projeto", ["stakeholder-communication"]], ["weekly status report with RAG and decisions needed", ["stakeholder-communication"]], ["como comunicar atraso para o cliente", ["stakeholder-communication"]]],
-      "concepts": [["partes interessadas", "stakeholder"], ["status"], ["relatório", "report"], ["decisão", "decision"], ["risco", "risk"], ["frequência", "cadence"], ["cliente", "client"], ["atraso", "delay"]]
+      "concepts": [["partes interessadas", "stakeholder"], ["status"], ["relatório", "report"], ["decisão", "decision"], ["risco", "risk"], ["frequência", "cadence"], ["cliente", "client"], ["atraso", "delay"]],
+      "scenarios": [{"type": "success", "situation": "status curto com decisão", "expect": [["decisão"]]}, {"type": "failure", "situation": "diretoria surpreendida", "expect": [["escondidas"]]}, {"type": "invalid", "situation": "sempre verde", "expect": [["critério para as cores"]]}, {"type": "ambiguous", "situation": "cadência", "expect": [["cadence"]]}, {"type": "adverse", "situation": "cliente irritado", "expect": [["nova previsão"]]}]
     },
     "retrospectives": {
       "queries": [["a equipe repete os mesmos erros a cada sprint", ["retrospectives"]], ["run a sprint retrospective with action items", ["retrospectives"]], ["retrospectiva sem resultado nenhum", ["retrospectives"]]],
-      "concepts": [["retrospectiva", "retrospective"], ["ação", "action"], ["segurança psicológica", "psychological safety"], ["formato", "format"], ["dados", "data"], ["facilita", "facilitat"], ["acompanhamento", "follow"], ["sem culpa", "blameless"]]
+      "concepts": [["retrospectiva", "retrospective"], ["ação", "action"], ["segurança psicológica", "psychological safety"], ["formato", "format"], ["dados", "data"], ["facilita", "facilitat"], ["acompanhamento", "follow"], ["sem culpa", "blameless"]],
+      "scenarios": [{"type": "success", "situation": "duas ações com dono", "expect": [["limite a duas"]]}, {"type": "failure", "situation": "mesmas reclamações", "expect": [["acompanhamento"]]}, {"type": "invalid", "situation": "só os mesmos falam", "expect": [["escrita individual"]]}, {"type": "ambiguous", "situation": "segurança psicológica", "expect": [["segurança psicológica"]]}, {"type": "adverse", "situation": "clima de culpa", "expect": [["culpa"]]}]
     },
     "cross-team-dependencies": {
       "queries": [["nossa entrega depende de outra equipe que não responde", ["cross-team-dependencies"]], ["manage cross-team dependencies with a dependency board", ["cross-team-dependencies"]], ["várias equipes trabalhando no mesmo lançamento", ["cross-team-dependencies"]]],
-      "concepts": [["dependência", "dependenc"], ["equipe", "team"], ["quadro", "board"], ["contrato", "contract"], ["prazo", "date"], ["escalonamento", "escalat"], ["sincroniza", "sync"], ["desacopla", "decoupl"]]
+      "concepts": [["dependência", "dependenc"], ["equipe", "team"], ["quadro", "board"], ["contrato", "contract"], ["prazo", "date"], ["escalonamento", "escalat"], ["sincroniza", "sync"], ["desacopla", "decoupl"]],
+      "scenarios": [{"type": "success", "situation": "mapa no planejamento", "expect": [["planejamento"]]}, {"type": "failure", "situation": "descoberta tardia", "expect": [["descoberta tardia"]]}, {"type": "invalid", "situation": "equipe parada", "expect": [["contrato de interface"]]}, {"type": "ambiguous", "situation": "escalonamento", "expect": [["escalonamento"]]}, {"type": "adverse", "situation": "todo trimestre", "expect": [["estruturais"]]}]
     },
     "okr-goal-setting": {
       "queries": [["definir metas trimestrais da equipe", ["okr-goal-setting"]], ["OKRs with measurable key results", ["okr-goal-setting"]], ["metas vagas que ninguém sabe se cumpriu", ["okr-goal-setting"]]],
-      "concepts": [["okr"], ["objetivo", "objective"], ["resultado-chave", "key result"], ["mensurável", "measurable"], ["trimestre", "quarter"], ["linha de base", "baseline"], ["acompanhamento", "check-in"], ["alinhamento", "align"]]
+      "concepts": [["okr"], ["objetivo", "objective"], ["resultado-chave", "key result"], ["mensurável", "measurable"], ["trimestre", "quarter"], ["linha de base", "baseline"], ["acompanhamento", "check-in"], ["alinhamento", "align"]],
+      "scenarios": [{"type": "success", "situation": "KR com linha de base", "expect": [["linha de base"]]}, {"type": "failure", "situation": "metas vagas", "expect": [["metas vagas"]]}, {"type": "invalid", "situation": "KR que é entrega", "expect": [["lista de tarefas disfarçada"]]}, {"type": "ambiguous", "situation": "acompanhamento", "expect": [["acompanhamento semanal"]]}, {"type": "adverse", "situation": "metas conservadoras", "expect": [["avaliação individual"]]}]
     },
     "feature-flags": {
       "queries": [["lançar funcionalidade só para alguns usuários", ["feature-flags"]], ["feature flags with gradual rollout and kill switch", ["feature-flags"]], ["desligar uma funcionalidade com problema sem novo deploy", ["feature-flags"]]],
-      "concepts": [["feature flag"], ["liberação gradual", "rollout"], ["kill switch"], ["porcentagem", "percent"], ["segmento", "segment"], ["limpeza", "cleanup"], ["padrão", "default"], ["openfeature"]]
+      "concepts": [["feature flag"], ["liberação gradual", "rollout"], ["kill switch"], ["porcentagem", "percent"], ["segmento", "segment"], ["limpeza", "cleanup"], ["padrão", "default"], ["openfeature"]],
+      "scenarios": [{"type": "success", "situation": "padrão seguro", "expect": [["padrão inseguro"]]}, {"type": "failure", "situation": "serviço de flags cai", "expect": [["serviço de flags cai"]]}, {"type": "invalid", "situation": "recurso pago pelo navegador", "expect": [["avaliada no cliente"]]}, {"type": "ambiguous", "situation": "liberação em etapas", "expect": [["etapas"]]}, {"type": "adverse", "situation": "flags mortas", "expect": [["data de remoção"]]}]
     },
     "meeting-facilitation": {
       "queries": [["reuniões longas que não decidem nada", ["meeting-facilitation"]], ["meeting agenda, decisions and action items", ["meeting-facilitation"]], ["preparar uma reunião de kickoff com o cliente", ["meeting-facilitation"]]],
-      "concepts": [["reunião", "meeting"], ["pauta", "agenda"], ["decisão", "decision"], ["ata", "minutes"], ["ação", "action"], ["tempo", "time"], ["facilita", "facilitat"], ["assíncrono", "async"]]
+      "concepts": [["reunião", "meeting"], ["pauta", "agenda"], ["decisão", "decision"], ["ata", "minutes"], ["ação", "action"], ["tempo", "time"], ["facilita", "facilitat"], ["assíncrono", "async"]],
+      "scenarios": [{"type": "success", "situation": "ata com decisões", "expect": [["ata"]]}, {"type": "failure", "situation": "sem decisão", "expect": [["objetivo não definido"]]}, {"type": "invalid", "situation": "gente demais", "expect": [["gente demais"]]}, {"type": "ambiguous", "situation": "reunião ou mensagem", "expect": [["por escrito"]]}, {"type": "adverse", "situation": "ninguém lembra", "expect": [["ninguém lembra"]]}]
     },
     "capacity-planning-teams": {
       "queries": [["a equipe está sobrecarregada com projetos demais", ["capacity-planning-teams"]], ["team capacity planning with focus factor and allocation", ["capacity-planning-teams"]], ["quantos projetos a equipe consegue assumir no trimestre", ["capacity-planning-teams"]]],
-      "concepts": [["capacidade", "capacity"], ["alocação", "allocation"], ["férias", "vacation"], ["fator de foco", "focus factor"], ["sobrecarga", "overload"], ["trabalho não planejado", "unplanned"], ["prioridade", "priority"], ["trimestre", "quarter"]]
+      "concepts": [["capacidade", "capacity"], ["alocação", "allocation"], ["férias", "vacation"], ["fator de foco", "focus factor"], ["sobrecarga", "overload"], ["trabalho não planejado", "unplanned"], ["prioridade", "priority"], ["trimestre", "quarter"]],
+      "scenarios": [{"type": "success", "situation": "reserva para não planejado", "expect": [["trabalho não planejado"]]}, {"type": "failure", "situation": "equipe exausta", "expect": [["100% de capacidade"]]}, {"type": "invalid", "situation": "pessoas divididas", "expect": [["muitos projetos"]]}, {"type": "ambiguous", "situation": "o que ficou de fora", "expect": [["corte não comunicado"]]}, {"type": "adverse", "situation": "atrasos juntos", "expect": [["atrasam juntos"]]}]
     },
     "change-management-adoption": {
       "queries": [["sistema novo que os funcionários não querem usar", ["change-management-adoption"]], ["change management plan with training and adoption metrics", ["change-management-adoption"]], ["implantar ferramenta nova na empresa sem resistência", ["change-management-adoption"]]],
-      "concepts": [["mudança", "change"], ["adoção", "adoption"], ["treinamento", "training"], ["comunicação", "communication"], ["resistência", "resistance"], ["patrocinador", "sponsor"], ["multiplicador", "champion"], ["métrica", "metric"]]
+      "concepts": [["mudança", "change"], ["adoção", "adoption"], ["treinamento", "training"], ["comunicação", "communication"], ["resistência", "resistance"], ["patrocinador", "sponsor"], ["multiplicador", "champion"], ["métrica", "metric"]],
+      "scenarios": [{"type": "success", "situation": "porquê antes do como", "expect": [["porquê"]]}, {"type": "failure", "situation": "sistema ignorado", "expect": [["sistema ignorado"]]}, {"type": "invalid", "situation": "resistência", "expect": [["problemas reais"]]}, {"type": "ambiguous", "situation": "momento do treinamento", "expect": [["um mês antes"]]}, {"type": "adverse", "situation": "volta ao antigo", "expect": [["nunca desligado"]]}]
     },
     "raci-decision-rights": {
       "queries": [["ninguém sabe quem decide o quê no projeto", ["raci-decision-rights"]], ["RACI matrix and decision log", ["raci-decision-rights"]], ["duas áreas brigando pela mesma decisão", ["raci-decision-rights"]]],
-      "concepts": [["raci"], ["responsável", "responsible"], ["aprovador", "accountable"], ["consultado", "consulted"], ["informado", "informed"], ["registro de decisões", "decision log"], ["dono", "owner"], ["escalonamento", "escalat"]]
+      "concepts": [["raci"], ["responsável", "responsible"], ["aprovador", "accountable"], ["consultado", "consulted"], ["informado", "informed"], ["registro de decisões", "decision log"], ["dono", "owner"], ["escalonamento", "escalat"]],
+      "scenarios": [{"type": "success", "situation": "um aprovador", "expect": [["aprovador"]]}, {"type": "failure", "situation": "decisão travada", "expect": [["dois aprovadores"]]}, {"type": "invalid", "situation": "consultados não ouvidos", "expect": [["consultados"]]}, {"type": "ambiguous", "situation": "registro de decisões", "expect": [["registro de decisões"]]}, {"type": "adverse", "situation": "briga entre áreas", "expect": [["escalonamento"]]}]
     },
     "curriculum-mapping": {
       "queries": [["montar a grade curricular de um curso inteiro", ["curriculum-mapping"]], ["curriculum map aligning courses to competencies", ["curriculum-mapping"]], ["quais habilidades da BNCC cada série cobre", ["curriculum-mapping"]]],

@@ -3,7 +3,7 @@ name: estimation-forecasting
 description: "Use para responder quando algo fica pronto sem promessa falsa: previsão (forecast) probabilística a partir da vazão (throughput) histórica, simulação de Monte Carlo com intervalo e nível de confiança, itens fatiados em tamanhos parecidos, incerteza e trabalho não planejado considerados, estimativa como faixa (range), atualização a cada semana com dados novos e comunicação em probabilidade, não em data única. Não use para organizar o fluxo do quadro (kanban-flow) nem para montar o roadmap (roadmap-planning)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · previsão de prazos"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -85,6 +85,15 @@ for p in (50, 85, 95):
 - Sucesso: entregas caem dentro da faixa de 85% na maioria das vezes.
 - Falha esperada: histórico curto gera faixa larga.
 - Limites: mudança grande na equipe invalida o histórico.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a simulação de Monte Carlo com o histórico de vazão.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o histórico e o escopo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o histórico for curto demais para prever.
 
 ## Referências
 

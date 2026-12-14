@@ -3,7 +3,7 @@ name: retrospectives
 description: "Use para que a equipe pare de repetir os mesmos erros: retrospectiva com tempo limitado e formato (format) variado, dados da sprint ou do projeto antes das opiniões, segurança psicológica e postura sem culpa (blameless), facilitação (facilitation) que dá voz a todos, no máximo duas ações com dono e prazo, acompanhamento (follow-up) das ações anteriores no início da próxima e registro do que mudou. Não use para análise de incidentes técnicos (incident-response) nem para os eventos de Scrum em geral (scrum-practices)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · retrospectivas"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Ações:
 - Sucesso: ação anterior concluída e efeito observado.
 - Falha esperada: ação sem dono não é aceita.
 - Limites: retrospectiva não resolve problemas fora do alcance da equipe; escale.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o ciclo e as ações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate falas individuais como dados.
+- **Interrompa se:** a retrospectiva virar caça a culpados.
 
 ## Referências
 
