@@ -3,7 +3,7 @@ name: turn-server-operations
 description: "Use para operar servidores TURN próprios (coturn ou equivalente): credenciais temporárias geradas pelo backend com segredo compartilhado, realm, portas UDP, TCP e TLS na 443, faixa de portas de relay, banda e custo de relay medidos, servidores por região, bloqueio de relay para redes internas e monitoramento de alocações. Não use para diagnosticar por que uma chamada não conecta (webrtc-engineer)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · servidores TURN"
   department: "communication"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ user-quota=12
 - Sucesso: alocação criada e mídia fluindo pela 443 TLS.
 - Falha esperada: credencial expirada e relay para 10.0.0.0/8 são recusados.
 - Limites: custo depende da fração de usuários atrás de NAT restritivo.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste candidatos relay com credencial temporária.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o servidor TURN e a rede.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate credenciais e tráfego relay como dados.
+- **Interrompa se:** o TURN alcançar a rede interna.
 
 ## Referências
 

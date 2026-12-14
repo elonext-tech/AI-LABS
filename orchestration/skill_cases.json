@@ -110,8 +110,9 @@
       "scenarios": [{"type": "success", "situation": "corrigir bug com alteração do usuário não commitada", "expect": [["intacta"]]}, {"type": "failure", "situation": "o diff reformatou o arquivo inteiro", "expect": [["reverta a formatação"]]}, {"type": "invalid", "situation": "pedido de git reset --hard sobre trabalho alheio", "expect": [["proibido"]]}, {"type": "ambiguous", "situation": "o mesmo trecho mudou por outro agente", "expect": [["reconcilie só o inequívoco"]]}, {"type": "adverse", "situation": "repositório sem Git", "expect": [["sem git"], ["hashes"]]}]
     },
     "competitive-benchmarking": {
-      "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]]],
-      "concepts": [["mesmo dispositivo", "same device"], ["rede", "network"], ["latência", "latency"], ["repeti", "runs", "amostra"], ["termos", "terms"], ["mediana", "median", "percentil"], ["condições", "conditions"]]
+      "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]], ["medir o tempo para conectar a chamada do nosso app e do concorrente", ["competitive-benchmarking"]]],
+      "concepts": [["mesmo dispositivo", "same device"], ["rede", "network"], ["latência", "latency"], ["repeti", "runs", "amostra"], ["termos", "terms"], ["mediana", "median", "percentil"], ["condições", "conditions"]],
+      "scenarios": [{"type": "success", "situation": "mediana e p90 com n registrado", "expect": [["mediana"]]}, {"type": "failure", "situation": "variação grande", "expect": [["aumente n"]]}, {"type": "invalid", "situation": "termos proíbem", "expect": [["não publique"]]}, {"type": "ambiguous", "situation": "hardware diferente", "expect": [["diferença de hardware"]]}, {"type": "adverse", "situation": "ordem favorece um produto", "expect": [["alternando a ordem"]]}]
     },
     "competitive-research": {
       "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
@@ -290,8 +291,9 @@
       "scenarios": [{"type": "success", "situation": "duas entregas independentes integradas", "expect": [["ordem topológica"], ["testes de cada entrega"]]}, {"type": "failure", "situation": "dois agentes editaram o mesmo arquivo", "expect": [["regra de dono"], ["integre manualmente"]]}, {"type": "invalid", "situation": "edição fora dos arquivos do contrato", "expect": [["fora dos arquivos do contrato"], ["recusada"]]}, {"type": "ambiguous", "situation": "partes sem interface definida", "expect": [["contrato de interface"], ["pause e defina"]]}, {"type": "adverse", "situation": "custo estourou", "expect": [["custo estourou"], ["limites"]]}]
     },
     "multi-stream-rendering": {
-      "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]]],
-      "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]]
+      "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]], ["reunião com muitas câmeras deixa o navegador lento", ["multi-stream-rendering"]]],
+      "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]],
+      "scenarios": [{"type": "success", "situation": "chave estável por fonte", "expect": [["chave estável"]]}, {"type": "failure", "situation": "vídeos piscam", "expect": [["chave por índice"]]}, {"type": "invalid", "situation": "resolução maior que o tile", "expect": [["camadas menores"]]}, {"type": "ambiguous", "situation": "tiles fora da tela", "expect": [["intersectionobserver"]]}, {"type": "adverse", "situation": "vídeo preto no iOS", "expect": [["playsinline"]]}]
     },
     "parallax-engineering": {
       "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]], ["camadas do fundo se movem com o mouse", ["parallax-engineering"]]],
@@ -303,8 +305,9 @@
       "concepts": [["camada de texto", "text layer"], ["OCR"], ["Tesseract", "OCRmyPDF"], ["DPI", "resolução"], ["idioma", "language"], ["tabela", "table"], ["confiança", "confidence"], ["pdftotext", "pdfplumber", "pypdf"]]
     },
     "performance-engineer": {
-      "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]]],
-      "concepts": [["getStats"], ["framesDropped"], ["framesDecoded"], ["jitter"], ["qualityLimitationReason"], ["CPU"], ["delta"], ["inbound-rtp", "outbound-rtp"]]
+      "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]], ["medir quadros congelados e jitter durante a chamada", ["performance-engineer"]]],
+      "concepts": [["getStats"], ["framesDropped"], ["framesDecoded"], ["jitter"], ["qualityLimitationReason"], ["CPU"], ["delta"], ["inbound-rtp", "outbound-rtp"]],
+      "scenarios": [{"type": "success", "situation": "quadros perdidos por intervalo", "expect": [["quadros perdidos"]]}, {"type": "failure", "situation": "campo undefined", "expect": [["não implementa"]]}, {"type": "invalid", "situation": "valores negativos", "expect": [["ssrc"]]}, {"type": "ambiguous", "situation": "limitar codificação", "expect": [["setparameters"]]}, {"type": "adverse", "situation": "sem acesso ao outro lado", "expect": [["declare a limitação"]]}]
     },
     "performance-engineering": {
       "queries": [["o site ficou lento depois da última versão", ["performance-engineering"]], ["improve LCP and INP on the product page", ["performance-engineering"]]],
@@ -488,8 +491,9 @@
       "scenarios": [{"type": "success", "situation": "adaptador e dispositivo checados", "expect": [["requestadapter"]]}, {"type": "failure", "situation": "requestDevice rejeita", "expect": [["peça menos"]]}, {"type": "invalid", "situation": "navigator.gpu basta", "expect": [["não basta"]]}, {"type": "ambiguous", "situation": "qual alternativa", "expect": [["webgl 2"]]}, {"type": "adverse", "situation": "contexto perdido", "expect": [["webglcontextlost"]]}]
     },
     "webrtc-engineer": {
-      "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
-      "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]]
+      "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]], ["a chamada não reconecta depois que a rede troca", ["webrtc-engineer"]]],
+      "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]],
+      "scenarios": [{"type": "success", "situation": "perfect negotiation", "expect": [["perfect negotiation", "negociação"]]}, {"type": "failure", "situation": "falha no 4G", "expect": [["turn"]]}, {"type": "invalid", "situation": "conecta sem áudio", "expect": [["recvonly"]]}, {"type": "ambiguous", "situation": "relay ausente", "expect": [["relay"]]}, {"type": "adverse", "situation": "credencial expirada", "expect": [["hora do servidor"]]}]
     },
     "client-routing": {
       "queries": [["o botão voltar do navegador não funciona na minha SPA", ["client-routing"]], ["links profundos para uma tela do app dão 404 ao recarregar", ["client-routing"]], ["restore scroll position when the user navigates back", ["client-routing"]]],
@@ -1083,67 +1087,83 @@
     },
     "sfu-media-servers": {
       "queries": [["chamada em grupo com 30 pessoas trava com mesh", ["sfu-media-servers"]], ["choose and scale an SFU media server like LiveKit or mediasoup", ["sfu-media-servers"]], ["servidor de mídia para reunião com muitas câmeras", ["sfu-media-servers"]]],
-      "concepts": [["sfu"], ["mesh"], ["mcu"], ["livekit"], ["mediasoup"], ["encaminha", "forward"], ["sala", "room"], ["cascata", "cascad"]]
+      "concepts": [["sfu"], ["mesh"], ["mcu"], ["livekit"], ["mediasoup"], ["encaminha", "forward"], ["sala", "room"], ["cascata", "cascad"]],
+      "scenarios": [{"type": "success", "situation": "SFU no lugar de mesh", "expect": [["sfu"]]}, {"type": "failure", "situation": "nó saturado", "expect": [["limite salas por nó"]]}, {"type": "invalid", "situation": "sem TURN 443", "expect": [["443"]]}, {"type": "ambiguous", "situation": "mesh ou SFU", "expect": [["mesh"]]}, {"type": "adverse", "situation": "nó cai", "expect": [["reconexão"]]}]
     },
     "turn-server-operations": {
       "queries": [["subir servidor TURN próprio com coturn", ["turn-server-operations"]], ["TURN credentials with time-limited REST API and capacity planning", ["turn-server-operations"]], ["custo e banda do servidor de relay das chamadas", ["turn-server-operations"]]],
-      "concepts": [["coturn"], ["turn"], ["credencial temporária", "ephemeral credential"], ["443"], ["relay"], ["banda", "bandwidth"], ["região", "region"], ["realm"]]
+      "concepts": [["coturn"], ["turn"], ["credencial temporária", "ephemeral credential"], ["443"], ["relay"], ["banda", "bandwidth"], ["região", "region"], ["realm"]],
+      "scenarios": [{"type": "success", "situation": "credencial temporária", "expect": [["temporárias"]]}, {"type": "failure", "situation": "corporativo sem mídia", "expect": [["tls na 443"]]}, {"type": "invalid", "situation": "credencial fixa no app", "expect": [["credencial fixa"]]}, {"type": "ambiguous", "situation": "banda alta", "expect": [["stun falha"]]}, {"type": "adverse", "situation": "acesso à rede interna", "expect": [["denied-peer-ip"]]}]
     },
     "adaptive-bitrate-streaming": {
       "queries": [["transmissão ao vivo para milhares de pessoas com HLS", ["adaptive-bitrate-streaming"]], ["package video as HLS and DASH with multiple renditions", ["adaptive-bitrate-streaming"]], ["reduzir o atraso da live para poucos segundos", ["adaptive-bitrate-streaming"]]],
-      "concepts": [["hls"], ["dash"], ["segmento", "segment"], ["manifesto", "playlist"], ["low-latency", "baixa latência"], ["cdn"], ["rendition"], ["cmaf"]]
+      "concepts": [["hls"], ["dash"], ["segmento", "segment"], ["manifesto", "playlist"], ["low-latency", "baixa latência"], ["cdn"], ["rendition"], ["cmaf"]],
+      "scenarios": [{"type": "success", "situation": "renditions com keyframes alinhados", "expect": [["keyframes"]]}, {"type": "failure", "situation": "live atrasada", "expect": [["baixa latência"]]}, {"type": "invalid", "situation": "playlist em cache longo", "expect": [["playlist velha"]]}, {"type": "ambiguous", "situation": "HLS ou DASH", "expect": [["dash"]]}, {"type": "adverse", "situation": "não toca no iPhone", "expect": [["codecs"]]}]
     },
     "video-transcoding": {
       "queries": [["converter vídeos enviados em várias resoluções com ffmpeg", ["video-transcoding"]], ["encoding ladder with H.264 and AV1 bitrates", ["video-transcoding"]], ["fila de processamento de vídeo demora horas", ["video-transcoding"]]],
-      "concepts": [["ffmpeg"], ["codec"], ["h.264"], ["av1"], ["escada", "ladder"], ["taxa de bits", "bitrate"], ["keyframe", "quadro-chave"], ["fila", "queue"]]
+      "concepts": [["ffmpeg"], ["codec"], ["h.264"], ["av1"], ["escada", "ladder"], ["taxa de bits", "bitrate"], ["keyframe", "quadro-chave"], ["fila", "queue"]],
+      "scenarios": [{"type": "success", "situation": "escada com GOP alinhado", "expect": [["gop"]]}, {"type": "failure", "situation": "fila trava", "expect": [["tempo limite"]]}, {"type": "invalid", "situation": "ffmpeg com privilégios", "expect": [["privilégios"]]}, {"type": "ambiguous", "situation": "H.264 ou AV1", "expect": [["av1"]]}, {"type": "adverse", "situation": "cenas rápidas", "expect": [["bitrate fixo"]]}]
     },
     "live-ingest-protocols": {
       "queries": [["receber a transmissão do OBS no nosso servidor", ["live-ingest-protocols"]], ["choose between RTMP, SRT and WHIP for contribution", ["live-ingest-protocols"]], ["a live cai quando a internet do streamer oscila", ["live-ingest-protocols"]]],
-      "concepts": [["rtmp"], ["srt"], ["whip"], ["obs"], ["chave de transmissão", "stream key"], ["ingest"], ["latência", "latency"], ["reconex", "reconnect"]]
+      "concepts": [["rtmp"], ["srt"], ["whip"], ["obs"], ["chave de transmissão", "stream key"], ["ingest"], ["latência", "latency"], ["reconex", "reconnect"]],
+      "scenarios": [{"type": "success", "situation": "SRT em rede instável", "expect": [["srt"]]}, {"type": "failure", "situation": "live cai com Wi-Fi", "expect": [["sem recuperação"]]}, {"type": "invalid", "situation": "chave vazada", "expect": [["revogue"]]}, {"type": "ambiguous", "situation": "RTMP, SRT ou WHIP", "expect": [["whip"]]}, {"type": "adverse", "situation": "servidor caiu", "expect": [["entrada reserva"]]}]
     },
     "video-player-engineering": {
       "queries": [["player de vídeo demora a começar e fica carregando", ["video-player-engineering"]], ["build a web video player with hls.js and Media Source Extensions", ["video-player-engineering"]], ["vídeo trava no meio e a qualidade não ajusta", ["video-player-engineering"]]],
-      "concepts": [["hls.js"], ["media source extensions", "mse"], ["buffer"], ["tempo de início", "startup"], ["legendas", "captions"], ["autoplay"], ["qualidade", "quality"], ["erro", "error"]]
+      "concepts": [["hls.js"], ["media source extensions", "mse"], ["buffer"], ["tempo de início", "startup"], ["legendas", "captions"], ["autoplay"], ["qualidade", "quality"], ["erro", "error"]],
+      "scenarios": [{"type": "success", "situation": "hls.js com MSE", "expect": [["hls.js"]]}, {"type": "failure", "situation": "não toca no Chrome", "expect": [["sem mse"]]}, {"type": "invalid", "situation": "autoplay com som", "expect": [["comece mudo"]]}, {"type": "ambiguous", "situation": "limite de qualidade", "expect": [["tamanho"]]}, {"type": "adverse", "situation": "tela preta", "expect": [["erro fatal"]]}]
     },
     "voice-audio-processing": {
       "queries": [["eco e ruído de fundo na chamada de voz", ["voice-audio-processing"]], ["echo cancellation, noise suppression and automatic gain control", ["voice-audio-processing"]], ["voz robotizada e cortando no áudio", ["voice-audio-processing"]]],
-      "concepts": [["cancelamento de eco", "echo cancellation"], ["supressão de ruído", "noise suppression"], ["ganho", "gain"], ["opus"], ["fec"], ["dtx"], ["fone", "headset"], ["taxa de amostragem", "sample rate"]]
+      "concepts": [["cancelamento de eco", "echo cancellation"], ["supressão de ruído", "noise suppression"], ["ganho", "gain"], ["opus"], ["fec"], ["dtx"], ["fone", "headset"], ["taxa de amostragem", "sample rate"]],
+      "scenarios": [{"type": "success", "situation": "cancelamento de eco", "expect": [["eco"]]}, {"type": "failure", "situation": "voz robotizada", "expect": [["fec"]]}, {"type": "invalid", "situation": "ganho duplicado", "expect": [["ganho automático duplicado"]]}, {"type": "ambiguous", "situation": "modo música", "expect": [["modo música"]]}, {"type": "adverse", "situation": "eco só de um lado", "expect": [["caixa de som"]]}]
     },
     "simulcast-bandwidth": {
       "queries": [["vídeo de quem tem internet ruim derruba a qualidade de todos", ["simulcast-bandwidth"]], ["configure simulcast and SVC layers for WebRTC", ["simulcast-bandwidth"]], ["limitar a banda de envio da câmera", ["simulcast-bandwidth"]]],
-      "concepts": [["simulcast"], ["svc"], ["camada", "layer"], ["maxbitrate"], ["congestionamento", "congestion"], ["estimativa de banda", "bandwidth estimation"], ["scalabilitymode"], ["degradationpreference"]]
+      "concepts": [["simulcast"], ["svc"], ["camada", "layer"], ["maxbitrate"], ["congestionamento", "congestion"], ["estimativa de banda", "bandwidth estimation"], ["scalabilitymode"], ["degradationpreference"]],
+      "scenarios": [{"type": "success", "situation": "simulcast em camadas", "expect": [["simulcast"]]}, {"type": "failure", "situation": "todos ruins por um", "expect": [["uma camada"]]}, {"type": "invalid", "situation": "texto borrado", "expect": [["resolução para tela"]]}, {"type": "ambiguous", "situation": "SVC", "expect": [["scalabilitymode"]]}, {"type": "adverse", "situation": "CPU no máximo", "expect": [["reduza camadas"]]}]
     },
     "call-quality-telemetry": {
       "queries": [["painel com a qualidade de todas as chamadas em produção", ["call-quality-telemetry"]], ["collect WebRTC stats from every call and alert on regressions", ["call-quality-telemetry"]], ["saber quantas chamadas tiveram áudio ruim ontem", ["call-quality-telemetry"]]],
-      "concepts": [["getstats"], ["mos"], ["jitter"], ["perda de pacotes", "packet loss"], ["percentil", "percentile"], ["alerta", "alert"], ["amostra", "sample"], ["consentimento", "consent"]]
+      "concepts": [["getstats"], ["mos"], ["jitter"], ["perda de pacotes", "packet loss"], ["percentil", "percentile"], ["alerta", "alert"], ["amostra", "sample"], ["consentimento", "consent"]],
+      "scenarios": [{"type": "success", "situation": "métricas em deltas", "expect": [["deltas"]]}, {"type": "failure", "situation": "média boa e reclamações", "expect": [["percentis"]]}, {"type": "invalid", "situation": "painel identifica pessoas", "expect": [["remova"]]}, {"type": "ambiguous", "situation": "limite de alerta", "expect": [["calibração"]]}, {"type": "adverse", "situation": "números cumulativos", "expect": [["cumulativos"]]}]
     },
     "screen-sharing": {
       "queries": [["compartilhar a tela na reunião pelo navegador", ["screen-sharing"]], ["getDisplayMedia screen share with audio and content hint", ["screen-sharing"]], ["texto da tela compartilhada fica borrado", ["screen-sharing"]]],
-      "concepts": [["getdisplaymedia"], ["contenthint"], ["texto", "text"], ["resolução", "resolution"], ["áudio da aba", "tab audio"], ["permissão", "permission"], ["dados sensíveis", "sensitive"], ["parar", "stop"]]
+      "concepts": [["getdisplaymedia"], ["contenthint"], ["texto", "text"], ["resolução", "resolution"], ["áudio da aba", "tab audio"], ["permissão", "permission"], ["dados sensíveis", "sensitive"], ["parar", "stop"]],
+      "scenarios": [{"type": "success", "situation": "contentHint de texto", "expect": [["contenthint"]]}, {"type": "failure", "situation": "botão não faz nada", "expect": [["gesto"]]}, {"type": "invalid", "situation": "interface presa", "expect": [["ended"]]}, {"type": "ambiguous", "situation": "tela ou janela", "expect": [["janela"]]}, {"type": "adverse", "situation": "senha apareceu", "expect": [["notificações"]]}]
     },
     "call-recording": {
       "queries": [["gravar as reuniões e guardar os arquivos", ["call-recording"]], ["server-side recording of WebRTC calls with consent", ["call-recording"]], ["aviso de que a chamada está sendo gravada", ["call-recording"]]],
-      "concepts": [["gravação", "recording"], ["consentimento", "consent"], ["composição", "composite"], ["faixa separada", "track"], ["armazenamento", "storage"], ["retenção", "retention"], ["aviso", "notice"], ["criptografia", "encryption"]]
+      "concepts": [["gravação", "recording"], ["consentimento", "consent"], ["composição", "composite"], ["faixa separada", "track"], ["armazenamento", "storage"], ["retenção", "retention"], ["aviso", "notice"], ["criptografia", "encryption"]],
+      "scenarios": [{"type": "success", "situation": "gravação no servidor com consentimento", "expect": [["servidor"]]}, {"type": "failure", "situation": "gravação perdida", "expect": [["navegador de quem saiu"]]}, {"type": "invalid", "situation": "link público", "expect": [["links temporários"]]}, {"type": "ambiguous", "situation": "composição ou faixa separada", "expect": [["faixa separada"]]}, {"type": "adverse", "situation": "gravações eternas", "expect": [["retenção"]]}]
     },
     "chat-messaging-systems": {
       "queries": [["mensagens do chat chegam fora de ordem ou duplicadas", ["chat-messaging-systems"]], ["delivery and read receipts, typing indicators and presence", ["chat-messaging-systems"]], ["histórico de conversas e mensagens não lidas", ["chat-messaging-systems"]]],
-      "concepts": [["ordem", "order"], ["recibo", "receipt"], ["lida", "read"], ["presença", "presence"], ["digitando", "typing"], ["histórico", "history"], ["id da mensagem", "message id"], ["moderação", "moderation"]]
+      "concepts": [["ordem", "order"], ["recibo", "receipt"], ["lida", "read"], ["presença", "presence"], ["digitando", "typing"], ["histórico", "history"], ["id da mensagem", "message id"], ["moderação", "moderation"]],
+      "scenarios": [{"type": "success", "situation": "id gerado no cliente", "expect": [["id da mensagem"]]}, {"type": "failure", "situation": "mensagem duplicada", "expect": [["reenvio"]]}, {"type": "invalid", "situation": "ordem pelo relógio do aparelho", "expect": [["relógio do aparelho"]]}, {"type": "ambiguous", "situation": "não lidas em vários aparelhos", "expect": [["última lida"]]}, {"type": "adverse", "situation": "digitando no histórico", "expect": [["efêmero"]]}]
     },
     "live-captions-transcription": {
       "queries": [["legenda automática ao vivo na reunião", ["live-captions-transcription"]], ["real-time speech to text captions for calls", ["live-captions-transcription"]], ["transcrever as chamadas para gerar ata", ["live-captions-transcription"]]],
-      "concepts": [["legenda", "caption"], ["transcrição", "transcription"], ["reconhecimento de fala", "speech recognition"], ["latência", "latency"], ["idioma", "language"], ["webvtt"], ["consentimento", "consent"], ["precisão", "accuracy"]]
+      "concepts": [["legenda", "caption"], ["transcrição", "transcription"], ["reconhecimento de fala", "speech recognition"], ["latência", "latency"], ["idioma", "language"], ["webvtt"], ["consentimento", "consent"], ["precisão", "accuracy"]],
+      "scenarios": [{"type": "success", "situation": "legenda ao vivo com baixa latência", "expect": [["latência"]]}, {"type": "failure", "situation": "legenda atrasada", "expect": [["lote"]]}, {"type": "invalid", "situation": "nomes errados", "expect": [["vocabulário"]]}, {"type": "ambiguous", "situation": "servidor ou aparelho", "expect": [["aparelho"]]}, {"type": "adverse", "situation": "ata com erros", "expect": [["revisão humana"]]}]
     },
     "sip-telephony": {
       "queries": [["ligar para telefone fixo a partir do app", ["sip-telephony"]], ["connect a SIP trunk to the PSTN and handle DTMF", ["sip-telephony"]], ["ura com menu de teclas para atendimento", ["sip-telephony"]]],
-      "concepts": [["sip"], ["pstn"], ["tronco", "trunk"], ["dtmf"], ["ura", "ivr"], ["codec"], ["fraude", "fraud"], ["e.164"]]
+      "concepts": [["sip"], ["pstn"], ["tronco", "trunk"], ["dtmf"], ["ura", "ivr"], ["codec"], ["fraude", "fraud"], ["e.164"]],
+      "scenarios": [{"type": "success", "situation": "números em E.164", "expect": [["e.164"]]}, {"type": "failure", "situation": "teclas da URA", "expect": [["dtmf"]]}, {"type": "invalid", "situation": "senha fraca", "expect": [["fraude"]]}, {"type": "ambiguous", "situation": "NAT", "expect": [["nat"]]}, {"type": "adverse", "situation": "conta alta", "expect": [["tarifa"]]}]
     },
     "media-encryption-e2ee": {
       "queries": [["criptografia de ponta a ponta nas chamadas de vídeo", ["media-encryption-e2ee"]], ["end-to-end encryption with SFrame and insertable streams through an SFU", ["media-encryption-e2ee"]], ["o servidor de mídia não pode ver o vídeo das reuniões", ["media-encryption-e2ee"]]],
-      "concepts": [["dtls"], ["srtp"], ["ponta a ponta", "end-to-end"], ["sframe"], ["insertable streams", "encoded transform"], ["chave", "key"], ["rotação", "rotation"], ["verificação", "verification"]]
+      "concepts": [["dtls"], ["srtp"], ["ponta a ponta", "end-to-end"], ["sframe"], ["insertable streams", "encoded transform"], ["chave", "key"], ["rotação", "rotation"], ["verificação", "verification"]],
+      "scenarios": [{"type": "success", "situation": "SFrame com chave fora do SFU", "expect": [["sframe"]]}, {"type": "failure", "situation": "quem saiu continua lendo", "expect": [["rotação de chave"]]}, {"type": "invalid", "situation": "SFU tem a chave", "expect": [["distribuída pelo servidor"]]}, {"type": "ambiguous", "situation": "gravação com E2EE", "expect": [["gravação"]]}, {"type": "adverse", "situation": "vídeo congela após troca", "expect": [["quadro-chave"]]}]
     },
     "media-device-management": {
       "queries": [["usuário não consegue escolher o microfone certo", ["media-device-management"]], ["handle camera and microphone permissions and device changes with getUserMedia", ["media-device-management"]], ["fone bluetooth conectado no meio da chamada não é usado", ["media-device-management"]]],
-      "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]]
+      "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]],
+      "scenarios": [{"type": "success", "situation": "permissão no momento certo", "expect": [["getusermedia"]]}, {"type": "failure", "situation": "lista sem nomes", "expect": [["antes da permissão"]]}, {"type": "invalid", "situation": "luz acesa com câmera desligada", "expect": [["faixa não parada"]]}, {"type": "ambiguous", "situation": "troca de dispositivo", "expect": [["devicechange"]]}, {"type": "adverse", "situation": "pedido ao abrir o site", "expect": [["falta de contexto"]]}]
     },
     "game-design-fundamentals": {
       "queries": [["o jogo não tem graça depois de dez minutos", ["game-design-fundamentals"]], ["define the core loop and mechanics in a game design document", ["game-design-fundamentals"]], ["ideia de jogo e não sei por onde começar o projeto", ["game-design-fundamentals"]]],

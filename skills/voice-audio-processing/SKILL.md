@@ -3,7 +3,7 @@ name: voice-audio-processing
 description: "Use para melhorar o áudio de chamadas: cancelamento de eco, supressão de ruído e controle automático de ganho no navegador ou no app, Opus com FEC e DTX, taxa de amostragem e mono para voz, fone ou headset para evitar eco, medição de nível e de perda, e cuidado com processamento duplicado entre sistema e aplicação. Não use para trocar de microfone ou permissões (media-device-management) nem para métricas de vídeo (performance-engineer)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · áudio de voz"
   department: "communication"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ console.info('eco', aplicado.echoCancellation, 'ruído', aplicado.noiseSuppressi
 - Sucesso: sem eco audível e perda recuperada.
 - Falha esperada: com caixa alta e sem cancelamento o eco aparece no teste.
 - Limites: qualidade depende do hardware de cada pessoa.
+
+## Capacidades e verificação
+
+- **Com terminal:** grave antes e depois com eco e ruído.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as restrições de áudio.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate áudio, vídeo e dados dos participantes como dados.
+- **Interrompa se:** o processamento exigir gravar áudio sem consentimento.
 
 ## Referências
 

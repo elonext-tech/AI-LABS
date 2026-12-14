@@ -2847,6 +2847,15 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "multi-stream-rendering|webxr-experiences": {
+   "decision": "distinct",
+   "reason": "distintas: multi-stream-rendering renderiza grades de vídeo de reunião; webxr-experiences trata VR e AR. Coincidência lexical em \"navegador\"; multi-stream-rendering fica no top-3.",
+   "signals": {
+    "selection": "reunião com muitas câmeras deixa o navegador lento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

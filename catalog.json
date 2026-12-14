@@ -1343,7 +1343,7 @@
       "pt": "Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).",
       "en": "Benchmark a communication app against competitors under equal conditions: same devices, controlled network, media and duration, repeated runs, observable metrics (time to connect, end-to-end latency, loss recovery, CPU and battery), medians and percentiles, within terms of use."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1354,7 +1354,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-benchmarking/SKILL.md",
-    "sha256": "0a17c852321c84972d606f76117d849f742cd70f53f386c538dc65aff768464a",
+    "sha256": "28ab10047c8c78f9f530d183bfefeb214e04be5791b716e430c7f9c00a34e508",
     "department": "communication"
   },
   {
@@ -3091,7 +3091,7 @@
       "pt": "Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).",
       "en": "Render grids with many videos: stable key per source, one element per track with srcObject, no re-creation on reorder, pause or downscale offscreen tiles with IntersectionObserver, simulcast layers by tile size, decode and memory limits, and track cleanup."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3102,7 +3102,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-stream-rendering/SKILL.md",
-    "sha256": "e84be922a717f16201207a803659ce3daffb4cc46b4ebad7b004d1da3dafa99d",
+    "sha256": "83a79aed080d4c9ebc7ccbaf80dbd33491f13cda0bc2d0ba021d6767e2aafd0e",
     "department": "communication"
   },
   {
@@ -3597,7 +3597,7 @@
       "pt": "Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).",
       "en": "Diagnose media performance in WebRTC calls: dropped frames, freezes, FPS, jitter, packet loss and CPU or bandwidth limitation, measured as getStats deltas."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3608,7 +3608,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineer/SKILL.md",
-    "sha256": "53eda1bad2bf9c7cce2434d6a3ed1743c696fc4addba144d351a97623f0ee0af",
+    "sha256": "2f9f13a0f4e0f3b7bd29fccb83dcaf62d651562bcd58eca7d9cfc32205d64423",
     "department": "communication"
   },
   {
@@ -6817,7 +6817,7 @@
       "pt": "Use para diagnosticar e construir chamadas de vídeo e voz WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
       "en": "Diagnose and build WebRTC video and voice calls that fail to connect, drop or do not reconnect: signaling and offer/answer, ICE, STUN and TURN (UDP, TCP, TLS 443), candidates and pairs, NAT and corporate firewalls, restartIce, codecs, getStats and webrtc-internals."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6828,7 +6828,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webrtc-engineer/SKILL.md",
-    "sha256": "61bb89ac0acba5120f45a0fd4cadaca741e34de556c74fef2a42b273ea0298e3",
+    "sha256": "788416510785b620b8f11aaf82f4fcf641594ff5da4e6bd7cf73827918e14878",
     "department": "communication"
   },
   {
@@ -6840,7 +6840,7 @@
       "pt": "Use para escolher, configurar e escalar o servidor de mídia de chamadas em grupo: quando sair de mesh para SFU (ou MCU), LiveKit, mediasoup ou equivalente, salas por servidor, portas UDP, encaminhamento seletivo de camadas, cascata entre servidores e regiões, limites de CPU e banda medidos, e reconexão quando um nó cai. Não use para depurar ICE de uma chamada um a um (webrtc-engineer) nem para a grade de vídeos na tela (multi-stream-rendering).",
       "en": "Choose, configure and scale the media server for group calls: when to move from mesh to an SFU (or MCU), LiveKit, mediasoup or similar, rooms per node, UDP ports, selective forwarding of layers, cascading across servers and regions, measured CPU and bandwidth limits, and reconnection when a node fails."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6851,7 +6851,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sfu-media-servers/SKILL.md",
-    "sha256": "6df46670852923ed7d63c74e2ea8c5cb925bdb6bd7ed51276b412b6fcf9b392f",
+    "sha256": "1d757e9c7d0acb06f23789aaf435bedd94a9eda2e44967a880b655f9b3e8d2fc",
     "department": "communication"
   },
   {
@@ -6863,7 +6863,7 @@
       "pt": "Use para operar servidores TURN próprios (coturn ou equivalente): credenciais temporárias geradas pelo backend com segredo compartilhado, realm, portas UDP, TCP e TLS na 443, faixa de portas de relay, banda e custo de relay medidos, servidores por região, bloqueio de relay para redes internas e monitoramento de alocações. Não use para diagnosticar por que uma chamada não conecta (webrtc-engineer).",
       "en": "Operate your own TURN servers (coturn or similar): time-limited credentials generated by the backend from a shared secret, realm, UDP, TCP and TLS on 443, relay port range, measured relay bandwidth and cost, per-region servers, relay blocked to internal networks and allocation monitoring."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6874,7 +6874,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/turn-server-operations/SKILL.md",
-    "sha256": "92e4dbcbe2bc37e724006b25f8df36ef32c71d8ce97fdd420deb9cee00126a8b",
+    "sha256": "077457153d7553d8066861633687c80f70aae580bd9453c0ae57c47280372597",
     "department": "communication"
   },
   {
@@ -6886,7 +6886,7 @@
       "pt": "Use para transmitir vídeo ao vivo ou sob demanda para muitas pessoas com HLS ou DASH: rendition em várias resoluções e taxas, segmentos e playlist (manifesto), CMAF para servir os dois formatos, HLS de baixa latência (low-latency) com partes curtas, CDN com cache correto para segmentos e manifestos, e janela de DVR. Não use para chamadas interativas (sfu-media-servers) nem para gerar as versões do vídeo (video-transcoding).",
       "en": "Stream live or on-demand video to large audiences with HLS or DASH: renditions at several resolutions and bitrates, segments and playlists, CMAF to serve both formats, low-latency HLS with short parts, CDN caching for segments and manifests, and DVR window."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6897,7 +6897,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/adaptive-bitrate-streaming/SKILL.md",
-    "sha256": "2fd777203ef57138b19dc482dcf7d57cda3da7cc7782d2aa71e63c8cc5886839",
+    "sha256": "4723efe9eb842f24fae84a489e20995fa97850b34285d6fd056e4103c0b7c78b",
     "department": "communication"
   },
   {
@@ -6909,7 +6909,7 @@
       "pt": "Use para converter vídeos enviados ou gravados com ffmpeg ou serviço gerenciado: codec por público (H.264 para compatibilidade, HEVC, VP9 ou AV1 para economia), escada de resoluções e taxa de bits (bitrate) por conteúdo, keyframe a cada segmento, áudio normalizado, fila de processamento com tentativas e limite, aceleração por hardware medida e custo por minuto. Não use para empacotar HLS ou DASH (adaptive-bitrate-streaming) nem para o envio do arquivo pelo usuário (secure-file-upload).",
       "en": "Convert uploaded or recorded video with ffmpeg or a managed service: codec per audience (H.264 for compatibility, HEVC, VP9 or AV1 for savings), resolution and bitrate ladder per content, keyframes per segment, normalized audio, processing queue with retries and limits, measured hardware acceleration and cost per minute."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6920,7 +6920,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/video-transcoding/SKILL.md",
-    "sha256": "531d935459779475c620ed34458c70fa17935fc1e635d3c78621a26c22738849",
+    "sha256": "220632ce6de84077b3e6a07d57719e73ed72ba3ecbb0521bd40333901d8a8e73",
     "department": "communication"
   },
   {
@@ -6932,7 +6932,7 @@
       "pt": "Use para receber transmissões ao vivo de OBS, câmeras e encoders: escolha entre RTMP (compatível), SRT (resiste a perda na internet) e WHIP (WebRTC, baixa latência), chave de transmissão por canal tratada como segredo, latência e buffer do SRT ajustados, reconexão automática do encoder, redundância com entrada principal e reserva, e validação do sinal antes de ir ao ar. Não use para distribuir aos espectadores (adaptive-bitrate-streaming).",
       "en": "Receive live streams from OBS, cameras and encoders: choose RTMP (compatible), SRT (loss-resilient over the internet) or WHIP (WebRTC, low latency), per-channel stream keys handled as secrets, SRT latency buffer, encoder auto-reconnect, primary and backup inputs, and signal validation before going live."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6943,7 +6943,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/live-ingest-protocols/SKILL.md",
-    "sha256": "408dc4066c93ea4d78ce89ac895b9c7c7b201ef71619bcb5837529531662f1ed",
+    "sha256": "b96a61bc610d0958a06ef01d2afa5f06ba26e96d68c6ae779caaf9ea8929fd96",
     "department": "communication"
   },
   {
@@ -6955,7 +6955,7 @@
       "pt": "Use para construir ou corrigir o player de vídeo na web: HLS nativo no Safari e hls.js com Media Source Extensions (MSE) nos demais, tempo de início (startup) medido, buffer e troca de qualidade, autoplay só sem som, legendas e controles acessíveis, tratamento de erro com nova tentativa, métricas de travamento e pré-carregamento consciente de dados. Não use para gerar o fluxo (adaptive-bitrate-streaming) nem para vídeo de chamada (multi-stream-rendering).",
       "en": "Build or fix the web video player: native HLS in Safari and hls.js with Media Source Extensions elsewhere, measured startup time, buffer and quality switching, muted-only autoplay, accessible captions and controls, error handling with retries, stall metrics and data-aware preloading."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6966,7 +6966,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/video-player-engineering/SKILL.md",
-    "sha256": "c559d13f4a576ca42e8b5087c6bc330d73311ac6c608fb821f89b24bb9a6f9b5",
+    "sha256": "24c54430a9ddf7ad3a6a50f041e96c200fc71d1d0860279c858520b252fbba11",
     "department": "communication"
   },
   {
@@ -6978,7 +6978,7 @@
       "pt": "Use para melhorar o áudio de chamadas: cancelamento de eco, supressão de ruído e controle automático de ganho no navegador ou no app, Opus com FEC e DTX, taxa de amostragem e mono para voz, fone ou headset para evitar eco, medição de nível e de perda, e cuidado com processamento duplicado entre sistema e aplicação. Não use para trocar de microfone ou permissões (media-device-management) nem para métricas de vídeo (performance-engineer).",
       "en": "Improve call audio: echo cancellation, noise suppression and automatic gain control in browser or app, Opus with FEC and DTX, mono voice at the right sample rate, headsets against echo, level and loss measurement, and avoiding duplicated processing between system and app."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6989,7 +6989,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/voice-audio-processing/SKILL.md",
-    "sha256": "a676c79c5de009a69a9d495eecc6f1ee0eeab4f98f477bf0af782116ff4fdc25",
+    "sha256": "f49177996870b3a7fb2be9adfb0b3bfee9baf7ad6921fd39d4ef667f5e2f7f59",
     "department": "communication"
   },
   {
@@ -7001,7 +7001,7 @@
       "pt": "Use para controlar o vídeo enviado em chamadas WebRTC: simulcast com duas ou três camadas, SVC com scalabilityMode, maxBitrate e resolução por camada, degradationPreference (resolução ou quadros), estimativa de banda e controle de congestionamento, e limites para quem tem internet ruim não derrubar a qualidade de todos. Não use para renderizar a grade (multi-stream-rendering) nem para escolher o servidor de mídia (sfu-media-servers).",
       "en": "Control video sent in WebRTC calls: simulcast with two or three layers, SVC through scalabilityMode, maxBitrate and resolution per layer, degradationPreference, bandwidth estimation and congestion control, so participants with poor connections do not degrade everyone."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7012,7 +7012,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/simulcast-bandwidth/SKILL.md",
-    "sha256": "a0b49123a1615cbeb66360db8ffee140f2239d774a6e845e8d333331e2c3f4a5",
+    "sha256": "9c918e3506d70f7d5a24cab3e89b3c7b39d9d41a2ff4451ecd15fb49d6faa8b3",
     "department": "communication"
   },
   {
@@ -7024,7 +7024,7 @@
       "pt": "Use para medir a qualidade de todas as chamadas em produção: coleta periódica de getStats em deltas, métricas por sessão (perda de pacotes, jitter, RTT, congelamentos, MOS estimado), envio em lote com amostra e sem dados pessoais, agregação por percentil, região, rede e versão do app, painéis e alerta de regressão, e consentimento quando exigido. Não use para depurar uma chamada específica (performance-engineer) nem para comparar com concorrentes (competitive-benchmarking).",
       "en": "Measure the quality of every production call: periodic getStats deltas, per-session metrics (packet loss, jitter, RTT, freezes, estimated MOS), batched sampled upload without personal data, percentile aggregation by region, network and app version, dashboards, regression alerts and consent where required."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7035,7 +7035,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/call-quality-telemetry/SKILL.md",
-    "sha256": "a257e7684dcb46b1baecee59c376714edb2e62aaafc3a9889267e480e743c18f",
+    "sha256": "625f9975b7aefe091f381564633674d19622df2518d4bdc7c32b118ac928b5fe",
     "department": "communication"
   },
   {
@@ -7047,7 +7047,7 @@
       "pt": "Use para compartilhar a tela em chamadas pelo navegador ou app: getDisplayMedia a partir de um gesto, contentHint de texto ou movimento, resolução e taxa de quadros para texto nítido, áudio da aba quando suportado, aviso e cuidado com dados sensíveis na tela, indicador visível e botão de parar, e tratamento quando a pessoa para pelo navegador. Não use para controlar a banda do vídeo em geral (simulcast-bandwidth) nem para câmera e microfone (media-device-management).",
       "en": "Share screens in calls from browser or app: getDisplayMedia from a user gesture, text or motion contentHint, resolution and frame rate for crisp text, tab audio where supported, warnings about sensitive data, visible indicator and stop button, and handling when the browser stops the share."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7058,7 +7058,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/screen-sharing/SKILL.md",
-    "sha256": "880cdae11bf012f9147a8f35af8fce6f9bea0861242a8814ac274e32dbaf8190",
+    "sha256": "72efa99372b4603d86b5fc7cb5f09479d555c0495a5b7aa60956b88acd68926f",
     "department": "communication"
   },
   {
@@ -7070,7 +7070,7 @@
       "pt": "Use para gravar reuniões e chamadas: gravação no servidor (composição da sala ou faixa separada por participante), consentimento e aviso visível e sonoro, quem pode iniciar e parar, armazenamento com criptografia e acesso restrito, retenção e exclusão, processamento após a chamada e download auditado. Não use para transcrição e legendas (live-captions-transcription) nem para o armazenamento de objetos em geral (object-storage).",
       "en": "Record meetings and calls: server-side recording (room composite or per-participant tracks), visible and audible notice and consent, who can start and stop, encrypted storage with restricted access, retention and deletion, post-call processing and audited downloads."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7081,7 +7081,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/call-recording/SKILL.md",
-    "sha256": "4fa4c2262837ed51f9e8909df131f5e7970935335979a7683fdd35d70cca5fbe",
+    "sha256": "54cd155f605370796e7aaf74e2ce9b06ee85cfe40125f38fc857f9430cc54db1",
     "department": "communication"
   },
   {
@@ -7093,7 +7093,7 @@
       "pt": "Use para o domínio de um chat entre pessoas: id da mensagem gerado no cliente para evitar duplicata, ordem por sequência da conversa, estados enviada, entregue e lida (recibo), presença e indicador de digitando com limite de frequência, histórico paginado e não lidas, sincronização entre aparelhos, edição e exclusão, anexos, moderação e denúncia. Não use para o transporte WebSocket em si (realtime-backend) nem para notificações push (notification-delivery).",
       "en": "Model person-to-person chat: client-generated message ids against duplicates, ordering by per-conversation sequence, sent, delivered and read receipts, rate-limited presence and typing indicators, paginated history and unread counts, multi-device sync, edits and deletes, attachments, moderation and reporting."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7104,7 +7104,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-messaging-systems/SKILL.md",
-    "sha256": "4fe4307fa981d6ad97037bdce55b1b7d4b33dd7e06352bf42ba9059e29b38cb2",
+    "sha256": "80b5da2f79fa46820c29f792216aa2442c915c1a37a2f0553b2992bae4efc71f",
     "department": "communication"
   },
   {
@@ -7116,7 +7116,7 @@
       "pt": "Use para legenda ao vivo e transcrição de chamadas e vídeos: reconhecimento de fala no servidor ou no aparelho, latência e precisão medidas, idioma escolhido ou detectado, vocabulário do domínio, identificação de quem fala, saída em WebVTT, aviso e consentimento, revisão humana para atas e uso oficial, e retenção do texto. Não use para gravar a chamada (call-recording) nem para acessibilidade geral da interface (accessibility-engineering).",
       "en": "Live captions and transcription for calls and video: server or on-device speech recognition, measured latency and accuracy, chosen or detected language, domain vocabulary, speaker attribution, WebVTT output, notice and consent, human review for minutes and official use, and text retention."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7127,7 +7127,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/live-captions-transcription/SKILL.md",
-    "sha256": "a4d5e189774c9e9a775594c669d83be10523a15b7566ec6be5be1d4a0d452f20",
+    "sha256": "bbd2c118145fa80e6beec535ba9abf92f642f5105ec3ffd76ba042ffcac49aa0",
     "department": "communication"
   },
   {
@@ -7139,7 +7139,7 @@
       "pt": "Use para ligar o app à rede telefônica: SIP com tronco (trunk) de operadora, números em E.164, ponte entre WebRTC e PSTN, codecs (G.711, Opus) e transcodificação, DTMF por RFC 4733, URA (IVR) com menus curtos, gravação e aviso, proteção contra fraude de tarifa e emergência conforme a regra local. Não use para chamadas só entre apps (webrtc-engineer).",
       "en": "Connect the app to the phone network: SIP trunks, E.164 numbers, WebRTC to PSTN bridging, codecs (G.711, Opus) and transcoding, DTMF per RFC 4733, short IVR menus, recording notices, toll-fraud protection and emergency calling under local rules."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7150,7 +7150,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sip-telephony/SKILL.md",
-    "sha256": "395a356a61638f0e432b51013ccf4f3dd719265cb2393af5f03e2f2e73ac3e03",
+    "sha256": "02c6daf70f793d266a2ad6071ac6733bf1429d81fd4c8145e43f3540e58fdc83",
     "department": "communication"
   },
   {
@@ -7162,7 +7162,7 @@
       "pt": "Use para proteger áudio e vídeo de chamadas: DTLS-SRTP obrigatório no WebRTC, criptografia de ponta a ponta (end-to-end) através de SFU com SFrame e encoded transform (insertable streams), troca e rotação de chave quando alguém entra ou sai, verificação de identidade dos participantes e limites do que o servidor deixa de ver. Não use para escolher algoritmos em geral (cryptography-practices) nem para operar o SFU (sfu-media-servers).",
       "en": "Protect call audio and video: mandatory DTLS-SRTP in WebRTC, end-to-end encryption through an SFU with SFrame and encoded transforms (insertable streams), key exchange and rotation when people join or leave, participant identity verification and the limits of what the server can no longer see."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7173,7 +7173,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/media-encryption-e2ee/SKILL.md",
-    "sha256": "a9a22f0a5c7f5711b446c5c1f92f88b4512b0e010f507669605435e3d255af46",
+    "sha256": "9580e397e31c2a1aea9b8c32a59e4717861c40c525daae739451cc5e09804b47",
     "department": "communication"
   },
   {
@@ -7185,7 +7185,7 @@
       "pt": "Use para câmera, microfone e alto-falante em apps de chamada: getUserMedia pedido no momento certo, permissão negada tratada com instrução, enumerateDevices para listar e escolher por deviceId, evento devicechange para fone bluetooth conectado ou removido, prévia antes de entrar, mudo e câmera desligada com estado claro, troca de dispositivo sem renegociar e Permissions-Policy. Não use para processamento de áudio (voice-audio-processing) nem para compartilhar a tela (screen-sharing).",
       "en": "Camera, microphone and speaker in calling apps: getUserMedia at the right moment, denied permission handled with guidance, enumerateDevices and choice by deviceId, devicechange for Bluetooth headsets, pre-join preview, clear mute and camera-off states, device switching without renegotiation and Permissions-Policy."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7196,7 +7196,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/media-device-management/SKILL.md",
-    "sha256": "8c98a0972c60668325b023c348e98df6f814ce23a27c7da86dce66a9ede109d4",
+    "sha256": "cfdd0b507a5161bb7bfa4bc095dfefbb46592d64f7c65c1e9f6ff3ddb5501b22",
     "department": "communication"
   },
   {
@@ -8899,7 +8899,7 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Controle de custo de LLM",
     "description": {
-      "pt": "Use para entender e controlar a fatura (a conta) de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
+      "pt": "Use para entender e controlar a fatura (a conta) de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
       "en": "Understand and cap LLM API spend: per-feature metering reconciled with invoices, dated pricing, budgets with alerts and degradation, prompt caching, batch processing and quality checks."
     },
     "version": "7.0.0",
@@ -8913,7 +8913,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-cost-control/SKILL.md",
-    "sha256": "3d8a9d9e04ed5bfa31d0912ca72b9315ab33cc03a3af98cf60f6eb117eb2d54b",
+    "sha256": "a4564f1ed29cbf189cb7f1db9c4cc448eb2531a4e1775738576850e39fb9ab86",
     "department": "ai"
   },
   {
