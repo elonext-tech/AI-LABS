@@ -1331,5 +1331,313 @@
         "web-internationalization"
       ]
     ]
+  ],
+  "about6": "Escrito em 2026-12-14 depois do lote 9, antes de qualquer mudança no mecanismo de seleção e sem executar a busca nessas consultas. Cobre os departamentos 1 a 9 com linguagem de pessoas usuárias e valida a melhoria do mecanismo pedida quando a expansão prejudica a seleção. Written after batch 9, before any selection change, without running retrieval on these queries.",
+  "holdout6": [
+    [
+      "o atacante pode trocar o número do pedido na URL e ver o pedido de outra pessoa",
+      [
+        "api-authorization",
+        "security-audit"
+      ]
+    ],
+    [
+      "alguém subiu um arquivo .exe disfarçado de foto",
+      [
+        "secure-file-upload"
+      ]
+    ],
+    [
+      "nossa chave da AWS foi parar num commit público",
+      [
+        "secrets-management",
+        "incident-response"
+      ]
+    ],
+    [
+      "quais vulnerabilidades corrigir primeiro com pouca equipe",
+      [
+        "vulnerability-management"
+      ]
+    ],
+    [
+      "the login page gets thousands of password attempts per minute",
+      [
+        "abuse-rate-limiting",
+        "authentication-security"
+      ]
+    ],
+    [
+      "prevent our site from being embedded by other domains",
+      [
+        "browser-security-headers"
+      ]
+    ],
+    [
+      "sign release artifacts so customers can verify them",
+      [
+        "supply-chain-security"
+      ]
+    ],
+    [
+      "how should we hash user passwords",
+      [
+        "authentication-security",
+        "cryptography-practices"
+      ]
+    ],
+    [
+      "o app do iPhone esquece o que a pessoa digitou quando troca de aplicativo",
+      [
+        "ios-app-engineering"
+      ]
+    ],
+    [
+      "notificações do app Android pararam de aparecer depois da atualização do sistema",
+      [
+        "mobile-push-notifications"
+      ]
+    ],
+    [
+      "o app trava quando abro a lista de produtos no Android",
+      [
+        "mobile-performance",
+        "android-engineer"
+      ]
+    ],
+    [
+      "guardar o token de sessão no celular",
+      [
+        "mobile-secure-storage"
+      ]
+    ],
+    [
+      "link enviado pelo WhatsApp deveria abrir o aplicativo",
+      [
+        "mobile-deep-links"
+      ]
+    ],
+    [
+      "assinatura mensal dentro do app iOS",
+      [
+        "in-app-purchases"
+      ]
+    ],
+    [
+      "the Flutter screen jank when scrolling a long list",
+      [
+        "flutter-engineering",
+        "mobile-performance"
+      ]
+    ],
+    [
+      "which Android phones should our QA team test on",
+      [
+        "mobile-testing"
+      ]
+    ],
+    [
+      "modelo 3D do produto carrega devagar no site",
+      [
+        "asset-pipeline-3d",
+        "threejs-engineering"
+      ]
+    ],
+    [
+      "confetes caindo na tela quando a pessoa ganha",
+      [
+        "particle-systems",
+        "css-animation"
+      ]
+    ],
+    [
+      "animated SVG logo on the landing page",
+      [
+        "svg-animation"
+      ]
+    ],
+    [
+      "glow effect around bright objects in the 3D scene",
+      [
+        "postprocessing-effects"
+      ]
+    ],
+    [
+      "gerar montanhas diferentes a cada partida",
+      [
+        "procedural-graphics"
+      ]
+    ],
+    [
+      "clicar em uma peça do modelo 3D para ver detalhes",
+      [
+        "interaction-3d"
+      ]
+    ],
+    [
+      "transição suave entre páginas sem framework",
+      [
+        "css-animation"
+      ]
+    ],
+    [
+      "the chart misleads because the axis does not start at zero",
+      [
+        "data-visualization-design"
+      ]
+    ],
+    [
+      "entrevistar clientes para entender por que cancelam",
+      [
+        "user-interviews"
+      ]
+    ],
+    [
+      "mensagens de erro do formulário confundem as pessoas",
+      [
+        "form-design",
+        "ux-writing"
+      ]
+    ],
+    [
+      "the menu labels make no sense to new users",
+      [
+        "information-architecture",
+        "ux-writing"
+      ]
+    ],
+    [
+      "a consulta de vendas por mês ficou lenta depois que a tabela cresceu",
+      [
+        "sql-query-tuning",
+        "table-partitioning"
+      ]
+    ],
+    [
+      "restore the database to how it was yesterday at 3pm",
+      [
+        "backup-and-recovery"
+      ]
+    ],
+    [
+      "semantic search over product descriptions",
+      [
+        "vector-search",
+        "full-text-search"
+      ]
+    ],
+    [
+      "two transactions keep blocking each other",
+      [
+        "locking-and-deadlocks"
+      ]
+    ],
+    [
+      "apagar dados de clientes inativos depois do prazo legal",
+      [
+        "personal-data-retention"
+      ]
+    ],
+    [
+      "design a public REST API that other companies will use",
+      [
+        "api-engineering",
+        "library-api-design"
+      ]
+    ],
+    [
+      "retry the payment confirmation without charging twice",
+      [
+        "payment-integration",
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "enviar e-mail de confirmação de pedido sem cair no spam",
+      [
+        "notification-delivery"
+      ]
+    ],
+    [
+      "cache the product page responses on the server",
+      [
+        "server-caching"
+      ]
+    ],
+    [
+      "o site demora para mostrar o conteúdo principal",
+      [
+        "performance-engineering",
+        "rendering-strategies"
+      ]
+    ],
+    [
+      "lista com dez mil linhas trava o navegador",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "o site precisa funcionar em espanhol e inglês",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "quebrar um arquivo de três mil linhas sem mudar o comportamento",
+      [
+        "safe-refactoring"
+      ]
+    ],
+    [
+      "documentar por que escolhemos este banco de dados",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "a avaliação do chatbot mostra respostas inventadas",
+      [
+        "llm-evaluation",
+        "rag-engineering"
+      ]
+    ],
+    [
+      "reduzir o custo das chamadas ao modelo de linguagem",
+      [
+        "llm-cost-control",
+        "model-routing"
+      ]
+    ],
+    [
+      "the agent forgets what the user said last week",
+      [
+        "agent-memory"
+      ]
+    ],
+    [
+      "a página de vendas do lançamento precisa de prova social e chamada clara",
+      [
+        "landing-page-builder"
+      ]
+    ],
+    [
+      "publicar a nova versão do app só para 10% dos usuários",
+      [
+        "app-store-release"
+      ]
+    ],
+    [
+      "um pesquisador nos mandou por e-mail um relatório de falha de segurança",
+      [
+        "vulnerability-disclosure"
+      ]
+    ],
+    [
+      "detectar acesso administrativo fora do horário",
+      [
+        "security-logging-detection"
+      ]
+    ]
   ]
 }
