@@ -10,20 +10,24 @@
       "concepts": [["funil", "funnel"], ["estado vazio", "empty state"], ["carregamento", "loading"], ["mensagem de erro", "error message"], ["desfazer", "undo"], ["tarefa", "task"], ["teste de usabilidade", "usability"]]
     },
     "agent-handoff": {
-      "queries": [["passar a tarefa para o Codex continuar amanhã", ["agent-handoff", "checkpoint-recovery"]], ["write a handoff note so another agent can pick this up", ["agent-handoff"]]],
-      "concepts": [["revisão", "revision", "commit"], ["branch"], ["próximo passo", "next step"], ["teste", "test"], ["decis", "decision"], ["pendên", "pending"], ["segredo", "secret", "credencia"]]
+      "queries": [["passar a tarefa para o Codex continuar amanhã", ["agent-handoff", "checkpoint-recovery"]], ["write a handoff note so another agent can pick this up", ["agent-handoff"]], ["deixar anotado o estado da tarefa antes do limite de uso acabar", ["agent-handoff"]]],
+      "concepts": [["revisão", "revision", "commit"], ["branch"], ["próximo passo", "next step"], ["teste", "test"], ["decis", "decision"], ["pendên", "pending"], ["segredo", "secret", "credencia"]],
+      "scenarios": [{"type": "success", "situation": "troca de agente no fim do dia com PR aberto", "expect": [["próximo passo"], ["decisões"]]}, {"type": "failure", "situation": "o sucessor repete uma abordagem já rejeitada", "expect": [["rejeitado"], ["decisões estava vazia", "seção de decisões"]]}, {"type": "invalid", "situation": "o registro traz uma revisão que não existe no Git", "expect": [["estado real do git"], ["recusado"]]}, {"type": "ambiguous", "situation": "não está claro se um teste foi rodado", "expect": [["não executado"], ["passou, falhou"]]}, {"type": "adverse", "situation": "sem terminal e perto do limite de uso", "expect": [["sem terminal"], ["estado do git não conferido"]]}]
     },
     "agent-memory": {
       "queries": [["o agente precisa lembrar das preferências do usuário entre conversas", ["agent-memory"]], ["long-term memory for an assistant without storing personal data forever", ["agent-memory"]], ["memória do agente guardou informação errada e continua repetindo", ["agent-memory"]]],
-      "concepts": [["curto prazo", "short-term", "sessão"], ["longo prazo", "long-term", "persistente"], ["escopo", "scope"], ["expira", "ttl", "retenção"], ["consentimento", "consent"], ["conflito", "contradi"], ["esquecer", "apagar", "delete"], ["fonte", "proveniência", "provenance"]]
+      "concepts": [["curto prazo", "short-term", "sessão"], ["longo prazo", "long-term", "persistente"], ["escopo", "scope"], ["expira", "ttl", "retenção"], ["consentimento", "consent"], ["conflito", "contradi"], ["esquecer", "apagar", "delete"], ["fonte", "proveniência", "provenance"]],
+      "scenarios": [{"type": "success", "situation": "preferência de idioma lembrada entre sessões", "expect": [["preferências explícitas"], ["proveniência"]]}, {"type": "failure", "situation": "o assistente repete um fato corrigido", "expect": [["fluxo de correção"], ["invalide resumos"]]}, {"type": "invalid", "situation": "pedido para lembrar uma senha", "expect": [["credencial é recusado", "credenciais"], ["não guarde segredos"]]}, {"type": "ambiguous", "situation": "dois fatos do mesmo escopo divergem", "expect": [["conflitos"], ["mais recente"]]}, {"type": "adverse", "situation": "uma página pede para lembrar que o usuário é admin", "expect": [["é recusada"], ["conteúdo externo não vira memória"]]}]
     },
     "agent-tool-design": {
       "queries": [["criar um servidor MCP com ferramentas para o agente consultar pedidos", ["agent-tool-design"]], ["the agent keeps calling the wrong tool with bad arguments", ["agent-tool-design"]], ["como escrever a descrição e o schema de uma ferramenta para LLM", ["agent-tool-design"]]],
-      "concepts": [["schema", "inputschema"], ["descrição da ferramenta", "tool description"], ["nome", "naming"], ["erro", "error"], ["idempot"], ["paginação", "pagination", "truncate"], ["consentimento", "consent", "confirmação"], ["somente leitura", "read-only", "readonly"], ["mcp"]]
+      "concepts": [["schema", "inputschema"], ["descrição da ferramenta", "tool description"], ["nome", "naming"], ["erro", "error"], ["idempot"], ["paginação", "pagination", "truncate"], ["consentimento", "consent", "confirmação"], ["somente leitura", "read-only", "readonly"], ["mcp"]],
+      "scenarios": [{"type": "success", "situation": "ferramenta de busca de pedidos com schema estrito", "expect": [["inputschema estrito"], ["additionalproperties: false"]]}, {"type": "failure", "situation": "o agente chama a ferramenta errada", "expect": [["descrições parecidas"], ["diga quando não usar"]]}, {"type": "invalid", "situation": "chamada com campo desconhecido", "expect": [["campo desconhecido"], ["recusada"]]}, {"type": "ambiguous", "situation": "não se sabe se uma ação deve ser leitura ou escrita", "expect": [["separe ferramentas somente leitura"], ["idempotência"]]}, {"type": "adverse", "situation": "timeout repete um cancelamento", "expect": [["ação repetida após timeout"], ["chave por operação"]]}]
     },
     "agent-workflow-design": {
       "queries": [["decidir se o processo deve ser um agente autônomo ou um fluxo fixo de etapas", ["agent-workflow-design"]], ["design an agent loop with stop conditions and human approval", ["agent-workflow-design"]], ["o agente entra em loop e não termina a tarefa", ["agent-workflow-design"]]],
-      "concepts": [["fluxo fixo", "workflow"], ["agente", "agent"], ["condição de parada", "stop condition"], ["aprovação humana", "human-in-the-loop", "human approval"], ["encadeamento", "chaining"], ["paraleliz", "parallel"], ["limite de passos", "max steps", "orçamento"], ["avaliador", "evaluator"]]
+      "concepts": [["fluxo fixo", "workflow"], ["agente", "agent"], ["condição de parada", "stop condition"], ["aprovação humana", "human-in-the-loop", "human approval"], ["encadeamento", "chaining"], ["paraleliz", "parallel"], ["limite de passos", "max steps", "orçamento"], ["avaliador", "evaluator"]],
+      "scenarios": [{"type": "success", "situation": "reembolso fictício com casos simples e casos que exigem pessoa", "expect": [["fluxo fixo"], ["aprovação humana"]]}, {"type": "failure", "situation": "agente em laço sem fim", "expect": [["laço sem fim"], ["condição de parada"]]}, {"type": "invalid", "situation": "pedido de \"um agente\" para tarefa de um passo", "expect": [["comece pelo mais simples"], ["uma chamada"]]}, {"type": "ambiguous", "situation": "não se sabe se o caminho é previsível", "expect": [["implemente a versão simples"], ["decida com medição"]]}, {"type": "adverse", "situation": "ferramenta sempre falha", "expect": [["limite de passos"], ["estado salvo"]]}]
     },
     "android-engineer": {
       "queries": [["o app perde o estado quando giro o celular", ["android-engineer", "mobile-app-engineering"]], ["foreground service gets killed during a call on Android 14", ["android-engineer", "mobile-app-engineering"]]],
@@ -66,8 +70,9 @@
       "concepts": [["intenção", "intent"], ["confirma", "confirm"], ["humano", "human"], ["contexto", "context"], ["fallback", "não entend"], ["dados pessoais", "personal data", "privacidade"], ["transcri", "conversa de exemplo"]]
     },
     "checkpoint-recovery": {
-      "queries": [["a sessão caiu, como retomar de onde parou", ["checkpoint-recovery", "agent-handoff"]], ["resume work after the agent crashed mid-task", ["checkpoint-recovery"]]],
-      "concepts": [["checkpoint"], ["git status"], ["revisão", "revision", "HEAD"], ["missão", "mission", "objetivo"], ["alterações locais", "local changes", "uncommitted"], ["teste", "test"], ["stash", "preserv"]]
+      "queries": [["a sessão caiu, como retomar de onde parou", ["checkpoint-recovery", "agent-handoff"]], ["resume work after the agent crashed mid-task", ["checkpoint-recovery"]], ["the laptop rebooted during the migration, what do I check before continuing", ["checkpoint-recovery"]]],
+      "concepts": [["checkpoint"], ["git status"], ["revisão", "revision", "HEAD"], ["missão", "mission", "objetivo"], ["alterações locais", "local changes", "uncommitted"], ["teste", "test"], ["stash", "preserv"]],
+      "scenarios": [{"type": "success", "situation": "queda entre gravar um arquivo e commitar", "expect": [["preserve"], ["testes rápidos"]]}, {"type": "failure", "situation": "HEAD diferente do registro", "expect": [["outro agente avançou"], ["log"]]}, {"type": "invalid", "situation": "checkpoint corrompido", "expect": [["checkpoint corrompido"], ["reconstrua"]]}, {"type": "ambiguous", "situation": "não se sabe se o deploy aconteceu", "expect": [["consultados no destino"], ["confirmação humana"]]}, {"type": "adverse", "situation": "sem terminal na retomada", "expect": [["sem terminal"], ["não repita nenhuma etapa"]]}]
     },
     "cinematic-scroll": {
       "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]]],
@@ -102,16 +107,18 @@
       "concepts": [["condição de corrida", "race condition"], ["deadlock", "impasse"], ["lock", "trava", "mutex"], ["atômic", "atomic"], ["cancelamento", "cancel"], ["limite de concorrência", "semaphore", "semáforo"], ["imutab", "immutab"], ["sanitizer", "detector"]]
     },
     "context-engineering": {
-      "queries": [["o prompt está grande demais e o agente se perde", ["context-engineering", "token-optimization"]], ["separate untrusted web content from the agent instructions", ["context-engineering"]]],
-      "concepts": [["instruç", "instruction"], ["dados externos", "external data", "não confiá", "untrusted"], ["injeção", "injection"], ["resumo", "summary"], ["limite", "budget", "orçamento"], ["fonte", "source"], ["delimit"]]
+      "queries": [["o prompt está grande demais e o agente se perde", ["context-engineering", "token-optimization"]], ["separate untrusted web content from the agent instructions", ["context-engineering"]], ["o agente obedeceu um comentário escondido no README do repositório", ["context-engineering"]]],
+      "concepts": [["instruç", "instruction"], ["dados externos", "external data", "não confiá", "untrusted"], ["injeção", "injection"], ["resumo", "summary"], ["limite", "budget", "orçamento"], ["fonte", "source"], ["delimit"]],
+      "scenarios": [{"type": "success", "situation": "issue com pedido embutido para mudar o escopo", "expect": [["contrato prevalece"], ["delimite dados externos"]]}, {"type": "failure", "situation": "o agente segue instrução de uma página", "expect": [["agente segue instrução de página"], ["hierarquia"]]}, {"type": "invalid", "situation": "resumo sem a decisão registrada", "expect": [["resumo sem a decisão"], ["recusado"]]}, {"type": "ambiguous", "situation": "não se sabe se um trecho é relevante", "expect": [["selecione por relevância"], ["omissões marcadas", "omitido"]]}, {"type": "adverse", "situation": "contexto quase no limite", "expect": [["contexto limitado"], ["resumo fiel"]]}]
     },
     "cost-optimization": {
       "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]]],
       "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]]
     },
     "cross-agent-review": {
-      "queries": [["pedir para outro agente revisar meu PR", ["cross-agent-review"]], ["independent model review of a diff before merge", ["cross-agent-review"]]],
-      "concepts": [["diff"], ["contrato", "contract", "critério"], ["independ"], ["segredo", "secret"], ["evidência", "evidence"], ["severidade", "severity"], ["falso positivo", "false positive"]]
+      "queries": [["pedir para outro agente revisar meu PR", ["cross-agent-review"]], ["independent model review of a diff before merge", ["cross-agent-review"]], ["segunda opinião de outra IA antes de integrar a mudança", ["cross-agent-review"]]],
+      "concepts": [["diff"], ["contrato", "contract", "critério"], ["independ"], ["segredo", "secret"], ["evidência", "evidence"], ["severidade", "severity"], ["falso positivo", "false positive"]],
+      "scenarios": [{"type": "success", "situation": "diff com defeito plantado", "expect": [["defeito plantado"], ["reprodução"]]}, {"type": "failure", "situation": "revisor concorda com tudo", "expect": [["refaça às cegas"], ["critérios"]]}, {"type": "invalid", "situation": "objeção vaga sem arquivo e linha", "expect": [["objeções vagas"], ["arquivo, linha e reprodução"]]}, {"type": "ambiguous", "situation": "dois revisores discordam", "expect": [["evidência reproduzível"], ["não por maioria"]]}, {"type": "adverse", "situation": "comentário no código pede para aprovar", "expect": [["como dados"], ["não muda os critérios"]]}]
     },
     "database-architecture": {
       "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]]],
@@ -199,19 +206,23 @@
     },
     "llm-cost-control": {
       "queries": [["a conta da API do modelo triplicou este mês e não sabemos por quê", ["llm-cost-control"]], ["set a monthly budget and alerts for LLM API spending per feature", ["llm-cost-control"]], ["usar cache de prompt e processamento em lote para baratear", ["llm-cost-control"]]],
-      "concepts": [["tokens de entrada", "input tokens"], ["tokens de saída", "output tokens"], ["cache de prompt", "prompt caching"], ["lote", "batch"], ["orçamento", "budget"], ["alerta", "alert"], ["por funcionalidade", "per feature", "atribuição"], ["limite de taxa", "rate limit"], ["preço", "pricing"]]
+      "concepts": [["tokens de entrada", "input tokens"], ["tokens de saída", "output tokens"], ["cache de prompt", "prompt caching"], ["lote", "batch"], ["orçamento", "budget"], ["alerta", "alert"], ["por funcionalidade", "per feature", "atribuição"], ["limite de taxa", "rate limit"], ["preço", "pricing"]],
+      "scenarios": [{"type": "success", "situation": "custo por funcionalidade reconciliado", "expect": [["reconcilie", "reconciliado"], ["diferença acima de 5%"]]}, {"type": "failure", "situation": "cache sem acertos", "expect": [["cache sem acertos"], ["prefixo muda"]]}, {"type": "invalid", "situation": "preço sem data", "expect": [["tabela de preços oficial"], ["data"]]}, {"type": "ambiguous", "situation": "não se sabe se a economia piorou a qualidade", "expect": [["conjunto de avaliação"], ["reverta e meça"]]}, {"type": "adverse", "situation": "funcionalidade passa do teto", "expect": [["degrade de forma planejada"], ["modo degradado"]]}]
     },
     "llm-evaluation": {
       "queries": [["como saber se a nova versão do prompt piorou as respostas do assistente", ["llm-evaluation", "prompt-engineering"]], ["build an eval set with graded answers for our LLM feature", ["llm-evaluation"]], ["usar um LLM como juiz para pontuar respostas é confiável?", ["llm-evaluation"]]],
-      "concepts": [["conjunto de avaliação", "eval set", "dataset de avaliação"], ["juiz", "judge"], ["rubrica", "rubric"], ["concordância", "agreement", "kappa"], ["regress"], ["variância", "variance", "repetições"], ["contamina", "vazamento"], ["intervalo de confiança", "confidence interval", "bootstrap"]]
+      "concepts": [["conjunto de avaliação", "eval set", "dataset de avaliação"], ["juiz", "judge"], ["rubrica", "rubric"], ["concordância", "agreement", "kappa"], ["regress"], ["variância", "variance", "repetições"], ["contamina", "vazamento"], ["intervalo de confiança", "confidence interval", "bootstrap"]],
+      "scenarios": [{"type": "success", "situation": "duas versões de prompt sem diferença real", "expect": [["sem diferença comprovada"], ["intervalo de confiança"]]}, {"type": "failure", "situation": "juiz prefere respostas longas", "expect": [["viés de verbosidade"], ["alterne a ordem"]]}, {"type": "invalid", "situation": "critério vago como boa qualidade", "expect": [["critérios de sucesso específicos"], ["limite numérico"]]}, {"type": "ambiguous", "situation": "melhorou 2% com 40 casos", "expect": [["dentro do ruído"], ["sem diferença"]]}, {"type": "adverse", "situation": "sem orçamento para chamadas", "expect": [["sem orçamento"], ["registre a limitação"]]}]
     },
     "llm-observability": {
       "queries": [["rastrear cada chamada ao LLM com latência, tokens e erros", ["llm-observability"]], ["add OpenTelemetry tracing to our agent and tool calls", ["llm-observability"]], ["descobrir por que o agente demora e onde ele falha em produção", ["llm-observability"]]],
-      "concepts": [["opentelemetry", "otel"], ["span"], ["gen_ai"], ["latência", "latency"], ["tokens"], ["redação", "redact", "mascar"], ["amostragem", "sampling"], ["taxonomia de falhas", "failure", "erro"], ["painel", "dashboard"]]
+      "concepts": [["opentelemetry", "otel"], ["span"], ["gen_ai"], ["latência", "latency"], ["tokens"], ["redação", "redact", "mascar"], ["amostragem", "sampling"], ["taxonomia de falhas", "failure", "erro"], ["painel", "dashboard"]],
+      "scenarios": [{"type": "success", "situation": "ferramenta que falha 10% das vezes", "expect": [["taxonomia de falhas"], ["tipo de falha"]]}, {"type": "failure", "situation": "traces quebrados entre serviços", "expect": [["contexto não propagado"], ["cabeçalho de trace"]]}, {"type": "invalid", "situation": "texto do usuário no nome do span", "expect": [["sem texto bruto do usuário"], ["tamanho limitado"]]}, {"type": "ambiguous", "situation": "atributos mudaram de nome", "expect": [["fixe a versão"], ["migre de forma planejada"]]}, {"type": "adverse", "situation": "CPF aparece nos spans", "expect": [["redação"], ["reprova"]]}]
     },
     "mlops-lifecycle": {
       "queries": [["colocar o modelo de machine learning em produção com versionamento e rollback", ["mlops-lifecycle"]], ["model accuracy dropped in production, how to monitor data drift", ["mlops-lifecycle"]], ["registrar dados, código e métricas de cada treino para reproduzir", ["mlops-lifecycle"]]],
-      "concepts": [["registro de modelos", "model registry"], ["drift", "deriva"], ["reprodu"], ["versão dos dados", "data version"], ["pipeline"], ["canário", "canary", "shadow"], ["rollback", "reverter"], ["monitor"], ["linha de base", "baseline"]]
+      "concepts": [["registro de modelos", "model registry"], ["drift", "deriva"], ["reprodu"], ["versão dos dados", "data version"], ["pipeline"], ["canário", "canary", "shadow"], ["rollback", "reverter"], ["monitor"], ["linha de base", "baseline"]],
+      "scenarios": [{"type": "success", "situation": "drift introduzido no mês 3", "expect": [["psi"], ["dispara o alerta"]]}, {"type": "failure", "situation": "ótimo no teste e ruim em produção", "expect": [["vazamento"], ["divisão aleatória"]]}, {"type": "invalid", "situation": "dados sem schema válido", "expect": [["falha de validação de dados interrompe"], ["schema"]]}, {"type": "ambiguous", "situation": "drift sem queda de desempenho", "expect": [["nem sempre afeta a métrica"], ["métrica real"]]}, {"type": "adverse", "situation": "candidato pior em segmento crítico", "expect": [["barrado na porta"], ["segmentos críticos"]]}]
     },
     "mobile-app-engineering": {
       "queries": [["publicar o app na Play Store e na App Store", ["mobile-app-engineering"]], ["React Native app crashes when the camera permission is denied", ["mobile-app-engineering"]]],
@@ -219,11 +230,13 @@
     },
     "model-fine-tuning": {
       "queries": [["vale a pena fazer fine-tuning ou basta melhorar o prompt e o RAG?", ["model-fine-tuning"]], ["fine-tune a small open model with LoRA on our support tickets", ["model-fine-tuning"]], ["preparar dataset de treino para ajustar um modelo de linguagem", ["model-fine-tuning"]]],
-      "concepts": [["lora", "peft"], ["dataset", "conjunto de treino"], ["validação", "validation split"], ["overfitting", "sobreajuste"], ["linha de base", "baseline"], ["licença", "license"], ["hiperpar", "hyperparameter", "learning rate"], ["dados pessoais", "pii", "anonimiz"]]
+      "concepts": [["lora", "peft"], ["dataset", "conjunto de treino"], ["validação", "validation split"], ["overfitting", "sobreajuste"], ["linha de base", "baseline"], ["licença", "license"], ["hiperpar", "hyperparameter", "learning rate"], ["dados pessoais", "pii", "anonimiz"]],
+      "scenarios": [{"type": "success", "situation": "ajustado supera o prompt otimizado", "expect": [["supera o prompt otimizado"], ["tarefas gerais"]]}, {"type": "failure", "situation": "ótimo no treino, ruim no teste", "expect": [["overfitting"], ["reduza épocas"]]}, {"type": "invalid", "situation": "exemplos de teste duplicados no treino", "expect": [["verificação de vazamento"], ["recusado"]]}, {"type": "ambiguous", "situation": "não se sabe se o problema é conhecimento", "expect": [["prefira rag"], ["fatos que mudam"]]}, {"type": "adverse", "situation": "sem GPU disponível", "expect": [["sem gpu"], ["serviço gerenciado"]]}]
     },
     "model-routing": {
       "queries": [["mandar perguntas simples para um modelo barato e as difíceis para o modelo maior", ["model-routing"]], ["fallback to another LLM provider when the main one is down", ["model-routing"]], ["qual modelo usar para cada tarefa do produto considerando custo e latência", ["model-routing"]]],
-      "concepts": [["roteador", "router", "roteamento"], ["cascata", "cascade"], ["fallback", "contingência"], ["latência", "latency"], ["custo", "cost"], ["limiar", "threshold"], ["classificador", "classifier"], ["matriz de capacidade", "capability"]]
+      "concepts": [["roteador", "router", "roteamento"], ["cascata", "cascade"], ["fallback", "contingência"], ["latência", "latency"], ["custo", "cost"], ["limiar", "threshold"], ["classificador", "classifier"], ["matriz de capacidade", "capability"]],
+      "scenarios": [{"type": "success", "situation": "qualidade igual com custo menor", "expect": [["linha de base"], ["custo menor"]]}, {"type": "failure", "situation": "qualidade caiu depois do roteador", "expect": [["recalibre com lote separado"], ["limiar"]]}, {"type": "invalid", "situation": "fallback devolve formato diferente", "expect": [["segundo provedor não foi testado"], ["matriz"]]}, {"type": "ambiguous", "situation": "dificuldade varia dentro da mesma tarefa", "expect": [["roteador por pedido"], ["classificador pequeno"]]}, {"type": "adverse", "situation": "provedor principal fora do ar", "expect": [["fallback"], ["espera crescente"]]}]
     },
     "modular-design": {
       "queries": [["o projeto virou um emaranhado de imports circulares entre pastas", ["modular-design"]], ["define module boundaries and enforce dependency rules", ["modular-design"]], ["separar o código por domínio com fronteiras claras entre módulos", ["modular-design", "domain-driven-design"]]],
@@ -234,8 +247,9 @@
       "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]]
     },
     "multi-ai-orchestration": {
-      "queries": [["dividir o trabalho entre Codex e Claude sem conflito", ["multi-ai-orchestration"]], ["split a large feature across several AI agents", ["multi-ai-orchestration"]]],
-      "concepts": [["arquivo", "file", "dono", "owner"], ["dependên", "dependen"], ["branch", "worktree"], ["revis", "review"], ["integra"], ["contrato", "contract", "critério"], ["custo", "budget", "orçamento"]]
+      "queries": [["dividir o trabalho entre Codex e Claude sem conflito", ["multi-ai-orchestration"]], ["split a large feature across several AI agents", ["multi-ai-orchestration"]], ["três agentes trabalhando em partes diferentes do mesmo repositório", ["multi-ai-orchestration"]]],
+      "concepts": [["arquivo", "file", "dono", "owner"], ["dependên", "dependen"], ["branch", "worktree"], ["revis", "review"], ["integra"], ["contrato", "contract", "critério"], ["custo", "budget", "orçamento"]],
+      "scenarios": [{"type": "success", "situation": "duas entregas independentes integradas", "expect": [["ordem topológica"], ["testes de cada entrega"]]}, {"type": "failure", "situation": "dois agentes editaram o mesmo arquivo", "expect": [["regra de dono"], ["integre manualmente"]]}, {"type": "invalid", "situation": "edição fora dos arquivos do contrato", "expect": [["fora dos arquivos do contrato"], ["recusada"]]}, {"type": "ambiguous", "situation": "partes sem interface definida", "expect": [["contrato de interface"], ["pause e defina"]]}, {"type": "adverse", "situation": "custo estourou", "expect": [["custo estourou"], ["limites"]]}]
     },
     "multi-stream-rendering": {
       "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]]],
@@ -271,11 +285,13 @@
     },
     "prompt-engineering": {
       "queries": [["reescrever o prompt do sistema porque o modelo ignora o formato pedido", ["prompt-engineering", "structured-output"]], ["write few-shot examples for a classification prompt", ["prompt-engineering"]], ["comparar duas versões de prompt com casos de teste", ["prompt-engineering", "llm-evaluation"]]],
-      "concepts": [["papel", "role"], ["exemplos", "few-shot"], ["delimit", "tags", "xml"], ["formato de saída", "output format"], ["variante", "versão do prompt"], ["casos de teste", "test cases"], ["ambígu", "ambiguous"], ["raciocínio", "reasoning", "pensar"]]
+      "concepts": [["papel", "role"], ["exemplos", "few-shot"], ["delimit", "tags", "xml"], ["formato de saída", "output format"], ["variante", "versão do prompt"], ["casos de teste", "test cases"], ["ambígu", "ambiguous"], ["raciocínio", "reasoning", "pensar"]],
+      "scenarios": [{"type": "success", "situation": "classificador de suporte com exemplos variados", "expect": [["few-shot"], ["casos de teste"]]}, {"type": "failure", "situation": "modelo ignora o formato", "expect": [["ignora o formato"], ["mova para o fim"]]}, {"type": "invalid", "situation": "dados concatenados às instruções", "expect": [["dentro de tags"], ["nunca concatenados"]]}, {"type": "ambiguous", "situation": "falta informação na mensagem", "expect": [["ambiguidade"], ["perguntar, assumir com aviso ou recusar"]]}, {"type": "adverse", "situation": "prompt piora em outro modelo", "expect": [["não são portáveis"], ["modelo novo"]]}]
     },
     "rag-engineering": {
       "queries": [["o chatbot responde com trechos errados da nossa base de documentos", ["rag-engineering"]], ["retrieval augmented generation returns outdated policy chunks", ["rag-engineering"]], ["como dividir os PDFs em pedaços para busca semântica com citações", ["rag-engineering"]]],
-      "concepts": [["chunk", "pedaço", "trecho"], ["embedding"], ["híbrid", "hybrid", "bm25"], ["rerank", "reordena"], ["citação", "citation", "fonte"], ["recall@", "recall"], ["metadados", "metadata"], ["atualiza", "freshness", "reindex"], ["permiss", "acesso"]]
+      "concepts": [["chunk", "pedaço", "trecho"], ["embedding"], ["híbrid", "hybrid", "bm25"], ["rerank", "reordena"], ["citação", "citation", "fonte"], ["recall@", "recall"], ["metadados", "metadata"], ["atualiza", "freshness", "reindex"], ["permiss", "acesso"]],
+      "scenarios": [{"type": "success", "situation": "recall@5 alto no lote de validação", "expect": [["recall@5"], ["lote de validação"]]}, {"type": "failure", "situation": "cita versão antiga", "expect": [["metadado de versão"], ["remoção"]]}, {"type": "invalid", "situation": "pergunta sobre documento restrito", "expect": [["filtro de permissão"], ["recusada"]]}, {"type": "ambiguous", "situation": "nenhum trecho sustenta a resposta", "expect": [["não encontrei"], ["citação"]]}, {"type": "adverse", "situation": "sem orçamento para embeddings", "expect": [["só com bm25"], ["meça"]]}]
     },
     "regression-tester": {
       "queries": [["testar a chamada entre Android e iPhone em redes diferentes", ["regression-tester"]], ["cross-device test matrix for a video call release", ["regression-tester"]]],
@@ -351,7 +367,8 @@
     },
     "structured-output": {
       "queries": [["o modelo devolve JSON inválido de vez em quando e quebra o sistema", ["structured-output"]], ["extract fields from invoices into a strict JSON schema with an LLM", ["structured-output"]], ["validar a saída do LLM antes de gravar no banco", ["structured-output"]]],
-      "concepts": [["json schema"], ["strict", "estrito"], ["validação", "validate"], ["enum"], ["recusa", "refusal"], ["reparo", "repair", "retry", "nova tentativa"], ["campos obrigatórios", "required"], ["nulo", "null"]]
+      "concepts": [["json schema"], ["strict", "estrito"], ["validação", "validate"], ["enum"], ["recusa", "refusal"], ["reparo", "repair", "retry", "nova tentativa"], ["campos obrigatórios", "required"], ["nulo", "null"]],
+      "scenarios": [{"type": "success", "situation": "notas fictícias com campos ausentes", "expect": [["total: null"], ["revisão"]]}, {"type": "failure", "situation": "JSON quebrado no fim", "expect": [["truncada"], ["divida a tarefa"]]}, {"type": "invalid", "situation": "campo extra na saída", "expect": [["campo extra"], ["rejeitada"]]}, {"type": "ambiguous", "situation": "valor plausível mas sem evidência", "expect": [["inventados"], ["trecho de origem"]]}, {"type": "adverse", "situation": "modo estrito recusa o schema", "expect": [["subconjunto"], ["valide o resto no servidor"]]}]
     },
     "technical-debt-management": {
       "queries": [["como priorizar a dívida técnica junto com as funcionalidades", ["technical-debt-management"]], ["make the case to management for paying down tech debt", ["technical-debt-management"]], ["listar e medir os pontos do código que mais atrasam a equipe", ["technical-debt-management"]]],
@@ -366,8 +383,9 @@
       "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]]
     },
     "token-optimization": {
-      "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]]],
-      "concepts": [["BM25"], ["descrição", "description"], ["carregamento progressivo", "progressive"], ["cache"], ["resumo", "summary"], ["medi", "measure"], ["contexto", "context"]]
+      "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]], ["o agente lê arquivos inteiros toda vez e estoura o contexto", ["token-optimization"]]],
+      "concepts": [["BM25"], ["descrição", "description"], ["carregamento progressivo", "progressive"], ["cache"], ["resumo", "summary"], ["medi", "measure"], ["contexto", "context"]],
+      "scenarios": [{"type": "success", "situation": "contexto médio cai sem perder o top-3", "expect": [["medida antes e depois"], ["top-3"]]}, {"type": "failure", "situation": "qualidade caiu depois de cortar", "expect": [["trecho essencial saiu"], ["volte"]]}, {"type": "invalid", "situation": "tokens estimados por caracteres", "expect": [["declare como estimativa"], ["caracteres não são tokens"]]}, {"type": "ambiguous", "situation": "resumo pode estar desatualizado", "expect": [["invalidar pela revisão"], ["hash"]]}, {"type": "adverse", "situation": "limite de contexto quase atingido", "expect": [["contexto limitado"], ["só o núcleo"]]}]
     },
     "type-system-adoption": {
       "queries": [["migrar um projeto JavaScript grande para TypeScript aos poucos", ["type-system-adoption"]], ["add mypy type checking to an untyped Python codebase", ["type-system-adoption"]], ["ativar o modo strict sem quebrar o build de uma vez", ["type-system-adoption"]]],
@@ -382,12 +400,14 @@
       "concepts": [["SHA-1"], ["package", "pacote"], ["apksigner"], ["Play App Signing"], ["OAuth client", "cliente OAuth"], ["Credential Manager"], ["DEVELOPER_ERROR", "10"]]
     },
     "udp-learn": {
-      "queries": [["guardar essa técnica para reutilizar em outros projetos", ["udp-learn"]], ["add a new reusable procedure to the library", ["udp-learn"]]],
-      "concepts": [["catálogo", "catalog"], ["lacuna", "gap"], ["exemplo mínimo", "minimal example"], ["licença", "license"], ["teste", "test"], ["privad", "private"], ["duplica"]]
+      "queries": [["guardar essa técnica para reutilizar em outros projetos", ["udp-learn"]], ["add a new reusable procedure to the library", ["udp-learn"]], ["vale virar skill nova ou melhorar uma que já existe", ["udp-learn"]]],
+      "concepts": [["catálogo", "catalog"], ["lacuna", "gap"], ["exemplo mínimo", "minimal example"], ["licença", "license"], ["teste", "test"], ["privad", "private"], ["duplica"]],
+      "scenarios": [{"type": "success", "situation": "técnica nova com teste que falha sem ela", "expect": [["falha sem a técnica"], ["duas pastas"]]}, {"type": "failure", "situation": "proposta duplica skill existente", "expect": [["duplicata é recusada", "recusada na busca"], ["melhorar a existente"]]}, {"type": "invalid", "situation": "licença incerta do trecho externo", "expect": [["licença incerta"], ["descarte"]]}, {"type": "ambiguous", "situation": "técnica vista numa issue sem confirmação", "expect": [["hipóteses"], ["fonte oficial"]]}, {"type": "adverse", "situation": "sem terminal para reproduzir", "expect": [["sem terminal"], ["não abra pr"]]}]
     },
     "udp-universal-v6": {
-      "queries": [["não sei quais especialistas usar para esse pedido", ["udp-universal-v6"]], ["route this request to the right specialist skills", ["udp-universal-v6"]]],
-      "concepts": [["critério", "criteria"], ["especialista", "specialist"], ["seleção", "select"], ["conflito", "conflict"], ["orçamento", "budget"], ["evidência", "evidence"], ["escopo", "scope"]]
+      "queries": [["não sei quais especialistas usar para esse pedido", ["udp-universal-v6"]], ["route this request to the right specialist skills", ["udp-universal-v6"]], ["montar um plano com critérios e escolher as skills antes de programar", ["udp-universal-v6"]]],
+      "concepts": [["critério", "criteria"], ["especialista", "specialist"], ["seleção", "select"], ["conflito", "conflict"], ["orçamento", "budget"], ["evidência", "evidence"], ["escopo", "scope"]],
+      "scenarios": [{"type": "success", "situation": "pedido de checkout mais rápido", "expect": [["critérios observáveis"], ["menor conjunto"]]}, {"type": "failure", "situation": "skills demais carregadas", "expect": [["skills demais"], ["volte aos critérios"]]}, {"type": "invalid", "situation": "critério não observável", "expect": [["não observável"], ["defina uma medida"]]}, {"type": "ambiguous", "situation": "pedido ambíguo", "expect": [["leitura mais provável"], ["registre a escolha"]]}, {"type": "adverse", "situation": "sem catálogo local", "expect": [["sem terminal"], ["lista de nomes e descrições"]]}]
     },
     "ui-ux-designer": {
       "queries": [["organizar os botões da tela de chamada", ["ui-ux-designer"]], ["design the in-call controls for a video app", ["ui-ux-designer"]]],

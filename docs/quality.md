@@ -7,22 +7,22 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 0 |
-| Com achados corrigidos | 0 |
-| Com os 5 tipos de cenário | 0 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 0 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 400 |
+| Auditadas individualmente (leitura) | 20 |
+| Com achados corrigidos | 20 |
+| Com os 5 tipos de cenário | 20 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 17 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 383 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 0 |
+| Achados corrigidos | 40 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/0/0 |
 
 ## Por departamento · By department
 
 | Departamento | Skills | Lidas | Nota 6.0 média | Nota 7.0 média | Mín. 7.0 | Cenários completos | Exemplos validados |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ai | 20 | 0 | 81.8 | 54.8 | 45 | 0 | 15 |
+| ai | 20 | 20 | 83.0 | 76.8 | 71 | 20 | 15 |
 | automation | 20 | 0 | 82.9 | 57.0 | 49 | 0 | 18 |
 | backend | 20 | 0 | 81.7 | 54.1 | 47 | 0 | 14 |
 | business | 20 | 0 | 83.0 | 55.5 | 54 | 0 | 6 |
@@ -39,7 +39,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | graphics | 20 | 0 | 81.5 | 54.9 | 49 | 0 | 16 |
 | marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
 | mobile | 20 | 0 | 82.3 | 54.2 | 48 | 0 | 3 |
-| quality | 20 | 0 | 82.0 | 54.9 | 46 | 0 | 13 |
+| quality | 20 | 0 | 82.0 | 55.0 | 48 | 0 | 13 |
 | security | 20 | 0 | 81.0 | 53.1 | 48 | 0 | 14 |
 | software | 20 | 0 | 80.9 | 53.5 | 45 | 0 | 14 |
 
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 5.95 |
-| Execução prática | 11 | 15 | 7.35 |
-| Compatibilidade entre IAs | 10 | 15 | 5.0 |
-| Testes e evidências | 10 | 15 | 2.32 |
-| Segurança e privacidade | 8 | 10 | 6.1 |
-| Seleção e colaboração | 10 | 10 | 9.54 |
+| Precisão técnica | 10 | 15 | 6.17 |
+| Execução prática | 11 | 15 | 7.4 |
+| Compatibilidade entre IAs | 10 | 15 | 5.25 |
+| Testes e evidências | 10 | 15 | 2.71 |
+| Segurança e privacidade | 8 | 10 | 6.18 |
+| Seleção e colaboração | 10 | 10 | 9.55 |
 | Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 3.92 |
-| Documentação e fontes | 5 | 5 | 4.67 |
+| Tratamento de erros | 5 | 5 | 3.97 |
+| Documentação e fontes | 5 | 5 | 4.72 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -86,12 +86,10 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 |---|---|---:|---:|---|---|
 | `lesson-design` | education | 78 | 40 | pending | — |
 | `architecture-decision-records` | software | 80 | 45 | pending | — |
-| `cross-agent-review` | ai | 79 | 45 | pending | — |
 | `requirements-engineering` | software | 80 | 45 | pending | — |
 | `marketing-attribution` | marketing | 83 | 46 | pending | — |
 | `marketing-consent` | marketing | 83 | 46 | pending | — |
 | `meeting-facilitation` | delivery | 83 | 46 | pending | — |
-| `self-verification` | quality | 80 | 46 | pending | — |
 | `technology-update-audit` | software | 78 | 46 | pending | — |
 | `accessibility-engineering` | design | 80 | 47 | pending | — |
 | `advanced-ui-ux` | design | 76 | 47 | pending | — |
@@ -99,7 +97,6 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `backend-engineering` | backend | 78 | 47 | pending | — |
 | `information-architecture` | design | 80 | 47 | pending | — |
 | `third-party-scripts` | frontend | 80 | 47 | pending | — |
-| `udp-universal-v6` | ai | 79 | 47 | pending | — |
 | `android-engineer` | mobile | 78 | 48 | pending | — |
 | `authentication-security` | security | 78 | 48 | pending | — |
 | `backend-performance` | backend | 80 | 48 | pending | — |
@@ -109,5 +106,8 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `interactive-portfolio` | frontend | 79 | 48 | pending | — |
 | `landing-page-builder` | frontend | 80 | 48 | pending | — |
 | `liquid-glass-design` | design | 81 | 48 | pending | — |
+| `root-cause-analysis` | software | 78 | 48 | pending | — |
+| `security-auditor` | security | 78 | 48 | pending | — |
+| `self-verification` | quality | 80 | 48 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

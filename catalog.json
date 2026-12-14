@@ -98,10 +98,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Transferência de tarefa",
     "description": {
-      "pt": "Use para passar uma tarefa para outra IA, sessão ou pessoa sem perder o rumo: objetivo e critérios, revisão e branch, decisões aprovadas e por quê, testes rodados com resultado, pendências, riscos e o próximo passo exato, num registro curto sem segredos nem histórico privado. Não use para retomar depois de uma interrupção (checkpoint-recovery).",
-      "en": "Hand a task to another AI, session or person: goal and criteria, revision and branch, decisions, tests with results, pending work, risks and the exact next step, without secrets."
+      "pt": "Use para passar uma tarefa para outra IA (Codex, Claude Code), sessão ou pessoa, ou deixar anotado o estado antes do limite de uso: objetivo e critérios, revisão e branch, decisões aprovadas e por quê, testes rodados com resultado, pendências, riscos e o próximo passo exato, num registro curto sem segredos nem histórico privado. Não use para retomar depois de uma interrupção (checkpoint-recovery).",
+      "en": "Hand a task to another AI, session or person, or note its state before a usage limit: goal and criteria, revision and branch, decisions, tests with results, pending work, risks and the exact next step, without secrets."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -112,7 +112,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-handoff/SKILL.md",
-    "sha256": "d8b4b097eb2dd2c942b226b82b247863d4c5f5c1d36a0e1a0b28e5880cbbaf5d",
+    "sha256": "b424ae689735a170c7a45c6193af2e43ddcf4ccb2fc1aceede32a72adc1f642f",
     "department": "ai"
   },
   {
@@ -1225,10 +1225,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Recuperação de checkpoint",
     "description": {
-      "pt": "Use para retomar com segurança uma tarefa interrompida (limite de uso, queda, troca de máquina): conferir missão, branch, revisão HEAD e alterações locais não commitadas, preservar o que existe, repetir só a etapa interrompida se for idempotente e evitar efeitos externos duplicados. Não use para escrever a passagem de tarefa (agent-handoff).",
-      "en": "Resume an interrupted task safely: check mission, branch, HEAD and uncommitted changes, preserve local work, repeat only idempotent steps and avoid duplicate external effects."
+      "pt": "Use para retomar com segurança uma tarefa interrompida (limite de uso, queda, reinício da máquina, migração interrompida): conferir missão, branch, revisão HEAD e alterações locais não commitadas, preservar o que existe, repetir só a etapa interrompida se for idempotente e evitar efeitos externos duplicados. Não use para escrever a passagem de tarefa (agent-handoff).",
+      "en": "Resume an interrupted task safely after a crash, reboot or interrupted migration: check what changed (mission, branch, HEAD, uncommitted changes) before continuing, preserve local work, repeat only idempotent steps and avoid duplicate external effects."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1239,7 +1239,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/checkpoint-recovery/SKILL.md",
-    "sha256": "5205e79eaf27a3201dd06fdd2527da8d7df9eb2151df6f49201da560a490ef4d",
+    "sha256": "da43d05fda924664ee5e1bfef07da4d8978695f1ce5fd4e3c3373e2ebb3987d4",
     "department": "ai"
   },
   {
@@ -1386,10 +1386,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Engenharia de contexto",
     "description": {
-      "pt": "Use para decidir o que entra no contexto de um agente: instruções autorizadas separadas de dados externos não confiáveis (páginas, arquivos, issues), defesa contra prompt injection, trechos delimitados com fonte e versão, resumos fiéis, ordem e limite do contexto e verificação de que o contrato da tarefa prevalece. Não use só para medir e reduzir tokens (token-optimization).",
-      "en": "Decide what enters an agent's context: authorized instructions separated from untrusted data, prompt-injection defense, delimited sources, faithful summaries and context limits."
+      "pt": "Use para decidir o que entra no contexto de um agente: instruções autorizadas separadas de dados externos não confiáveis (páginas, arquivos, issues), defesa contra prompt injection e instruções escondidas no README ou em arquivos que o agente lê, trechos delimitados com fonte e versão, resumos fiéis, ordem e limite do contexto e verificação de que o contrato da tarefa prevalece. Não use só para medir e reduzir tokens (token-optimization).",
+      "en": "Decide what enters an agent's context: authorized instructions separated from untrusted data, prompt-injection defense against hidden instructions in READMEs, comments or pages, delimited sources, faithful summaries and context limits."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1400,7 +1400,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/context-engineering/SKILL.md",
-    "sha256": "20e4fb225513966f5f1adbd467b66e81153b7319f29718b2b4d4d393bd53cea8",
+    "sha256": "c3826f46c9403cb294f296e51eee71640b3fab043fda7f5a18fa131f662d9223",
     "department": "ai"
   },
   {
@@ -1432,10 +1432,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Revisão cruzada",
     "description": {
-      "pt": "Use para pedir ou fazer a revisão independente do trabalho de outra IA ou pessoa: revisor recebe só contrato e diff autorizados, critérios definidos antes, cada objeção com evidência, reprodução e severidade, falsos positivos descartados e decisão final com o responsável. Não use como verificação final do próprio trabalho (self-verification).",
-      "en": "Request or perform an independent review: contract and authorized diff only, criteria set first, objections with evidence, reproduction and severity, decision kept with the owner."
+      "pt": "Use para pedir ou fazer a revisão independente (segunda opinião) do trabalho de outra IA ou pessoa antes de integrar: revisor recebe só contrato e diff autorizados, critérios definidos antes, cada objeção com evidência, reprodução e severidade, falsos positivos descartados e decisão final com o responsável. Não use como verificação final do próprio trabalho (self-verification).",
+      "en": "Request or perform an independent review, a second opinion from another AI or person before merging: contract and authorized diff only, criteria set first, objections with evidence, reproduction and severity, decision kept with the owner."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1446,7 +1446,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cross-agent-review/SKILL.md",
-    "sha256": "73780f5e963a1b4561fdfd189b3bcf6be3f6beff138291fc2bfa63f1d9576dba",
+    "sha256": "3955d3ec4044832493fdba9cc0f8fdf5b29b3daa27ab588d3bd05fd3dfa53a47",
     "department": "ai"
   },
   {
@@ -3065,10 +3065,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Orquestração de várias IAs",
     "description": {
-      "pt": "Use para dividir uma missão entre várias IAs ou agentes (Codex, Claude Code, Gemini CLI, Copilot, Cursor): entregas independentes com dependências explícitas, um único dono por arquivo, branch ou worktree por agente, contrato e critérios fixos, orçamento e limites, revisão isolada e integração controlada. Não use para a passagem de uma tarefa a um sucessor (agent-handoff).",
+      "pt": "Use para dividir uma missão entre várias IAs ou agentes no mesmo repositório (Codex, Claude Code, Gemini CLI, Copilot, Cursor): entregas independentes com dependências explícitas, um único dono por arquivo, branch ou worktree por agente, contrato e critérios fixos, orçamento e limites, revisão isolada e integração controlada. Não use para a passagem de uma tarefa a um sucessor (agent-handoff).",
       "en": "Split a mission across several AI agents: independent deliverables, one owner per file, branch or worktree per agent, fixed contracts, budgets, isolated review and controlled integration."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3079,7 +3079,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-ai-orchestration/SKILL.md",
-    "sha256": "fe1155f5b6586d8711b833d12efeec71bbb2929441294ae3a03d106c12d7b695",
+    "sha256": "51920633e92a9997b706fd9179065ba042802fcdadccdacab5d4ec9eb87ab150",
     "department": "ai"
   },
   {
@@ -5642,9 +5642,9 @@
     "title": "Economia de tokens",
     "description": {
       "pt": "Use para gastar menos contexto e tokens em tarefas de agentes: medir antes e depois, carregamento progressivo de skills (descrição primeiro, procedimento sob demanda), busca BM25 no catálogo, trechos em vez de arquivos inteiros, resumos por revisão com invalidação, cache de prompt e saídas curtas. Não use para separar instruções de dados não confiáveis (context-engineering).",
-      "en": "Spend less context and tokens: measure before and after, progressive skill loading, BM25 catalog search, excerpts instead of whole files, revision-keyed summaries and prompt caching."
+      "en": "Spend less context and tokens: measure first and compare, load only the skills needed (description first, procedure on demand), BM25 catalog search, excerpts instead of whole files, revision-keyed summaries and prompt caching."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5655,7 +5655,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/token-optimization/SKILL.md",
-    "sha256": "01dbaa8fe6ff5511e001a3dba638488910fade935a354ce5085f81bca084216d",
+    "sha256": "33d912e0be32f1c8cce599b841a8a1b9d77157cc533c9ff8a03c216b5d7609aa",
     "department": "ai"
   },
   {
@@ -6055,10 +6055,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Registrar uma técnica reutilizável",
     "description": {
-      "pt": "Use para transformar uma técnica descoberta numa contribuição reutilizável da biblioteca: buscar no catálogo para evitar duplicata, confirmar a lacuna, reproduzir num projeto fictício, isolar um exemplo mínimo genérico, registrar licença, autoria, limites e testes, e propor um PR revisado sem material privado. Não use para avaliar uma dependência externa (dependency-intelligence).",
-      "en": "Turn a discovered technique into a reusable library contribution: catalog search, confirmed gap, minimal generic example, license and tests, reviewed PR without private material."
+      "pt": "Use para transformar uma técnica descoberta numa contribuição reutilizável da biblioteca e decidir se vira skill nova ou melhora uma existente: buscar no catálogo para evitar duplicata, confirmar a lacuna, reproduzir num projeto fictício, isolar um exemplo mínimo genérico, registrar licença, autoria, limites e testes, e propor um PR revisado sem material privado. Não use para avaliar uma dependência externa (dependency-intelligence).",
+      "en": "Turn a discovered technique into a reusable library contribution and decide between a new skill and improving an existing one: catalog search, confirmed gap, minimal generic example, license and tests, reviewed PR without private material."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6069,7 +6069,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-learn/SKILL.md",
-    "sha256": "42c19488faf4c933375ae51f0f244c7e018c4ac322069a561c4d76ffe8644b5e",
+    "sha256": "82efeb28995be6d71b0ddf0ce6a78939b845ffde3c71376c8e11ba4604ad5f1a",
     "department": "ai"
   },
   {
@@ -6081,7 +6081,7 @@
       "pt": "Use no início de uma tarefa para planejar e escolher especialistas: transformar o pedido em critérios observáveis, definir escopo e arquivos permitidos, selecionar o menor conjunto de skills pelo catálogo, resolver conflitos entre skills, atribuir um dono por arquivo, orçamento e evidências exigidas na entrega. Não use para dividir entre várias IAs (multi-ai-orchestration).",
       "en": "Plan a task and pick specialists: observable criteria, scope and allowed files, smallest skill set from the catalog, conflict resolution, file owners, budget and required evidence."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6092,7 +6092,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-universal-v6/SKILL.md",
-    "sha256": "16cc8bc7fbb19341d5702bd9ca094e97157488d3dc9b2125405fe9d46ce06828",
+    "sha256": "510253ab24dc628100a816e87c1aca241c4fc5ad2932a046e2580a8f1ee37632",
     "department": "ai"
   },
   {
@@ -8761,10 +8761,10 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Engenharia de RAG",
     "description": {
-      "pt": "Use para construir ou corrigir geração aumentada por recuperação (RAG): ingestão com metadados e permissões, divisão em trechos (chunks) pela estrutura do documento, busca híbrida (BM25 + embeddings), reranking, citação obrigatória da fonte, reindexação quando a fonte muda e medição separada da recuperação (recall@k) e da resposta (fidelidade). Não use para medir respostas de LLM em geral (llm-evaluation) nem para modelar o banco vetorial em si.",
+      "pt": "Use para construir ou corrigir geração aumentada por recuperação (RAG): ingestão com metadados e permissões, divisão em trechos (chunks) pela estrutura do documento, busca híbrida (BM25 + embeddings), reranking, citação obrigatória da fonte, reindexação quando a fonte muda e medição separada da recuperação (recall@k) e da resposta (fidelidade). Não use para medir respostas de LLM em geral (llm-evaluation) nem para o índice vetorial em si (vector-search).",
       "en": "Build or fix retrieval-augmented generation: structure-aware chunking with metadata and permissions, hybrid BM25 and embedding search, reranking, mandatory citations, reindexing and separate retrieval and answer metrics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8775,7 +8775,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/rag-engineering/SKILL.md",
-    "sha256": "588b0eeb2799c580175855b38c7549a92e39366c24f2fee3888ebfa7a63cd909",
+    "sha256": "745b1b2e857675d6cdd7cdfcf7437ceb073c0b2a54798674cf7ee009e4c8552a",
     "department": "ai"
   },
   {
@@ -8787,7 +8787,7 @@
       "pt": "Use para medir a qualidade de respostas de LLM antes de trocar prompt, modelo ou recuperação: critérios de sucesso mensuráveis, conjunto de avaliação com casos reais e difíceis, verificação por código quando possível, LLM como juiz calibrado com rótulos humanos (concordância), repetições para variância, intervalo de confiança e porta de regressão no CI. Não use para escrever o prompt em si (prompt-engineering) nem para monitorar produção (llm-observability).",
       "en": "Measure LLM answer quality before changing prompts or models: measurable criteria, frozen eval sets, code checks first, calibrated LLM judges, repetitions, confidence intervals and CI regression gates."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8798,7 +8798,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-evaluation/SKILL.md",
-    "sha256": "e0b4ea7a678017709a5ab3fd762625b0e08da5659ebad54e427c204bf7de6058",
+    "sha256": "d404b9ddafc065ee341dbdfe7a52336ef9cb8781ed99b2bad56124ef1bdddfab",
     "department": "ai"
   },
   {
@@ -8810,7 +8810,7 @@
       "pt": "Use para escrever, revisar e versionar prompts de sistema e de tarefa: objetivo e público explícitos, papel, regras com o motivo, exemplos few-shot variados, dados delimitados por tags, formato de saída descrito, espaço para raciocínio quando a tarefa exige, tratamento de pedidos ambíguos e comparação de variantes com casos de teste. Não use para decidir o que entra no contexto e defender contra injeção (context-engineering) nem para montar a avaliação estatística (llm-evaluation).",
       "en": "Write, review and version system and task prompts: explicit goal and audience, rules with reasons, varied few-shot examples, tagged data, output format and variant comparison on test cases."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8821,7 +8821,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/prompt-engineering/SKILL.md",
-    "sha256": "8669fed2d03abf6af8d21c534ef669a44e1fd18525be893809244cfdee7c9bb3",
+    "sha256": "8ccf8aff627d7f9af3a4b6e62ee9ad23eac44d9ecdf9102c89238c60ebedfa6f",
     "department": "ai"
   },
   {
@@ -8833,7 +8833,7 @@
       "pt": "Use para escolher qual modelo atende cada pedido: matriz de capacidade, custo e latência por tarefa, roteador por regras ou classificador, cascata (modelo barato primeiro, verificação e escalonamento), fallback entre provedores com timeout e limite de tentativas, limiar calibrado em conjunto rotulado e registro da decisão. Não use para orquestrar vários agentes numa tarefa (multi-ai-orchestration) nem para controlar a fatura (llm-cost-control).",
       "en": "Choose which model serves each request: capability, cost and latency matrix, rule or classifier routers, cheap-first cascades with verification, provider fallback and calibrated thresholds."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8844,7 +8844,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/model-routing/SKILL.md",
-    "sha256": "e1891706d50c34ade7b0e22eb9a48c17d30a750c850a89dbf0d0e952af629f5a",
+    "sha256": "64f042e25a51ff58953f13f72d828033a730a7c80fd78ecc323f8f8ff0eefb50",
     "department": "ai"
   },
   {
@@ -8856,7 +8856,7 @@
       "pt": "Use para projetar a memória persistente de um agente ou assistente entre sessões: o que lembrar e o que não guardar, escopo (usuário, projeto, organização), memória de curto e de longo prazo, proveniência de cada fato, expiração e retenção, consentimento e direito de apagar, correção de fatos errados ou em conflito e recuperação só do que a tarefa precisa. Não use para retomar uma tarefa interrompida (checkpoint-recovery) nem para passar trabalho a outro agente (agent-handoff).",
       "en": "Design persistent agent memory: what to keep, user and project scopes, provenance, expiry, consent, conflict correction, deletion and retrieval of only what the task needs."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8867,7 +8867,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-memory/SKILL.md",
-    "sha256": "11c84bdbd29f21d1db90f259ce49216902f26ee315f0287378ba31db03da5a55",
+    "sha256": "1aaffbd17372f9d51b4c1da89ae5a4e853c823fdd5fc26eb3724065bf033f08d",
     "department": "ai"
   },
   {
@@ -8879,7 +8879,7 @@
       "pt": "Use para projetar ferramentas que agentes de IA chamam (funções, APIs ou servidor MCP): poucas ferramentas com propósito claro, nome e descrição escritos para o modelo, inputSchema estrito, respostas curtas com paginação e truncamento, erros que dizem como corrigir, idempotência, separação entre leitura e escrita, confirmação humana para ações com efeito e avaliação com tarefas reais. Não use para desenhar uma API REST para clientes humanos (api-engineering).",
       "en": "Design tools and MCP servers for AI agents: task-shaped tools, model-facing names and descriptions, strict schemas, paginated responses, actionable errors, idempotency and human confirmation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8890,7 +8890,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-tool-design/SKILL.md",
-    "sha256": "692c5cd1e1cae2633b3950e5b5f2b803553617b863f38431250cae2e9d371eae",
+    "sha256": "28a119866a15ac6c13e6d4a516ff9178e4e0d45a5fd4fe735056009019d04f80",
     "department": "ai"
   },
   {
@@ -8902,7 +8902,7 @@
       "pt": "Use para entender e controlar a fatura de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
       "en": "Understand and cap LLM API spend: per-feature metering reconciled with invoices, dated pricing, budgets with alerts and degradation, prompt caching, batch processing and quality checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8913,7 +8913,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-cost-control/SKILL.md",
-    "sha256": "97c64cb6aa2d167670b326a3968d4b7cc85acf64ae4728f4ddf9baf3d5d1e94f",
+    "sha256": "4fa4c8b1abc0e060ceebd8402abf2e47657d15be330024582127834a7de06a9b",
     "department": "ai"
   },
   {
@@ -8925,7 +8925,7 @@
       "pt": "Use para levar modelos de machine learning do notebook à produção com controle: treino reproduzível (código, versão dos dados, ambiente e semente), pipeline automatizado, registro de modelos com métricas e linhagem, porta de promoção contra a linha de base, implantação em sombra ou canário, monitoramento de drift de dados e de desempenho, retreino com gatilho e rollback para a versão anterior. Não use para ajustar um LLM com dados próprios (model-fine-tuning) nem para avaliar respostas de LLM (llm-evaluation).",
       "en": "Take ML models to production under control: reproducible training, automated pipelines, model registry with lineage, promotion gates, shadow or canary rollout, drift monitoring and rollback."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8936,7 +8936,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mlops-lifecycle/SKILL.md",
-    "sha256": "3fc5e7a07838cf89a99b6f78a57210b694a045234a935a36bec5fe1c33d26d25",
+    "sha256": "55af5cecb2b9c73fb055e00f5108cf5de0efe9a5d335b1950c03ab5cda141525",
     "department": "ai"
   },
   {
@@ -8946,9 +8946,9 @@
     "title": "Saída estruturada de LLM",
     "description": {
       "pt": "Use quando a saída de um LLM alimenta código: JSON Schema com campos obrigatórios, enum e nulos explícitos, modo estrito ou decodificação restrita do provedor quando existir, validação no servidor antes de usar, tratamento de recusa e de resposta truncada, uma nova tentativa com o erro de validação e fila de revisão humana em vez de gravar dado inválido. Não use para escrever o prompt de tarefa (prompt-engineering) nem para projetar ferramentas de agente (agent-tool-design).",
-      "en": "Make LLM output safe for code: strict JSON Schema with explicit nulls and enums, provider strict mode, server-side validation, refusal and truncation handling, one retry and human review."
+      "en": "Make LLM output safe for code, including model JSON that does not parse: strict JSON Schema with explicit nulls and enums, provider strict mode, server-side validation, refusal and truncation handling, one retry and human review."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8959,7 +8959,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/structured-output/SKILL.md",
-    "sha256": "2a9d0d89062ce23a32ac290b4425b191910252f7f474584be7618702f8cd53f0",
+    "sha256": "2968484f7932d0f3e8c8ced9751316f469c20853ca5349669457f1df98d12927",
     "department": "ai"
   },
   {
@@ -8971,7 +8971,7 @@
       "pt": "Use para decidir e executar o ajuste fino (fine-tuning) de um modelo de linguagem: comparação com prompt e RAG antes de treinar, licença do modelo base e direitos dos dados, preparação e limpeza do dataset sem dados pessoais, divisão de treino, validação e teste, LoRA/PEFT ou serviço do provedor, hiperparâmetros com linha de base, detecção de overfitting e de esquecimento e avaliação contra o modelo original. Não use para o ciclo de modelos clássicos de ML em produção (mlops-lifecycle).",
       "en": "Decide on and run LLM fine-tuning: compare with prompting and RAG first, licenses and data rights, clean leak-free splits, LoRA/PEFT, overfitting and forgetting checks against the base model."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -8982,7 +8982,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/model-fine-tuning/SKILL.md",
-    "sha256": "5cd11a38f2287cea96676809cd634427718d2378a7bdae44319101ee0f1eb786",
+    "sha256": "390fb26c73d3a315810152f6e0b31f6806744da3274a80a1b0bc5d3ac23fae78",
     "department": "ai"
   },
   {
@@ -8994,7 +8994,7 @@
       "pt": "Use para enxergar o que aplicações e agentes com LLM fazem em produção: rastreamento com OpenTelemetry (spans de chamadas ao modelo, ferramentas e etapas do agente, convenções gen_ai), latência até o primeiro token e total, tokens e custo por span, taxonomia de falhas, conteúdo de prompts desligado por padrão ou com redação de dados pessoais, amostragem, painéis e alertas. Não use para montar conjuntos de avaliação offline (llm-evaluation).",
       "en": "Observe LLM apps and agents in production: OpenTelemetry GenAI spans for model, tool and agent steps, latency, tokens and cost, failure taxonomy, opt-in redacted content, sampling and alerts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9005,7 +9005,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-observability/SKILL.md",
-    "sha256": "5e75419a8a86be898ac49f37746c239d8ddb5c3e33299ead7ed4059222fb49be",
+    "sha256": "b3dcd67340b5c675ee83572e6133d903cf940caa8af1aa916687297abea99c3b",
     "department": "ai"
   },
   {
@@ -9017,7 +9017,7 @@
       "pt": "Use para desenhar como um sistema com LLM executa uma tarefa: escolher entre chamada única, fluxo fixo (workflow) e agente autônomo, padrões de encadeamento, roteamento, paralelização, orquestrador com executores e avaliador com otimizador, condição de parada e limite de passos, pontos de aprovação humana, recuperação de erro e medição do fluxo inteiro. Não use para coordenar vários provedores de IA num projeto (multi-ai-orchestration) nem para planejar um pedido do usuário com as skills da biblioteca (udp-universal-v6).",
       "en": "Design how an LLM system runs a task: single call, fixed workflow or autonomous agent, chaining, routing, parallelization, orchestrator-workers, evaluator loops, stop conditions and human approval."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9028,7 +9028,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-workflow-design/SKILL.md",
-    "sha256": "b849ad8eb9e8638fa3279d5ac54c328cf07bacc466822db3d8fb90f779d9c8e7",
+    "sha256": "e9a7bbd5a430aa1e297b4c80fb3b42f8160bc6a741c7d6ba892b81c20230d1ac",
     "department": "ai"
   },
   {
@@ -9912,7 +9912,7 @@
     "title": "Entrega de notificações",
     "description": {
       "pt": "Use para enviar notificações transacionais por e-mail, SMS e push a partir do backend: fila com idempotência, preferências e consentimento por canal e tipo, descadastro em um clique (List-Unsubscribe e RFC 8058) respeitado de imediato, autenticação do domínio (SPF, DKIM, DMARC alinhado), bounces e reclamações suprimindo endereços, modelos versionados com tradução, limites de frequência, horários silenciosos e métricas de entrega. Não use para o texto de campanhas de marketing (departamento de marketing) nem para o pedido de permissão de push no app (mobile-app-engineering).",
-      "en": "Send transactional email, SMS and push from the backend: queued idempotent sends, per-channel preferences, one-click unsubscribe, SPF DKIM and DMARC, bounce suppression, versioned templates and delivery metrics."
+      "en": "Send transactional email, SMS and push from the backend: queued idempotent sends, per-channel preferences, one-click unsubscribe, SPF DKIM and DMARC, bounce suppression, versioned templates, delivery metrics and inbox placement checks."
     },
     "version": "6.0.0",
     "author": "EloNext",
