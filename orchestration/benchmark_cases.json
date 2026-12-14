@@ -390,7 +390,8 @@
       "frames dropped during screen share",
       [
         "performance-engineer",
-        "webrtc-engineer"
+        "webrtc-engineer",
+        "screen-sharing"
       ]
     ],
     [
