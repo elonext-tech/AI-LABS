@@ -608,6 +608,46 @@
     "locking-and-deadlocks": {
       "queries": [["deadlock detected no Postgres em horário de pico", ["locking-and-deadlocks"]], ["migration waits for a lock and blocks the whole table", ["locking-and-deadlocks"]], ["fila de jobs no banco com SELECT FOR UPDATE SKIP LOCKED", ["locking-and-deadlocks"]]],
       "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]]
+    },
+    "user-interviews": {
+      "queries": [["entrevistar clientes antes de construir a funcionalidade", ["user-interviews"]], ["write a discussion guide without leading questions", ["user-interviews"]], ["como recrutar participantes para pesquisa com usuários", ["user-interviews"]]],
+      "concepts": [["roteiro", "discussion guide"], ["pergunta indutora", "leading question"], ["recrutamento", "recruit"], ["consentimento", "consent"], ["síntese", "synthesis"], ["comportamento passado", "past behavior"], ["anotações", "notes"], ["jobs to be done", "jtbd"]]
+    },
+    "usability-testing": {
+      "queries": [["teste de usabilidade com cinco usuários", ["usability-testing"]], ["moderated usability test with task scenarios", ["usability-testing"]], ["usuários não conseguem concluir a compra, como testar", ["usability-testing"]]],
+      "concepts": [["tarefa", "task"], ["cenário", "scenario"], ["pensar em voz alta", "think aloud"], ["moderado", "moderated"], ["taxa de sucesso", "success rate"], ["severidade", "severity"], ["cinco", "five"], ["piloto", "pilot"]]
+    },
+    "information-architecture": {
+      "queries": [["organizar o menu e as categorias do site", ["information-architecture"]], ["card sorting to define navigation labels", ["information-architecture"]], ["usuários não acham a página de configurações", ["information-architecture"]]],
+      "concepts": [["card sorting"], ["tree testing", "teste de árvore"], ["rótulo", "label"], ["navegação", "navigation"], ["taxonomia", "taxonomy"], ["hierarquia", "hierarchy"], ["sitemap", "mapa do site"], ["busca", "search"]]
+    },
+    "ux-writing": {
+      "queries": [["textos dos botões e mensagens do app estão confusos", ["ux-writing"]], ["define voice and tone for product copy", ["ux-writing"]], ["glossário de termos da interface", ["ux-writing"]]],
+      "concepts": [["microcopy", "microtexto"], ["voz", "voice"], ["tom", "tone"], ["glossário", "glossary"], ["verbo", "verb"], ["linguagem simples", "plain language"], ["mensagem de erro", "error message"], ["consistência", "consistency"]]
+    },
+    "wireframing-prototyping": {
+      "queries": [["fazer wireframe da tela antes do visual", ["wireframing-prototyping"]], ["clickable prototype to validate the flow", ["wireframing-prototyping"]], ["protótipo no Figma para testar com usuários", ["wireframing-prototyping"]]],
+      "concepts": [["wireframe"], ["baixa fidelidade", "low fidelity"], ["alta fidelidade", "high fidelity"], ["protótipo", "prototype"], ["fluxo", "flow"], ["figma"], ["estado", "state"], ["anotação", "annotation"]]
+    },
+    "data-visualization-design": {
+      "queries": [["qual gráfico usar para comparar vendas por região", ["data-visualization-design"]], ["accessible chart colors and labels", ["data-visualization-design"]], ["o gráfico de pizza está confuso", ["data-visualization-design"]]],
+      "concepts": [["gráfico de barras", "bar chart"], ["eixo", "axis"], ["rótulo direto", "direct label"], ["paleta", "palette"], ["sequencial", "sequential"], ["pizza", "pie"], ["texto alternativo", "alt text"], ["tabela", "table"]]
+    },
+    "form-design": {
+      "queries": [["formulário de cadastro longo e confuso", ["form-design"]], ["when to validate form fields inline", ["form-design"]], ["campos de endereço e telefone para o Brasil", ["form-design"]]],
+      "concepts": [["rótulo", "label"], ["autocomplete"], ["inputmode"], ["validação", "validation"], ["placeholder"], ["obrigatório", "required"], ["uma coluna", "single column"], ["resumo de erros", "error summary"]]
+    },
+    "iconography": {
+      "queries": [["criar um conjunto de ícones consistente para o app", ["iconography"]], ["icon button needs an accessible name", ["iconography"]], ["ícones em SVG com tamanhos e grade", ["iconography"]]],
+      "concepts": [["ícone", "icon"], ["grade", "grid"], ["svg"], ["traço", "stroke"], ["nome acessível", "accessible name"], ["currentcolor"], ["tamanho", "size"], ["metáfora", "metaphor"]]
+    },
+    "design-handoff": {
+      "queries": [["entregar o design para os desenvolvedores sem retrabalho", ["design-handoff"]], ["design QA comparing the build to the mockup", ["design-handoff"]], ["especificar estados e espaçamentos para o front", ["design-handoff"]]],
+      "concepts": [["handoff", "entrega"], ["dev mode"], ["tokens"], ["estados", "states"], ["especificação", "specification"], ["critérios de aceite", "acceptance criteria"], ["design qa", "revisão visual"], ["responsivo", "responsive"]]
+    },
+    "heuristic-evaluation": {
+      "queries": [["avaliar a interface com as heurísticas de Nielsen", ["heuristic-evaluation"]], ["expert review of usability problems with severity", ["heuristic-evaluation"]], ["revisão rápida de usabilidade sem usuários", ["heuristic-evaluation"]]],
+      "concepts": [["heurística", "heuristic"], ["nielsen"], ["severidade", "severity"], ["avaliadores", "evaluators"], ["visibilidade do estado", "visibility of system status"], ["consistência", "consistency"], ["prevenção de erros", "error prevention"], ["evidência", "evidence"]]
     }
   }
 }

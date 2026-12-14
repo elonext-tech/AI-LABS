@@ -1731,10 +1731,10 @@
     "area": "Design e experiência do usuário",
     "title": "Accessibility",
     "description": {
-      "pt": "Especialista em acessibilidade. Percorra o fluxo por teclado, verifique foco, nomes, contraste, zoom e redução de movimento.",
-      "en": "Accessibility specialist profile for scoped work and evidence-based review."
+      "pt": "Auditor independente de design e acessibilidade. Revisa plano, telas e implementação sem alterá-los: WCAG 2.2 AA com teclado, foco, nomes, contraste, zoom e movimento reduzido, heurísticas de usabilidade, estados, textos e consistência com o sistema de design.",
+      "en": "Independent design and accessibility auditor: reviews plan, screens and implementation without changing them for WCAG 2.2 AA (keyboard, focus, names, contrast, zoom, reduced motion), usability heuristics, states, copy and design system consistency."
     },
-    "version": "4.0.0",
+    "version": "6.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -1745,7 +1745,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_accessibility.toml",
-    "sha256": "10b4bfd1b6279c30ddac582984e7818996bdd5bde4e8c19dfdfeca290d61c874",
+    "sha256": "fb3cc8822cd3b6dfdf99389a3415236b72b54021d2778089f3fae7b732d4b0ec",
     "department": "design"
   },
   {
@@ -2076,10 +2076,10 @@
     "area": "Design e experiência do usuário",
     "title": "Ux",
     "description": {
-      "pt": "Designer UI/UX. Mapeie a tarefa principal, hierarquia, estados e fricção.",
-      "en": "Ux specialist profile for scoped work and evidence-based review."
+      "pt": "Planejador de design e experiência do usuário. Define o problema com evidências de pesquisa, tarefas, arquitetura de informação, fluxos, estados e critérios de usabilidade e acessibilidade mensuráveis, sem editar telas nem código.",
+      "en": "Design and user experience planner: defines the problem with research evidence, tasks, information architecture, flows, states and measurable usability and accessibility criteria, without editing screens or code."
     },
-    "version": "4.0.0",
+    "version": "6.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -2090,7 +2090,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_ux.toml",
-    "sha256": "2a31d9c8c09a2d13a0fd6dbcaacd705812e05c35600744ccdb50c22ac41e5fc3",
+    "sha256": "6a79f643c011e21e1fa7ec96e2fc2f0b6cf2c64a60d59d5bc8d5a3319e1175b5",
     "department": "design"
   },
   {
@@ -2322,6 +2322,29 @@
     "path": "agents/database_auditor.toml",
     "sha256": "0c99ad8855c52b2b0716e7131a10348aa08053c160023ceb35cd3b1c934a863d",
     "department": "database"
+  },
+  {
+    "name": "product_designer",
+    "category": "agents",
+    "area": "Design e experiência do usuário",
+    "title": "Product Designer",
+    "description": {
+      "pt": "Executor de design de produto. Produz wireframes, protótipos, telas, textos, ícones, formulários, gráficos e a entrega para desenvolvimento conforme o plano aprovado, e conduz testes de usabilidade com evidências.",
+      "en": "Product design executor: produces wireframes, prototypes, screens, copy, icons, forms, charts and the development handoff per the approved plan, and runs usability tests with evidence."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Codex CLI",
+    "compatibility": "Codex CLI",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install product_designer",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "agents/product_designer.toml",
+    "sha256": "c2b95c69adaf411139b211f7bb14519f29319a4a6ab2046c7ce78eddb85b5c0e",
+    "department": "design"
   },
   {
     "name": "elonext-labs",
@@ -4292,6 +4315,236 @@
     "path": "skills/locking-and-deadlocks/SKILL.md",
     "sha256": "500847d8f8592f598714f98ce210f7225b584ffd4d4386b38ce9cd53e53a9a97",
     "department": "database"
+  },
+  {
+    "name": "user-interviews",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Entrevistas com usuários",
+    "description": {
+      "pt": "Use para entrevistar pessoas usuárias e descobrir problemas reais antes de construir: objetivo e perguntas de pesquisa, recrutamento pelo comportamento e não pela opinião, consentimento e dados pessoais, roteiro com perguntas abertas sobre comportamento passado, sem perguntas indutoras, condução e escuta, anotações e síntese por padrões (jobs to be done) com evidências. Não use para testar uma interface com tarefas (usability-testing) nem para análise de mercado e concorrentes (competitive-research).",
+      "en": "Interview users to find real problems before building: research questions tied to a decision, recruiting by behavior, consent and personal data, open questions about past behavior without leading questions, note-taking and evidence-based synthesis."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install user-interviews",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/user-interviews/SKILL.md",
+    "sha256": "fc4adfc361700230da9dd8569e36fbb94b5dcb64b4929e22a6dabfe5cdceef5b",
+    "department": "design"
+  },
+  {
+    "name": "usability-testing",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Testes de usabilidade",
+    "description": {
+      "pt": "Use para testar se pessoas conseguem usar uma interface: objetivo e métricas (taxa de sucesso, tempo, erros), cenários de tarefa realistas sem dar a resposta, teste moderado ou não moderado, protocolo de pensar em voz alta, piloto, cerca de cinco participantes por rodada, observação sem ajudar, severidade dos problemas e reteste após corrigir. Não use para descobrir problemas antes de existir solução (user-interviews) nem para revisão por especialista sem usuários (heuristic-evaluation).",
+      "en": "Test whether people can use an interface: success, time and error metrics, realistic task scenarios, moderated or unmoderated sessions, think-aloud, pilot, about five participants per round, severity ratings and retesting after fixes."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install usability-testing",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/usability-testing/SKILL.md",
+    "sha256": "4749a25a739f57146fcff47bcf4f735a559fa4b3add734b88adb8060445a60fa",
+    "department": "design"
+  },
+  {
+    "name": "information-architecture",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Arquitetura de informação",
+    "description": {
+      "pt": "Use para organizar conteúdo e navegação de sites e apps: inventário de conteúdo, modelo mental das pessoas, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing para validar antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search).",
+      "en": "Organize content and navigation: content inventory, users' mental models, open and closed card sorting, taxonomy and labels in users' words, shallow hierarchy, menus and breadcrumbs, search as a complement and tree testing before building."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install information-architecture",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/information-architecture/SKILL.md",
+    "sha256": "7732a9b6fb998757ef864557ba6929adb0b80df30eb2d0b041ad69b96ecb034d",
+    "department": "design"
+  },
+  {
+    "name": "ux-writing",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Textos da interface (UX writing)",
+    "description": {
+      "pt": "Use para escrever e padronizar os textos da interface (microcopy): voz da marca e tom por situação, linguagem simples, botões com verbo que diz o resultado, mensagens de erro que dizem o que aconteceu e como resolver, confirmações, estados vazios, glossário de termos para consistência, inclusão e preparo para tradução. Não use para o fluxo e os estados da tela em si (advanced-ui-ux) nem para textos de marketing e artigos (blog-editor).",
+      "en": "Write and standardize interface copy: brand voice and situational tone, plain language, verb-led buttons, error messages that say what happened and how to fix it, empty states, a glossary for consistency and translation-ready strings."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install ux-writing",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/ux-writing/SKILL.md",
+    "sha256": "f03f9f346e4f3a41e8068e3dd5ce4d18241c900c40beaab47790c5b2249ef104",
+    "department": "design"
+  },
+  {
+    "name": "wireframing-prototyping",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Wireframes e protótipos",
+    "description": {
+      "pt": "Use para estruturar telas e validar fluxos antes do visual final: fluxo de tarefas, wireframe de baixa fidelidade com conteúdo real, todos os estados (vazio, carregando, erro, sucesso), protótipo navegável no Figma ou em código com a fidelidade certa para a pergunta, anotações de comportamento e versões comparáveis para teste. Não use para a direção visual final (premium-web-design) nem para a entrega ao desenvolvimento (design-handoff).",
+      "en": "Structure screens and validate flows before visual design: task flows, low-fidelity wireframes with real content, every state, clickable prototypes at the fidelity the question needs, behavior annotations and comparable alternatives."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install wireframing-prototyping",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/wireframing-prototyping/SKILL.md",
+    "sha256": "76e21548ab3dab5e77a196705eee12d6bcb4e39a30da0ed225072b5edc6a2230",
+    "department": "design"
+  },
+  {
+    "name": "data-visualization-design",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Design de visualização de dados",
+    "description": {
+      "pt": "Use para desenhar gráficos e painéis que comunicam: pergunta antes do gráfico, escolha pelo tipo de comparação (barras para comparar, linha para tendência, evitar pizza com muitas fatias), eixo começando em zero nas barras, rótulo direto em vez de legenda, paleta categórica ou sequencial acessível, cor nunca como único sinal, texto alternativo e tabela equivalente. Não use para relatórios em planilha (spreadsheet-report) nem para métricas de serviço (backend-observability).",
+      "en": "Design charts and dashboards that communicate: question first, chart type by comparison, zero-based bars, direct labels, accessible categorical and sequential palettes, color never the only cue, alt text and an equivalent table."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install data-visualization-design",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/data-visualization-design/SKILL.md",
+    "sha256": "ce0b6f3ccbc49e98f966f2acd4d9c272bf4637a342f8da5ddf0c58dbc5d0d839",
+    "department": "design"
+  },
+  {
+    "name": "form-design",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Design de formulários",
+    "description": {
+      "pt": "Use para desenhar formulários fáceis de preencher: pedir só o necessário, uma coluna, rótulo visível em vez de placeholder, campos com type, inputmode e autocomplete corretos, formatos brasileiros (CPF, CEP, telefone) sem máscara que trava, obrigatório e opcional indicados, validação no momento certo, resumo de erros e foco no primeiro, e formulários longos divididos em etapas. Não use para validação no servidor (input-validation) nem para o fluxo inteiro e envio duplicado (advanced-ui-ux).",
+      "en": "Design forms that are easy to complete: ask only what is needed, single column, visible labels, correct type, inputmode and autocomplete, tolerant Brazilian formats, clear required and optional fields, well-timed validation and an error summary."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install form-design",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/form-design/SKILL.md",
+    "sha256": "fb6f6c5daa74f9cc54bda720c2356094e1e02e78e89a18c1c77bf856576ef832",
+    "department": "design"
+  },
+  {
+    "name": "iconography",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Iconografia",
+    "description": {
+      "pt": "Use para criar ou padronizar ícones de interface: quando usar ícone com ou sem texto, metáfora reconhecível, grade e área de segurança, tamanhos fixos, espessura de traço e cantos consistentes, SVG otimizado com currentColor e viewBox, ícone decorativo escondido de leitores de tela, botão só com ícone com nome acessível, contraste e alvo de toque, e licença de bibliotecas. Não use para logotipos e identidade da marca (premium-web-design) nem para briefing de imagens (image-brief).",
+      "en": "Create or standardize interface icons: when to pair icons with text, recognizable metaphors, grid and safe area, fixed sizes, consistent stroke, clean SVG with currentColor, accessible names for icon buttons, contrast, target size and licenses."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install iconography",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/iconography/SKILL.md",
+    "sha256": "30ed7582aea3761da0a866bd178665beefa8c0528f6e5ae612e33f7cdd7e2424",
+    "department": "design"
+  },
+  {
+    "name": "design-handoff",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Entrega de design para desenvolvimento",
+    "description": {
+      "pt": "Use para entregar design ao desenvolvimento sem retrabalho: arquivo organizado e com status, tokens e componentes do sistema em vez de valores soltos, todos os estados e variações, comportamento responsivo e de conteúdo longo, anotações de interação e acessibilidade, critérios de aceite, Dev Mode ou especificação equivalente, e design QA comparando o que foi construído com o combinado. Não use para criar o sistema de design (design-system) nem para fazer wireframes e protótipos (wireframing-prototyping).",
+      "en": "Hand design over to development without rework: organized files with status, system tokens and components, every state and variant, responsive and long-content behavior, interaction and accessibility notes, acceptance criteria and design QA."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install design-handoff",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/design-handoff/SKILL.md",
+    "sha256": "f075db4b630797b02412ac7ce5ea1a1bd0158adda61ac91020e820e92b6be995",
+    "department": "design"
+  },
+  {
+    "name": "heuristic-evaluation",
+    "category": "skills",
+    "area": "Design e experiência do usuário",
+    "title": "Avaliação heurística",
+    "description": {
+      "pt": "Use para revisão de usabilidade por especialistas sem usuários: escopo e tarefas, de 3 a 5 avaliadores trabalhando em separado, as 10 heurísticas de Nielsen (visibilidade do estado do sistema, consistência, prevenção de erros, reconhecer em vez de lembrar e outras), achados com evidência por captura, escala de severidade de 0 a 4, consolidação e recomendações priorizadas. Não use para testes com pessoas usuárias (usability-testing) nem para estudar referências visuais (visual-benchmarking).",
+      "en": "Expert usability review without users: scope and tasks, three to five independent evaluators, Nielsen's ten heuristics, findings with screenshot evidence, 0 to 4 severity ratings, consolidation and prioritized recommendations."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install heuristic-evaluation",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/heuristic-evaluation/SKILL.md",
+    "sha256": "b1a5fb6c0e3fa26a9605894dcaf1cb5e89eddc333038d0ad8e0a822c19bab69f",
+    "department": "design"
   },
   {
     "name": "pm-plugin-data-analytics",

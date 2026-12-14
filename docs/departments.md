@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **152 de 400 skills próprias**, **26 de 60 agentes** associados a um papel, **5 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **162 de 400 skills próprias**, **27 de 60 agentes** associados a um papel, **6 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 152/400 first-party skills, 26/60 agents with a role, 5/20 complete departments.
+Real progress: 162/400 first-party skills, 27/60 agents with a role, 6/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -19,7 +19,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 3 | Frontend e desenvolvimento web | 20 | 20 | `frontend_architect` | `udp_frontend` | `frontend_auditor` | `browser-compatibility`, `client-routing`, `client-side-storage`, `css-architecture`, `file-upload-ui`, `frontend-build-tooling`, `frontend-engineering`, `frontend-observability`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `large-list-rendering`, `professional-web-builder`, `progressive-web-app`, `realtime-web-ui`, `rendering-strategies`, `responsive-design`, `third-party-scripts`, `web-components`, `web-internationalization` |
 | 4 | Backend e APIs | 20 | 20 | `backend_architect` | `udp_backend` | `backend_auditor` | `api-authorization`, `api-engineering`, `backend-engineering`, `backend-for-frontend`, `backend-observability`, `backend-performance`, `data-import-export`, `event-streaming`, `graphql-api-design`, `grpc-services`, `input-validation`, `notification-delivery`, `object-storage`, `payment-integration`, `realtime-backend`, `saas-development`, `server-caching`, `service-authentication`, `service-lifecycle`, `webhook-delivery` |
 | 5 | Banco de dados | 20 | 20 | `database_architect` | `udp_database` | `database_auditor` | `backup-and-recovery`, `change-data-capture`, `database-architecture`, `database-security`, `database-sharding`, `database-testing`, `database-upgrade`, `document-database-modeling`, `embedded-sqlite`, `full-text-search`, `locking-and-deadlocks`, `orm-data-access`, `personal-data-retention`, `postgres-maintenance`, `redis-data-structures`, `replication-failover`, `sql-query-tuning`, `table-partitioning`, `time-series-data`, `vector-search` |
-| 6 | Design e experiência do usuário | 10 | 20 | `udp_ux` | — | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `design-system`, `image-brief`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `visual-benchmarking` |
+| 6 | Design e experiência do usuário | 20 | 20 | `udp_ux` | `product_designer` | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `data-visualization-design`, `design-handoff`, `design-system`, `form-design`, `heuristic-evaluation`, `iconography`, `image-brief`, `information-architecture`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `usability-testing`, `user-interviews`, `ux-writing`, `visual-benchmarking`, `wireframing-prototyping` |
 | 7 | Gráficos 3D e animações | 7 | 20 | `udp_motion` | `udp_graphics` | — | `cinematic-scroll`, `gsap-motion`, `motion-performance`, `parallax-engineering`, `shader-development`, `threejs-engineering`, `webgl-webgpu` |
 | 8 | Desenvolvimento mobile | 5 | 20 | — | — | — | `android-engineer`, `android-signing`, `android-updater`, `mobile-app-engineering`, `udp-android-oauth-check` |
 | 9 | Cibersegurança defensiva | 4 | 20 | — | — | `udp_security` | `authentication-security`, `dependency-intelligence`, `security-audit`, `security-auditor` |
@@ -68,8 +68,10 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Gestão de projetos e publicação → Testes, qualidade e desempenho | 1 |
 | Gestão de projetos e publicação → Cibersegurança defensiva | 1 |
 | Design e experiência do usuário → Inteligência artificial e orquestração | 1 |
+| Design e experiência do usuário → Backend e APIs | 1 |
 | Design e experiência do usuário → Comunicação e transmissão digital | 1 |
-| Design e experiência do usuário → Frontend e desenvolvimento web | 2 |
+| Design e experiência do usuário → Análise de dados e pesquisa de mercado | 2 |
+| Design e experiência do usuário → Frontend e desenvolvimento web | 4 |
 | Design e experiência do usuário → Gráficos 3D e animações | 2 |
 | Design e experiência do usuário → Testes, qualidade e desempenho | 2 |
 | Design e experiência do usuário → Cibersegurança defensiva | 1 |

@@ -170,3 +170,24 @@ Consulted 2026-12-14, pages read only. No text copied; examples are original.
 | `locking-and-deadlocks` | PostgreSQL, *Explicit Locking*, *SELECT* e *Client Connection Defaults* (2026-12-14) | níveis de lock, FOR UPDATE SKIP LOCKED, lock_timeout | ordem fixa de bloqueio documentada e migração que desiste em vez de travar |
 
 Licenças: documentação consultada como referência, sem reprodução. Patroni (MIT), pgvector (licença PostgreSQL), Debezium (Apache 2.0) e Testcontainers (MIT) citados sem uso de código. A licença do Redis mudou entre versões; a skill manda conferir a da versão usada. A skill de dados pessoais não é parecer jurídico e exige revisão humana.
+
+## Lote 6.0 · 6: Design e experiência do usuário
+
+Consultado em 2026-12-14. Páginas da Nielsen Norman Group e do W3C foram localizadas por busca e citadas por título e endereço; o ambiente do agente não abre esses hosts diretamente, então nenhum texto foi copiado e os fatos usados são os amplamente documentados (10 heurísticas, escala de severidade 0 a 4, cerca de cinco participantes por rodada, critérios WCAG 2.2). Problemas reais priorizados: construir sem entender o problema, telas que ninguém testou, menus com termos internos, textos confusos, discussão de cores antes do fluxo, gráficos que enganam, formulários que travam, ícones sem nome acessível, entrega com estados faltando e revisões sem critério.
+
+Consulted 2026-12-14. NN/g and W3C pages were located by search and cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `user-interviews` | NN/g, *User Interviews 101*; GOV.UK Service Manual, *Using in-depth interviews*; ANPD (2026-12-14) | perguntas sobre comportamento passado, sem perguntas indutoras | perguntas de pesquisa ligadas a uma decisão e achado só com duas ou mais evidências |
+| `usability-testing` | NN/g, *Usability Testing 101* e *Why You Only Need to Test with 5 Users*; GOV.UK, *Using moderated usability testing* (2026-12-14) | cenários sem as palavras da interface, pensar em voz alta, rodadas pequenas | severidade por frequência, impacto e persistência e reteste obrigatório dos graves |
+| `information-architecture` | NN/g, *Card Sorting* e *Tree Testing*; W3C WCAG 2.4.5 *Multiple Ways* (2026-12-14) | card sorting aberto e fechado, tree testing antes do visual | vocabulário tirado das buscas internas e do atendimento |
+| `ux-writing` | GOV.UK, *Writing for GOV.UK*; NN/g, *Error-Message Guidelines*; Material Design 3, *UX writing best practices* (2026-12-14) | linguagem simples, botões com verbo, mensagem de erro com o que fazer | glossário com termos proibidos e textos fora do código |
+| `wireframing-prototyping` | NN/g, *Low Fidelity vs. High Fidelity*; Figma, *Guide to prototyping*; GOV.UK Service Manual, *Design* (2026-12-14) | fidelidade pela pergunta | todos os estados por tela e alternativas que mudam uma decisão por vez |
+| `data-visualization-design` | W3C WAI, *Complex Images*; WCAG 1.4.11 e 1.4.1; NN/g, *Choosing Chart Types* (2026-12-14) | tipo de gráfico pelo contexto, contraste 3:1, cor não é único sinal | título com a conclusão e tabela equivalente |
+| `form-design` | WCAG 1.3.5 *Identify Input Purpose*; GOV.UK Design System, *Error summary*; W3C WAI, *Forms Tutorial*; HTML Standard, *autofill* (2026-12-14) | autocomplete, resumo de erros com foco, rótulos | formatos brasileiros tolerantes (CPF, CEP, telefone) sem máscara rígida |
+| `iconography` | WCAG 2.5.8 e 1.4.11; Material Design 3, *Icons*; NN/g, *Usability Testing of Icons* (2026-12-14) | alvo mínimo de 24 px, contraste 3:1, grade de ícones | um significado por ícone e SVG de usuário tratado como não confiável |
+| `design-handoff` | Figma, *Guide to Dev Mode*; Design Tokens Community Group, *Format*; W3C WAI, *Designing for Web Accessibility* (2026-12-14) | especificação por tokens, anotações de acessibilidade | status por tela, critérios de aceite e design QA por severidade |
+| `heuristic-evaluation` | NN/g, *10 Usability Heuristics*, *How to Conduct a Heuristic Evaluation*, *Severity Ratings* (2026-12-14) | 10 heurísticas, avaliadores independentes, severidade 0 a 4 | achados marcados para confirmação com usuários |
+
+Licenças: documentação e artigos consultados como referência, sem reprodução de texto ou imagens.
