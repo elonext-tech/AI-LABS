@@ -760,6 +760,70 @@
     "mobile-secure-storage": {
       "queries": [["onde guardar o token de login no app Android", ["mobile-secure-storage"]], ["iOS Keychain and Android Keystore for secrets", ["mobile-secure-storage"]], ["desbloquear o app com digital ou rosto", ["mobile-secure-storage"]]],
       "concepts": [["keystore"], ["keychain"], ["biometric", "biometria"], ["sharedpreferences"], ["token"], ["backup"], ["root"], ["criptografia", "encryption"]]
+    },
+    "threat-modeling": {
+      "queries": [["modelar ameaças de uma funcionalidade nova antes de codar", ["threat-modeling"]], ["STRIDE threat model with data flow diagram", ["threat-modeling"]], ["o que pode dar errado na segurança do novo fluxo de pagamento", ["threat-modeling", "security-audit"]]],
+      "concepts": [["stride"], ["diagrama de fluxo de dados", "data flow"], ["fronteira de confiança", "trust boundar"], ["ativo", "asset"], ["caso de abuso", "abuse case"], ["mitigação", "mitigation"], ["risco residual", "residual risk"], ["revis"]]
+    },
+    "secrets-management": {
+      "queries": [["senha do banco está no código do repositório", ["secrets-management"]], ["rotate leaked API key and enable push protection", ["secrets-management"]], ["onde guardar chaves de API do servidor com segurança", ["secrets-management"]]],
+      "concepts": [["cofre", "vault"], ["rotação", "rotation"], ["push protection"], ["secret scanning"], ["vazamento", "leak"], ["histórico", "history"], ["menor privilégio", "least privilege"], [".env"]]
+    },
+    "vulnerability-management": {
+      "queries": [["priorizar centenas de alertas de vulnerabilidade", ["vulnerability-management"]], ["triage CVEs using CVSS EPSS and KEV", ["vulnerability-management"]], ["prazo para corrigir vulnerabilidade crítica", ["vulnerability-management"]]],
+      "concepts": [["cvss"], ["epss"], ["kev"], ["prazo", "sla"], ["exceção", "exception"], ["inventário", "inventory"], ["alcançável", "reachab"], ["aceite de risco", "risk acceptance"]]
+    },
+    "incident-response": {
+      "queries": [["sofremos um incidente de segurança o que fazer agora", ["incident-response"]], ["contain a compromised server and preserve evidence", ["incident-response"]], ["vazamento de dados pessoais precisa avisar a ANPD", ["incident-response"]]],
+      "concepts": [["contenção", "contain"], ["evidência", "evidence"], ["erradicação", "eradicat"], ["recuperação", "recover"], ["lições aprendidas", "lessons learned"], ["anpd"], ["linha do tempo", "timeline"], ["800-61"]]
+    },
+    "security-logging-detection": {
+      "queries": [["registrar eventos de segurança para detectar ataques", ["security-logging-detection"]], ["audit log for login failures and permission changes with alerts", ["security-logging-detection"]], ["ninguém percebeu a invasão por semanas", ["security-logging-detection"]]],
+      "concepts": [["evento de segurança", "security event"], ["auditoria", "audit"], ["alerta", "alert"], ["falha de login", "login failure"], ["imutável", "tamper"], ["retenção", "retention"], ["dados pessoais", "personal data"], ["correlação", "correlat"]]
+    },
+    "browser-security-headers": {
+      "queries": [["configurar Content-Security-Policy sem quebrar o site", ["browser-security-headers"]], ["HSTS frame-ancestors and Referrer-Policy headers", ["browser-security-headers"]], ["o site pode ser carregado dentro de iframe de outro domínio", ["browser-security-headers"]]],
+      "concepts": [["content-security-policy"], ["nonce"], ["strict-transport-security", "hsts"], ["frame-ancestors"], ["referrer-policy"], ["permissions-policy"], ["report-only"], ["x-content-type-options"]]
+    },
+    "xss-prevention": {
+      "queries": [["comentário do usuário executa script na página", ["xss-prevention"]], ["prevent DOM XSS with Trusted Types and sanitization", ["xss-prevention"]], ["usar innerHTML com conteúdo do usuário é seguro", ["xss-prevention"]]],
+      "concepts": [["xss"], ["codificação de saída", "output encoding"], ["contexto", "context"], ["innerhtml"], ["trusted types"], ["sanitiz"], ["dangerouslysetinnerhtml"], ["textcontent"]]
+    },
+    "injection-prevention": {
+      "queries": [["consulta SQL montada concatenando texto do usuário", ["injection-prevention"]], ["prevent command injection when calling shell from code", ["injection-prevention"]], ["injeção em template no servidor", ["injection-prevention"]]],
+      "concepts": [["consulta parametrizada", "parameterized"], ["injeção de comando", "command injection"], ["template"], ["nosql"], ["lista de permitidos", "allowlist"], ["shell"], ["menor privilégio", "least privilege"], ["orm"]]
+    },
+    "ssrf-prevention": {
+      "queries": [["o servidor busca qualquer URL que o usuário informa", ["ssrf-prevention"]], ["block SSRF to cloud metadata endpoint", ["ssrf-prevention"]], ["webhook configurado pelo cliente pode atingir rede interna", ["ssrf-prevention"]]],
+      "concepts": [["ssrf"], ["metadados", "metadata"], ["169.254.169.254"], ["rede interna", "internal network"], ["dns rebinding"], ["redirecionamento", "redirect"], ["lista de permitidos", "allowlist"], ["proxy de saída", "egress"]]
+    },
+    "csrf-protection": {
+      "queries": [["formulário de outro site consegue mudar dados da conta", ["csrf-protection"]], ["CSRF tokens SameSite cookies and Origin check", ["csrf-protection"]], ["proteger rotas POST contra requisição forjada", ["csrf-protection"]]],
+      "concepts": [["csrf"], ["samesite"], ["token"], ["origin"], ["sec-fetch-site", "fetch metadata"], ["get"], ["cors"], ["cookie"]]
+    },
+    "supply-chain-security": {
+      "queries": [["garantir que o pacote publicado veio do nosso CI", ["supply-chain-security"]], ["SLSA provenance and signing artifacts with Sigstore", ["supply-chain-security"]], ["fixar ações do GitHub por SHA e gerar SBOM", ["supply-chain-security"]]],
+      "concepts": [["slsa"], ["proveniência", "provenance"], ["assinatura", "sign"], ["sigstore"], ["sbom"], ["sha"], ["atestação", "attestation"], ["scorecard"]]
+    },
+    "cryptography-practices": {
+      "queries": [["qual algoritmo usar para criptografar dados sensíveis", ["cryptography-practices"]], ["TLS configuration and key rotation best practices", ["cryptography-practices"]], ["gerar token aleatório seguro", ["cryptography-practices"]]],
+      "concepts": [["aes-gcm", "aead"], ["tls 1.2", "tls 1.3"], ["gerenciamento de chaves", "key management"], ["rotação", "rotation"], ["aleatório seguro", "csprng"], ["criptografia própria", "roll your own"], ["kms"], ["argon2"]]
+    },
+    "abuse-rate-limiting": {
+      "queries": [["robôs testando senhas vazadas no login", ["abuse-rate-limiting"]], ["rate limiting and bot protection for signup API", ["abuse-rate-limiting"]], ["limitar requisições por usuário e por IP", ["abuse-rate-limiting"]]],
+      "concepts": [["limite de taxa", "rate limit"], ["credential stuffing"], ["429"], ["retry-after"], ["captcha"], ["cota", "quota"], ["por conta", "per account"], ["bot"]]
+    },
+    "secure-file-upload": {
+      "queries": [["usuário pode enviar arquivo malicioso no upload", ["secure-file-upload"]], ["validate uploaded file type by content not extension", ["secure-file-upload"]], ["upload de SVG com script", ["secure-file-upload"]]],
+      "concepts": [["tipo pelo conteúdo", "magic"], ["extensão", "extension"], ["tamanho", "size"], ["antivírus", "malware"], ["fora da raiz", "outside the web root"], ["nome aleatório", "random name"], ["svg"], ["reprocess", "re-encod"]]
+    },
+    "vulnerability-disclosure": {
+      "queries": [["como pesquisadores devem nos reportar falhas de segurança", ["vulnerability-disclosure"]], ["security.txt and coordinated vulnerability disclosure policy", ["vulnerability-disclosure"]], ["publicar aviso de segurança e pedir CVE", ["vulnerability-disclosure"]]],
+      "concepts": [["security.txt"], ["divulgação coordenada", "coordinated"], ["porto seguro", "safe harbor"], ["prazo", "deadline"], ["cve"], ["aviso de segurança", "advisory"], ["relato privado", "private vulnerability reporting"], ["agradecimento", "acknowledg"]]
+    },
+    "security-testing-pipeline": {
+      "queries": [["colocar testes de segurança automáticos no CI", ["security-testing-pipeline"]], ["DAST with ZAP baseline scan in the pipeline", ["security-testing-pipeline"]], ["bloquear merge quando aparece vulnerabilidade nova", ["security-testing-pipeline"]]],
+      "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]]
     }
   }
 }

@@ -241,3 +241,30 @@ Consulted 2026-12-14. Official Android, Apple, Play Console, Firebase, Flutter, 
 | `mobile-secure-storage` | Android Developers, *Android Keystore system*, *Biometric authentication*; Apple, *Keychain services*, *Local Authentication* (2026-12-14) | Keystore, Keychain, biometria ligada a chave | limpeza total ao sair e servidor como defesa final |
 
 Licenças: documentação consultada como referência, sem reprodução de texto, imagens ou código. Decisões de privacidade e base legal exigem revisão humana.
+
+## Lote 6.0 · 9: Cibersegurança defensiva
+
+Consultado em 2026-12-14. OWASP Cheat Sheet Series, NIST, FIRST, CISA, SLSA, Sigstore, ZAP, W3C, MDN, web.dev, GitHub Docs, RFC Editor e ANPD, localizados por busca porque o ambiente do agente não abre esses hosts diretamente, e citados por título e endereço sem cópia de texto. O conteúdo é só defensivo: nenhuma skill ensina a atacar sistemas de terceiros. Decisões legais (notificação à ANPD, porto seguro, aceite de risco) ficam com pessoas responsáveis. Problemas reais priorizados: segredos no repositório, alertas sem prioridade, incidentes sem roteiro, invasões não detectadas, CSP que quebra o site, XSS, injeção, SSRF, CSRF, artefatos sem origem, criptografia mal usada, robôs no login, upload malicioso, relatos de pesquisadores perdidos e testes de segurança que viram ruído.
+
+Consulted 2026-12-14. Defensive-only content from OWASP, NIST, FIRST, CISA, SLSA, Sigstore, ZAP, W3C, MDN, web.dev, GitHub Docs, RFC Editor and ANPD, cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `threat-modeling` | OWASP Cheat Sheets *Threat Modeling*, *Abuse Case*, *Secure Product Design* (2026-12-14) | quatro perguntas, STRIDE, diagrama de fluxo de dados | cada ameaça com teste e risco residual aceito por pessoa responsável |
+| `secrets-management` | OWASP *Secrets Management*; GitHub Docs *Push protection*, *Secret scanning* (2026-12-14) | cofre, rotação, varredura com bloqueio no push | revogar antes de limpar o histórico |
+| `vulnerability-management` | FIRST *CVSS v4.0 User Guide*, *EPSS FAQ*; CISA *KEV Catalog* (2026-12-14) | CVSS para gravidade, EPSS e KEV para urgência | alcance comprovado e exceções com data de revisão |
+| `incident-response` | NIST *SP 800-61 Rev. 3* (notícia da revisão) e *CSRC Incident Response*; ANPD *Regulamento de Comunicação de Incidente de Segurança* (2026-12-14) | contenção, erradicação, recuperação e lições | decisão sobre comunicar a ANPD com encarregado e jurídico; o agente só reúne fatos |
+| `security-logging-detection` | OWASP *Logging*, *Logging Vocabulary*; NIST *CSRC Incident Response* (2026-12-14) | eventos obrigatórios, formato estruturado | alertas testados com evento simulado e responsável |
+| `browser-security-headers` | OWASP *Content Security Policy*, *HTTP Headers*; MDN *CSP* (2026-12-14) | CSP com nonce, report-only, HSTS | HSTS preload só depois de validar subdomínios |
+| `xss-prevention` | OWASP *Cross Site Scripting Prevention*, *DOM based XSS Prevention*; MDN *Trusted Types API* (2026-12-14) | codificação por contexto, sanitização, Trusted Types | exceções ao escape automático listadas e justificadas |
+| `injection-prevention` | OWASP *SQL Injection Prevention*, *Injection Prevention*, *Input Validation* (2026-12-14) | consulta parametrizada, sem shell | lista de permitidos para colunas e ordenação |
+| `ssrf-prevention` | OWASP *Server Side Request Forgery Prevention*, *Webhook Security*, *Secure Cloud Architecture* (2026-12-14) | checagem do IP resolvido, bloqueio de metadados | conexão no IP verificado contra DNS rebinding |
+| `csrf-protection` | OWASP *Cross-Site Request Forgery Prevention*; W3C *Fetch Metadata Request Headers*; web.dev *Fetch Metadata* (2026-12-14) | SameSite, token, Origin e Sec-Fetch-Site | teste a partir de outra origem obrigatório |
+| `supply-chain-security` | SLSA *Security levels*; Sigstore *Signing overview*; GitHub Docs *Artifact attestations*; OWASP *CI CD Security* (2026-12-14) | proveniência, assinatura, ações por SHA | verificação antes de implantar, não só assinatura |
+| `cryptography-practices` | OWASP *Cryptographic Storage*, *Key Management*, *Transport Layer Security* (2026-12-14) | AEAD, Argon2id, KMS e TLS atual | algoritmos e parâmetros registrados para migração |
+| `abuse-rate-limiting` | OWASP *Bot Management and Anti-Automation*, *Business Logic Security*; RFC 6585 (429) (2026-12-14) | limites por várias chaves, 429 com Retry-After | modo de observação antes de bloquear e métricas de falso positivo |
+| `secure-file-upload` | OWASP *File Upload*, *Server Side Document and Media Rendering*, *HTTP Headers* (2026-12-14) | tipo pelo conteúdo, armazenamento privado, varredura | SVG tratado como código e imagens reprocessadas |
+| `vulnerability-disclosure` | OWASP *Vulnerability Disclosure*; RFC 9116; GitHub Docs *Private vulnerability reporting* (2026-12-14) | política, security.txt, relato privado | porto seguro escrito pelo jurídico, não improvisado |
+| `security-testing-pipeline` | ZAP *Baseline Scan*; OWASP *CI CD Security*; GitHub Docs *Secret scanning* (2026-12-14) | SAST, DAST, linha de base | bloqueio só para achados novos e graves, sem desligar regras |
+
+Licenças: documentação consultada como referência (OWASP sob CC BY-SA, citada sem reprodução), sem cópia de texto ou código.

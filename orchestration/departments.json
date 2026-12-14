@@ -122,6 +122,8 @@
    "references": "OWASP, NIST, OpenSSF, Trail of Bits",
    "regulated": false,
    "agents": {
+    "security_architect": "planner",
+    "security_engineer": "executor",
     "udp_security": "auditor"
    }
   },
@@ -244,6 +246,7 @@
   "database",
   "design",
   "graphics",
-  "mobile"
+  "mobile",
+  "security"
  ]
 }
