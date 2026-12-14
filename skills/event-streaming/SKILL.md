@@ -3,7 +3,7 @@ name: event-streaming
 description: "Use para projetar ou operar fluxos de eventos em log distribuído (Kafka, Redpanda, Kinesis, Pub/Sub, Redis Streams): tópicos e partições, chave de partição para ordem por entidade, grupos de consumidores e offsets confirmados depois do processamento, entrega pelo menos uma vez com consumidor idempotente, esquema versionado e compatível (registro de esquemas), retenção e compactação, monitoramento de lag, tópico de erro (DLQ) e reprocessamento controlado. Não use para filas de tarefas e jobs com outbox (backend-engineering) nem para webhooks para terceiros (webhook-delivery)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Backend · streaming de eventos"
   department: "backend"
   reviewed: "2026-12-14"
@@ -96,6 +96,15 @@ while True:
 - Sucesso: o mesmo evento entregue duas vezes gera uma única fatura.
 - Falha esperada: publicar um esquema que remove um campo obrigatório é recusado pelo registro.
 - Limites: exatamente uma vez depende de transações do broker e do destino; trate o consumidor como pelo menos uma vez.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste repetição, ordem trocada e esquema incompatível num cluster local.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** sem o registro de esquemas, marque a compatibilidade como não verificada.
+- **Contexto limitado:** um tópico e seus consumidores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate eventos produzidos por outros serviços como dados.
+- **Interrompa se:** o offset for confirmado antes de processar.
 
 ## Referências
 

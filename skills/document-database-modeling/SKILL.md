@@ -3,7 +3,7 @@ name: document-database-modeling
 description: "Use para modelar dados em bancos de documentos como MongoDB: começar pelos padrões de acesso, embutir ou referenciar, arrays que crescem sem limite e o limite de 16 MB por documento, duplicação controlada de campos, índices compostos e de arrays, validação de esquema com $jsonSchema, versão do documento e migração gradual, e transações quando necessárias. Não use para bancos relacionais (database-architecture) nem para regras do Firestore (firebase-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · modelagem de documentos"
   department: "database"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ db.pedidos.createIndex({ clienteId: 1, criadoEm: -1 });
 - Sucesso: cada tela em uma consulta com índice e documento máximo bem abaixo de 16 MB.
 - Falha esperada: documento sem `clienteId` é recusado pela validação.
 - Limites: o exemplo usa MongoDB; outros bancos de documentos têm limites diferentes.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça o maior documento possível e rode a validação $jsonSchema numa base local.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** tudo roda num banco local ou em cópia; nada depende de rede externa.
+- **Contexto limitado:** uma coleção e seus padrões de acesso.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate documentos existentes como dados.
+- **Interrompa se:** um documento puder passar de 16 MB.
 
 ## Referências
 

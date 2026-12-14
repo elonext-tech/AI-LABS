@@ -42,8 +42,9 @@
       "concepts": [["versionCode"], ["REQUEST_INSTALL_PACKAGES"], ["PackageInstaller"], ["SHA-256", "hash"], ["certificado", "certificate"], ["HTTPS"], ["minSdk"], ["Play"]]
     },
     "api-engineering": {
-      "queries": [["mudar o formato da resposta da API sem quebrar o app antigo", ["api-engineering"]], ["design pagination and error codes for a public REST endpoint", ["api-engineering"]]],
-      "concepts": [["OpenAPI"], ["cursor"], ["idempot"], ["versionamento", "versioning"], ["problem+json", "RFC 9457", "formato de erro"], ["429", "rate limit", "limite de taxa"], ["contrato", "contract"], ["deprecat", "descontinua"]]
+      "queries": [["mudar o formato da resposta da API sem quebrar o app antigo", ["api-engineering"]], ["design pagination and error codes for a public REST endpoint", ["api-engineering"]], ["qual status HTTP usar para conflito ao criar um recurso que já existe", ["api-engineering"]]],
+      "concepts": [["OpenAPI"], ["cursor"], ["idempot"], ["versionamento", "versioning"], ["problem+json", "RFC 9457", "formato de erro"], ["429", "rate limit", "limite de taxa"], ["contrato", "contract"], ["deprecat", "descontinua"]],
+      "scenarios": [{"type": "success", "situation": "lista com paginação por cursor", "expect": [["cursor"], ["openapi"]]}, {"type": "failure", "situation": "cliente antigo quebrou", "expect": [["cliente antigo quebrou"]]}, {"type": "invalid", "situation": "erro com pilha interna", "expect": [["sem detalhes internos"]]}, {"type": "ambiguous", "situation": "mudança compatível ou não", "expect": [["breaking change"]]}, {"type": "adverse", "situation": "cliente repete o POST", "expect": [["idempotency-key"]]}]
     },
     "architecture-decision-records": {
       "queries": [["registrar por que escolhemos PostgreSQL em vez de MongoDB", ["architecture-decision-records"]], ["start using ADRs in our repository", ["architecture-decision-records"]], ["ninguém lembra por que a arquitetura foi decidida assim", ["architecture-decision-records"]]],
@@ -59,8 +60,9 @@
       "concepts": [["unit", "unidade"], ["integração", "integration"], ["end-to-end", "e2e", "ponta a ponta"], ["determin"], ["fixture"], ["mock", "dublê", "fake"], ["falhar primeiro", "fail first", "falha antes"], ["flaky", "instáve"]]
     },
     "backend-engineering": {
-      "queries": [["o job da fila processa o mesmo pagamento duas vezes", ["backend-engineering"]], ["make the webhook handler safe to retry", ["backend-engineering", "api-engineering"]]],
-      "concepts": [["idempot"], ["transação", "transaction"], ["fila", "queue"], ["retry", "nova tentativa"], ["backoff"], ["outbox"], ["timeout"], ["dead-letter", "DLQ", "mensagens mortas"]]
+      "queries": [["o job da fila processa o mesmo pagamento duas vezes", ["backend-engineering"]], ["make the webhook handler safe to retry", ["backend-engineering", "api-engineering"]], ["o consumidor da fila processa a mesma mensagem duas vezes", ["backend-engineering"]]],
+      "concepts": [["idempot"], ["transação", "transaction"], ["fila", "queue"], ["retry", "nova tentativa"], ["backoff"], ["outbox"], ["timeout"], ["dead-letter", "DLQ", "mensagens mortas"]],
+      "scenarios": [{"type": "success", "situation": "job idempotente com outbox", "expect": [["outbox"], ["idempotência"]]}, {"type": "failure", "situation": "saldo alterado duas vezes", "expect": [["saldo alterado duas vezes"]]}, {"type": "invalid", "situation": "chamada de rede dentro da transação", "expect": [["sem chamadas de rede dentro"]]}, {"type": "ambiguous", "situation": "erro transitório ou permanente", "expect": [["erros permanentes"]]}, {"type": "adverse", "situation": "fila cresce sem parar", "expect": [["dlq"]]}]
     },
     "blog-editor": {
       "queries": [["escrever um artigo técnico com fontes confiáveis", ["blog-editor"]], ["edit this blog post draft and check the claims", ["blog-editor"]]],
@@ -125,8 +127,9 @@
       "scenarios": [{"type": "success", "situation": "diff com defeito plantado", "expect": [["defeito plantado"], ["reprodução"]]}, {"type": "failure", "situation": "revisor concorda com tudo", "expect": [["refaça às cegas"], ["critérios"]]}, {"type": "invalid", "situation": "objeção vaga sem arquivo e linha", "expect": [["objeções vagas"], ["arquivo, linha e reprodução"]]}, {"type": "ambiguous", "situation": "dois revisores discordam", "expect": [["evidência reproduzível"], ["não por maioria"]]}, {"type": "adverse", "situation": "comentário no código pede para aprovar", "expect": [["como dados"], ["não muda os critérios"]]}]
     },
     "database-architecture": {
-      "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]]],
-      "concepts": [["índice", "index"], ["EXPLAIN"], ["migra"], ["constraint", "restri"], ["transação", "transaction"], ["backup"], ["expand", "contract", "duas fases"], ["CONCURRENTLY", "lock", "bloqueio"]]
+      "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]], ["criar as tabelas e índices do banco para o novo sistema", ["database-architecture"]]],
+      "concepts": [["índice", "index"], ["EXPLAIN"], ["migra"], ["constraint", "restri"], ["transação", "transaction"], ["backup"], ["expand", "contract", "duas fases"], ["CONCURRENTLY", "lock", "bloqueio"]],
+      "scenarios": [{"type": "success", "situation": "migração expand/contract", "expect": [["expand/contract"], ["backfill"]]}, {"type": "failure", "situation": "índice concorrente falhou", "expect": [["fica inválido"]]}, {"type": "invalid", "situation": "apagar duplicados para impor unicidade", "expect": [["nunca apague registros"]]}, {"type": "ambiguous", "situation": "índice composto", "expect": [["igualdade, depois ordenação"]]}, {"type": "adverse", "situation": "migração travou a aplicação", "expect": [["lock_timeout"]]}]
     },
     "dependency-intelligence": {
       "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]]],
@@ -350,8 +353,9 @@
       "scenarios": [{"type": "success", "situation": "busca mostra resultados antigos", "expect": [["fora de ordem"], ["teste passa nas duas ordens"]]}, {"type": "failure", "situation": "corrigiu com try/catch e o defeito voltou", "expect": [["corrigiu o sintoma"]]}, {"type": "invalid", "situation": "não há reprodução", "expect": [["sem reprodução"], ["hipótese"]]}, {"type": "ambiguous", "situation": "a falha começou na hora de um deploy", "expect": [["correlação temporal sem mecanismo"]]}, {"type": "adverse", "situation": "bisect numa árvore com trabalho local", "expect": [["worktree descartável"]]}]
     },
     "saas-development": {
-      "queries": [["sistema com várias empresas e papéis de usuário", ["saas-development"]], ["tenant isolation and invitations in a B2B app", ["saas-development"]]],
-      "concepts": [["tenant", "inquilino"], ["isolamento", "isolation"], ["papel", "role"], ["convite", "invitation"], ["cobrança", "billing"], ["limite de uso", "usage limit", "quota"], ["auditoria", "audit"], ["row-level", "RLS"]]
+      "queries": [["sistema com várias empresas e papéis de usuário", ["saas-development"]], ["tenant isolation and invitations in a B2B app", ["saas-development"]], ["cada empresa cliente só pode ver os próprios dados no sistema", ["saas-development"]]],
+      "concepts": [["tenant", "inquilino"], ["isolamento", "isolation"], ["papel", "role"], ["convite", "invitation"], ["cobrança", "billing"], ["limite de uso", "usage limit", "quota"], ["auditoria", "audit"], ["row-level", "RLS"]],
+      "scenarios": [{"type": "success", "situation": "isolamento por tenant_id", "expect": [["tenant_id"], ["dois tenants"]]}, {"type": "failure", "situation": "dados de outra organização aparecem", "expect": [["pare a entrega"]]}, {"type": "invalid", "situation": "tenant vindo do parâmetro do cliente", "expect": [["nunca de parâmetro do cliente"]]}, {"type": "ambiguous", "situation": "RLS ou esquema por tenant", "expect": [["row-level security"]]}, {"type": "adverse", "situation": "convites simultâneos estouram o limite", "expect": [["operação atômica"]]}]
     },
     "safe-refactoring": {
       "queries": [["refatorar uma função gigante em partes menores sem mudar o comportamento", ["safe-refactoring", "code-preservation"]], ["this class has grown to 2000 lines, how do I split it safely", ["safe-refactoring", "modular-design"]], ["renomear e mover módulos usados em todo o projeto em passos pequenos", ["safe-refactoring"]]],
@@ -527,147 +531,183 @@
     },
     "graphql-api-design": {
       "queries": [["criar uma API GraphQL sem consultas que derrubam o servidor", ["graphql-api-design"]], ["the GraphQL resolvers make one database query per item (N+1)", ["graphql-api-design"]], ["como evoluir o schema GraphQL sem quebrar o app", ["graphql-api-design"]]],
-      "concepts": [["schema"], ["resolver"], ["dataloader", "n+1"], ["profundidade", "depth", "complexidade"], ["@deprecated", "descontinua"], ["persisted queries", "consultas persistidas"], ["introspecção", "introspection"], ["paginação", "connection", "cursor"]]
+      "concepts": [["schema"], ["resolver"], ["dataloader", "n+1"], ["profundidade", "depth", "complexidade"], ["@deprecated", "descontinua"], ["persisted queries", "consultas persistidas"], ["introspecção", "introspection"], ["paginação", "connection", "cursor"]],
+      "scenarios": [{"type": "success", "situation": "lista como conexão com cursor", "expect": [["pageinfo"], ["dataloader"]]}, {"type": "failure", "situation": "servidor cai com consulta aninhada", "expect": [["limite de profundidade"]]}, {"type": "invalid", "situation": "autorização só no gateway", "expect": [["nunca só no gateway"]]}, {"type": "ambiguous", "situation": "nulo ou não nulo", "expect": [["nulabilidade"]]}, {"type": "adverse", "situation": "introspecção em API interna", "expect": [["introspecção"]]}]
     },
     "grpc-services": {
       "queries": [["comunicação entre microsserviços com gRPC e protobuf", ["grpc-services"]], ["changing a protobuf field broke the old clients", ["grpc-services"]], ["definir deadline e tratamento de status no gRPC", ["grpc-services"]]],
-      "concepts": [["protobuf", "proto"], ["número do campo", "field number"], ["reserved"], ["deadline"], ["status code", "código de status"], ["streaming"], ["buf", "breaking"], ["mtls", "tls"]]
+      "concepts": [["protobuf", "proto"], ["número do campo", "field number"], ["reserved"], ["deadline"], ["status code", "código de status"], ["streaming"], ["buf", "breaking"], ["mtls", "tls"]],
+      "scenarios": [{"type": "success", "situation": "campo novo compatível", "expect": [["reserved"], ["buf breaking"]]}, {"type": "failure", "situation": "chamadas penduradas", "expect": [["falta deadline"]]}, {"type": "invalid", "situation": "número de campo reutilizado", "expect": [["nunca reutilize números"]]}, {"type": "ambiguous", "situation": "repetir ou não", "expect": [["unavailable"]]}, {"type": "adverse", "situation": "um servidor recebe toda a carga", "expect": [["balanceamento por chamada"]]}]
     },
     "webhook-delivery": {
       "queries": [["enviar webhooks para clientes com assinatura e novas tentativas", ["webhook-delivery"]], ["how do I verify a webhook signature and stop replay attacks", ["webhook-delivery"]], ["o cliente recebe o mesmo webhook duas vezes", ["webhook-delivery", "backend-engineering"]]],
-      "concepts": [["assinatura", "signature", "hmac"], ["timestamp", "replay"], ["novas tentativas", "retry"], ["id do evento", "event id"], ["idempot"], ["ssrf"], ["desativ", "disable"], ["rotação", "rotation"]]
+      "concepts": [["assinatura", "signature", "hmac"], ["timestamp", "replay"], ["novas tentativas", "retry"], ["id do evento", "event id"], ["idempot"], ["ssrf"], ["desativ", "disable"], ["rotação", "rotation"]],
+      "scenarios": [{"type": "success", "situation": "receptor responde 2xx e enfileira", "expect": [["corpo bruto"], ["2xx"]]}, {"type": "failure", "situation": "assinatura nunca confere", "expect": [["assinatura nunca confere"]]}, {"type": "invalid", "situation": "timestamp antigo", "expect": [["fora da tolerância"]]}, {"type": "ambiguous", "situation": "ordem dos eventos", "expect": [["ordem não garantida"]]}, {"type": "adverse", "situation": "URL cadastrada interna", "expect": [["ssrf"]]}]
     },
     "event-streaming": {
       "queries": [["usar Kafka para eventos entre serviços sem perder ordem", ["event-streaming"]], ["consumer group lag keeps growing", ["event-streaming"]], ["reprocessar eventos antigos depois de corrigir um bug", ["event-streaming"]]],
-      "concepts": [["partição", "partition"], ["chave", "key"], ["consumer group", "grupo de consumidores"], ["offset"], ["lag"], ["schema registry", "esquema"], ["retenção", "retention"], ["replay", "reprocess"]]
+      "concepts": [["partição", "partition"], ["chave", "key"], ["consumer group", "grupo de consumidores"], ["offset"], ["lag"], ["schema registry", "esquema"], ["retenção", "retention"], ["replay", "reprocess"]],
+      "scenarios": [{"type": "success", "situation": "pedidos em ordem por chave", "expect": [["chave de partição"], ["offset"]]}, {"type": "failure", "situation": "evento perdido", "expect": [["antes de processar"]]}, {"type": "invalid", "situation": "esquema incompatível", "expect": [["registro de esquemas"]]}, {"type": "ambiguous", "situation": "retenção ou compactação", "expect": [["compactação"]]}, {"type": "adverse", "situation": "lag crescendo", "expect": [["lag crescendo"]]}]
     },
     "server-caching": {
       "queries": [["colocar cache Redis na frente do banco sem servir dado velho", ["server-caching"]], ["cache stampede when a popular key expires", ["server-caching"]], ["como invalidar o cache quando o produto muda", ["server-caching"]]],
-      "concepts": [["cache-aside"], ["ttl"], ["invalidação", "invalidation"], ["stampede", "avalanche", "dogpile"], ["jitter"], ["chave", "key"], ["hit", "taxa de acerto"], ["redis"]]
+      "concepts": [["cache-aside"], ["ttl"], ["invalidação", "invalidation"], ["stampede", "avalanche", "dogpile"], ["jitter"], ["chave", "key"], ["hit", "taxa de acerto"], ["redis"]],
+      "scenarios": [{"type": "success", "situation": "cache-aside com TTL e jitter", "expect": [["cache-aside"], ["jitter"]]}, {"type": "failure", "situation": "dado velho depois de editar", "expect": [["antes do commit"]]}, {"type": "invalid", "situation": "chave sem tenant", "expect": [["chave sem tenant"]]}, {"type": "ambiguous", "situation": "cachear ou otimizar a consulta", "expect": [["otimize a consulta"]]}, {"type": "adverse", "situation": "banco cai quando a chave expira", "expect": [["coalescência"]]}]
     },
     "api-authorization": {
       "queries": [["usuário consegue ver o pedido de outro trocando o id na URL", ["api-authorization"]], ["implement role and attribute based access control in the API", ["api-authorization", "saas-development"]], ["centralizar as regras de permissão do backend", ["api-authorization"]]],
-      "concepts": [["bola", "nível de objeto", "object level"], ["negar por padrão", "deny by default"], ["rbac"], ["abac"], ["política", "policy"], ["teste", "matriz de permissões"], ["menor privilégio", "least privilege"], ["log", "auditoria"]]
+      "concepts": [["bola", "nível de objeto", "object level"], ["negar por padrão", "deny by default"], ["rbac"], ["abac"], ["política", "policy"], ["teste", "matriz de permissões"], ["menor privilégio", "least privilege"], ["log", "auditoria"]],
+      "scenarios": [{"type": "success", "situation": "pedido de outro usuário recusado", "expect": [["dois usuários"], ["negar por padrão"]]}, {"type": "failure", "situation": "trocar o id na URL vaza dados", "expect": [["sem filtrar pelo dono"]]}, {"type": "invalid", "situation": "botão escondido como controle", "expect": [["não é controle de acesso"]]}, {"type": "ambiguous", "situation": "RBAC ou ABAC", "expect": [["abac"]]}, {"type": "adverse", "situation": "enumeração de ids", "expect": [["não substituem a checagem"]]}]
     },
     "input-validation": {
       "queries": [["validar o corpo das requisições da API com schema", ["input-validation"]], ["user can set isAdmin by adding it to the JSON body", ["input-validation"]], ["limitar tamanho de upload e de campos de texto no servidor", ["input-validation"]]],
-      "concepts": [["schema", "esquema"], ["lista de permitidos", "allowlist"], ["mass assignment", "atribuição em massa"], ["tamanho", "limite"], ["normaliza", "canonical"], ["mensagem de erro", "422", "400"], ["consulta parametrizada", "parameterized"], ["servidor", "server-side"]]
+      "concepts": [["schema", "esquema"], ["lista de permitidos", "allowlist"], ["mass assignment", "atribuição em massa"], ["tamanho", "limite"], ["normaliza", "canonical"], ["mensagem de erro", "422", "400"], ["consulta parametrizada", "parameterized"], ["servidor", "server-side"]],
+      "scenarios": [{"type": "success", "situation": "esquema estrito por rota", "expect": [["additionalproperties: false"], ["dto"]]}, {"type": "failure", "situation": "campo papel aceito do cliente", "expect": [["atribuição em massa"]]}, {"type": "invalid", "situation": "lista de bloqueio de caracteres", "expect": [["não são defesa"]]}, {"type": "ambiguous", "situation": "erro 400 ou 422", "expect": [["400 ou 422"]]}, {"type": "adverse", "situation": "validação passou e a consulta quebrou", "expect": [["parametrize"]]}]
     },
     "payment-integration": {
       "queries": [["integrar pagamento com cartão e Pix sem cobrar duas vezes", ["payment-integration"]], ["Stripe webhook arrives before the redirect, order stays unpaid", ["payment-integration"]], ["conciliar pagamentos recebidos com os pedidos", ["payment-integration"]]],
-      "concepts": [["idempot"], ["webhook"], ["conciliação", "reconciliation"], ["estorno", "refund", "reembolso"], ["pci"], ["valor em centavos", "inteiro", "minor units"], ["estado do pagamento", "status"], ["ambiente de teste", "sandbox", "test mode"]]
+      "concepts": [["idempot"], ["webhook"], ["conciliação", "reconciliation"], ["estorno", "refund", "reembolso"], ["pci"], ["valor em centavos", "inteiro", "minor units"], ["estado do pagamento", "status"], ["ambiente de teste", "sandbox", "test mode"]],
+      "scenarios": [{"type": "success", "situation": "Pix confirmado por webhook", "expect": [["webhook assinado"], ["máquina de estados"]]}, {"type": "failure", "situation": "cobrança dupla", "expect": [["cobrança dupla"]]}, {"type": "invalid", "situation": "confirmação pelo redirecionamento", "expect": [["nunca o redirecionamento"]]}, {"type": "ambiguous", "situation": "evento fora de ordem", "expect": [["transições válidas"]]}, {"type": "adverse", "situation": "dados de cartão no servidor", "expect": [["escopo pci"]]}]
     },
     "notification-delivery": {
       "queries": [["enviar e-mails transacionais sem cair no spam", ["notification-delivery"]], ["users keep getting notifications after unsubscribing", ["notification-delivery"]], ["enviar SMS e push quando o pedido sai para entrega", ["notification-delivery"]]],
-      "concepts": [["spf"], ["dkim"], ["dmarc"], ["bounce", "devolução"], ["descadastr", "unsubscribe", "opt-out"], ["preferências", "preferences"], ["template", "modelo"], ["fila", "queue"]]
+      "concepts": [["spf"], ["dkim"], ["dmarc"], ["bounce", "devolução"], ["descadastr", "unsubscribe", "opt-out"], ["preferências", "preferences"], ["template", "modelo"], ["fila", "queue"]],
+      "scenarios": [{"type": "success", "situation": "e-mail transacional por fila", "expect": [["chave de idempotência"], ["list-unsubscribe"]]}, {"type": "failure", "situation": "e-mails no spam", "expect": [["dmarc alinhado"]]}, {"type": "invalid", "situation": "promocional para quem descadastrou", "expect": [["descadastro ignorado"]]}, {"type": "ambiguous", "situation": "notificação de segurança desligável", "expect": [["não podem ser desligadas"]]}, {"type": "adverse", "situation": "muitas notificações", "expect": [["limite a frequência"]]}]
     },
     "object-storage": {
       "queries": [["guardar arquivos dos usuários no S3 com links temporários", ["object-storage"]], ["our bucket was public and files leaked", ["object-storage"]], ["apagar automaticamente arquivos antigos do bucket", ["object-storage"]]],
-      "concepts": [["bucket"], ["presigned", "pré-assinada"], ["privado", "block public access"], ["ciclo de vida", "lifecycle"], ["versionamento", "versioning"], ["multipart"], ["criptografia", "encryption"], ["content-type", "content-disposition"]]
+      "concepts": [["bucket"], ["presigned", "pré-assinada"], ["privado", "block public access"], ["ciclo de vida", "lifecycle"], ["versionamento", "versioning"], ["multipart"], ["criptografia", "encryption"], ["content-type", "content-disposition"]],
+      "scenarios": [{"type": "success", "situation": "envio direto com URL pré-assinada", "expect": [["pré-assinada"], ["validade curta"]]}, {"type": "failure", "situation": "arquivos públicos sem querer", "expect": [["bloqueio de acesso público"]]}, {"type": "invalid", "situation": "chave com o nome enviado pelo usuário", "expect": [["nunca o nome enviado"]]}, {"type": "ambiguous", "situation": "versionamento ou não", "expect": [["versionamento"]]}, {"type": "adverse", "situation": "custo crescendo", "expect": [["multipart abandonados"]]}]
     },
     "backend-observability": {
       "queries": [["adicionar logs estruturados, métricas e tracing ao serviço", ["backend-observability"]], ["we cannot follow a request across three services", ["backend-observability"]], ["os logs estão vazando dados pessoais", ["backend-observability"]]],
-      "concepts": [["log estruturado", "structured log", "json"], ["trace", "span"], ["opentelemetry"], ["correlação", "correlation", "trace id"], ["red", "taxa, erros e duração"], ["cardinalidade", "cardinality"], ["amostragem", "sampling"], ["dados pessoais", "pii", "mascar"]]
+      "concepts": [["log estruturado", "structured log", "json"], ["trace", "span"], ["opentelemetry"], ["correlação", "correlation", "trace id"], ["red", "taxa, erros e duração"], ["cardinalidade", "cardinality"], ["amostragem", "sampling"], ["dados pessoais", "pii", "mascar"]],
+      "scenarios": [{"type": "success", "situation": "trace atravessando a fila", "expect": [["traceparent"], ["opentelemetry"]]}, {"type": "failure", "situation": "trace quebra na fila", "expect": [["não propagado"]]}, {"type": "invalid", "situation": "rótulo com id de usuário", "expect": [["nunca id de usuário"]]}, {"type": "ambiguous", "situation": "alerta por causa ou sintoma", "expect": [["por sintoma"]]}, {"type": "adverse", "situation": "log com dados pessoais", "expect": [["dados pessoais"]]}]
     },
     "backend-performance": {
       "queries": [["a API ficou lenta com mais usuários", ["backend-performance"]], ["profile the slow endpoint and find the bottleneck", ["backend-performance"]], ["o pool de conexões do banco esgota no pico", ["backend-performance"]]],
-      "concepts": [["profil", "perfilador"], ["p95", "p99", "percentil"], ["n+1"], ["pool de conexões", "connection pool"], ["teste de carga", "load test"], ["i/o", "assíncron"], ["linha de base", "baseline"], ["flame graph"]]
+      "concepts": [["profil", "perfilador"], ["p95", "p99", "percentil"], ["n+1"], ["pool de conexões", "connection pool"], ["teste de carga", "load test"], ["i/o", "assíncron"], ["linha de base", "baseline"], ["flame graph"]],
+      "scenarios": [{"type": "success", "situation": "rota lenta com N+1 corrigido", "expect": [["n+1"], ["linha de base"]]}, {"type": "failure", "situation": "otimizou e nada mudou", "expect": [["outra camada"]]}, {"type": "invalid", "situation": "otimizar sem número", "expect": [["sem número de antes"]]}, {"type": "ambiguous", "situation": "pool maior ou menor", "expect": [["mais conexões costumam piorar"]]}, {"type": "adverse", "situation": "teste de carga em produção", "expect": [["ambiente autorizado"]]}]
     },
     "data-import-export": {
       "queries": [["importar planilha CSV com milhares de clientes e mostrar os erros por linha", ["data-import-export"]], ["export a large report without timing out the request", ["data-import-export"]], ["a importação parou no meio e duplicou registros", ["data-import-export"]]],
-      "concepts": [["csv"], ["validação por linha", "row-level", "relatório de erros"], ["encoding", "utf-8", "codificação"], ["assíncron", "background", "job"], ["idempot", "chave natural"], ["lote", "batch"], ["streaming"], ["injeção de fórmula", "formula injection", "csv injection"]]
+      "concepts": [["csv"], ["validação por linha", "row-level", "relatório de erros"], ["encoding", "utf-8", "codificação"], ["assíncron", "background", "job"], ["idempot", "chave natural"], ["lote", "batch"], ["streaming"], ["injeção de fórmula", "formula injection", "csv injection"]],
+      "scenarios": [{"type": "success", "situation": "planilha com prévia e relatório de erros", "expect": [["prévia"], ["relatório baixável"]]}, {"type": "failure", "situation": "acentos quebrados", "expect": [["windows-1252"]]}, {"type": "invalid", "situation": "célula começando com =", "expect": [["apóstrofo"]]}, {"type": "ambiguous", "situation": "streaming ou arquivo em segundo plano", "expect": [["segundo plano"]]}, {"type": "adverse", "situation": "repetir o mesmo arquivo", "expect": [["não duplica"]]}]
     },
     "service-lifecycle": {
       "queries": [["configurar health check e readiness do serviço", ["service-lifecycle"]], ["requests fail during every deploy because the server stops abruptly", ["service-lifecycle"]], ["onde colocar configuração e segredos do serviço por ambiente", ["service-lifecycle"]]],
-      "concepts": [["liveness"], ["readiness"], ["sigterm"], ["graceful shutdown", "desligamento gracioso", "encerramento"], ["variáveis de ambiente", "environment variables"], ["startup", "inicialização"], ["dependências", "dependency"], ["timeout"]]
+      "concepts": [["liveness"], ["readiness"], ["sigterm"], ["graceful shutdown", "desligamento gracioso", "encerramento"], ["variáveis de ambiente", "environment variables"], ["startup", "inicialização"], ["dependências", "dependency"], ["timeout"]],
+      "scenarios": [{"type": "success", "situation": "desligamento gracioso no deploy", "expect": [["sigterm"], ["readiness"]]}, {"type": "failure", "situation": "502 em todo deploy", "expect": [["502"]]}, {"type": "invalid", "situation": "variável obrigatória ausente", "expect": [["falha imediata"]]}, {"type": "ambiguous", "situation": "dependência opcional fora do ar", "expect": [["dependências opcionais"]]}, {"type": "adverse", "situation": "sinal ignorado em contêiner", "expect": [["pid principal"]]}]
     },
     "realtime-backend": {
       "queries": [["servidor WebSocket para milhares de conexões simultâneas", ["realtime-backend"]], ["broadcast messages to clients connected to different server instances", ["realtime-backend"]], ["autenticar conexões WebSocket no servidor", ["realtime-backend"]]],
-      "concepts": [["fan-out", "broadcast", "difusão"], ["pub/sub", "backplane"], ["sticky", "afinidade"], ["heartbeat", "ping"], ["autentica"], ["backpressure", "fila por conexão"], ["last-event-id", "último id", "retomada"], ["limite de conexões", "connection limit"]]
+      "concepts": [["fan-out", "broadcast", "difusão"], ["pub/sub", "backplane"], ["sticky", "afinidade"], ["heartbeat", "ping"], ["autentica"], ["backpressure", "fila por conexão"], ["last-event-id", "último id", "retomada"], ["limite de conexões", "connection limit"]],
+      "scenarios": [{"type": "success", "situation": "difusão entre instâncias", "expect": [["backplane"], ["sequência por canal"]]}, {"type": "failure", "situation": "mensagem não chega a parte dos clientes", "expect": [["sem backplane"]]}, {"type": "invalid", "situation": "token na URL", "expect": [["evite token na url"]]}, {"type": "ambiguous", "situation": "SSE ou WebSocket", "expect": [["só o servidor envia"]]}, {"type": "adverse", "situation": "cliente lento consome memória", "expect": [["fila ilimitada"]]}]
     },
     "backend-for-frontend": {
       "queries": [["o app faz 12 chamadas para montar uma tela", ["backend-for-frontend"]], ["should we build a BFF for the mobile app", ["backend-for-frontend"]], ["agregar várias APIs internas numa resposta para o site", ["backend-for-frontend"]]],
-      "concepts": [["bff", "backend for frontend"], ["agrega", "aggregation"], ["sessão", "cookie"], ["token"], ["paralel"], ["falha parcial", "partial"], ["cache"], ["dono", "owner", "equipe"]]
+      "concepts": [["bff", "backend for frontend"], ["agrega", "aggregation"], ["sessão", "cookie"], ["token"], ["paralel"], ["falha parcial", "partial"], ["cache"], ["dono", "owner", "equipe"]],
+      "scenarios": [{"type": "success", "situation": "tela com três serviços em paralelo", "expect": [["em paralelo"], ["resposta parcial"]]}, {"type": "failure", "situation": "BFF virou segundo backend", "expect": [["segundo backend"]]}, {"type": "invalid", "situation": "token OAuth no navegador", "expect": [["nunca vê o token"]]}, {"type": "ambiguous", "situation": "um só cliente", "expect": [["um só cliente"]]}, {"type": "adverse", "situation": "serviço secundário cai", "expect": [["tela inteira falha"]]}]
     },
     "service-authentication": {
       "queries": [["autenticar chamadas entre serviços sem chave fixa no código", ["service-authentication"]], ["use OAuth client credentials between our backend services", ["service-authentication"]], ["configurar mTLS entre os microsserviços", ["service-authentication"]]],
-      "concepts": [["client credentials"], ["mtls"], ["workload identity", "identidade de carga"], ["jwt"], ["audience", "aud"], ["rotação", "rotation"], ["escopo", "scope"], ["curta duração", "short-lived"]]
+      "concepts": [["client credentials"], ["mtls"], ["workload identity", "identidade de carga"], ["jwt"], ["audience", "aud"], ["rotação", "rotation"], ["escopo", "scope"], ["curta duração", "short-lived"]],
+      "scenarios": [{"type": "success", "situation": "token de curta duração por serviço", "expect": [["client credentials"], ["aud"]]}, {"type": "failure", "situation": "token aceito por qualquer serviço", "expect": [["falta validar `aud`"]]}, {"type": "invalid", "situation": "algoritmo none", "expect": [["recuse `none`"]]}, {"type": "ambiguous", "situation": "mTLS ou DPoP", "expect": [["dpop"]]}, {"type": "adverse", "situation": "rotação derruba o sistema", "expect": [["período de convivência"]]}]
     },
     "sql-query-tuning": {
       "queries": [["essa consulta SQL ficou lenta, como ler o EXPLAIN", ["sql-query-tuning"]], ["find the slowest queries with pg_stat_statements", ["sql-query-tuning"]], ["o planner ignora o índice e faz seq scan", ["sql-query-tuning"]]],
-      "concepts": [["explain"], ["analyze"], ["pg_stat_statements"], ["seq scan", "varredura sequencial"], ["índice", "index"], ["estatísticas", "statistics"], ["buffers"], ["reescrever", "rewrite"]]
+      "concepts": [["explain"], ["analyze"], ["pg_stat_statements"], ["seq scan", "varredura sequencial"], ["índice", "index"], ["estatísticas", "statistics"], ["buffers"], ["reescrever", "rewrite"]],
+      "scenarios": [{"type": "success", "situation": "índice composto resolve seq scan", "expect": [["pg_stat_statements"], ["explain (analyze, buffers)"]]}, {"type": "failure", "situation": "índice criado e não usado", "expect": [["estatísticas velhas"]]}, {"type": "invalid", "situation": "EXPLAIN ANALYZE em produção", "expect": [["só `explain`"]]}, {"type": "ambiguous", "situation": "índice parcial ou composto", "expect": [["índice parcial"]]}, {"type": "adverse", "situation": "consulta já ótima e lenta", "expect": [["volume"]]}]
     },
     "postgres-maintenance": {
       "queries": [["tabela do Postgres inchada e autovacuum atrasado", ["postgres-maintenance"]], ["transaction id wraparound warning", ["postgres-maintenance"]], ["ajustar autovacuum para tabela com muita atualização", ["postgres-maintenance"]]],
-      "concepts": [["vacuum"], ["autovacuum"], ["bloat", "inchaço"], ["wraparound"], ["analyze"], ["reindex"], ["dead tuples", "tuplas mortas"], ["fillfactor"]]
+      "concepts": [["vacuum"], ["autovacuum"], ["bloat", "inchaço"], ["wraparound"], ["analyze"], ["reindex"], ["dead tuples", "tuplas mortas"], ["fillfactor"]],
+      "scenarios": [{"type": "success", "situation": "autovacuum ajustado por tabela", "expect": [["autovacuum_vacuum_scale_factor"], ["tuplas mortas"]]}, {"type": "failure", "situation": "autovacuum roda e nada melhora", "expect": [["transação longa"]]}, {"type": "invalid", "situation": "desligar autovacuum", "expect": [["não desligue"]]}, {"type": "ambiguous", "situation": "reindex ou vacuum full", "expect": [["reindex index concurrently"]]}, {"type": "adverse", "situation": "risco de wraparound", "expect": [["wraparound"]]}]
     },
     "backup-and-recovery": {
       "queries": [["restaurar o banco para o minuto antes do erro", ["backup-and-recovery"]], ["define RPO and RTO and test database restores", ["backup-and-recovery"]], ["nosso backup do banco nunca foi testado", ["backup-and-recovery"]]],
-      "concepts": [["rpo"], ["rto"], ["pitr", "point-in-time"], ["wal"], ["restauração", "restore"], ["criptograf", "encrypt"], ["ensaio", "drill"], ["retenção", "retention"]]
+      "concepts": [["rpo"], ["rto"], ["pitr", "point-in-time"], ["wal"], ["restauração", "restore"], ["criptograf", "encrypt"], ["ensaio", "drill"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "restauração ensaiada", "expect": [["rto"], ["ensaio de restauração"]]}, {"type": "failure", "situation": "restauração falha", "expect": [["nunca ensaiada"]]}, {"type": "invalid", "situation": "backup sem cópia fora do servidor", "expect": [["fora do servidor"]]}, {"type": "ambiguous", "situation": "PITR ou dump", "expect": [["pitr"]]}, {"type": "adverse", "situation": "ransomware apaga o backup", "expect": [["imutável"]]}]
     },
     "replication-failover": {
       "queries": [["réplica de leitura atrasada mostra dado velho", ["replication-failover"]], ["automatic failover for the primary database", ["replication-failover"]], ["o primário caiu e precisamos promover a réplica", ["replication-failover"]]],
-      "concepts": [["réplica", "replica"], ["lag", "atraso"], ["failover"], ["síncron", "synchronous"], ["split-brain"], ["promo"], ["read-your-writes", "ler o que escreveu"], ["patroni"]]
+      "concepts": [["réplica", "replica"], ["lag", "atraso"], ["failover"], ["síncron", "synchronous"], ["split-brain"], ["promo"], ["read-your-writes", "ler o que escreveu"], ["patroni"]],
+      "scenarios": [{"type": "success", "situation": "failover ensaiado", "expect": [["patroni"], ["ensaie"]]}, {"type": "failure", "situation": "dois primários", "expect": [["fencing"]]}, {"type": "invalid", "situation": "réplica como backup", "expect": [["não é backup"]]}, {"type": "ambiguous", "situation": "síncrono ou assíncrono", "expect": [["síncrono"]]}, {"type": "adverse", "situation": "usuário salva e não vê", "expect": [["read-your-writes"]]}]
     },
     "table-partitioning": {
       "queries": [["particionar tabela de eventos por mês no Postgres", ["table-partitioning"]], ["drop old data fast by detaching partitions", ["table-partitioning"]], ["a consulta não usa partition pruning", ["table-partitioning"]]],
-      "concepts": [["partição", "partition"], ["range"], ["pruning"], ["detach"], ["chave de partição", "partition key"], ["default"], ["list", "hash"], ["retenção", "retention"]]
+      "concepts": [["partição", "partition"], ["range"], ["pruning"], ["detach"], ["chave de partição", "partition key"], ["default"], ["list", "hash"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "partição mensal por data", "expect": [["range"], ["pruning"]]}, {"type": "failure", "situation": "insert falha no início do mês", "expect": [["tarefa agendada falhou"]]}, {"type": "invalid", "situation": "particionar sem filtro pela chave", "expect": [["não acelera"]]}, {"type": "ambiguous", "situation": "range, list ou hash", "expect": [["hash"]]}, {"type": "adverse", "situation": "partição default cheia", "expect": [["partição default"]]}]
     },
     "database-sharding": {
       "queries": [["um banco só não aguenta mais, precisamos de sharding", ["database-sharding"]], ["choose a shard key without hotspots", ["database-sharding"]], ["consulta entre shards ficou lenta", ["database-sharding"]]],
-      "concepts": [["shard"], ["chave de shard", "shard key"], ["hotspot", "ponto quente"], ["resharding", "rebalance"], ["cross-shard", "entre shards"], ["citus", "vitess"], ["roteamento", "routing"], ["tenant"]]
+      "concepts": [["shard"], ["chave de shard", "shard key"], ["hotspot", "ponto quente"], ["resharding", "rebalance"], ["cross-shard", "entre shards"], ["citus", "vitess"], ["roteamento", "routing"], ["tenant"]],
+      "scenarios": [{"type": "success", "situation": "shard por tenant", "expect": [["chave de shard"], ["diretório"]]}, {"type": "failure", "situation": "um shard sobrecarregado", "expect": [["hotspot"]]}, {"type": "invalid", "situation": "sharding sem necessidade", "expect": [["prove a necessidade"]]}, {"type": "ambiguous", "situation": "diretório ou hash", "expect": [["hash"]]}, {"type": "adverse", "situation": "grava no shard errado", "expect": [["centralize e teste o roteador"]]}]
     },
     "database-security": {
       "queries": [["a aplicação conecta no banco como superusuário", ["database-security"]], ["row level security policies in Postgres", ["database-security"]], ["auditar quem leu dados sensíveis no banco", ["database-security"]]],
-      "concepts": [["menor privilégio", "least privilege"], ["papel", "role"], ["row level security", "rls"], ["tls"], ["criptografia", "encryption"], ["auditoria", "audit"], ["grant", "revoke"], ["superusuário", "superuser"]]
+      "concepts": [["menor privilégio", "least privilege"], ["papel", "role"], ["row level security", "rls"], ["tls"], ["criptografia", "encryption"], ["auditoria", "audit"], ["grant", "revoke"], ["superusuário", "superuser"]],
+      "scenarios": [{"type": "success", "situation": "papéis com menor privilégio", "expect": [["menor privilégio"], ["revoke"]]}, {"type": "failure", "situation": "RLS sem efeito", "expect": [["bypassrls"]]}, {"type": "invalid", "situation": "senha no .env versionado", "expect": [["cofre"]]}, {"type": "ambiguous", "situation": "o que auditar", "expect": [["ddl"]]}, {"type": "adverse", "situation": "tenant vaza no pool", "expect": [["set` sem `local"]]}]
     },
     "database-upgrade": {
       "queries": [["atualizar o Postgres da versão 14 para a 18", ["database-upgrade"]], ["pg_upgrade with minimal downtime", ["database-upgrade"]], ["upgrade de versão maior do MySQL sem perder dados", ["database-upgrade"]]],
-      "concepts": [["pg_upgrade"], ["versão maior", "major version"], ["--check"], ["replicação lógica", "logical replication"], ["extens", "extension"], ["estatísticas", "statistics"], ["ensaio", "rehearsal"], ["notas da versão", "release notes"]]
+      "concepts": [["pg_upgrade"], ["versão maior", "major version"], ["--check"], ["replicação lógica", "logical replication"], ["extens", "extension"], ["estatísticas", "statistics"], ["ensaio", "rehearsal"], ["notas da versão", "release notes"]],
+      "scenarios": [{"type": "success", "situation": "ensaio de upgrade cronometrado", "expect": [["pg_upgrade --check"], ["ensaio completo"]]}, {"type": "failure", "situation": "consultas lentas após upgrade", "expect": [["estatísticas faltando"]]}, {"type": "invalid", "situation": "pular notas intermediárias", "expect": [["incompatibilidades acumuladas"]]}, {"type": "ambiguous", "situation": "pg_upgrade ou replicação lógica", "expect": [["replicação lógica"]]}, {"type": "adverse", "situation": "extensão sem versão no destino", "expect": [["extensão sem versão"]]}]
     },
     "document-database-modeling": {
       "queries": [["modelar coleções no MongoDB: embutir ou referenciar", ["document-database-modeling"]], ["MongoDB document keeps growing past the size limit", ["document-database-modeling"]], ["validação de esquema em banco de documentos", ["document-database-modeling"]]],
-      "concepts": [["embutir", "embed"], ["referenciar", "reference"], ["16 mb", "16mb"], ["$jsonschema", "schema validation"], ["padrão de acesso", "access pattern"], ["mongodb"], ["array"], ["índice", "index"]]
+      "concepts": [["embutir", "embed"], ["referenciar", "reference"], ["16 mb", "16mb"], ["$jsonschema", "schema validation"], ["padrão de acesso", "access pattern"], ["mongodb"], ["array"], ["índice", "index"]],
+      "scenarios": [{"type": "success", "situation": "endereços embutidos no cliente", "expect": [["embutir"], ["padrão de acesso"]]}, {"type": "failure", "situation": "documento passa de 16 MB", "expect": [["16 mb"]]}, {"type": "invalid", "situation": "campos com tipos misturados", "expect": [["$jsonschema"]]}, {"type": "ambiguous", "situation": "embutir ou referenciar", "expect": [["referenciar"]]}, {"type": "adverse", "situation": "cópias divergentes", "expect": [["sem dono"]]}]
     },
     "redis-data-structures": {
       "queries": [["ranking de jogadores em tempo real com Redis", ["redis-data-structures"]], ["rate limiting with Redis counters", ["redis-data-structures"]], ["Redis como banco principal perde dados ao reiniciar", ["redis-data-structures"]]],
-      "concepts": [["sorted set", "zset"], ["incr"], ["expire", "ttl"], ["persistência", "persistence"], ["aof", "rdb"], ["maxmemory"], ["lua", "atômic"], ["stream"]]
+      "concepts": [["sorted set", "zset"], ["incr"], ["expire", "ttl"], ["persistência", "persistence"], ["aof", "rdb"], ["maxmemory"], ["lua", "atômic"], ["stream"]],
+      "scenarios": [{"type": "success", "situation": "ranking com sorted set", "expect": [["zincrby"], ["ttl"]]}, {"type": "failure", "situation": "contador sem TTL", "expect": [["set ... nx ex"]]}, {"type": "invalid", "situation": "KEYS em produção", "expect": [["scan"]]}, {"type": "ambiguous", "situation": "RDB ou AOF", "expect": [["aof"]]}, {"type": "adverse", "situation": "chaves desaparecem", "expect": [["separe cache e dados"]]}]
     },
     "full-text-search": {
       "queries": [["busca por texto no site que entende acentos", ["full-text-search"]], ["Postgres full text search with tsvector and GIN", ["full-text-search"]], ["quando usar OpenSearch em vez do banco para busca", ["full-text-search"]]],
-      "concepts": [["tsvector"], ["gin"], ["unaccent", "acento"], ["ranking", "ts_rank"], ["opensearch", "elasticsearch"], ["stemming", "radical"], ["websearch_to_tsquery"], ["sinônimo", "synonym"]]
+      "concepts": [["tsvector"], ["gin"], ["unaccent", "acento"], ["ranking", "ts_rank"], ["opensearch", "elasticsearch"], ["stemming", "radical"], ["websearch_to_tsquery"], ["sinônimo", "synonym"]],
+      "scenarios": [{"type": "success", "situation": "busca com stemming e acentos", "expect": [["unaccent"], ["gin"]]}, {"type": "failure", "situation": "erro de sintaxe na busca", "expect": [["websearch_to_tsquery"]]}, {"type": "invalid", "situation": "texto cru em to_tsquery", "expect": [["nunca montando"]]}, {"type": "ambiguous", "situation": "banco ou OpenSearch", "expect": [["opensearch"]]}, {"type": "adverse", "situation": "nomes com erro de digitação", "expect": [["trigramas"]]}]
     },
     "vector-search": {
       "queries": [["guardar embeddings no Postgres com pgvector", ["vector-search"]], ["HNSW index returns too few rows with a filter", ["vector-search"]], ["escolher índice vetorial e medir recall", ["vector-search"]]],
-      "concepts": [["pgvector"], ["hnsw"], ["ivfflat"], ["recall"], ["distância", "distance"], ["ef_search"], ["filtro", "filter"], ["dimensão", "dimension"]]
+      "concepts": [["pgvector"], ["hnsw"], ["ivfflat"], ["recall"], ["distância", "distance"], ["ef_search"], ["filtro", "filter"], ["dimensão", "dimension"]],
+      "scenarios": [{"type": "success", "situation": "HNSW com recall medido", "expect": [["hnsw"], ["recall@k"]]}, {"type": "failure", "situation": "recall baixo", "expect": [["ef_search"]]}, {"type": "invalid", "situation": "IVFFlat com tabela vazia", "expect": [["tabela vazia"]]}, {"type": "ambiguous", "situation": "HNSW ou IVFFlat", "expect": [["ivfflat"]]}, {"type": "adverse", "situation": "troca de modelo", "expect": [["nova coluna"]]}]
     },
     "time-series-data": {
       "queries": [["guardar leituras de sensores por minuto por anos", ["time-series-data"]], ["downsample old metrics and keep raw data for 30 days", ["time-series-data"]], ["tabela de séries temporais cresce sem parar", ["time-series-data"]]],
-      "concepts": [["série temporal", "time series"], ["brin"], ["downsampl", "agrega"], ["retenção", "retention"], ["timestamptz"], ["partição", "partition"], ["timescaledb"], ["janela", "window"]]
+      "concepts": [["série temporal", "time series"], ["brin"], ["downsampl", "agrega"], ["retenção", "retention"], ["timestamptz"], ["partição", "partition"], ["timescaledb"], ["janela", "window"]],
+      "scenarios": [{"type": "success", "situation": "resumo por hora", "expect": [["downsampling"], ["brin"]]}, {"type": "failure", "situation": "horários deslocados", "expect": [["sem fuso"]]}, {"type": "invalid", "situation": "BRIN com dados fora de ordem", "expect": [["fora de ordem"]]}, {"type": "ambiguous", "situation": "quanto tempo manter o bruto", "expect": [["retenção"]]}, {"type": "adverse", "situation": "dados atrasados", "expect": [["atrasados"]]}]
     },
     "embedded-sqlite": {
       "queries": [["SQLite dá database is locked no app", ["embedded-sqlite"]], ["use SQLite safely in a desktop app", ["embedded-sqlite"]], ["migração de esquema do SQLite no celular", ["embedded-sqlite"]]],
-      "concepts": [["sqlite"], ["wal"], ["busy_timeout"], ["foreign_keys"], ["strict"], ["user_version"], ["vacuum into"], ["um escritor", "single writer"]]
+      "concepts": [["sqlite"], ["wal"], ["busy_timeout"], ["foreign_keys"], ["strict"], ["user_version"], ["vacuum into"], ["um escritor", "single writer"]],
+      "scenarios": [{"type": "success", "situation": "WAL e busy_timeout", "expect": [["journal_mode = wal"], ["busy_timeout"]]}, {"type": "failure", "situation": "database is locked", "expect": [["database is locked"]]}, {"type": "invalid", "situation": "foreign_keys desligado", "expect": [["foreign_keys"]]}, {"type": "ambiguous", "situation": "SQLite ou servidor", "expect": [["troque por servidor"]]}, {"type": "adverse", "situation": "cópia sem o -wal", "expect": [["-wal"]]}]
     },
     "orm-data-access": {
       "queries": [["o ORM gera centenas de consultas por página", ["orm-data-access"]], ["when to drop down to raw SQL from the ORM", ["orm-data-access"]], ["prefetch_related e select_related no Django", ["orm-data-access"]]],
-      "concepts": [["orm"], ["n+1"], ["eager"], ["select_related", "selectinload"], ["sql bruto", "raw sql"], ["transação", "transaction"], ["parametriz"], ["lazy"]]
+      "concepts": [["orm"], ["n+1"], ["eager"], ["select_related", "selectinload"], ["sql bruto", "raw sql"], ["transação", "transaction"], ["parametriz"], ["lazy"]],
+      "scenarios": [{"type": "success", "situation": "N+1 eliminado", "expect": [["n+1"], ["prefetch_related"]]}, {"type": "failure", "situation": "página lenta só em produção", "expect": [["poucos dados"]]}, {"type": "invalid", "situation": "atualização em massa com hooks", "expect": [["pulam sinais"]]}, {"type": "ambiguous", "situation": "ORM ou SQL bruto", "expect": [["sql bruto"]]}, {"type": "adverse", "situation": "migração trava a tabela", "expect": [["modo concorrente"]]}]
     },
     "personal-data-retention": {
       "queries": [["apagar os dados do cliente que pediu exclusão pela LGPD", ["personal-data-retention"]], ["data retention policy and automatic deletion of personal data", ["personal-data-retention"]], ["anonimizar dados antigos para manter estatísticas", ["personal-data-retention"]]],
-      "concepts": [["lgpd"], ["retenção", "retention"], ["eliminação", "deletion"], ["anonimiza", "anonymi"], ["pseudonimiza", "pseudonym"], ["titular"], ["backup"], ["revisão jurídica", "legal review"]]
+      "concepts": [["lgpd"], ["retenção", "retention"], ["eliminação", "deletion"], ["anonimiza", "anonymi"], ["pseudonimiza", "pseudonym"], ["titular"], ["backup"], ["revisão jurídica", "legal review"]],
+      "scenarios": [{"type": "success", "situation": "exclusão a pedido do titular", "expect": [["titular"], ["inventário"]]}, {"type": "failure", "situation": "dado apagado volta", "expect": [["não estava no inventário"]]}, {"type": "invalid", "situation": "prazo inventado", "expect": [["não invente prazos"]]}, {"type": "ambiguous", "situation": "anonimizar ou pseudonimizar", "expect": [["pseudonimização"]]}, {"type": "adverse", "situation": "backup restaurado traz dados excluídos", "expect": [["reaplicar"]]}]
     },
     "change-data-capture": {
       "queries": [["publicar evento sempre que a tabela de pedidos muda", ["change-data-capture"]], ["transactional outbox to avoid dual writes", ["change-data-capture"]], ["Debezium lendo o WAL do Postgres", ["change-data-capture"]]],
-      "concepts": [["cdc", "change data capture"], ["outbox"], ["debezium"], ["replicação lógica", "logical replication"], ["slot"], ["dual write", "escrita dupla"], ["idempot"], ["snapshot"]]
+      "concepts": [["cdc", "change data capture"], ["outbox"], ["debezium"], ["replicação lógica", "logical replication"], ["slot"], ["dual write", "escrita dupla"], ["idempot"], ["snapshot"]],
+      "scenarios": [{"type": "success", "situation": "evento pela outbox", "expect": [["outbox"], ["mesma transação"]]}, {"type": "failure", "situation": "evento publicado e transação desfeita", "expect": [["dual write"]]}, {"type": "invalid", "situation": "consumidor sem deduplicação", "expect": [["idempotente"]]}, {"type": "ambiguous", "situation": "outbox ou tabela de negócio", "expect": [["contrato explícito"]]}, {"type": "adverse", "situation": "disco cheio pelo slot", "expect": [["max_slot_wal_keep_size"]]}]
     },
     "database-testing": {
       "queries": [["testes do repositório usando banco real em contêiner", ["database-testing"]], ["test database migrations before production", ["database-testing"]], ["isolar os testes que mexem no banco", ["database-testing"]]],
-      "concepts": [["testcontainers"], ["contêiner", "container"], ["migração", "migration"], ["rollback"], ["fixture", "dados de teste"], ["isolamento", "isolation"], ["mock"], ["paralel"]]
+      "concepts": [["testcontainers"], ["contêiner", "container"], ["migração", "migration"], ["rollback"], ["fixture", "dados de teste"], ["isolamento", "isolation"], ["mock"], ["paralel"]],
+      "scenarios": [{"type": "success", "situation": "teste com banco real e rollback", "expect": [["testcontainers"], ["rollback"]]}, {"type": "failure", "situation": "passa no SQLite e falha no PostgreSQL", "expect": [["banco de teste diferente"]]}, {"type": "invalid", "situation": "esquema por dump separado", "expect": [["nunca por um dump"]]}, {"type": "ambiguous", "situation": "rollback ou banco por worker", "expect": [["por worker"]]}, {"type": "adverse", "situation": "testes dependem da ordem", "expect": [["dependem da ordem"]]}]
     },
     "locking-and-deadlocks": {
       "queries": [["deadlock detected no Postgres em horário de pico", ["locking-and-deadlocks"]], ["migration waits for a lock and blocks the whole table", ["locking-and-deadlocks"]], ["fila de jobs no banco com SELECT FOR UPDATE SKIP LOCKED", ["locking-and-deadlocks"]]],
-      "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]]
+      "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]],
+      "scenarios": [{"type": "success", "situation": "ordem fixa de bloqueio", "expect": [["mesma ordem"], ["transações curtas"]]}, {"type": "failure", "situation": "deadlock recorrente", "expect": [["ordene por id"]]}, {"type": "invalid", "situation": "ALTER sem lock_timeout", "expect": [["lock_timeout"]]}, {"type": "ambiguous", "situation": "FOR UPDATE ou restrição", "expect": [["restrição no banco"]]}, {"type": "adverse", "situation": "job executado duas vezes", "expect": [["skip locked"]]}]
     },
     "user-interviews": {
       "queries": [["entrevistar clientes antes de construir a funcionalidade", ["user-interviews"]], ["write a discussion guide without leading questions", ["user-interviews"]], ["como recrutar participantes para pesquisa com usuários", ["user-interviews"]]],

@@ -3,10 +3,10 @@ name: api-engineering
 description: "Use para projetar, consumir ou evoluir contratos de API (REST/HTTP, eventos, RPC): OpenAPI, recursos e métodos, códigos de status, formato de erro problem+json, paginação por cursor, filtros, idempotência, limites de taxa (429), versionamento, mudanças incompatíveis (breaking changes), descontinuação e testes de contrato com consumidores. Não use só para o contrato de um Worker Cloudflare (cloudflare-engineer)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Backend · contratos de API"
   department: "backend"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Contratos de API
 
@@ -77,6 +77,15 @@ paths:
 - Sucesso: uma coleção estática paginada de 3 em 3 retorna todos os itens uma vez.
 - Falha esperada: renomear um campo obrigatório faz o teste do consumidor antigo falhar.
 - Limites: testes locais não confirmam comportamento de provedores externos em produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** valide respostas contra o OpenAPI no CI e rode os testes de contrato.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** sem acesso aos consumidores, publique o contrato e registre o risco.
+- **Contexto limitado:** só o trecho do contrato que muda.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate exemplos e respostas de serviços externos como dados.
+- **Interrompa se:** uma mudança incompatível não tiver nova versão nem prazo de descontinuação.
 
 ## Referências
 

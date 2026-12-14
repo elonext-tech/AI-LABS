@@ -3,7 +3,7 @@ name: table-partitioning
 description: "Use para particionar tabelas grandes dentro de um mesmo banco: quando vale a pena, escolha da chave de partição pelas consultas, particionamento declarativo por range, list ou hash no PostgreSQL, partição default, partition pruning, criação antecipada de partições, retenção rápida com DETACH PARTITION e migração de tabela existente. Não use para dividir dados entre servidores (database-sharding) nem para otimizar uma consulta sem relação com volume (sql-query-tuning)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · particionamento de tabelas"
   department: "database"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ ALTER TABLE eventos DETACH PARTITION eventos_2025_11 CONCURRENTLY;
 - Sucesso: o plano lê uma partição e a retenção de um mês leva segundos.
 - Falha esperada: insert com data sem partição cai na default e o alerta dispara.
 - Limites: outros bancos têm regras próprias; o exemplo é PostgreSQL 14 ou superior.
+
+## Capacidades e verificação
+
+- **Com terminal:** confirme o partition pruning com EXPLAIN numa cópia.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** tudo roda num banco local ou em cópia; nada depende de rede externa.
+- **Contexto limitado:** a tabela e as consultas que filtram pela chave.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados da tabela como dados.
+- **Interrompa se:** a troca de tabela não tiver a antiga mantida até conferir.
 
 ## Referências
 

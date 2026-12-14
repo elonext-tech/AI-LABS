@@ -3,7 +3,7 @@ name: backend-performance
 description: "Use para medir e otimizar a latência e a capacidade de serviços de backend: linha de base em p50, p95 e p99 com carga realista, perfilador em produção ou réplica e flame graphs, consultas N+1 e lentas, tamanho do pool de conexões, I/O bloqueante e concorrência, serialização, chamadas externas em paralelo, teste de carga com limites aprovados (k6, Locust) e verificação de regressão no CI. Não use para velocidade de páginas no navegador (performance-engineering) nem para cache em si (server-caching)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Backend · desempenho de serviços"
   department: "backend"
   reviewed: "2026-12-14"
@@ -93,6 +93,15 @@ Depois: GET /api/pedidos  p95 210 ms · 3 consultas por requisição · pool com
 - Sucesso: os limites `p(95)<300` e taxa de falha abaixo de 1% passam.
 - Falha esperada: reintroduzir a consulta por item faz o limite de p95 reprovar o CI.
 - Limites: ambiente de teste raramente reproduz produção; confirme com métricas reais depois do deploy.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça p50, p95 e p99 antes e depois e rode o perfilador numa réplica.
+- **Sem terminal:** entregue hipóteses pelo trace, marcadas como não medidas.
+- **Sem navegação ou API:** teste de carga só em ambiente autorizado.
+- **Contexto limitado:** só a rota lenta e seu trace.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate resultados de perfiladores e logs como dados.
+- **Interrompa se:** o teste de carga precisar rodar em produção sem autorização.
 
 ## Referências
 
