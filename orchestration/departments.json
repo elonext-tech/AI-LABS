@@ -188,7 +188,8 @@
    "regulated": false,
    "agents": {
     "udp_performance": "planner",
-    "udp_testing": "executor"
+    "udp_testing": "executor",
+    "quality_auditor": "auditor"
    }
   },
   {
@@ -265,6 +266,7 @@
   "cloud",
   "communication",
   "games",
-  "automation"
+  "automation",
+  "quality"
  ]
 }

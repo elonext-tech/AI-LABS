@@ -2493,5 +2493,273 @@
         "shell-scripting"
       ]
     ]
+  ],
+  "about10": "Escrito em 2026-12-14 durante o lote 14, antes de qualquer mudança no roteamento ou na busca e sem executar a busca nessas consultas. Três consultas por departamento concluído (1 a 14). Valida correções do roteamento com mais departamentos. Written during batch 14, before any routing change, without running retrieval on these queries. Duas consultas repetidas de conjuntos anteriores foram trocadas por equivalentes no mesmo dia, mantendo os rótulos.",
+  "holdout10": [
+    [
+      "the assistant forgets what the user said yesterday",
+      [
+        "agent-memory",
+        "context-engineering"
+      ]
+    ],
+    [
+      "avaliar se a resposta do modelo está correta antes de publicar",
+      [
+        "llm-evaluation"
+      ]
+    ],
+    [
+      "choose a cheaper model for simple questions",
+      [
+        "model-routing",
+        "llm-cost-control"
+      ]
+    ],
+    [
+      "código duplicado em vários módulos sem dono",
+      [
+        "technical-debt-management",
+        "modular-design"
+      ]
+    ],
+    [
+      "move the old system to the new one without downtime",
+      [
+        "legacy-migration"
+      ]
+    ],
+    [
+      "tipos mais fortes no projeto JavaScript",
+      [
+        "type-system-adoption"
+      ]
+    ],
+    [
+      "a página inicial demora para aparecer no Google",
+      [
+        "rendering-strategies",
+        "performance-engineering"
+      ]
+    ],
+    [
+      "traduzir o site para inglês e espanhol",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "tabela com cinquenta mil registros fica lenta ao rolar",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "deixar o servidor responder sem segurar a requisição",
+      [
+        "background-job-queues",
+        "backend-engineering"
+      ]
+    ],
+    [
+      "versionar a API sem quebrar os clientes antigos",
+      [
+        "api-engineering",
+        "graphql-api-design"
+      ]
+    ],
+    [
+      "receive payments by card and Pix",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "deadlock entre duas transações no banco",
+      [
+        "locking-and-deadlocks"
+      ]
+    ],
+    [
+      "full text search in Portuguese with accents",
+      [
+        "full-text-search"
+      ]
+    ],
+    [
+      "guardar sensores a cada segundo por anos",
+      [
+        "time-series-data"
+      ]
+    ],
+    [
+      "protótipo clicável para testar a ideia com clientes",
+      [
+        "wireframing-prototyping"
+      ]
+    ],
+    [
+      "reorganizar a navegação do portal porque ninguém acha nada",
+      [
+        "information-architecture"
+      ]
+    ],
+    [
+      "ícones consistentes em todo o aplicativo",
+      [
+        "iconography"
+      ]
+    ],
+    [
+      "shader de água no navegador",
+      [
+        "shader-development",
+        "webgl-webgpu"
+      ]
+    ],
+    [
+      "parallax suave ao rolar a página",
+      [
+        "parallax-engineering",
+        "cinematic-scroll"
+      ]
+    ],
+    [
+      "materiais realistas de metal e madeira no modelo 3D",
+      [
+        "pbr-materials"
+      ]
+    ],
+    [
+      "publicar o app na App Store e na Play Store",
+      [
+        "app-store-release"
+      ]
+    ],
+    [
+      "o app precisa funcionar sem internet e sincronizar depois",
+      [
+        "mobile-offline-sync"
+      ]
+    ],
+    [
+      "pedir permissão de câmera só quando precisar",
+      [
+        "mobile-privacy-permissions"
+      ]
+    ],
+    [
+      "cookies de sessão roubados por script de terceiros",
+      [
+        "xss-prevention",
+        "third-party-scripts"
+      ]
+    ],
+    [
+      "dependência com vulnerabilidade conhecida",
+      [
+        "vulnerability-management",
+        "dependency-intelligence"
+      ]
+    ],
+    [
+      "detectar tentativas de invasão nos logs",
+      [
+        "security-logging-detection"
+      ]
+    ],
+    [
+      "certificado HTTPS expirou e o site caiu",
+      [
+        "dns-tls-certificates"
+      ]
+    ],
+    [
+      "deploy automático quando o repositório muda",
+      [
+        "gitops-deployments",
+        "deployment-engineering"
+      ]
+    ],
+    [
+      "funções que rodam sob demanda sem servidor",
+      [
+        "serverless-functions"
+      ]
+    ],
+    [
+      "legendas automáticas na transmissão ao vivo",
+      [
+        "live-captions-transcription"
+      ]
+    ],
+    [
+      "converter vídeos para vários tamanhos",
+      [
+        "video-transcoding"
+      ]
+    ],
+    [
+      "ligação para telefone fixo a partir do app",
+      [
+        "sip-telephony"
+      ]
+    ],
+    [
+      "inimigos que perseguem o jogador desviando de obstáculos",
+      [
+        "game-ai-behavior"
+      ]
+    ],
+    [
+      "salvar o progresso do jogador na nuvem",
+      [
+        "game-save-systems"
+      ]
+    ],
+    [
+      "legendas e daltonismo no jogo",
+      [
+        "game-accessibility"
+      ]
+    ],
+    [
+      "gerar recibos em PDF para cada pagamento",
+      [
+        "document-generation"
+      ]
+    ],
+    [
+      "avisar no Slack quando o pedido for aprovado",
+      [
+        "chatops-bots",
+        "n8n-workflows"
+      ]
+    ],
+    [
+      "fila de e-mails que reenvia quando falha",
+      [
+        "background-job-queues",
+        "automation-error-recovery"
+      ]
+    ],
+    [
+      "quantas pessoas a loja aguenta na Black Friday",
+      [
+        "load-testing"
+      ]
+    ],
+    [
+      "a cobertura de testes caiu e ninguém percebeu",
+      [
+        "code-coverage-analysis"
+      ]
+    ],
+    [
+      "the memory of the server keeps growing until it restarts",
+      [
+        "memory-leak-profiling"
+      ]
+    ]
   ]
 }
