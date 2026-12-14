@@ -432,3 +432,33 @@ Consulted 2026-12-14. Official project management and delivery guides cited by t
 | `raci-decision-rights` | Atlassian Team Playbook, *DACI*, *Clean escalations*; PMI, *Lexicon* (2026-12-14) | DACI, papéis de decisão | um aprovador por linha e registro de decisões |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 16: Educação
+
+Consultado em 2026-12-14. Departamento regulado: as skills não inventam normas, citam só a fonte vigente consultada e exigem revisão humana para notas finais, sanções, laudos, contratos de dados e decisões sobre crianças. Fontes: MEC (BNCC), Planalto (LGPD), SERPRO, Student Privacy Policy Office (EUA), IES/WWC, EEF, CAST, AAC&U, NBME, Vanderbilt, MoodleDocs, ADL, AICC, 1EdTech, W3C, SoLAR, PBLWorks, ICAI, UNESCO, OPM e Kirkpatrick Partners, localizadas por busca e citadas por título e endereço, sem cópia de texto. A skill existente `lesson-design` foi mantida. Problemas reais priorizados: grades com buracos, provas com pistas, notas inconsistentes, comentários ignorados, turmas diversas, cursos mal configurados, pacotes que não registram conclusão, notas que não voltam de ferramentas, evasão, dados de crianças, esquecimento, videoaulas longas, alunos com dificuldade, trabalho em grupo desigual, cópia e IA, treinamentos sem necessidade e sem resultado e certificados falsos.
+
+Consulted 2026-12-14. Regulated department: no invented rules; human review for sensitive decisions.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `curriculum-mapping` | BNCC, *A Base* e documento completo (MEC); AAC&U, *VALUE FAQs* (2026-12-14) | matriz de competências e habilidades com códigos oficiais | I/D/C por módulo, lacunas e revisão pela coordenação |
+| `assessment-item-writing` | NBME, *Item-Writing Guide*; Vanderbilt, *Constructing Effective Multiple Choice Questions* (2026-12-14) | enunciado autossuficiente, distratores de erros reais | análise de dificuldade e discriminação após a aplicação |
+| `rubric-grading` | AAC&U, *VALUE FAQs* e rubricas *Written Communication* e *Inquiry and Analysis* (2026-12-14) | critérios e níveis com descritores | calibração com amostra comum e concordância medida |
+| `formative-feedback` | EEF Toolkit, *Feedback*; IES, *Using Student Achievement Data* (2026-12-14) | devolutiva com próximo passo | tempo em aula para o aluno agir e ajuste do ensino |
+| `universal-design-learning` | CAST, *UDL Guidelines* e *About the Guidelines 3.0*; W3C WAI, *Making Audio and Video Media Accessible* (2026-12-14) | engajamento, representação, ação e expressão | objetivo mantido e barreiras listadas antes |
+| `lms-course-setup` | MoodleDocs, *Activity completion*, *Course completion settings*, *Using Activity completion* (2026-12-14) | conclusão por atividade e curso | backup antes, menor privilégio e teste com conta de aluno |
+| `elearning-packaging` | ADL, *xAPI Specification* e *cmi5 xAPI Profile*; AICC, *cmi5 Specification* (2026-12-14) | statements xAPI, lançamento cmi5, pacote SCORM | credenciais do LRS fora do pacote e identificador estável |
+| `lti-tool-integration` | 1EdTech, *Learning Tools Interoperability*, *LTI Core*, *LTI Advantage Conformance Certification Guide* (2026-12-14) | launch OIDC, deep linking, serviço de notas | validação completa do JWT e escopos mínimos |
+| `learning-analytics` | SoLAR, *What is Learning Analytics*; IES, *Using Student Achievement Data*; Protecting Student Privacy, *Guidance* (2026-12-14) | indicadores e alertas de risco | intervenção humana, viés verificado e nenhuma decisão automática |
+| `student-data-privacy` | Lei 13.709/2018 (Planalto); Protecting Student Privacy, *Online Educational Services*; SERPRO, *crianças e adolescentes na LGPD* (2026-12-14) | inventário, minimização, consentimento do responsável | lei confirmada por especialista, sem prazos inventados |
+| `spaced-retrieval-practice` | IES, *Organizing Instruction and Study to Improve Student Learning*; WWC, *Practice Guide 1*; EEF, *Feedback* (2026-12-14) | prática espaçada e de recuperação, intercalação | quiz cumulativo para medir a retenção |
+| `educational-video` | W3C WAI, *Making Audio and Video Media Accessible*, *Captions/Subtitles*, *Planning Audio and Video Media* (2026-12-14) | legenda, transcrição, audiodescrição | um objetivo por vídeo e pergunta de checagem |
+| `tutoring-mentoring` | EEF Toolkit, *One to one tuition*, *Peer tutoring*, *Small group tuition* (2026-12-14) | sessões individuais e em pequeno grupo, tutoria entre pares | seleção por diagnóstico e revisão a cada 4 semanas |
+| `project-based-learning` | PBLWorks, *Essential Project Design Elements*, *What is PBL*; AAC&U, *Teamwork* (2026-12-14) | pergunta norteadora, crítica e revisão, produto público | entregas individuais no grupo |
+| `academic-integrity` | ICAI, *Fundamental Values* e *Aligning AI*; UNESCO, *Guidance for generative AI* (2026-12-14) | política com exemplos, avaliação autêntica | detector só como indício e direito de defesa |
+| `ai-in-education` | UNESCO, *Guidance for generative AI in education and research* (artigo e UNESDOC); Protecting Student Privacy, *Guidance* (2026-12-14) | idade mínima, supervisão humana, letramento | tabela de usos por público e nenhum dado de aluno sem contrato |
+| `training-needs-analysis` | OPM, *Training Needs Assessment* e FAQ; Kirkpatrick Partners, *The Kirkpatrick Model* (2026-12-14) | níveis organização, tarefa e indivíduo | causa de processo encaminhada ao dono, não a curso |
+| `training-evaluation` | Kirkpatrick Partners, *The Kirkpatrick Model*; OPM, *Training Evaluation Field Guide* (2026-12-14) | quatro níveis planejados de trás para frente | linha de base e outros fatores registrados |
+| `digital-credentials` | 1EdTech, *Open Badges* e *Open Badges 3.0*; W3C, *Verifiable Credentials Data Model v2.0* (2026-12-14) | credencial assinada, revogação, verificação pública | dados mínimos do titular e chave em cofre |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.

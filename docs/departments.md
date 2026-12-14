@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **304 de 400 skills próprias**, **47 de 60 agentes** associados a um papel, **15 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **323 de 400 skills próprias**, **50 de 60 agentes** associados a um papel, **16 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 304/400 first-party skills, 47/60 agents with a role, 15/20 complete departments.
+Real progress: 323/400 first-party skills, 50/60 agents with a role, 16/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -29,7 +29,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 13 | Automação e produtividade | 20 | 20 | `automation_architect` | `automation_engineer` | `automation_auditor` | `airflow-pipelines`, `automation-error-recovery`, `background-job-queues`, `browser-automation`, `chatops-bots`, `document-generation`, `github-actions-workflows`, `google-apps-script`, `human-in-the-loop-approvals`, `mcp-servers`, `n8n-workflows`, `pdf-ocr`, `process-discovery`, `saas-api-integrations`, `scheduled-jobs`, `shell-scripting`, `task-runners`, `temporal-durable-workflows`, `web-scraping`, `workflow-monitoring` |
 | 14 | Testes, qualidade e desempenho | 20 | 20 | `udp_performance` | `udp_testing` | `quality_auditor` | `api-testing`, `automated-testing`, `bug-reporting-triage`, `chaos-engineering`, `code-coverage-analysis`, `contract-testing`, `exploratory-testing`, `load-testing`, `memory-leak-profiling`, `mutation-testing`, `performance-engineering`, `property-based-testing`, `quality-metrics`, `regression-tester`, `regression-testing`, `risk-based-test-planning`, `self-verification`, `service-virtualization-mocking`, `test-data-management`, `visual-regression` |
 | 15 | Gestão de projetos e publicação | 20 | 20 | `delivery_manager` | `delivery_coordinator` | `udp_release` | `backlog-management`, `capacity-planning-teams`, `change-management-adoption`, `cross-team-dependencies`, `estimation-forecasting`, `feature-flags`, `github-maintainer`, `kanban-flow`, `meeting-facilitation`, `okr-goal-setting`, `project-charter-scoping`, `project-risk-management`, `raci-decision-rights`, `release-check`, `release-engineering`, `release-manager`, `retrospectives`, `roadmap-planning`, `scrum-practices`, `stakeholder-communication` |
-| 16 | Educação | 1 | 20 | — | — | — | `lesson-design` |
+| 16 | Educação | 20 | 20 | `learning_designer` | `education_developer` | `education_auditor` | `academic-integrity`, `ai-in-education`, `assessment-item-writing`, `curriculum-mapping`, `digital-credentials`, `educational-video`, `elearning-packaging`, `formative-feedback`, `learning-analytics`, `lesson-design`, `lms-course-setup`, `lti-tool-integration`, `project-based-learning`, `rubric-grading`, `spaced-retrieval-practice`, `student-data-privacy`, `training-evaluation`, `training-needs-analysis`, `tutoring-mentoring`, `universal-design-learning` |
 | 17 | Marketing e produção de conteúdo | 1 | 20 | — | — | `udp_seo` | `blog-editor` |
 | 18 | Administração empresarial | 0 | 20 | — | — | — | — |
 | 19 | Análise de dados e pesquisa de mercado | 2 | 20 | `udp_research` | — | — | `competitive-research`, `spreadsheet-report` |
@@ -96,6 +96,11 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Design e experiência do usuário → Gráficos 3D e animações | 2 |
 | Design e experiência do usuário → Testes, qualidade e desempenho | 2 |
 | Design e experiência do usuário → Cibersegurança defensiva | 1 |
+| Educação → Backend e APIs | 1 |
+| Educação → Banco de dados | 1 |
+| Educação → Gestão de projetos e publicação | 1 |
+| Educação → Design e experiência do usuário | 2 |
+| Educação → Cibersegurança defensiva | 1 |
 | Frontend e desenvolvimento web → Backend e APIs | 4 |
 | Frontend e desenvolvimento web → Cloud e infraestrutura | 3 |
 | Frontend e desenvolvimento web → Banco de dados | 1 |

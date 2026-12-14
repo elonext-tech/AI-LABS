@@ -1216,6 +1216,82 @@
     "raci-decision-rights": {
       "queries": [["ninguém sabe quem decide o quê no projeto", ["raci-decision-rights"]], ["RACI matrix and decision log", ["raci-decision-rights"]], ["duas áreas brigando pela mesma decisão", ["raci-decision-rights"]]],
       "concepts": [["raci"], ["responsável", "responsible"], ["aprovador", "accountable"], ["consultado", "consulted"], ["informado", "informed"], ["registro de decisões", "decision log"], ["dono", "owner"], ["escalonamento", "escalat"]]
+    },
+    "curriculum-mapping": {
+      "queries": [["montar a grade curricular de um curso inteiro", ["curriculum-mapping"]], ["curriculum map aligning courses to competencies", ["curriculum-mapping"]], ["quais habilidades da BNCC cada série cobre", ["curriculum-mapping"]]],
+      "concepts": [["currículo", "curricul"], ["competência", "competenc"], ["habilidade", "skill"], ["BNCC"], ["sequência", "sequenc"], ["pré-requisito", "prerequisite"], ["lacuna", "gap"], ["matriz", "map"]]
+    },
+    "assessment-item-writing": {
+      "queries": [["escrever questões de múltipla escolha para a prova", ["assessment-item-writing"]], ["write multiple choice items with plausible distractors", ["assessment-item-writing"]], ["as alunas acertam a questão pela pista no enunciado", ["assessment-item-writing"]]],
+      "concepts": [["questão", "item"], ["múltipla escolha", "multiple choice"], ["enunciado", "stem"], ["distrator", "distractor"], ["gabarito", "key"], ["dificuldade", "difficulty"], ["discriminação", "discrimination"], ["banco de questões", "item bank"]]
+    },
+    "rubric-grading": {
+      "queries": [["criar rubrica para corrigir redação", ["rubric-grading"]], ["analytic rubric with performance levels and grader calibration", ["rubric-grading"]], ["dois professores dão notas muito diferentes para o mesmo trabalho", ["rubric-grading"]]],
+      "concepts": [["rubrica", "rubric"], ["critério", "criteri"], ["nível de desempenho", "performance level"], ["descritor", "descriptor"], ["calibração", "calibrat"], ["amostra", "sample"], ["concordância", "agreement"], ["nota", "grade"]]
+    },
+    "formative-feedback": {
+      "queries": [["como dar devolutiva que o aluno usa para melhorar", ["formative-feedback"]], ["formative assessment with actionable feedback during the course", ["formative-feedback"]], ["os alunos só olham a nota e ignoram os comentários", ["formative-feedback"]]],
+      "concepts": [["formativ"], ["devolutiva", "feedback"], ["objetivo", "goal"], ["próximo passo", "next step"], ["autoavaliação", "self-assessment"], ["pares", "peer"], ["evidência", "evidence"], ["ajuste", "adjust"]]
+    },
+    "universal-design-learning": {
+      "queries": [["planejar aula que funcione para alunos com necessidades diferentes", ["universal-design-learning"]], ["Universal Design for Learning multiple means of engagement and representation", ["universal-design-learning"]], ["turma com aluno surdo e aluno com dislexia", ["universal-design-learning"]]],
+      "concepts": [["desenho universal", "universal design"], ["UDL"], ["engajamento", "engagement"], ["representação", "representation"], ["ação e expressão", "action and expression"], ["barreira", "barrier"], ["alternativa", "alternative"], ["acessível", "accessib"]]
+    },
+    "lms-course-setup": {
+      "queries": [["configurar curso no Moodle com conclusão de atividades", ["lms-course-setup"]], ["set up a course in the LMS with completion tracking and gradebook", ["lms-course-setup"]], ["organizar o ambiente virtual de aprendizagem da escola", ["lms-course-setup"]]],
+      "concepts": [["moodle"], ["ambiente virtual", "LMS"], ["conclusão", "completion"], ["livro de notas", "gradebook"], ["papel", "role"], ["inscrição", "enrol"], ["backup"], ["grupo", "group"]]
+    },
+    "elearning-packaging": {
+      "queries": [["exportar curso em SCORM para outra plataforma", ["elearning-packaging"]], ["xAPI statements and cmi5 packages to a learning record store", ["elearning-packaging"]], ["o pacote do curso não registra a conclusão na plataforma", ["elearning-packaging"]]],
+      "concepts": [["scorm"], ["xapi"], ["cmi5"], ["LRS", "learning record store"], ["pacote", "package"], ["manifest"], ["statement"], ["conclusão", "completion"]]
+    },
+    "lti-tool-integration": {
+      "queries": [["integrar ferramenta externa ao Moodle com login único", ["lti-tool-integration"]], ["LTI 1.3 launch with deep linking and grade passback", ["lti-tool-integration"]], ["a nota do app de exercícios não volta para a plataforma da escola", ["lti-tool-integration"]]],
+      "concepts": [["LTI"], ["1EdTech"], ["launch"], ["deep linking"], ["serviço de notas", "assignment and grade"], ["OIDC"], ["plataforma", "platform"], ["ferramenta", "tool"]]
+    },
+    "learning-analytics": {
+      "queries": [["descobrir quais alunos estão em risco de evasão", ["learning-analytics"]], ["learning analytics dashboard for instructors with engagement data", ["learning-analytics"]], ["usar os dados da plataforma para melhorar o curso", ["learning-analytics"]]],
+      "concepts": [["analítica de aprendizagem", "learning analytics"], ["evasão", "dropout"], ["engajamento", "engagement"], ["painel", "dashboard"], ["intervenção", "intervention"], ["viés", "bias"], ["privacidade", "privacy"], ["indicador", "indicator"]]
+    },
+    "student-data-privacy": {
+      "queries": [["proteger os dados dos alunos menores de idade no app da escola", ["student-data-privacy"]], ["student data privacy with parental consent and FERPA", ["student-data-privacy"]], ["o fornecedor do aplicativo escolar pode usar os dados das crianças", ["student-data-privacy"]]],
+      "concepts": [["dados de alunos", "student data"], ["criança", "child"], ["consentimento", "consent"], ["responsável", "parent"], ["LGPD"], ["FERPA"], ["fornecedor", "vendor"], ["minimização", "minimi"]]
+    },
+    "spaced-retrieval-practice": {
+      "queries": [["os alunos esquecem tudo depois da prova", ["spaced-retrieval-practice"]], ["spaced repetition and retrieval practice schedule", ["spaced-retrieval-practice"]], ["montar revisão espaçada com flashcards", ["spaced-retrieval-practice"]]],
+      "concepts": [["espaçad", "spaced"], ["recuperação", "retrieval"], ["revisão", "review"], ["intervalo", "interval"], ["flashcard"], ["intercal", "interleav"], ["esquecimento", "forgetting"], ["quiz"]]
+    },
+    "educational-video": {
+      "queries": [["gravar videoaula curta que prenda a atenção", ["educational-video"]], ["instructional video with captions and transcript", ["educational-video"]], ["as videoaulas são longas e ninguém assiste até o fim", ["educational-video"]]],
+      "concepts": [["videoaula", "video"], ["roteiro", "script"], ["legenda", "caption"], ["transcrição", "transcript"], ["audiodescrição", "audio description"], ["sinalização", "signal"], ["segmento", "segment"], ["duração", "length"]]
+    },
+    "tutoring-mentoring": {
+      "queries": [["organizar programa de tutoria para alunos com dificuldade", ["tutoring-mentoring"]], ["one-to-one and small group tutoring sessions", ["tutoring-mentoring"]], ["monitoria entre colegas na faculdade", ["tutoring-mentoring"]]],
+      "concepts": [["tutoria", "tutoring"], ["individual", "one-to-one"], ["pequeno grupo", "small group"], ["pares", "peer"], ["sessão", "session"], ["frequência", "frequency"], ["diagnóstico", "diagnos"], ["mentor"]]
+    },
+    "project-based-learning": {
+      "queries": [["planejar projeto interdisciplinar com produto final para a turma", ["project-based-learning"]], ["project based learning with a driving question and public product", ["project-based-learning"]], ["trabalho em grupo onde só um aluno faz tudo", ["project-based-learning"]]],
+      "concepts": [["projeto", "project"], ["pergunta norteadora", "driving question"], ["produto público", "public product"], ["autenticidade", "authentic"], ["investigação", "inquiry"], ["crítica e revisão", "critique and revision"], ["voz e escolha", "voice and choice"], ["reflexão", "reflection"]]
+    },
+    "academic-integrity": {
+      "queries": [["alunos entregando trabalhos copiados", ["academic-integrity"]], ["academic integrity policy and plagiarism prevention", ["academic-integrity"]], ["como avaliar se o aluno usou IA no trabalho escrito", ["academic-integrity"]]],
+      "concepts": [["integridade acadêmica", "academic integrity"], ["plágio", "plagiar"], ["honestidade", "honesty"], ["política", "policy"], ["avaliação autêntica", "authentic assessment"], ["citação", "citation"], ["detector"], ["processo", "process"]]
+    },
+    "ai-in-education": {
+      "queries": [["regras para professores e alunos usarem IA generativa na escola", ["ai-in-education"]], ["generative AI guidance for teachers and students in schools", ["ai-in-education"]], ["o professor quer usar chatbot para planejar aulas com segurança", ["ai-in-education"]]],
+      "concepts": [["IA generativa", "generative AI"], ["UNESCO"], ["idade mínima", "age"], ["supervisão humana", "human oversight"], ["letramento", "literacy"], ["privacidade", "privacy"], ["verificação", "verif"], ["política", "policy"]]
+    },
+    "training-needs-analysis": {
+      "queries": [["descobrir que treinamento a equipe realmente precisa", ["training-needs-analysis"]], ["training needs assessment from performance gaps", ["training-needs-analysis"]], ["a empresa quer um curso mas o problema pode ser processo", ["training-needs-analysis"]]],
+      "concepts": [["necessidade de treinamento", "training need"], ["lacuna de desempenho", "performance gap"], ["organização", "organization"], ["tarefa", "task"], ["indivíduo", "individual"], ["causa", "cause"], ["entrevista", "interview"], ["prioridade", "priorit"]]
+    },
+    "training-evaluation": {
+      "queries": [["medir se o treinamento da empresa deu resultado", ["training-evaluation"]], ["Kirkpatrick levels reaction learning behavior results", ["training-evaluation"]], ["pesquisa de satisfação no fim do curso não basta", ["training-evaluation"]]],
+      "concepts": [["kirkpatrick"], ["reação", "reaction"], ["aprendizagem", "learning"], ["comportamento", "behavior"], ["resultado", "result"], ["indicador", "indicator"], ["linha de base", "baseline"], ["transferência", "transfer"]]
+    },
+    "digital-credentials": {
+      "queries": [["emitir certificado digital verificável para quem concluiu o curso", ["digital-credentials"]], ["Open Badges 3.0 verifiable credentials for course completion", ["digital-credentials"]], ["certificados em PDF falsificados circulando", ["digital-credentials"]]],
+      "concepts": [["certificado", "certificate"], ["open badges"], ["credencial verificável", "verifiable credential"], ["emissor", "issuer"], ["assinatura", "signature"], ["revogação", "revocation"], ["critério", "criteria"], ["evidência", "evidence"]]
     }
   }
 }

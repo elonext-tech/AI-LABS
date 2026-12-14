@@ -212,7 +212,11 @@
    "en": "Education",
    "references": "UNESCO, Moodle, referências pedagógicas",
    "regulated": true,
-   "agents": {}
+   "agents": {
+    "learning_designer": "planner",
+    "education_developer": "executor",
+    "education_auditor": "auditor"
+   }
   },
   {
    "id": "marketing",
@@ -270,6 +274,7 @@
   "games",
   "automation",
   "quality",
-  "delivery"
+  "delivery",
+  "education"
  ]
 }
