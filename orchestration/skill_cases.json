@@ -1152,6 +1152,70 @@
     "quality-metrics": {
       "queries": [["como medir se a qualidade do software está melhorando", ["quality-metrics"]], ["defect escape rate, change failure rate and test suite health metrics", ["quality-metrics"]], ["painel de qualidade para a equipe", ["quality-metrics"]]],
       "concepts": [["métrica", "metric"], ["defeitos escapados", "escaped"], ["taxa de falha de mudança", "change failure"], ["tempo", "time"], ["tendência", "trend"], ["painel", "dashboard"], ["meta", "target"], ["dora"]]
+    },
+    "scrum-practices": {
+      "queries": [["como organizar a equipe em sprints", ["scrum-practices"]], ["Scrum events, sprint goal and definition of done", ["scrum-practices"]], ["a daily virou reunião de status e ninguém aguenta", ["scrum-practices"]]],
+      "concepts": [["scrum"], ["sprint"], ["objetivo da sprint", "sprint goal"], ["definição de pronto", "definition of done"], ["daily"], ["revisão", "review"], ["product owner"], ["incremento", "increment"]]
+    },
+    "kanban-flow": {
+      "queries": [["trabalho demais começado e nada termina", ["kanban-flow"]], ["Kanban board with WIP limits and cycle time", ["kanban-flow"]], ["quadro de tarefas para equipe de suporte sem sprints", ["kanban-flow"]]],
+      "concepts": [["kanban"], ["wip"], ["fluxo", "flow"], ["tempo de ciclo", "cycle time"], ["vazão", "throughput"], ["quadro", "board"], ["gargalo", "bottleneck"], ["política", "polic"]]
+    },
+    "project-charter-scoping": {
+      "queries": [["começar um projeto novo sem saber o que entra e o que fica fora", ["project-charter-scoping"]], ["project charter with scope, stakeholders and success criteria", ["project-charter-scoping"]], ["o escopo do projeto não para de crescer", ["project-charter-scoping"]]],
+      "concepts": [["termo de abertura", "charter"], ["escopo", "scope"], ["fora do escopo", "out of scope"], ["partes interessadas", "stakeholder"], ["critério de sucesso", "success criteria"], ["premissa", "assumption"], ["restrição", "constraint"], ["patrocinador", "sponsor"]]
+    },
+    "estimation-forecasting": {
+      "queries": [["quando o projeto fica pronto", ["estimation-forecasting"]], ["probabilistic forecasting with Monte Carlo from throughput", ["estimation-forecasting"]], ["estimativas da equipe sempre erram o prazo", ["estimation-forecasting"]]],
+      "concepts": [["estimativa", "estimat"], ["previsão", "forecast"], ["monte carlo"], ["probabilidade", "probabil"], ["intervalo", "range"], ["vazão", "throughput"], ["incerteza", "uncertain"], ["histórico", "historical"]]
+    },
+    "roadmap-planning": {
+      "queries": [["montar o roadmap do produto para o próximo ano", ["roadmap-planning"]], ["outcome-based roadmap with now, next, later", ["roadmap-planning"]], ["roadmap cheio de datas que nunca se cumprem", ["roadmap-planning"]]],
+      "concepts": [["roadmap"], ["resultado", "outcome"], ["agora", "now"], ["próximo", "next"], ["depois", "later"], ["prioriza", "priorit"], ["tema", "theme"], ["revisão", "review"]]
+    },
+    "backlog-management": {
+      "queries": [["backlog com centenas de itens velhos", ["backlog-management"]], ["backlog refinement and ordering by value and cost of delay", ["backlog-management"]], ["como priorizar o que a equipe faz primeiro", ["backlog-management"]]],
+      "concepts": [["backlog"], ["refinamento", "refinement"], ["ordem", "order"], ["custo do atraso", "cost of delay"], ["valor", "value"], ["história", "story"], ["fatia", "slice"], ["descarte", "prune"]]
+    },
+    "project-risk-management": {
+      "queries": [["o projeto atrasou por um risco que todo mundo conhecia", ["project-risk-management"]], ["project risk register with owners and responses", ["project-risk-management"]], ["mapear riscos do projeto antes de começar", ["project-risk-management"]]],
+      "concepts": [["risco", "risk"], ["registro", "register"], ["probabilidade", "probability"], ["impacto", "impact"], ["resposta", "response"], ["dono", "owner"], ["gatilho", "trigger"], ["contingência", "contingency"]]
+    },
+    "stakeholder-communication": {
+      "queries": [["os diretores reclamam que nunca sabem como está o projeto", ["stakeholder-communication"]], ["weekly status report with RAG and decisions needed", ["stakeholder-communication"]], ["como comunicar atraso para o cliente", ["stakeholder-communication"]]],
+      "concepts": [["partes interessadas", "stakeholder"], ["status"], ["relatório", "report"], ["decisão", "decision"], ["risco", "risk"], ["frequência", "cadence"], ["cliente", "client"], ["atraso", "delay"]]
+    },
+    "retrospectives": {
+      "queries": [["a equipe repete os mesmos erros a cada sprint", ["retrospectives"]], ["run a sprint retrospective with action items", ["retrospectives"]], ["retrospectiva sem resultado nenhum", ["retrospectives"]]],
+      "concepts": [["retrospectiva", "retrospective"], ["ação", "action"], ["segurança psicológica", "psychological safety"], ["formato", "format"], ["dados", "data"], ["facilita", "facilitat"], ["acompanhamento", "follow"], ["sem culpa", "blameless"]]
+    },
+    "cross-team-dependencies": {
+      "queries": [["nossa entrega depende de outra equipe que não responde", ["cross-team-dependencies"]], ["manage cross-team dependencies with a dependency board", ["cross-team-dependencies"]], ["várias equipes trabalhando no mesmo lançamento", ["cross-team-dependencies"]]],
+      "concepts": [["dependência", "dependenc"], ["equipe", "team"], ["quadro", "board"], ["contrato", "contract"], ["prazo", "date"], ["escalonamento", "escalat"], ["sincroniza", "sync"], ["desacopla", "decoupl"]]
+    },
+    "okr-goal-setting": {
+      "queries": [["definir metas trimestrais da equipe", ["okr-goal-setting"]], ["OKRs with measurable key results", ["okr-goal-setting"]], ["metas vagas que ninguém sabe se cumpriu", ["okr-goal-setting"]]],
+      "concepts": [["okr"], ["objetivo", "objective"], ["resultado-chave", "key result"], ["mensurável", "measurable"], ["trimestre", "quarter"], ["linha de base", "baseline"], ["acompanhamento", "check-in"], ["alinhamento", "align"]]
+    },
+    "feature-flags": {
+      "queries": [["lançar funcionalidade só para alguns usuários", ["feature-flags"]], ["feature flags with gradual rollout and kill switch", ["feature-flags"]], ["desligar uma funcionalidade com problema sem novo deploy", ["feature-flags"]]],
+      "concepts": [["feature flag"], ["liberação gradual", "rollout"], ["kill switch"], ["porcentagem", "percent"], ["segmento", "segment"], ["limpeza", "cleanup"], ["padrão", "default"], ["openfeature"]]
+    },
+    "meeting-facilitation": {
+      "queries": [["reuniões longas que não decidem nada", ["meeting-facilitation"]], ["meeting agenda, decisions and action items", ["meeting-facilitation"]], ["preparar uma reunião de kickoff com o cliente", ["meeting-facilitation"]]],
+      "concepts": [["reunião", "meeting"], ["pauta", "agenda"], ["decisão", "decision"], ["ata", "minutes"], ["ação", "action"], ["tempo", "time"], ["facilita", "facilitat"], ["assíncrono", "async"]]
+    },
+    "capacity-planning-teams": {
+      "queries": [["a equipe está sobrecarregada com projetos demais", ["capacity-planning-teams"]], ["team capacity planning with focus factor and allocation", ["capacity-planning-teams"]], ["quantos projetos a equipe consegue assumir no trimestre", ["capacity-planning-teams"]]],
+      "concepts": [["capacidade", "capacity"], ["alocação", "allocation"], ["férias", "vacation"], ["fator de foco", "focus factor"], ["sobrecarga", "overload"], ["trabalho não planejado", "unplanned"], ["prioridade", "priority"], ["trimestre", "quarter"]]
+    },
+    "change-management-adoption": {
+      "queries": [["sistema novo que os funcionários não querem usar", ["change-management-adoption"]], ["change management plan with training and adoption metrics", ["change-management-adoption"]], ["implantar ferramenta nova na empresa sem resistência", ["change-management-adoption"]]],
+      "concepts": [["mudança", "change"], ["adoção", "adoption"], ["treinamento", "training"], ["comunicação", "communication"], ["resistência", "resistance"], ["patrocinador", "sponsor"], ["multiplicador", "champion"], ["métrica", "metric"]]
+    },
+    "raci-decision-rights": {
+      "queries": [["ninguém sabe quem decide o quê no projeto", ["raci-decision-rights"]], ["RACI matrix and decision log", ["raci-decision-rights"]], ["duas áreas brigando pela mesma decisão", ["raci-decision-rights"]]],
+      "concepts": [["raci"], ["responsável", "responsible"], ["aprovador", "accountable"], ["consultado", "consulted"], ["informado", "informed"], ["registro de decisões", "decision log"], ["dono", "owner"], ["escalonamento", "escalat"]]
     }
   }
 }

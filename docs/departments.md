@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **288 de 400 skills próprias**, **45 de 60 agentes** associados a um papel, **14 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **304 de 400 skills próprias**, **47 de 60 agentes** associados a um papel, **15 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 288/400 first-party skills, 45/60 agents with a role, 14/20 complete departments.
+Real progress: 304/400 first-party skills, 47/60 agents with a role, 15/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -28,7 +28,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 12 | Jogos e experiências interativas | 20 | 20 | `game_designer` | `game_engineer` | `game_auditor` | `ecs-architecture`, `game-accessibility`, `game-ai-behavior`, `game-audio-design`, `game-balancing-economy`, `game-design-fundamentals`, `game-input-controls`, `game-loop`, `game-performance-profiling`, `game-physics-collision`, `game-release-ratings`, `game-save-systems`, `game-ui-hud`, `godot-engineering`, `multiplayer-netcode`, `playtesting-analytics`, `procedural-content-generation`, `unity-engineering`, `unreal-engineering`, `web-game-engines` |
 | 13 | Automação e produtividade | 20 | 20 | `automation_architect` | `automation_engineer` | `automation_auditor` | `airflow-pipelines`, `automation-error-recovery`, `background-job-queues`, `browser-automation`, `chatops-bots`, `document-generation`, `github-actions-workflows`, `google-apps-script`, `human-in-the-loop-approvals`, `mcp-servers`, `n8n-workflows`, `pdf-ocr`, `process-discovery`, `saas-api-integrations`, `scheduled-jobs`, `shell-scripting`, `task-runners`, `temporal-durable-workflows`, `web-scraping`, `workflow-monitoring` |
 | 14 | Testes, qualidade e desempenho | 20 | 20 | `udp_performance` | `udp_testing` | `quality_auditor` | `api-testing`, `automated-testing`, `bug-reporting-triage`, `chaos-engineering`, `code-coverage-analysis`, `contract-testing`, `exploratory-testing`, `load-testing`, `memory-leak-profiling`, `mutation-testing`, `performance-engineering`, `property-based-testing`, `quality-metrics`, `regression-tester`, `regression-testing`, `risk-based-test-planning`, `self-verification`, `service-virtualization-mocking`, `test-data-management`, `visual-regression` |
-| 15 | Gestão de projetos e publicação | 4 | 20 | — | — | `udp_release` | `github-maintainer`, `release-check`, `release-engineering`, `release-manager` |
+| 15 | Gestão de projetos e publicação | 20 | 20 | `delivery_manager` | `delivery_coordinator` | `udp_release` | `backlog-management`, `capacity-planning-teams`, `change-management-adoption`, `cross-team-dependencies`, `estimation-forecasting`, `feature-flags`, `github-maintainer`, `kanban-flow`, `meeting-facilitation`, `okr-goal-setting`, `project-charter-scoping`, `project-risk-management`, `raci-decision-rights`, `release-check`, `release-engineering`, `release-manager`, `retrospectives`, `roadmap-planning`, `scrum-practices`, `stakeholder-communication` |
 | 16 | Educação | 1 | 20 | — | — | — | `lesson-design` |
 | 17 | Marketing e produção de conteúdo | 1 | 20 | — | — | `udp_seo` | `blog-editor` |
 | 18 | Administração empresarial | 0 | 20 | — | — | — | — |
@@ -82,9 +82,12 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Banco de dados → Testes, qualidade e desempenho | 1 |
 | Banco de dados → Cibersegurança defensiva | 1 |
 | Banco de dados → Engenharia de software | 4 |
+| Gestão de projetos e publicação → Backend e APIs | 1 |
+| Gestão de projetos e publicação → Design e experiência do usuário | 1 |
 | Gestão de projetos e publicação → Desenvolvimento mobile | 1 |
-| Gestão de projetos e publicação → Testes, qualidade e desempenho | 1 |
-| Gestão de projetos e publicação → Cibersegurança defensiva | 1 |
+| Gestão de projetos e publicação → Testes, qualidade e desempenho | 5 |
+| Gestão de projetos e publicação → Cibersegurança defensiva | 3 |
+| Gestão de projetos e publicação → Engenharia de software | 3 |
 | Design e experiência do usuário → Inteligência artificial e orquestração | 1 |
 | Design e experiência do usuário → Backend e APIs | 1 |
 | Design e experiência do usuário → Comunicação e transmissão digital | 1 |

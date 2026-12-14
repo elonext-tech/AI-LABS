@@ -2064,6 +2064,168 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "automated-testing|kanban-flow": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `automated-testing` e `kanban-flow` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "add an end-to-end test for the login flow"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-observability|okr-goal-setting": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `backend-observability` e `okr-goal-setting` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "we cannot follow a request across three services"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backlog-management|grpc-services": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `backlog-management` e `grpc-services` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "changing a protobuf field broke the old clients"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backlog-management|software-architecture": {
+   "decision": "boundary",
+   "reason": "Ordem do backlog versus decisões de estrutura técnica; priorização é termo comum, fronteira explícita.",
+   "signals": {
+    "selection": "como priorizar o que a equipe faz primeiro"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "capacity-planning-teams|cross-team-dependencies": {
+   "decision": "boundary",
+   "reason": "Capacidade de uma equipe versus coordenação de entregas entre equipes; a consulta multiequipe toca ambas, mantidas com fronteira explícita.",
+   "signals": {
+    "selection": "várias equipes trabalhando no mesmo lançamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-coverage-analysis|data-import-export": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `code-coverage-analysis` e `data-import-export` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "export a large report without timing out the request"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "competitive-benchmarking|stakeholder-communication": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `competitive-benchmarking` e `stakeholder-communication` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "como comunicar atraso para o cliente"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cross-team-dependencies|visual-benchmarking": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `cross-team-dependencies` e `visual-benchmarking` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "build a mood board comparing competitor interfaces"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-handoff|lesson-design": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `design-handoff` e `lesson-design` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "design a workshop session with a hands-on exercise"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "estimation-forecasting|security-logging-detection": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `estimation-forecasting` e `security-logging-detection` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "ninguém percebeu a invasão por semanas"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "kanban-flow|load-testing": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `kanban-flow` e `load-testing` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "o site cai quando muita gente acessa ao mesmo tempo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "kanban-flow|retrospectives": {
+   "decision": "boundary",
+   "reason": "Fluxo contínuo sem sprints versus ritual de melhoria; ambos aparecem em equipes de suporte, com fronteira explícita.",
+   "signals": {
+    "selection": "quadro de tarefas para equipe de suporte sem sprints"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "okr-goal-setting|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `okr-goal-setting` e `technology-update-audit` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "check which framework versions are end of life"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "raci-decision-rights|requirements-engineering": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `raci-decision-rights` e `requirements-engineering` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "os requisitos mudam toda semana e ninguém sabe o que foi combinado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "raci-decision-rights|root-cause-analysis": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `raci-decision-rights` e `root-cause-analysis` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "o erro aparece de vez em quando e ninguém sabe por quê"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "retrospectives|software-architecture": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `retrospectives` e `software-architecture` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "which architecture style fits a small team with one product"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "risk-based-test-planning|roadmap-planning": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `risk-based-test-planning` e `roadmap-planning` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "montar plano de testes para a nova versão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "roadmap-planning|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em consulta de seleção: `roadmap-planning` e `technology-update-audit` tratam problemas diferentes (gestão de projetos versus domínio técnico ou de outro departamento); nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "vale atualizar o Next.js para a versão nova?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

@@ -200,6 +200,8 @@
    "references": "PMI, Scrum Guide, Kanban",
    "regulated": false,
    "agents": {
+    "delivery_manager": "planner",
+    "delivery_coordinator": "executor",
     "udp_release": "auditor"
    }
   },
@@ -267,6 +269,7 @@
   "communication",
   "games",
   "automation",
-  "quality"
+  "quality",
+  "delivery"
  ]
 }
