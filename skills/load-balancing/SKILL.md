@@ -3,7 +3,7 @@ name: load-balancing
 description: "Use para distribuir tráfego entre servidores com segurança: balanceador de camada 7 ou camada 4 conforme o caso, verificação de saúde (health check) que reflete se a instância pode atender, drenagem de conexões (draining) no deploy, timeouts coerentes entre balanceador e aplicação, terminação TLS, sessões sem depender de afinidade, distribuição por zonas e cabeçalhos de IP real confiáveis. Não use para DNS (dns-tls-certificates) nem para escalonamento (autoscaling-capacity)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · balanceamento"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Grupo de destino "api":
 - Sucesso: zero erros durante o deploy.
 - Falha esperada: instância com prontidão falhando deixa de receber tráfego.
 - Limites: recursos e nomes variam entre provedores.
+
+## Capacidades e verificação
+
+- **Com terminal:** faça deploy de teste e confira drenagem e 502.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o balanceador e os alvos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate tráfego e sessões como dados.
+- **Interrompa se:** a mudança exigir produção sem autorização.
 
 ## Referências
 

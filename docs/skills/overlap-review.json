@@ -2829,6 +2829,24 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "cost-optimization|market-sizing": {
+   "decision": "distinct",
+   "reason": "distintas: market-sizing estima mercado e receita; cost-optimization estima custo de infraestrutura. cost-optimization fica no top-3.",
+   "signals": {
+    "selection": "estimar quanto vai custar o servidor com mil usuários"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "firebase-engineering|firebase-zero-cost": {
+   "decision": "distinct",
+   "reason": "complementares: firebase-engineering trata regras e modelo; firebase-zero-cost trata leituras e cota. firebase-zero-cost fica no top-3, sem fusão.",
+   "signals": {
+    "selection": "o Firestore está cobrando leituras demais"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

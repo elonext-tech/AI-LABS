@@ -3,7 +3,7 @@ name: docker-containers
 description: "Use para criar e manter imagens de contêiner: Dockerfile multi-stage com imagem base mínima e fixada por digest, usuário não root, .dockerignore, ordem das camadas para aproveitar cache, um processo por contêiner, configuração por variáveis de ambiente, HEALTHCHECK, varredura da imagem e build reproduzível no CI. Não use para orquestrar no Kubernetes (kubernetes-workloads) nem para a cadeia de assinatura (supply-chain-security)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · contêineres"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ CMD ["node", "dist/servidor.js"]
 - Sucesso: imagem menor, sem root e sem vulnerabilidades altas conhecidas.
 - Falha esperada: `docker run` com usuário root é recusado pela política do ambiente.
 - Limites: imagens base mínimas podem não ter ferramentas de diagnóstico.
+
+## Capacidades e verificação
+
+- **Com terminal:** construa a imagem e meça tamanho e tempo de build.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o Dockerfile e o .dockerignore.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate segredos e arquivos copiados como dados.
+- **Interrompa se:** a imagem precisar de segredo embutido.
 
 ## Referências
 

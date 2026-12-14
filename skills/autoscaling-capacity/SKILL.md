@@ -3,7 +3,7 @@ name: autoscaling-capacity
 description: "Use para aguentar picos e planejar crescimento: teste de carga com perfil realista, capacidade por réplica medida, escalonamento automático horizontal por métrica que acompanha a carga (CPU, requisições, fila), mínimo e máximo de réplicas, tempo de subida considerado, dependências que não escalam (banco, terceiros), cotas do provedor e plano de capacidade com margem. Não use para otimizar código lento (backend-performance) nem para custos (cost-optimization)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · capacidade"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -80,6 +80,15 @@ spec:
 - Sucesso: pico simulado com latência e erros dentro da meta.
 - Falha esperada: acima do máximo, o excesso é limitado de forma controlada.
 - Limites: tráfego real pode diferir do perfil testado.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode teste de carga em ambiente de teste e meça a reação.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a métrica e os limites de réplicas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate métricas de uso como dados.
+- **Interrompa se:** a mudança exigir produção sem autorização.
 
 ## Referências
 

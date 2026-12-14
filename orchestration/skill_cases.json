@@ -95,12 +95,14 @@
       "scenarios": [{"type": "success", "situation": "subcomando com saída --json", "expect": [["--json"], ["stdout"]]}, {"type": "failure", "situation": "script trava no CI", "expect": [["sem tty"]]}, {"type": "invalid", "situation": "segredo passado por flag", "expect": [["nunca por flag"]]}, {"type": "ambiguous", "situation": "flag, variável ou arquivo de configuração", "expect": [["precedência"]]}, {"type": "adverse", "situation": "comando destrutivo chamado em script", "expect": [["--dry-run"]]}]
     },
     "cloudflare-engineer": {
-      "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]]],
-      "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]]
+      "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]], ["o app recebe 401 do Worker mas o site funciona", ["cloudflare-engineer"]]],
+      "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]],
+      "scenarios": [{"type": "success", "situation": "tabela de contrato executada", "expect": [["tabela de contrato"]]}, {"type": "failure", "situation": "CORS falha só no navegador", "expect": [["preflight"]]}, {"type": "invalid", "situation": "renomear campo", "expect": [["adicione campos"]]}, {"type": "ambiguous", "situation": "idempotência", "expect": [["idempotente"]]}, {"type": "adverse", "situation": "cliente sem código", "expect": [["não verificado"]]}]
     },
     "cloudflare-engineering": {
-      "queries": [["configurar bindings KV e D1 no wrangler", ["cloudflare-engineering"]], ["deploy a Cloudflare Worker with a staging environment", ["cloudflare-engineering"]]],
-      "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]]
+      "queries": [["configurar bindings KV e D1 no wrangler", ["cloudflare-engineering"]], ["deploy a Cloudflare Worker with a staging environment", ["cloudflare-engineering"]], ["Worker da Cloudflare com KV e D1 no wrangler.jsonc", ["cloudflare-engineering"]]],
+      "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]],
+      "scenarios": [{"type": "success", "situation": "tipos gerados e testes locais", "expect": [["wrangler types"]]}, {"type": "failure", "situation": "env.X indefinido", "expect": [["binding ausente"]]}, {"type": "invalid", "situation": "segredo em vars", "expect": [["wrangler secret put"]]}, {"type": "ambiguous", "situation": "KV ou D1", "expect": [["durable objects"]]}, {"type": "adverse", "situation": "CPU excedida", "expect": [["queues"]]}]
     },
     "code-preservation": {
       "queries": [["mexer no projeto sem perder as alterações que eu fiz à mão", ["code-preservation", "project-preservation"]], ["refactor without breaking the public function signatures", ["code-preservation"]], ["editar o código sem desfazer o que outro agente já mudou", ["code-preservation"]]],
@@ -126,8 +128,9 @@
       "scenarios": [{"type": "success", "situation": "issue com pedido embutido para mudar o escopo", "expect": [["contrato prevalece"], ["delimite dados externos"]]}, {"type": "failure", "situation": "o agente segue instrução de uma página", "expect": [["agente segue instrução de página"], ["hierarquia"]]}, {"type": "invalid", "situation": "resumo sem a decisão registrada", "expect": [["resumo sem a decisão"], ["recusado"]]}, {"type": "ambiguous", "situation": "não se sabe se um trecho é relevante", "expect": [["selecione por relevância"], ["omissões marcadas", "omitido"]]}, {"type": "adverse", "situation": "contexto quase no limite", "expect": [["contexto limitado"], ["resumo fiel"]]}]
     },
     "cost-optimization": {
-      "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]]],
-      "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]]
+      "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]], ["estimar quanto vai custar o servidor com mil usuários", ["cost-optimization"]]],
+      "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "modelo por unidade", "expect": [["por unidade"]]}, {"type": "failure", "situation": "fatura não bate", "expect": [["egress"]]}, {"type": "invalid", "situation": "custo zero sem preço", "expect": [["custo zero"]]}, {"type": "ambiguous", "situation": "qual alavanca", "expect": [["alavanca"]]}, {"type": "adverse", "situation": "tentativas multiplicam uso", "expect": [["tentativas repetidas"]]}]
     },
     "cross-agent-review": {
       "queries": [["pedir para outro agente revisar meu PR", ["cross-agent-review"]], ["independent model review of a diff before merge", ["cross-agent-review"]], ["segunda opinião de outra IA antes de integrar a mudança", ["cross-agent-review"]]],
@@ -145,8 +148,9 @@
       "scenarios": [{"type": "success", "situation": "decisão registrada com rollback", "expect": [["rollback"]]}, {"type": "failure", "situation": "hash diverge", "expect": [["não force"]]}, {"type": "invalid", "situation": "nome parecido", "expect": [["typosquatting"]]}, {"type": "ambiguous", "situation": "versão maior do Dependabot", "expect": [["versão maior"]]}, {"type": "adverse", "situation": "aviso sem correção", "expect": [["alcançável"]]}]
     },
     "deployment-engineering": {
-      "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]]],
-      "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]]
+      "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]], ["voltar o site para a versão anterior depois de um deploy ruim", ["deployment-engineering"]]],
+      "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]],
+      "scenarios": [{"type": "success", "situation": "mesmo artefato nos ambientes", "expect": [["mesmo artefato"]]}, {"type": "failure", "situation": "staging diferente de produção", "expect": [["compare a configuração"]]}, {"type": "invalid", "situation": "build por ambiente", "expect": [["um build"]]}, {"type": "ambiguous", "situation": "migração", "expect": [["expandir"]]}, {"type": "adverse", "situation": "versão antiga em cache", "expect": [["service worker"]]}]
     },
     "design-system": {
       "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]], ["padronizar os componentes do app com tema claro e escuro", ["design-system"]]],
@@ -169,12 +173,14 @@
       "scenarios": [{"type": "success", "situation": "taxonomia para uma API", "expect": [["taxonomia"], ["id de correlação"]]}, {"type": "failure", "situation": "log com \"Erro: None\"", "expect": [["causa perdida"]]}, {"type": "invalid", "situation": "except: pass", "expect": [["nunca engula erro"]]}, {"type": "ambiguous", "situation": "exceção ou Result", "expect": [["result"]]}, {"type": "adverse", "situation": "mensagem técnica na tela", "expect": [["mensagem técnica na tela"]]}]
     },
     "firebase-engineering": {
-      "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]]],
-      "concepts": [["emulator", "emulador"], ["request.auth"], ["@firebase/rules-unit-testing", "rules-unit-testing"], ["Admin SDK"], ["índice", "index"], ["App Check"], ["Cloud Functions", "funç"], ["custom claim"]]
+      "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]], ["regras do Firestore deixam qualquer usuário ler tudo", ["firebase-engineering"]]],
+      "concepts": [["emulator", "emulador"], ["request.auth"], ["@firebase/rules-unit-testing", "rules-unit-testing"], ["Admin SDK"], ["índice", "index"], ["App Check"], ["Cloud Functions", "funç"], ["custom claim"]],
+      "scenarios": [{"type": "success", "situation": "tabela de acesso testada", "expect": [["tabela de acesso"]]}, {"type": "failure", "situation": "permission-denied", "expect": [["regra exige"]]}, {"type": "invalid", "situation": "Admin SDK no cliente", "expect": [["admin sdk"]]}, {"type": "ambiguous", "situation": "custom claims", "expect": [["custom claims"]]}, {"type": "adverse", "situation": "teste em produção", "expect": [["connectfirestoreemulator"]]}]
     },
     "firebase-zero-cost": {
-      "queries": [["o Firestore está estourando a cota grátis de leituras", ["firebase-zero-cost"]], ["reduce Firestore reads from realtime listeners", ["firebase-zero-cost"]]],
-      "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]]
+      "queries": [["o Firestore está estourando a cota grátis de leituras", ["firebase-zero-cost"]], ["reduce Firestore reads from realtime listeners", ["firebase-zero-cost"]], ["o Firestore está cobrando leituras demais", ["firebase-zero-cost"]]],
+      "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]],
+      "scenarios": [{"type": "success", "situation": "modelo de leituras por sessão", "expect": [["leituras por sessão"]]}, {"type": "failure", "situation": "leituras explodem", "expect": [["listener recriado"]]}, {"type": "invalid", "situation": "sem limit", "expect": [["limit()"]]}, {"type": "ambiguous", "situation": "agregação", "expect": [["count()"]]}, {"type": "adverse", "situation": "pico estoura cota", "expect": [["reconexões"]]}]
     },
     "frontend-engineering": {
       "queries": [["componente React renderiza várias vezes e perde o estado", ["frontend-engineering"]], ["sync the filter state with the URL in a single-page app", ["frontend-engineering"]], ["o botão de salvar envia duas vezes e o estado fica errado", ["frontend-engineering"]]],
@@ -1007,59 +1013,73 @@
     },
     "docker-containers": {
       "queries": [["imagem Docker do app tem 2 GB", ["docker-containers"]], ["Dockerfile multi-stage build running as non-root", ["docker-containers"]], ["contêiner roda como root em produção", ["docker-containers"]]],
-      "concepts": [["dockerfile"], ["multi-stage"], ["não root", "non-root"], ["imagem base", "base image"], [".dockerignore"], ["healthcheck"], ["camada", "layer"], ["digest"]]
+      "concepts": [["dockerfile"], ["multi-stage"], ["não root", "non-root"], ["imagem base", "base image"], [".dockerignore"], ["healthcheck"], ["camada", "layer"], ["digest"]],
+      "scenarios": [{"type": "success", "situation": "multi-stage", "expect": [["multi-stage"]]}, {"type": "failure", "situation": "build lento", "expect": [["cache"]]}, {"type": "invalid", "situation": "segredo na imagem", "expect": [[".dockerignore"]]}, {"type": "ambiguous", "situation": "imagem base", "expect": [["hardened", "base"]]}, {"type": "adverse", "situation": "contêiner não para", "expect": [["sinais"]]}]
     },
     "kubernetes-workloads": {
       "queries": [["pods reiniciando sem parar no Kubernetes", ["kubernetes-workloads"]], ["readiness and liveness probes plus resource requests", ["kubernetes-workloads"]], ["deploy no cluster derruba o serviço por alguns segundos", ["kubernetes-workloads"]]],
-      "concepts": [["deployment"], ["readiness"], ["liveness"], ["requests"], ["limits"], ["poddisruptionbudget"], ["rolling"], ["namespace"]]
+      "concepts": [["deployment"], ["readiness"], ["liveness"], ["requests"], ["limits"], ["poddisruptionbudget"], ["rolling"], ["namespace"]],
+      "scenarios": [{"type": "success", "situation": "probes corretas", "expect": [["readiness"]]}, {"type": "failure", "situation": "reinício em cascata", "expect": [["liveness depende"]]}, {"type": "invalid", "situation": "OOMKilled", "expect": [["oomkilled"]]}, {"type": "ambiguous", "situation": "limite de CPU", "expect": [["estrangulando"]]}, {"type": "adverse", "situation": "erros a cada deploy", "expect": [["encerramento gracioso"]]}]
     },
     "infrastructure-as-code": {
       "queries": [["criar a infraestrutura da nuvem por código em vez do console", ["infrastructure-as-code"]], ["Terraform remote state locking and plan review", ["infrastructure-as-code"]], ["alguém mudou a configuração no console e o Terraform quer desfazer", ["infrastructure-as-code"]]],
-      "concepts": [["terraform"], ["opentofu"], ["estado", "state"], ["plan"], ["módulo", "module"], ["drift"], ["bloqueio", "lock"], ["revisão", "review"]]
+      "concepts": [["terraform"], ["opentofu"], ["estado", "state"], ["plan"], ["módulo", "module"], ["drift"], ["bloqueio", "lock"], ["revisão", "review"]],
+      "scenarios": [{"type": "success", "situation": "estado remoto com bloqueio", "expect": [["bloqueio"]]}, {"type": "failure", "situation": "recurso recriado", "expect": [["substituição"]]}, {"type": "invalid", "situation": "apply sem revisão", "expect": [["apply local"]]}, {"type": "ambiguous", "situation": "Terraform ou OpenTofu", "expect": [["opentofu"]]}, {"type": "adverse", "situation": "segredo no estado", "expect": [["estado com acesso amplo"]]}]
     },
     "cloud-iam-least-privilege": {
       "queries": [["usuário da aplicação tem permissão de administrador na nuvem", ["cloud-iam-least-privilege"]], ["least privilege IAM roles for services", ["cloud-iam-least-privilege"]], ["revisar quem tem acesso à conta da AWS", ["cloud-iam-least-privilege"]]],
-      "concepts": [["iam"], ["menor privilégio", "least privilege"], ["papel", "role"], ["política", "policy"], ["chave de acesso", "access key"], ["mfa"], ["revisão de acesso", "access review"], ["conta raiz", "root account"]]
+      "concepts": [["iam"], ["menor privilégio", "least privilege"], ["papel", "role"], ["política", "policy"], ["chave de acesso", "access key"], ["mfa"], ["revisão de acesso", "access review"], ["conta raiz", "root account"]],
+      "scenarios": [{"type": "success", "situation": "papel mínimo por serviço", "expect": [["menor privilégio", "least"]]}, {"type": "failure", "situation": "vazamento vira desastre", "expect": [["administrador"]]}, {"type": "invalid", "situation": "conta raiz no dia a dia", "expect": [["conta raiz"]]}, {"type": "ambiguous", "situation": "chave ou credencial curta", "expect": [["longa duração"]]}, {"type": "adverse", "situation": "permissão acumulada", "expect": [["ninguém revisa"]]}]
     },
     "cloud-networking": {
       "queries": [["banco de dados está acessível pela internet", ["cloud-networking"]], ["VPC private subnets and security groups", ["cloud-networking"]], ["serviço interno não consegue falar com o banco na nuvem", ["cloud-networking"]]],
-      "concepts": [["vpc"], ["sub-rede privada", "private subnet"], ["grupo de segurança", "security group"], ["firewall"], ["nat"], ["endpoint privado", "private endpoint"], ["cidr"], ["saída", "egress"]]
+      "concepts": [["vpc"], ["sub-rede privada", "private subnet"], ["grupo de segurança", "security group"], ["firewall"], ["nat"], ["endpoint privado", "private endpoint"], ["cidr"], ["saída", "egress"]],
+      "scenarios": [{"type": "success", "situation": "sub-rede privada", "expect": [["privad"]]}, {"type": "failure", "situation": "conexão recusada", "expect": [["rota faltando"]]}, {"type": "invalid", "situation": "banco exposto", "expect": [["ip público"]]}, {"type": "ambiguous", "situation": "faixas CIDR", "expect": [["cidr"]]}, {"type": "adverse", "situation": "custo de saída", "expect": [["nat"]]}]
     },
     "serverless-functions": {
       "queries": [["função Lambda demora na primeira chamada", ["serverless-functions"]], ["Cloud Run cold start, timeout and concurrency", ["serverless-functions"]], ["função serverless processa o mesmo evento duas vezes", ["serverless-functions"]]],
-      "concepts": [["serverless"], ["lambda"], ["cold start", "partida a frio"], ["timeout"], ["concorrência", "concurrency"], ["idempot"], ["fila de mensagens mortas", "dead-letter"], ["cloud run"]]
+      "concepts": [["serverless"], ["lambda"], ["cold start", "partida a frio"], ["timeout"], ["concorrência", "concurrency"], ["idempot"], ["fila de mensagens mortas", "dead-letter"], ["cloud run"]],
+      "scenarios": [{"type": "success", "situation": "handler idempotente", "expect": [["idempotência"]]}, {"type": "failure", "situation": "primeira chamada lenta", "expect": [["inicialização"]]}, {"type": "invalid", "situation": "concorrência sem limite", "expect": [["concorrência"]]}, {"type": "ambiguous", "situation": "fila de mortas", "expect": [["mensagens mortas"]]}, {"type": "adverse", "situation": "evento duplicado", "expect": [["duas vezes"]]}]
     },
     "disaster-recovery-planning": {
       "queries": [["plano para se a região inteira da nuvem cair", ["disaster-recovery-planning"]], ["define RTO and RPO and test failover to another region", ["disaster-recovery-planning"]], ["quanto tempo ficamos fora do ar se perdermos o datacenter", ["disaster-recovery-planning"]]],
-      "concepts": [["rto"], ["rpo"], ["região", "region"], ["failover"], ["exercício", "drill"], ["piloto", "pilot light"], ["runbook"], ["backup"]]
+      "concepts": [["rto"], ["rpo"], ["região", "region"], ["failover"], ["exercício", "drill"], ["piloto", "pilot light"], ["runbook"], ["backup"]],
+      "scenarios": [{"type": "success", "situation": "RTO e RPO definidos", "expect": [["rto"], ["rpo"]]}, {"type": "failure", "situation": "plano nunca testado", "expect": [["exercícios"]]}, {"type": "invalid", "situation": "backup na mesma conta", "expect": [["outra conta"]]}, {"type": "ambiguous", "situation": "estratégia", "expect": [["warm standby"]]}, {"type": "adverse", "situation": "TTL alto", "expect": [["ttl"]]}]
     },
     "dns-tls-certificates": {
       "queries": [["certificado HTTPS do site expirou", ["dns-tls-certificates"]], ["DNS records TTL and Let's Encrypt renewal", ["dns-tls-certificates"]], ["trocar o domínio de provedor sem deixar o site fora do ar", ["dns-tls-certificates"]]],
-      "concepts": [["dns"], ["ttl"], ["certificado", "certificate"], ["acme"], ["renovação", "renewal"], ["caa"], ["cname"], ["registro a", "a record"]]
+      "concepts": [["dns"], ["ttl"], ["certificado", "certificate"], ["acme"], ["renovação", "renewal"], ["caa"], ["cname"], ["registro a", "a record"]],
+      "scenarios": [{"type": "success", "situation": "renovação automática", "expect": [["renovação"]]}, {"type": "failure", "situation": "certificado expirou", "expect": [["sem alerta"]]}, {"type": "invalid", "situation": "CNAME para recurso apagado", "expect": [["subdomínio"]]}, {"type": "ambiguous", "situation": "CAA", "expect": [["caa"]]}, {"type": "adverse", "situation": "e-mail parou", "expect": [["mx"]]}]
     },
     "autoscaling-capacity": {
       "queries": [["o servidor não aguenta o pico da Black Friday", ["autoscaling-capacity"]], ["horizontal autoscaling policy based on metrics", ["autoscaling-capacity"]], ["planejar capacidade para o crescimento do próximo ano", ["autoscaling-capacity"]]],
-      "concepts": [["autoscaling", "escalonamento automático"], ["capacidade", "capacity"], ["pico", "peak"], ["teste de carga", "load test"], ["métrica", "metric"], ["mínimo", "minimum"], ["cota", "quota"], ["horizontal"]]
+      "concepts": [["autoscaling", "escalonamento automático"], ["capacidade", "capacity"], ["pico", "peak"], ["teste de carga", "load test"], ["métrica", "metric"], ["mínimo", "minimum"], ["cota", "quota"], ["horizontal"]],
+      "scenarios": [{"type": "success", "situation": "escala por métrica certa", "expect": [["métrica"]]}, {"type": "failure", "situation": "escala tarde", "expect": [["e/s"]]}, {"type": "invalid", "situation": "máximo sem considerar conexões", "expect": [["conexões"]]}, {"type": "ambiguous", "situation": "janela de estabilização", "expect": [["estabilização"]]}, {"type": "adverse", "situation": "pico bate na cota", "expect": [["cota"]]}]
     },
     "environment-management": {
       "queries": [["staging é diferente de produção e os bugs só aparecem depois", ["environment-management"]], ["ephemeral preview environments per pull request", ["environment-management"]], ["separar contas da nuvem por ambiente", ["environment-management"]]],
-      "concepts": [["ambiente", "environment"], ["staging"], ["produção", "production"], ["paridade", "parity"], ["efêmero", "ephemeral"], ["preview"], ["configuração", "configuration"], ["dados fictícios", "synthetic data"]]
+      "concepts": [["ambiente", "environment"], ["staging"], ["produção", "production"], ["paridade", "parity"], ["efêmero", "ephemeral"], ["preview"], ["configuração", "configuration"], ["dados fictícios", "synthetic data"]],
+      "scenarios": [{"type": "success", "situation": "paridade entre ambientes", "expect": [["parity", "paridade"]]}, {"type": "failure", "situation": "bug só em produção", "expect": [["versões ou serviços diferentes"]]}, {"type": "invalid", "situation": "dado real em teste", "expect": [["anonimizar"]]}, {"type": "ambiguous", "situation": "previews", "expect": [["previews"]]}, {"type": "adverse", "situation": "ação em produção por engano", "expect": [["indistinguíveis"]]}]
     },
     "linux-server-operations": {
       "queries": [["manter um servidor Linux atualizado e seguro", ["linux-server-operations"]], ["SSH key only login and automatic security updates", ["linux-server-operations"]], ["disco do servidor encheu e o serviço parou", ["linux-server-operations"]]],
-      "concepts": [["ssh"], ["atualizações de segurança", "security updates"], ["unattended-upgrades"], ["systemd"], ["firewall"], ["disco", "disk"], ["logrotate"], ["sudo"]]
+      "concepts": [["ssh"], ["atualizações de segurança", "security updates"], ["unattended-upgrades"], ["systemd"], ["firewall"], ["disco", "disk"], ["logrotate"], ["sudo"]],
+      "scenarios": [{"type": "success", "situation": "SSH por chave", "expect": [["ssh"]]}, {"type": "failure", "situation": "disco cheio", "expect": [["rotação"]]}, {"type": "invalid", "situation": "senha aberta", "expect": [["ssh com senha"]]}, {"type": "ambiguous", "situation": "atualizações", "expect": [["atualizações de segurança"]]}, {"type": "adverse", "situation": "servidor impossível de recriar", "expect": [["configuração manual"]]}]
     },
     "gitops-deployments": {
       "queries": [["deploy no Kubernetes direto do repositório Git", ["gitops-deployments"]], ["Argo CD sync and drift detection", ["gitops-deployments"]], ["ninguém sabe qual versão está rodando no cluster", ["gitops-deployments"]]],
-      "concepts": [["gitops"], ["argo cd"], ["sincroniza", "sync"], ["drift"], ["declarativo", "declarative"], ["pull request"], ["reverter", "revert"], ["flux"]]
+      "concepts": [["gitops"], ["argo cd"], ["sincroniza", "sync"], ["drift"], ["declarativo", "declarative"], ["pull request"], ["reverter", "revert"], ["flux"]],
+      "scenarios": [{"type": "success", "situation": "Git como fonte da verdade", "expect": [["fonte da verdade"]]}, {"type": "failure", "situation": "versão desconhecida", "expect": [["deploys manuais"]]}, {"type": "invalid", "situation": "segredo em texto puro", "expect": [["texto puro"]]}, {"type": "ambiguous", "situation": "Argo CD ou Flux", "expect": [["flux"]]}, {"type": "adverse", "situation": "mudança manual some", "expect": [["selfheal"]]}]
     },
     "load-balancing": {
       "queries": [["distribuir tráfego entre vários servidores", ["load-balancing"]], ["load balancer health checks and connection draining", ["load-balancing"]], ["usuários perdem a sessão quando o balanceador troca de servidor", ["load-balancing"]]],
-      "concepts": [["balanceador", "load balancer"], ["health check", "verificação de saúde"], ["draining", "drenagem"], ["sessão", "session"], ["tls"], ["camada 7", "layer 7"], ["round robin"], ["timeout"]]
+      "concepts": [["balanceador", "load balancer"], ["health check", "verificação de saúde"], ["draining", "drenagem"], ["sessão", "session"], ["tls"], ["camada 7", "layer 7"], ["round robin"], ["timeout"]],
+      "scenarios": [{"type": "success", "situation": "health check e drenagem", "expect": [["drenagem"]]}, {"type": "failure", "situation": "502 aleatórios", "expect": [["keep-alive"]]}, {"type": "invalid", "situation": "sessão na memória", "expect": [["estado na memória"]]}, {"type": "ambiguous", "situation": "health check do banco", "expect": [["oscilou"]]}, {"type": "adverse", "situation": "todas as instâncias fora", "expect": [["todas as instâncias"]]}]
     },
     "cloud-migration-planning": {
       "queries": [["migrar o sistema do servidor da empresa para a nuvem", ["cloud-migration-planning"]], ["rehost versus replatform versus refactor", ["cloud-migration-planning"]], ["inventário de aplicações antes de ir para a nuvem", ["cloud-migration-planning"]]],
-      "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]]
+      "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]],
+      "scenarios": [{"type": "success", "situation": "inventário e ondas", "expect": [["inventário"]]}, {"type": "failure", "situation": "corte falha", "expect": [["nunca ensaiado"]]}, {"type": "invalid", "situation": "dependência esquecida", "expect": [["dependência esquecida"]]}, {"type": "ambiguous", "situation": "estratégia", "expect": [["estratégia"]]}, {"type": "adverse", "situation": "custo maior", "expect": [["transferência de dados"]]}]
     },
     "sfu-media-servers": {
       "queries": [["chamada em grupo com 30 pessoas trava com mesh", ["sfu-media-servers"]], ["choose and scale an SFU media server like LiveKit or mediasoup", ["sfu-media-servers"]], ["servidor de mídia para reunião com muitas câmeras", ["sfu-media-servers"]]],

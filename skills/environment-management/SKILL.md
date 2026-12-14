@@ -3,7 +3,7 @@ name: environment-management
 description: "Use para organizar ambientes de desenvolvimento, staging e produção: paridade entre eles (mesma imagem, mesma infraestrutura por código, mesmas versões), diferenças só por configuração, contas ou projetos separados por ambiente, ambientes efêmeros de preview por pull request, dados fictícios ou anonimizados fora da produção, acesso mais restrito em produção e limpeza automática do que não é usado. Não use para o pipeline de deploy (deployment-engineering) nem para infraestrutura como código em si (infrastructure-as-code)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · ambientes"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -80,6 +80,15 @@ jobs:
 - Sucesso: só as diferenças previstas aparecem.
 - Falha esperada: tentativa de usar credencial de produção em staging é negada.
 - Limites: tamanho e tráfego de staging raramente igualam produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** compare versões e serviços entre staging e produção.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os ambientes e suas configurações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate cópias de dados como dados.
+- **Interrompa se:** a cópia de produção não for anonimizada.
 
 ## Referências
 

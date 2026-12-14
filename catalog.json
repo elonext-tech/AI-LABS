@@ -1274,7 +1274,7 @@
       "pt": "Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).",
       "en": "Validate the HTTP contract between a Cloudflare Worker and its clients: methods, routes, authentication, error codes, CORS and preflight, timeouts and version compatibility."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1285,7 +1285,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineer/SKILL.md",
-    "sha256": "dec73242751048e98ba251762581d444dc5cc393f2fe8e29696964aa6d1d6c5c",
+    "sha256": "1e794dcde08e59b98ce52b3452b143679c40d2c025e4eadaa28dde2dbc0ca9d5",
     "department": "cloud"
   },
   {
@@ -1297,7 +1297,7 @@
       "pt": "Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).",
       "en": "Build, configure or review Cloudflare Workers and Pages: wrangler config, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), secrets, edge cache, environments, observability, limits and cost."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1308,7 +1308,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineering/SKILL.md",
-    "sha256": "d67ceed2f53b704431cbe46192a92bb5c1936a32ba1dd233af3e4da8528000a3",
+    "sha256": "87dd66e2190baf546fd8a73e25e87599428287e4aa625ed22fff3d20833c2cc4",
     "department": "cloud"
   },
   {
@@ -1409,10 +1409,10 @@
     "area": "Cloud e infraestrutura",
     "title": "Otimização de custos",
     "description": {
-      "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
+      "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas), inclusive quando a conta da nuvem sobe de repente: unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
       "en": "Estimate and reduce cloud and service costs: billed unit, per-user cost, normal/peak/failure scenarios, quotas, egress, retention, caching, batching and budget alerts."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1423,7 +1423,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-optimization/SKILL.md",
-    "sha256": "1a9fe845be16e85747f36e7f94cb820e1fb5fc3c94bba882bb17dc5ec65ca65b",
+    "sha256": "b42bf9fe1344734b930ab7dd148c6effb4c1413424115d9b681a5d88a56cd8da",
     "department": "cloud"
   },
   {
@@ -1504,7 +1504,7 @@
       "pt": "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering).",
       "en": "Deploy sites, apps and services safely: CI/CD, staging and production with approval, per-environment secrets, one promoted build, smoke tests, cache and rollback."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1515,7 +1515,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "4e9051f5348741b14b09265b4fae80e165d84221af50ebeca48055b79b90ebf8",
+    "sha256": "b7873f97dc7917f7acb59bf8177bc9f7406cfc78656cfc4ed77884c0aa57c9e2",
     "department": "cloud"
   },
   {
@@ -1550,7 +1550,7 @@
       "pt": "Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost).",
       "en": "Build or change Firebase safely: Firestore model and indexes, Security Rules with field validation, rules tests in the Emulator Suite, Auth claims, App Check and authorized Cloud Functions."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1561,7 +1561,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-engineering/SKILL.md",
-    "sha256": "0dbefacad09d32f6654a927eb5bbab6b0176d705217f57c95dff1d44fc469789",
+    "sha256": "17dfe2f61266f99746f6d17983686b419169c16f74255175d6a92444c00156f0",
     "department": "cloud"
   },
   {
@@ -1573,7 +1573,7 @@
       "pt": "Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering).",
       "en": "Keep Firebase apps within the free quota or lower Blaze bills: reads per session, listeners and reconnects, limit(), offline cache, count()/sum() aggregations, summary documents and budget alerts."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1584,7 +1584,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-zero-cost/SKILL.md",
-    "sha256": "dc437260373414be47208216aef913bdb65810436a863804958402b0314dec24",
+    "sha256": "988c0b8a571e4be560b79236569249f74b249ed5363674b6fadcd4de6f64e68b",
     "department": "cloud"
   },
   {
@@ -1596,7 +1596,7 @@
       "pt": "Use para criar e manter imagens de contêiner: Dockerfile multi-stage com imagem base mínima e fixada por digest, usuário não root, .dockerignore, ordem das camadas para aproveitar cache, um processo por contêiner, configuração por variáveis de ambiente, HEALTHCHECK, varredura da imagem e build reproduzível no CI. Não use para orquestrar no Kubernetes (kubernetes-workloads) nem para a cadeia de assinatura (supply-chain-security).",
       "en": "Build and maintain container images: multi-stage Dockerfiles with minimal digest-pinned bases, non-root users, .dockerignore, cache-friendly layers, one process per container, env-based config, HEALTHCHECK, image scanning and reproducible CI builds."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1607,7 +1607,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/docker-containers/SKILL.md",
-    "sha256": "86769ef9cfc9fce92c5808ac92fc50dac1d17cf1892aaf9472cae841127f6c95",
+    "sha256": "e16f6ae93b8d64795acd236b2f57f580a8b5134bc4777e0b639033f6a0340c31",
     "department": "cloud"
   },
   {
@@ -1619,7 +1619,7 @@
       "pt": "Use para rodar aplicações no Kubernetes de forma estável: Deployment com rolling update, readiness, liveness e startup probes corretas, requests e limits de CPU e memória, PodDisruptionBudget, encerramento gracioso, ConfigMap e Secret, namespace com cotas, contexto de segurança sem root e diagnóstico de pods reiniciando. Não use para construir a imagem (docker-containers) nem para o fluxo GitOps (gitops-deployments).",
       "en": "Run applications on Kubernetes reliably: rolling Deployments, correct readiness, liveness and startup probes, measured requests and limits, PodDisruptionBudgets, graceful shutdown, ConfigMaps and Secrets, quotas and non-root security contexts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1630,7 +1630,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/kubernetes-workloads/SKILL.md",
-    "sha256": "6b55c635769bc4dd921aebbd9e2188f3910513de04a0b2b23e42f35412abbcae",
+    "sha256": "040e4693307d95b5643eb2a04332eca74230d833d00dff0f232f72dfa20ea6ce",
     "department": "cloud"
   },
   {
@@ -1642,7 +1642,7 @@
       "pt": "Use para criar e mudar infraestrutura por código com Terraform ou OpenTofu: estado remoto com bloqueio e criptografia, plan revisado em PR antes do apply, módulos pequenos com versões fixadas, variáveis por ambiente, detecção de drift e importação de recursos criados no console, sem segredos no código nem no estado exposto. Não use para permissões em si (cloud-iam-least-privilege) nem para deploy da aplicação (deployment-engineering).",
       "en": "Manage infrastructure as code with Terraform or OpenTofu: locked and encrypted remote state, plans reviewed in PRs before apply, pinned small modules, per-environment variables, drift detection and imports, without secrets in code."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1653,7 +1653,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/infrastructure-as-code/SKILL.md",
-    "sha256": "cd1f100436a1b7c9fa4b1c9b0b94ff45004f61ad8935f6aca8ba402cd3722a33",
+    "sha256": "097d4a55514f3a51dfb3e00fef5181cd1271843bbce4e3bdb760c8a75c9a88de",
     "department": "cloud"
   },
   {
@@ -1665,7 +1665,7 @@
       "pt": "Use para controlar quem e o que acessa a conta de nuvem: papéis por serviço com políticas de menor privilégio, credenciais temporárias no lugar de chaves de acesso de longa duração, MFA para pessoas, conta raiz trancada, separação de contas por ambiente, revisão de acesso periódica com dados de uso e alertas para mudanças de permissão. Não use para autorização dentro da aplicação (api-authorization) nem para segredos (secrets-management).",
       "en": "Control access to cloud accounts: least-privilege roles per service, temporary credentials instead of long-lived access keys, MFA and SSO for people, locked root account, per-environment accounts, access reviews and permission-change alerts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1676,7 +1676,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-iam-least-privilege/SKILL.md",
-    "sha256": "65259a0629eb16a623aaae01f91231fc672b025caf921de99a9eaf57df4f1157",
+    "sha256": "cbe98157f77e1f3f4adedc5c0f1662132d64974c3d5dba57526b0d2ccbcee0dc",
     "department": "cloud"
   },
   {
@@ -1688,7 +1688,7 @@
       "pt": "Use para desenhar e corrigir redes na nuvem: VPC com sub-redes públicas e privadas, banco e serviços internos sem IP público, grupos de segurança e firewall por menor privilégio, saída controlada por NAT ou proxy, endpoints privados para serviços gerenciados, faixas CIDR planejadas sem sobreposição e registros de fluxo para diagnóstico. Não use para balanceadores (load-balancing) nem para DNS e certificados (dns-tls-certificates).",
       "en": "Design and fix cloud networks: VPCs with public and private subnets, no public IPs for internal services, least-privilege security groups and firewalls, controlled egress via NAT or proxy, private endpoints, planned CIDRs and flow logs."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1699,7 +1699,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-networking/SKILL.md",
-    "sha256": "9ee7f8f1975c73f347a586be41df6826d118747c87f83872fb115265c74535ed",
+    "sha256": "0a3a29e9a1e9351cfabaf12b3c5b79f1bc6e8e7353fff6baad549d610310c7e9",
     "department": "cloud"
   },
   {
@@ -1711,7 +1711,7 @@
       "pt": "Use para funções e contêineres serverless (AWS Lambda, Cloud Functions, Cloud Run): partida a frio (cold start) medida e reduzida, timeout menor que o do chamador, concorrência e limites para proteger o banco, processamento idempotente porque eventos podem chegar mais de uma vez, fila de mensagens mortas (dead-letter) para falhas, inicialização fora do handler, logs estruturados e custo por invocação. Não use para Cloudflare Workers (cloudflare-engineering) nem para Firebase Functions (firebase-engineering).",
       "en": "Serverless functions and containers (Lambda, Cloud Functions, Cloud Run): measured cold starts, timeouts below the caller's, concurrency limits that protect databases, idempotent processing, dead-letter queues, init outside the handler and cost per invocation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1722,7 +1722,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/serverless-functions/SKILL.md",
-    "sha256": "844362e04e85a23ac798166fc09fe5392a42a6469a76438d82ebf60ea6433da7",
+    "sha256": "719e42cd485736d8b938ba8846c2611b33387b7ff019b16572555ccb69bd53a3",
     "department": "cloud"
   },
   {
@@ -1734,7 +1734,7 @@
       "pt": "Use para planejar como voltar depois de perder uma região, conta ou provedor: RTO e RPO definidos com o negócio por sistema, estratégia proporcional (backup e restauração, pilot light, warm standby ou ativo-ativo), cópias em outra região e conta, runbook passo a passo, dependências externas mapeadas e exercícios de failover com tempo medido. Não use para backup e restauração de um banco (backup-and-recovery) nem para metas de disponibilidade diária (reliability-engineering).",
       "en": "Plan recovery after losing a region, account or provider: business-defined RTO and RPO per system, proportional strategy (backup/restore, pilot light, warm standby, active-active), cross-region and cross-account copies, runbooks and timed failover drills."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1745,7 +1745,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/disaster-recovery-planning/SKILL.md",
-    "sha256": "a74eb27b7e77ee096525ea44fafd05c4cce3509c76b027af0bf549d4022153f9",
+    "sha256": "328886a57495aa89aeeeabec88fd484eda087caa9f5879b58526bed121a19581",
     "department": "cloud"
   },
   {
@@ -1757,7 +1757,7 @@
       "pt": "Use para domínios, DNS e certificados TLS: registro A, AAAA, CNAME, MX e TXT, TTL baixo antes de mudanças e alto depois, migração de provedor sem queda, certificados por ACME (Let's Encrypt) com renovação automática e alerta antes de expirar, registro CAA, cadeia completa, HTTPS em todos os subdomínios e proteção da conta do registrador. Não use para cabeçalhos HSTS e CSP (browser-security-headers) nem para algoritmos de criptografia (cryptography-practices).",
       "en": "Domains, DNS and TLS certificates: A, CNAME, MX and TXT records, TTL planning, zero-downtime provider migration, ACME certificates with automatic renewal and expiry alerts, CAA records, full chains and registrar account protection."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1768,7 +1768,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dns-tls-certificates/SKILL.md",
-    "sha256": "e8c53af66f87bf1909374547937f9f323778a37fdc21008c0fefdf3a10eb6090",
+    "sha256": "8788b55e039430ba7e8b8f76893432f2787d6bfc87a81e212d1d7fce87d8ac7b",
     "department": "cloud"
   },
   {
@@ -1780,7 +1780,7 @@
       "pt": "Use para aguentar picos e planejar crescimento: teste de carga com perfil realista, capacidade por réplica medida, escalonamento automático horizontal por métrica que acompanha a carga (CPU, requisições, fila), mínimo e máximo de réplicas, tempo de subida considerado, dependências que não escalam (banco, terceiros), cotas do provedor e plano de capacidade com margem. Não use para otimizar código lento (backend-performance) nem para custos (cost-optimization).",
       "en": "Handle peaks and plan growth: realistic load tests, measured per-replica capacity, horizontal autoscaling on load-tracking metrics, min and max replicas, startup time, non-scaling dependencies, provider quotas and capacity plans with headroom."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1791,7 +1791,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/autoscaling-capacity/SKILL.md",
-    "sha256": "f58c9fd6816ad091c880f06c1d765b3ab6cf1c9bb5571513e68fa2db4635102c",
+    "sha256": "330b71dfc25ef58b2dbcd5123055dec76ba1ade88df983004ac6c9f93a952435",
     "department": "cloud"
   },
   {
@@ -1803,7 +1803,7 @@
       "pt": "Use para organizar ambientes de desenvolvimento, staging e produção: paridade entre eles (mesma imagem, mesma infraestrutura por código, mesmas versões), diferenças só por configuração, contas ou projetos separados por ambiente, ambientes efêmeros de preview por pull request, dados fictícios ou anonimizados fora da produção, acesso mais restrito em produção e limpeza automática do que não é usado. Não use para o pipeline de deploy (deployment-engineering) nem para infraestrutura como código em si (infrastructure-as-code).",
       "en": "Organize dev, staging and production: parity through the same image and infrastructure code, config-only differences, separate accounts per environment, ephemeral PR previews, synthetic or anonymized data outside production and cleanup."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1814,7 +1814,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/environment-management/SKILL.md",
-    "sha256": "21c90b919fb93f131b7690ad8372ed90042a4f9626fd35828e02dc54334e527f",
+    "sha256": "88179302aacf63c119125a10f70e3241fd9c31c2ee32f06a23cfb475747cd225",
     "department": "cloud"
   },
   {
@@ -1826,7 +1826,7 @@
       "pt": "Use para operar servidores e máquinas virtuais Linux com segurança: acesso SSH só por chave e sem root, sudo com usuários nomeados, atualizações de segurança automáticas (unattended-upgrades) com reinício planejado, firewall com portas mínimas, serviços como unidades do systemd com reinício, rotação de logs (logrotate) e monitoramento de disco, memória e serviços. Não use para contêineres (docker-containers) nem para Kubernetes (kubernetes-workloads).",
       "en": "Operate Linux servers and VMs safely: key-only SSH without root, named sudo users, automatic security updates with planned reboots, minimal firewall, systemd services with restart, logrotate and disk, memory and service monitoring."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1837,7 +1837,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/linux-server-operations/SKILL.md",
-    "sha256": "1e4409ba692cf45e9b99bab01a5389fde220da3e159ad46eae14402f0e6ad28f",
+    "sha256": "b6b7d86b299c50dd2f0af19be2f51a2c610a7ab811d6c604f64fd877ce84de1b",
     "department": "cloud"
   },
   {
@@ -1849,7 +1849,7 @@
       "pt": "Use para implantar no Kubernetes a partir do Git: estado desejado declarativo em repositório, agente (Argo CD ou Flux) que sincroniza e detecta drift, mudanças só por pull request com revisão, separação entre repositório da aplicação e de configuração, promoção entre ambientes por commit, reverter por revert do commit e segredos fora do Git em texto puro. Não use para o pipeline de build (deployment-engineering) nem para manifestos em si (kubernetes-workloads).",
       "en": "Deploy to Kubernetes from Git: declarative desired state, Argo CD or Flux syncing and detecting drift, changes only through reviewed pull requests, environment promotion by commit, rollback by revert and secrets kept out of plain-text Git."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1860,7 +1860,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gitops-deployments/SKILL.md",
-    "sha256": "804978e9321258a9148d11027256e0602b35a4e7729a868828c7c1dc3c405fa7",
+    "sha256": "315c4ea507c11e3d5a57fa85dea3f9c487ba08c686fdadc9f83018166048dd86",
     "department": "cloud"
   },
   {
@@ -1872,7 +1872,7 @@
       "pt": "Use para distribuir tráfego entre servidores com segurança: balanceador de camada 7 ou camada 4 conforme o caso, verificação de saúde (health check) que reflete se a instância pode atender, drenagem de conexões (draining) no deploy, timeouts coerentes entre balanceador e aplicação, terminação TLS, sessões sem depender de afinidade, distribuição por zonas e cabeçalhos de IP real confiáveis. Não use para DNS (dns-tls-certificates) nem para escalonamento (autoscaling-capacity).",
       "en": "Distribute traffic safely: layer 7 or layer 4 load balancers, health checks that reflect readiness, connection draining during deploys, consistent timeouts, TLS termination, sessions without stickiness, multi-zone spread and trusted client IP headers."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1883,7 +1883,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/load-balancing/SKILL.md",
-    "sha256": "cc7ef5e0994f712107fd8d6ea73d45f221256fe272d6f7be66cc6e399eee2f65",
+    "sha256": "74d476d584532d0d65c0bb6ced2fd40dc17d5555c8e8ec34d5e5f783790c52af",
     "department": "cloud"
   },
   {
@@ -1895,7 +1895,7 @@
       "pt": "Use para planejar a ida de sistemas para a nuvem ou entre nuvens: inventário de aplicações, dados e dependências, estratégia por aplicação (rehost, replatform, refactor, recompra, retirar ou manter), ondas de migração começando pelas de menor risco, ensaio do corte (cutover) com critérios de sucesso e volta, sincronização de dados, custo estimado antes e depois e desligamento do ambiente antigo. Não use para reescrever código legado (legacy-migration) nem para custo contínuo (cost-optimization).",
       "en": "Plan moving systems to or between clouds: application, data and dependency inventory, per-application strategy (rehost, replatform, refactor, repurchase, retire, retain), risk-ordered waves, rehearsed cutover with rollback, data sync, cost estimates and decommissioning."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1906,7 +1906,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-migration-planning/SKILL.md",
-    "sha256": "b3b65553c686f5bc7ba1c1928697b5eb8a471ceac0deb0bfbce5cf710282c066",
+    "sha256": "219fde48d7fb359328dd967355a62e16f278208c4653c68b604cfbe9217b9f69",
     "department": "cloud"
   },
   {
@@ -8899,7 +8899,7 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Controle de custo de LLM",
     "description": {
-      "pt": "Use para entender e controlar a fatura de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
+      "pt": "Use para entender e controlar a fatura (a conta) de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
       "en": "Understand and cap LLM API spend: per-feature metering reconciled with invoices, dated pricing, budgets with alerts and degradation, prompt caching, batch processing and quality checks."
     },
     "version": "7.0.0",
@@ -8913,7 +8913,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-cost-control/SKILL.md",
-    "sha256": "4fa4c8b1abc0e060ceebd8402abf2e47657d15be330024582127834a7de06a9b",
+    "sha256": "3d8a9d9e04ed5bfa31d0912ca72b9315ab33cc03a3af98cf60f6eb117eb2d54b",
     "department": "ai"
   },
   {

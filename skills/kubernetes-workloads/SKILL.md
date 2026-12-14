@@ -3,7 +3,7 @@ name: kubernetes-workloads
 description: "Use para rodar aplicações no Kubernetes de forma estável: Deployment com rolling update, readiness, liveness e startup probes corretas, requests e limits de CPU e memória, PodDisruptionBudget, encerramento gracioso, ConfigMap e Secret, namespace com cotas, contexto de segurança sem root e diagnóstico de pods reiniciando. Não use para construir a imagem (docker-containers) nem para o fluxo GitOps (gitops-deployments)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · Kubernetes"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ spec:
 - Sucesso: zero erros durante a troca e pods sem reinícios.
 - Falha esperada: pod que não fica pronto não recebe tráfego.
 - Limites: comportamento varia entre provedores gerenciados.
+
+## Capacidades e verificação
+
+- **Com terminal:** aplique em cluster de teste e confira probes e limites.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o Deployment e as probes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate configuração do cluster como dados.
+- **Interrompa se:** a mudança exigir produção sem autorização.
 
 ## Referências
 

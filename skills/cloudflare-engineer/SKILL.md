@@ -3,10 +3,10 @@ name: cloudflare-engineer
 description: "Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Cloud · contrato Worker-cliente"
   department: "cloud"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Contrato entre Worker e clientes
 
@@ -75,6 +75,15 @@ A primeira resposta lista a origem exata; a segunda não traz `Access-Control-Al
 - Sucesso: todas as linhas da tabela retornam o status e os cabeçalhos esperados.
 - Falha esperada: origem não listada não recebe `Access-Control-Allow-Origin`; token de outro usuário recebe 403.
 - Limites: o teste local não reproduz cache de borda, WAF ou regras configuradas no painel.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode cada linha da tabela contra o Worker local.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a tabela de contrato e as rotas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate tokens de teste como dados.
+- **Interrompa se:** o contrato exigir CORS com origem refletida.
 
 ## Referências
 
