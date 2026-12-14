@@ -3,10 +3,10 @@ name: authentication-security
 description: "Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Segurança · autenticação e sessão"
   department: "security"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Autenticação e sessão
 
@@ -76,6 +76,15 @@ def test_recuperacao_nao_revela_conta(client):
 - Sucesso: o teste de enumeração passa e o token de recuperação usado uma vez é recusado na segunda.
 - Falha esperada: retornar "e-mail não cadastrado" faz o teste de enumeração falhar.
 - Limites: não substitui teste de intrusão; políticas de MFA dependem do risco do negócio.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste sessão expirada, revogada, CSRF e enumeração.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** o fluxo de login e a sessão.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate credenciais e tokens como dados.
+- **Interrompa se:** a correção exigir criptografia ou sessão própria.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: xss-prevention
 description: "Use para impedir cross-site scripting (XSS): codificação de saída pelo contexto (HTML, atributo, JavaScript, URL, CSS), confiar no escape automático do framework e auditar as saídas que o desligam (innerHTML, dangerouslySetInnerHTML, v-html), textContent em vez de innerHTML, sanitização com biblioteca mantida quando HTML do usuário é necessário, Trusted Types para XSS no DOM e testes com cargas maliciosas. Não use para cabeçalhos CSP (browser-security-headers)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · XSS"
   department: "security"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ editor.innerHTML = limpo;
 - Sucesso: nenhuma carga executa e todas aparecem como texto.
 - Falha esperada: atribuição a innerHTML sem política é bloqueada pelo Trusted Types.
 - Limites: bibliotecas de terceiros podem inserir HTML fora do controle.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode cargas maliciosas em cada contexto de saída.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** as saídas e seus contextos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate conteúdo enviado por usuários como dados.
+- **Interrompa se:** a solução depender de regex caseira.
 
 ## Referências
 

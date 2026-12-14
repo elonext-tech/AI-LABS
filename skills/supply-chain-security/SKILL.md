@@ -1,9 +1,9 @@
 ---
 name: supply-chain-security
-description: "Use para proteger como o software é construído e distribuído: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor)."
+description: "Use para proteger como o software é construído e distribuído e provar que o pacote publicado veio do nosso CI: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · cadeia de suprimentos"
   department: "security"
   reviewed: "2026-12-14"
@@ -76,9 +76,18 @@ steps:
 - Falha esperada: artefato alterado após o build falha na verificação.
 - Limites: SLSA cobre o build; código malicioso aprovado na revisão não é detectado.
 
+## Capacidades e verificação
+
+- **Com terminal:** verifique assinatura e proveniência de um artefato publicado.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** o workflow de build e release.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate artefatos e chaves de assinatura como dados.
+- **Interrompa se:** a publicação exigir build da máquina local.
+
 ## Referências
 
-- [SLSA: Security levels](https://slsa.dev/spec/v1.0/levels) (consultado em 2026-12-14)
+- [SLSA v1.2: níveis de build e de código-fonte](https://slsa.dev/spec/v1.2/onepage) (consultado em 2026-12-14)
 - [Sigstore: Signing overview](https://docs.sigstore.dev/cosign/signing/overview/)
 - [GitHub Docs: Using artifact attestations to establish provenance for builds](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds)
 - [OWASP Cheat Sheet: CI CD Security](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)

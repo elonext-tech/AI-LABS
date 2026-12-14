@@ -1,9 +1,9 @@
 ---
 name: security-logging-detection
-description: "Use para registrar e detectar eventos de segurança: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability)."
+description: "Use para registrar e detectar eventos de segurança, para que uma invasão não passe semanas sem ser percebida: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · registro de segurança"
   department: "security"
   reviewed: "2026-12-14"
@@ -71,6 +71,15 @@ Não use para métricas e rastros de desempenho (`backend-observability`) nem pa
 - Sucesso: cada evento aparece registrado e o alerta correspondente dispara.
 - Falha esperada: tentativa de alterar um registro antigo é recusada ou detectada.
 - Limites: detecção cobre o que foi definido; ameaças novas exigem novas regras.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule cada evento e confirme o alerta.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** a lista de eventos e as regras.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate logs com dados pseudônimos como dados.
+- **Interrompa se:** o log exigir senha, token ou documento.
 
 ## Referências
 

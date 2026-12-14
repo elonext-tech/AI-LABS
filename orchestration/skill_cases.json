@@ -57,8 +57,9 @@
       "scenarios": [{"type": "success", "situation": "fila em PostgreSQL em vez de broker", "expect": [["alternativas"], ["consequências"]]}, {"type": "failure", "situation": "um ADR antigo foi editado", "expect": [["substituição, nunca reescrita"]]}, {"type": "invalid", "situation": "ADR sem alternativas", "expect": [["recusado na revisão"]]}, {"type": "ambiguous", "situation": "decisão local e pequena", "expect": [["não viram adr"]]}, {"type": "adverse", "situation": "um agente tenta aceitar o ADR", "expect": [["agentes podem propor, não aceitar"]]}]
     },
     "authentication-security": {
-      "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]]],
-      "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]]
+      "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]], ["proteger a conta com passkeys e MFA", ["authentication-security"]]],
+      "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]],
+      "scenarios": [{"type": "success", "situation": "PKCE com state e nonce", "expect": [["pkce"]]}, {"type": "failure", "situation": "sessão após logout", "expect": [["invalide no servidor"]]}, {"type": "invalid", "situation": "link de recuperação reutilizado", "expect": [["uso único"]]}, {"type": "ambiguous", "situation": "tamanho mínimo da senha", "expect": [["15 sem mfa"]]}, {"type": "adverse", "situation": "enumeração de contas", "expect": [["enumeraç"]]}]
     },
     "automated-testing": {
       "queries": [["escrever testes para a função de cálculo de pontos", ["automated-testing"]], ["add an end-to-end test for the login flow", ["automated-testing"]]],
@@ -139,8 +140,9 @@
       "scenarios": [{"type": "success", "situation": "migração expand/contract", "expect": [["expand/contract"], ["backfill"]]}, {"type": "failure", "situation": "índice concorrente falhou", "expect": [["fica inválido"]]}, {"type": "invalid", "situation": "apagar duplicados para impor unicidade", "expect": [["nunca apague registros"]]}, {"type": "ambiguous", "situation": "índice composto", "expect": [["igualdade, depois ordenação"]]}, {"type": "adverse", "situation": "migração travou a aplicação", "expect": [["lock_timeout"]]}]
     },
     "dependency-intelligence": {
-      "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]]],
-      "concepts": [["licença", "license"], ["lockfile"], ["transitiv"], ["CVE", "GHSA", "advisor"], ["manuten", "mainten"], ["changelog"], ["OSV", "audit"], ["SBOM"]]
+      "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]], ["trocar uma biblioteca sem manutenção por outra", ["dependency-intelligence"]]],
+      "concepts": [["licença", "license"], ["lockfile"], ["transitiv"], ["CVE", "GHSA", "advisor"], ["manuten", "mainten"], ["changelog"], ["OSV", "audit"], ["SBOM"]],
+      "scenarios": [{"type": "success", "situation": "decisão registrada com rollback", "expect": [["rollback"]]}, {"type": "failure", "situation": "hash diverge", "expect": [["não force"]]}, {"type": "invalid", "situation": "nome parecido", "expect": [["typosquatting"]]}, {"type": "ambiguous", "situation": "versão maior do Dependabot", "expect": [["versão maior"]]}, {"type": "adverse", "situation": "aviso sem correção", "expect": [["alcançável"]]}]
     },
     "deployment-engineering": {
       "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]]],
@@ -378,12 +380,14 @@
       "scenarios": [{"type": "success", "situation": "extrair função de uma função longa", "expect": [["cheiro de código"], ["commit"]]}, {"type": "failure", "situation": "teste quebra depois de vários passos", "expect": [["passos grandes demais"]]}, {"type": "invalid", "situation": "refatorar e mudar comportamento juntos", "expect": [["nunca no mesmo commit"]]}, {"type": "ambiguous", "situation": "pedido de refatorar sem problema nomeado", "expect": [["não refatore"]]}, {"type": "adverse", "situation": "linguagem dinâmica sem ferramenta segura", "expect": [["strings e templates"]]}]
     },
     "security-audit": {
-      "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]]],
-      "concepts": [["ameaça", "threat"], ["OWASP"], ["autoriza", "authoriz"], ["XSS"], ["CSRF"], ["SSRF"], ["segredo", "secret"], ["menor privilégio", "least privilege"]]
+      "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]], ["verificar autorização e IDOR na funcionalidade nova", ["security-audit"]]],
+      "concepts": [["ameaça", "threat"], ["OWASP"], ["autoriza", "authoriz"], ["XSS"], ["CSRF"], ["SSRF"], ["segredo", "secret"], ["menor privilégio", "least privilege"]],
+      "scenarios": [{"type": "success", "situation": "IDOR testado com usuário B", "expect": [["usuário b"]]}, {"type": "failure", "situation": "alerta do analisador", "expect": [["alcançabilidade"]]}, {"type": "invalid", "situation": "sem ambiente de teste", "expect": [["não executados"]]}, {"type": "ambiguous", "situation": "qual ameaça priorizar", "expect": [["stride"]]}, {"type": "adverse", "situation": "crítico em produção", "expect": [["canal seguro"]]}]
     },
     "security-auditor": {
-      "queries": [["revisar o PR procurando risco de segurança", ["security-auditor"]], ["audit GitHub Actions permissions in this pull request", ["security-auditor"]]],
-      "concepts": [["diff"], ["permissions"], ["pull_request_target"], ["log"], ["fixar", "pin", "SHA"], ["segredo", "secret"], ["origem", "provenance", "instalador"]]
+      "queries": [["revisar o PR procurando risco de segurança", ["security-auditor"]], ["audit GitHub Actions permissions in this pull request", ["security-auditor"]], ["o workflow novo pede permissão de escrita sem motivo", ["security-auditor"]]],
+      "concepts": [["diff"], ["permissions"], ["pull_request_target"], ["log"], ["fixar", "pin", "SHA"], ["segredo", "secret"], ["origem", "provenance", "instalador"]],
+      "scenarios": [{"type": "success", "situation": "veredito por achado", "expect": [["veredito"]]}, {"type": "failure", "situation": "diff grande demais", "expect": [["não aprove partes não lidas"]]}, {"type": "invalid", "situation": "pull_request_target com checkout", "expect": [["pull_request_target"]]}, {"type": "ambiguous", "situation": "ação sem SHA antiga", "expect": [["pendência"]]}, {"type": "adverse", "situation": "pacote duvidoso", "expect": [["revisão humana"]]}]
     },
     "self-verification": {
       "queries": [["confirmar que a tarefa foi mesmo concluída antes de entregar", ["self-verification"]], ["verify my claims against actual test output", ["self-verification"]]],
@@ -923,67 +927,83 @@
     },
     "threat-modeling": {
       "queries": [["modelar ameaças de uma funcionalidade nova antes de codar", ["threat-modeling"]], ["STRIDE threat model with data flow diagram", ["threat-modeling"]], ["o que pode dar errado na segurança do novo fluxo de pagamento", ["threat-modeling", "security-audit"]]],
-      "concepts": [["stride"], ["diagrama de fluxo de dados", "data flow"], ["fronteira de confiança", "trust boundar"], ["ativo", "asset"], ["caso de abuso", "abuse case"], ["mitigação", "mitigation"], ["risco residual", "residual risk"], ["revis"]]
+      "concepts": [["stride"], ["diagrama de fluxo de dados", "data flow"], ["fronteira de confiança", "trust boundar"], ["ativo", "asset"], ["caso de abuso", "abuse case"], ["mitigação", "mitigation"], ["risco residual", "residual risk"], ["revis"]],
+      "scenarios": [{"type": "success", "situation": "quatro perguntas", "expect": [["quatro perguntas"]]}, {"type": "failure", "situation": "modelo genérico", "expect": [["casos concretos"]]}, {"type": "invalid", "situation": "mitigação sem teste", "expect": [["sem teste"]]}, {"type": "ambiguous", "situation": "prioridade", "expect": [["probabilidade"]]}, {"type": "adverse", "situation": "risco aceito pelo autor", "expect": [["pessoa responsável"]]}]
     },
     "secrets-management": {
       "queries": [["senha do banco está no código do repositório", ["secrets-management"]], ["rotate leaked API key and enable push protection", ["secrets-management"]], ["onde guardar chaves de API do servidor com segurança", ["secrets-management"]]],
-      "concepts": [["cofre", "vault"], ["rotação", "rotation"], ["push protection"], ["secret scanning"], ["vazamento", "leak"], ["histórico", "history"], ["menor privilégio", "least privilege"], [".env"]]
+      "concepts": [["cofre", "vault"], ["rotação", "rotation"], ["push protection"], ["secret scanning"], ["vazamento", "leak"], ["histórico", "history"], ["menor privilégio", "least privilege"], [".env"]],
+      "scenarios": [{"type": "success", "situation": "cofre com injeção em execução", "expect": [["cofre"]]}, {"type": "failure", "situation": "segredo apagado e não girado", "expect": [["continua válido"]]}, {"type": "invalid", "situation": "segredo em log do CI", "expect": [["mascaramento"]]}, {"type": "ambiguous", "situation": "rotação com sobreposição", "expect": [["sobreposição"]]}, {"type": "adverse", "situation": "vazamento", "expect": [["revogue ou gire"]]}]
     },
     "vulnerability-management": {
       "queries": [["priorizar centenas de alertas de vulnerabilidade", ["vulnerability-management"]], ["triage CVEs using CVSS EPSS and KEV", ["vulnerability-management"]], ["prazo para corrigir vulnerabilidade crítica", ["vulnerability-management"]]],
-      "concepts": [["cvss"], ["epss"], ["kev"], ["prazo", "sla"], ["exceção", "exception"], ["inventário", "inventory"], ["alcançável", "reachab"], ["aceite de risco", "risk acceptance"]]
+      "concepts": [["cvss"], ["epss"], ["kev"], ["prazo", "sla"], ["exceção", "exception"], ["inventário", "inventory"], ["alcançável", "reachab"], ["aceite de risco", "risk acceptance"]],
+      "scenarios": [{"type": "success", "situation": "KEV primeiro", "expect": [["kev"]]}, {"type": "failure", "situation": "fila parada", "expect": [["só por cvss"]]}, {"type": "invalid", "situation": "exceção eterna", "expect": [["data de revisão"]]}, {"type": "ambiguous", "situation": "alcançável", "expect": [["alcançável"]]}, {"type": "adverse", "situation": "correção quebra produção", "expect": [["pipeline normal"]]}]
     },
     "incident-response": {
       "queries": [["sofremos um incidente de segurança o que fazer agora", ["incident-response"]], ["contain a compromised server and preserve evidence", ["incident-response"]], ["vazamento de dados pessoais precisa avisar a ANPD", ["incident-response"]]],
-      "concepts": [["contenção", "contain"], ["evidência", "evidence"], ["erradicação", "eradicat"], ["recuperação", "recover"], ["lições aprendidas", "lessons learned"], ["anpd"], ["linha do tempo", "timeline"], ["800-61"]]
+      "concepts": [["contenção", "contain"], ["evidência", "evidence"], ["erradicação", "eradicat"], ["recuperação", "recover"], ["lições aprendidas", "lessons learned"], ["anpd"], ["linha do tempo", "timeline"], ["800-61"]],
+      "scenarios": [{"type": "success", "situation": "responsável e linha do tempo", "expect": [["timeline"]]}, {"type": "failure", "situation": "evidência perdida", "expect": [["reinstalado"]]}, {"type": "invalid", "situation": "agente decide comunicar a ANPD", "expect": [["encarregado"]]}, {"type": "ambiguous", "situation": "quando restaurar", "expect": [["etapas"]]}, {"type": "adverse", "situation": "atacante volta", "expect": [["persistência"]]}]
     },
     "security-logging-detection": {
       "queries": [["registrar eventos de segurança para detectar ataques", ["security-logging-detection"]], ["audit log for login failures and permission changes with alerts", ["security-logging-detection"]], ["ninguém percebeu a invasão por semanas", ["security-logging-detection"]]],
-      "concepts": [["evento de segurança", "security event"], ["auditoria", "audit"], ["alerta", "alert"], ["falha de login", "login failure"], ["imutável", "tamper"], ["retenção", "retention"], ["dados pessoais", "personal data"], ["correlação", "correlat"]]
+      "concepts": [["evento de segurança", "security event"], ["auditoria", "audit"], ["alerta", "alert"], ["falha de login", "login failure"], ["imutável", "tamper"], ["retenção", "retention"], ["dados pessoais", "personal data"], ["correlação", "correlat"]],
+      "scenarios": [{"type": "success", "situation": "evento estruturado", "expect": [["id de correlação"]]}, {"type": "failure", "situation": "ataque despercebido", "expect": [["autorização negada"]]}, {"type": "invalid", "situation": "log com senha", "expect": [["falta filtro"]]}, {"type": "ambiguous", "situation": "retenção", "expect": [["responsável pela privacidade"]]}, {"type": "adverse", "situation": "invasor apaga rastros", "expect": [["mesmo servidor"]]}]
     },
     "browser-security-headers": {
       "queries": [["configurar Content-Security-Policy sem quebrar o site", ["browser-security-headers"]], ["HSTS frame-ancestors and Referrer-Policy headers", ["browser-security-headers"]], ["o site pode ser carregado dentro de iframe de outro domínio", ["browser-security-headers"]]],
-      "concepts": [["content-security-policy"], ["nonce"], ["strict-transport-security", "hsts"], ["frame-ancestors"], ["referrer-policy"], ["permissions-policy"], ["report-only"], ["x-content-type-options"]]
+      "concepts": [["content-security-policy"], ["nonce"], ["strict-transport-security", "hsts"], ["frame-ancestors"], ["referrer-policy"], ["permissions-policy"], ["report-only"], ["x-content-type-options"]],
+      "scenarios": [{"type": "success", "situation": "CSP com nonce", "expect": [["nonce"]]}, {"type": "failure", "situation": "site quebra", "expect": [["report-only"]]}, {"type": "invalid", "situation": "unsafe-inline", "expect": [["unsafe-inline"]]}, {"type": "ambiguous", "situation": "HSTS preload", "expect": [["preload"]]}, {"type": "adverse", "situation": "nonce fixo", "expect": [["nonce fixo"]]}]
     },
     "xss-prevention": {
       "queries": [["comentário do usuário executa script na página", ["xss-prevention"]], ["prevent DOM XSS with Trusted Types and sanitization", ["xss-prevention"]], ["usar innerHTML com conteúdo do usuário é seguro", ["xss-prevention"]]],
-      "concepts": [["xss"], ["codificação de saída", "output encoding"], ["contexto", "context"], ["innerhtml"], ["trusted types"], ["sanitiz"], ["dangerouslysetinnerhtml"], ["textcontent"]]
+      "concepts": [["xss"], ["codificação de saída", "output encoding"], ["contexto", "context"], ["innerhtml"], ["trusted types"], ["sanitiz"], ["dangerouslysetinnerhtml"], ["textcontent"]],
+      "scenarios": [{"type": "success", "situation": "codificação pelo contexto", "expect": [["output encoding"]]}, {"type": "failure", "situation": "escape errado no atributo", "expect": [["atributo"]]}, {"type": "invalid", "situation": "sanitização caseira", "expect": [["expressão regular caseira"]]}, {"type": "ambiguous", "situation": "editor rico", "expect": [["sanitize"]]}, {"type": "adverse", "situation": "href com esquema perigoso", "expect": [["http e https"]]}]
     },
     "injection-prevention": {
       "queries": [["consulta SQL montada concatenando texto do usuário", ["injection-prevention"]], ["prevent command injection when calling shell from code", ["injection-prevention"]], ["injeção em template no servidor", ["injection-prevention"]]],
-      "concepts": [["consulta parametrizada", "parameterized"], ["injeção de comando", "command injection"], ["template"], ["nosql"], ["lista de permitidos", "allowlist"], ["shell"], ["menor privilégio", "least privilege"], ["orm"]]
+      "concepts": [["consulta parametrizada", "parameterized"], ["injeção de comando", "command injection"], ["template"], ["nosql"], ["lista de permitidos", "allowlist"], ["shell"], ["menor privilégio", "least privilege"], ["orm"]],
+      "scenarios": [{"type": "success", "situation": "consulta parametrizada", "expect": [["parametrizada"]]}, {"type": "failure", "situation": "injeção em ORDER BY", "expect": [["order by"]]}, {"type": "invalid", "situation": "operador NoSQL", "expect": [["operador"]]}, {"type": "ambiguous", "situation": "nome de coluna", "expect": [["lista de permitidos"]]}, {"type": "adverse", "situation": "comando com shell", "expect": [["shell"]]}]
     },
     "ssrf-prevention": {
       "queries": [["o servidor busca qualquer URL que o usuário informa", ["ssrf-prevention"]], ["block SSRF to cloud metadata endpoint", ["ssrf-prevention"]], ["webhook configurado pelo cliente pode atingir rede interna", ["ssrf-prevention"]]],
-      "concepts": [["ssrf"], ["metadados", "metadata"], ["169.254.169.254"], ["rede interna", "internal network"], ["dns rebinding"], ["redirecionamento", "redirect"], ["lista de permitidos", "allowlist"], ["proxy de saída", "egress"]]
+      "concepts": [["ssrf"], ["metadados", "metadata"], ["169.254.169.254"], ["rede interna", "internal network"], ["dns rebinding"], ["redirecionamento", "redirect"], ["lista de permitidos", "allowlist"], ["proxy de saída", "egress"]],
+      "scenarios": [{"type": "success", "situation": "IP resolvido conferido", "expect": [["ip resultante"]]}, {"type": "failure", "situation": "bloqueio contornado", "expect": [["só do nome"]]}, {"type": "invalid", "situation": "redirect sem revalidar", "expect": [["redirect"]]}, {"type": "ambiguous", "situation": "lista de permitidos", "expect": [["lista de permitidos"]]}, {"type": "adverse", "situation": "metadados da nuvem", "expect": [["imdsv2"]]}]
     },
     "csrf-protection": {
       "queries": [["formulário de outro site consegue mudar dados da conta", ["csrf-protection"]], ["CSRF tokens SameSite cookies and Origin check", ["csrf-protection"]], ["proteger rotas POST contra requisição forjada", ["csrf-protection"]]],
-      "concepts": [["csrf"], ["samesite"], ["token"], ["origin"], ["sec-fetch-site", "fetch metadata"], ["get"], ["cors"], ["cookie"]]
+      "concepts": [["csrf"], ["samesite"], ["token"], ["origin"], ["sec-fetch-site", "fetch metadata"], ["get"], ["cors"], ["cookie"]],
+      "scenarios": [{"type": "success", "situation": "token e SameSite", "expect": [["samesite"]]}, {"type": "failure", "situation": "token ignorado em JSON", "expect": [["rota json"]]}, {"type": "invalid", "situation": "GET muda estado", "expect": [["nunca mudam estado"]]}, {"type": "ambiguous", "situation": "API com Authorization", "expect": [["authorization"]]}, {"type": "adverse", "situation": "CORS reflete origem", "expect": [["reflita"]]}]
     },
     "supply-chain-security": {
       "queries": [["garantir que o pacote publicado veio do nosso CI", ["supply-chain-security"]], ["SLSA provenance and signing artifacts with Sigstore", ["supply-chain-security"]], ["fixar ações do GitHub por SHA e gerar SBOM", ["supply-chain-security"]]],
-      "concepts": [["slsa"], ["proveniência", "provenance"], ["assinatura", "sign"], ["sigstore"], ["sbom"], ["sha"], ["atestação", "attestation"], ["scorecard"]]
+      "concepts": [["slsa"], ["proveniência", "provenance"], ["assinatura", "sign"], ["sigstore"], ["sbom"], ["sha"], ["atestação", "attestation"], ["scorecard"]],
+      "scenarios": [{"type": "success", "situation": "proveniência SLSA", "expect": [["proveniência"]]}, {"type": "failure", "situation": "artefato sem origem", "expect": [["máquina local"]]}, {"type": "invalid", "situation": "tag móvel", "expect": [["tag móvel"]]}, {"type": "ambiguous", "situation": "assinar com o quê", "expect": [["sigstore"]]}, {"type": "adverse", "situation": "assinatura não verificada", "expect": [["ninguém confere"]]}]
     },
     "cryptography-practices": {
       "queries": [["qual algoritmo usar para criptografar dados sensíveis", ["cryptography-practices"]], ["TLS configuration and key rotation best practices", ["cryptography-practices"]], ["gerar token aleatório seguro", ["cryptography-practices"]]],
-      "concepts": [["aes-gcm", "aead"], ["tls 1.2", "tls 1.3"], ["gerenciamento de chaves", "key management"], ["rotação", "rotation"], ["aleatório seguro", "csprng"], ["criptografia própria", "roll your own"], ["kms"], ["argon2"]]
+      "concepts": [["aes-gcm", "aead"], ["tls 1.2", "tls 1.3"], ["gerenciamento de chaves", "key management"], ["rotação", "rotation"], ["aleatório seguro", "csprng"], ["criptografia própria", "roll your own"], ["kms"], ["argon2"]],
+      "scenarios": [{"type": "success", "situation": "AEAD com nonce único", "expect": [["aes-gcm"]]}, {"type": "failure", "situation": "nonce repetido", "expect": [["nonce repetido"]]}, {"type": "invalid", "situation": "criptografia própria", "expect": [["roll your own"]]}, {"type": "ambiguous", "situation": "senha", "expect": [["argon2id"]]}, {"type": "adverse", "situation": "chave no repositório", "expect": [["girar"]]}]
     },
     "abuse-rate-limiting": {
       "queries": [["robôs testando senhas vazadas no login", ["abuse-rate-limiting"]], ["rate limiting and bot protection for signup API", ["abuse-rate-limiting"]], ["limitar requisições por usuário e por IP", ["abuse-rate-limiting"]]],
-      "concepts": [["limite de taxa", "rate limit"], ["credential stuffing"], ["429"], ["retry-after"], ["captcha"], ["cota", "quota"], ["por conta", "per account"], ["bot"]]
+      "concepts": [["limite de taxa", "rate limit"], ["credential stuffing"], ["429"], ["retry-after"], ["captcha"], ["cota", "quota"], ["por conta", "per account"], ["bot"]],
+      "scenarios": [{"type": "success", "situation": "limite por várias chaves", "expect": [["por conta"], ["por ip"]]}, {"type": "failure", "situation": "robôs passam", "expect": [["muitos ips"]]}, {"type": "invalid", "situation": "bloqueio total", "expect": [["atraso e desafio"]]}, {"type": "ambiguous", "situation": "CAPTCHA quando", "expect": [["risco aumenta"]]}, {"type": "adverse", "situation": "custo de SMS", "expect": [["por número"]]}]
     },
     "secure-file-upload": {
       "queries": [["usuário pode enviar arquivo malicioso no upload", ["secure-file-upload"]], ["validate uploaded file type by content not extension", ["secure-file-upload"]], ["upload de SVG com script", ["secure-file-upload"]]],
-      "concepts": [["tipo pelo conteúdo", "magic"], ["extensão", "extension"], ["tamanho", "size"], ["antivírus", "malware"], ["fora da raiz", "outside the web root"], ["nome aleatório", "random name"], ["svg"], ["reprocess", "re-encod"]]
+      "concepts": [["tipo pelo conteúdo", "magic"], ["extensão", "extension"], ["tamanho", "size"], ["antivírus", "malware"], ["fora da raiz", "outside the web root"], ["nome aleatório", "random name"], ["svg"], ["reprocess", "re-encod"]],
+      "scenarios": [{"type": "success", "situation": "tipo pelo conteúdo", "expect": [["assinatura mágica"]]}, {"type": "failure", "situation": "script executado", "expect": [["mesmo domínio"]]}, {"type": "invalid", "situation": "nome do usuário como caminho", "expect": [["nome aleatório"]]}, {"type": "ambiguous", "situation": "exibir ou baixar", "expect": [["content-disposition"]]}, {"type": "adverse", "situation": "localização exposta", "expect": [["metadados"]]}]
     },
     "vulnerability-disclosure": {
       "queries": [["como pesquisadores devem nos reportar falhas de segurança", ["vulnerability-disclosure"]], ["security.txt and coordinated vulnerability disclosure policy", ["vulnerability-disclosure"]], ["publicar aviso de segurança e pedir CVE", ["vulnerability-disclosure"]]],
-      "concepts": [["security.txt"], ["divulgação coordenada", "coordinated"], ["porto seguro", "safe harbor"], ["prazo", "deadline"], ["cve"], ["aviso de segurança", "advisory"], ["relato privado", "private vulnerability reporting"], ["agradecimento", "acknowledg"]]
+      "concepts": [["security.txt"], ["divulgação coordenada", "coordinated"], ["porto seguro", "safe harbor"], ["prazo", "deadline"], ["cve"], ["aviso de segurança", "advisory"], ["relato privado", "private vulnerability reporting"], ["agradecimento", "acknowledg"]],
+      "scenarios": [{"type": "success", "situation": "security.txt válido", "expect": [["security.txt"]]}, {"type": "failure", "situation": "relato perdido", "expect": [["canal genérico"]]}, {"type": "invalid", "situation": "porto seguro improvisado", "expect": [["jurídico"]]}, {"type": "ambiguous", "situation": "pedir CVE", "expect": [["cve"]]}, {"type": "adverse", "situation": "pesquisador publica antes", "expect": [["prazo"]]}]
     },
     "security-testing-pipeline": {
       "queries": [["colocar testes de segurança automáticos no CI", ["security-testing-pipeline"]], ["DAST with ZAP baseline scan in the pipeline", ["security-testing-pipeline"]], ["bloquear merge quando aparece vulnerabilidade nova", ["security-testing-pipeline"]]],
-      "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]]
+      "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]],
+      "scenarios": [{"type": "success", "situation": "gate só para achados novos", "expect": [["linha de base"]]}, {"type": "failure", "situation": "equipe ignora", "expect": [["centenas de achados"]]}, {"type": "invalid", "situation": "regra desligada", "expect": [["justificativa"]]}, {"type": "ambiguous", "situation": "DAST onde", "expect": [["efêmero"]]}, {"type": "adverse", "situation": "DAST em produção", "expect": [["sem autorização"]]}]
     },
     "docker-containers": {
       "queries": [["imagem Docker do app tem 2 GB", ["docker-containers"]], ["Dockerfile multi-stage build running as non-root", ["docker-containers"]], ["contêiner roda como root em produção", ["docker-containers"]]],

@@ -214,9 +214,9 @@
     "title": "Autenticação e sessão",
     "description": {
       "pt": "Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit).",
-      "en": "Implement or review sign-in: OAuth/OIDC with PKCE, state and nonce, cookie sessions, token refresh, password hashing, MFA and passkeys, account recovery and rate limiting."
+      "en": "Implement or review sign-in: OAuth/OIDC with PKCE, state and nonce, cookie sessions, token refresh, password hashing, MFA and passkeys, account recovery with single-use password reset links that cannot be reused, and rate limiting."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -227,7 +227,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/authentication-security/SKILL.md",
-    "sha256": "f3a7202578adb0a81d7107f829bc1798db3c1e1b580ba3ce1857d71dd38214af",
+    "sha256": "9d716b4404eee4b180c05caf9d19c59655c23b75bb007926c6ee0770ec29d7b3",
     "department": "security"
   },
   {
@@ -1478,10 +1478,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Avaliação de dependências",
     "description": {
-      "pt": "Use para decidir adicionar, atualizar ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
-      "en": "Decide whether to add, update or remove a dependency: real need, exact origin, license, maintenance, advisories (CVE, GHSA, OSV), transitive deps, install scripts, lockfile and isolated test."
+      "pt": "Use para decidir se vale a pena adicionar uma biblioteca ao projeto, atualizar (inclusive saltos de versão maior pedidos pelo Dependabot) ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
+      "en": "Decide whether a library is worth adding, whether a Dependabot major version bump is safe, or whether to remove a dependency: real need, exact origin, license, maintenance, advisories (CVE, GHSA, OSV), transitive deps, install scripts, lockfile and isolated test."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1492,7 +1492,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dependency-intelligence/SKILL.md",
-    "sha256": "ab956a3872cb4708fecdaa5ce18e1e6cc104f8c57746f05b5c8845eba94cddbb",
+    "sha256": "8522843e1c63d05824c5fff2cad2092770e45ebcbda67f44945b2ff822019467",
     "department": "security"
   },
   {
@@ -4241,7 +4241,7 @@
       "pt": "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).",
       "en": "Defensive security review of an application or feature during development: threat modeling, authorization, authentication, validation, XSS, CSRF, SSRF, injection, uploads, secrets, personal data and dependencies."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4252,7 +4252,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-audit/SKILL.md",
-    "sha256": "d6c8120c1008226bc399cc718af55ce2575ac549c9ad341dda153dca7d29d38b",
+    "sha256": "62a59207f7fc4a55c347c336e5a486b95719c9bf3f07cfa11b9b1fddd110cbb0",
     "department": "security"
   },
   {
@@ -4261,10 +4261,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Auditoria de segurança de uma entrega",
     "description": {
-      "pt": "Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
+      "pt": "Use para auditar e revisar a segurança de uma entrega específica (PR ou diff autorizado) em busca de risco: código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
       "en": "Security review of one delivery (pull request, diff or package) before it is merged or published: changed code, GitHub Actions workflow permissions, pull_request_target, unpinned actions, secrets in logs, installer origin and new dependencies."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4275,7 +4275,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "087ef5d80a9dd9901424d4828ad35d8db513344c38099dc8a7601b0d248cf3fd",
+    "sha256": "0245a069268889351195bb78b322d9e9806e1f0bd8657e21ec34d717f3e7aafc",
     "department": "security"
   },
   {
@@ -4287,7 +4287,7 @@
       "pt": "Use para modelar ameaças antes ou durante o design de uma funcionalidade: o que estamos construindo (diagrama de fluxo de dados com ativos e fronteiras de confiança), o que pode dar errado (STRIDE e casos de abuso), o que faremos (mitigação com responsável e teste) e se fizemos bem (revisão e risco residual aceito por pessoa responsável). Não use para a revisão de segurança de código pronto (security-audit) nem de um diff (security-auditor).",
       "en": "Threat modeling before or during design: data flow diagram with assets and trust boundaries, STRIDE and concrete abuse cases, mitigations with owner and test, and residual risk accepted by a responsible person."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4298,7 +4298,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threat-modeling/SKILL.md",
-    "sha256": "a83f7b7b6210525a1fa99c3d7a92bf57bfeab48a716880f29049c5ccfdb243a3",
+    "sha256": "b2d3d6bb2103ad364bae361974ba2e242326c75fb082e7b5561bf0f9304e5a6a",
     "department": "security"
   },
   {
@@ -4307,10 +4307,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Gestão de segredos",
     "description": {
-      "pt": "Use para tirar segredos do código e mantê-los seguros: cofre ou gerenciador de segredos da nuvem, injeção em tempo de execução, menor privilégio por serviço, rotação programada e automática, secret scanning com push protection, arquivo .env fora do Git e resposta a vazamento (revogar primeiro, depois limpar o histórico). Não use para autenticação entre serviços (service-authentication) nem para segredos no celular (mobile-secure-storage).",
+      "pt": "Use para tirar segredos do código, como senha do banco ou chaves de API no repositório, e guardar os segredos do servidor com segurança: cofre ou gerenciador de segredos da nuvem, injeção em tempo de execução, menor privilégio por serviço, rotação programada e automática, secret scanning com push protection, arquivo .env fora do Git e resposta a vazamento (revogar primeiro, depois limpar o histórico). Não use para autenticação entre serviços (service-authentication) nem para segredos no celular (mobile-secure-storage).",
       "en": "Keep secrets out of code: vault or cloud secret manager, runtime injection, least privilege per service, scheduled rotation, secret scanning with push protection, .env outside Git and leak response that revokes first."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4321,7 +4321,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/secrets-management/SKILL.md",
-    "sha256": "ba38376aea5f3e6bf3c1cc5d8759d81974ca273368927738c5f551f72975efa9",
+    "sha256": "7287965e4e6b6207250ced56a20b63c7fde31e8399689eb2f65fdd3ef0ae8848",
     "department": "security"
   },
   {
@@ -4333,7 +4333,7 @@
       "pt": "Use para tratar vulnerabilidades conhecidas de forma contínua: inventário de componentes, entrada de alertas (scanner, Dependabot, avisos), priorização por CVSS combinado com EPSS e presença no catálogo KEV da CISA, verificação se o código vulnerável é alcançável, prazos (SLA) por prioridade, exceções com aceite de risco e data de revisão, e métricas. Não use para decidir uma dependência nova (dependency-intelligence) nem para divulgar falhas próprias (vulnerability-disclosure).",
       "en": "Continuous handling of known vulnerabilities: component inventory, alert intake, prioritization with CVSS, EPSS and CISA KEV, reachability checks, SLAs, risk-accepted exceptions with review dates and metrics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4344,7 +4344,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/vulnerability-management/SKILL.md",
-    "sha256": "59ce64f5b68359b263bb5f6aaf75c2eb5b8c863309e5ca876d8552cb241aba43",
+    "sha256": "66cf415b76f739724018bc60ba005e6e9384cdbb3e47246283968bc0410f57a2",
     "department": "security"
   },
   {
@@ -4356,7 +4356,7 @@
       "pt": "Use durante e depois de um incidente de segurança: declarar o incidente e o responsável, contenção sem destruir evidência, preservação de logs e linha do tempo, erradicação da causa, recuperação monitorada, comunicação interna e a terceiros, avaliação de dados pessoais afetados com decisão sobre comunicar a ANPD e os titulares tomada por pessoas responsáveis e jurídico, e lições aprendidas, seguindo o NIST SP 800-61r3. Não use para falhas de disponibilidade sem ataque (reliability-engineering).",
       "en": "During and after a security incident: declare and assign an owner, contain without destroying evidence, timeline, eradication, monitored recovery, personal-data assessment with notification decided by responsible people and legal, and lessons learned (NIST SP 800-61r3)."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4367,7 +4367,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/incident-response/SKILL.md",
-    "sha256": "700238af88940a7549706537bcd119e4429ac2c1a16bd4ca72416243670fab6d",
+    "sha256": "c85d7b138d8c6b3887f91d8e6dff4feed799c2415df66908355d8e9a06f191c1",
     "department": "security"
   },
   {
@@ -4376,10 +4376,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Registro e detecção de eventos de segurança",
     "description": {
-      "pt": "Use para registrar e detectar eventos de segurança: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability).",
+      "pt": "Use para registrar e detectar eventos de segurança, para que uma invasão não passe semanas sem ser percebida: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability).",
       "en": "Log and detect security events: mandatory events (logins, failures, MFA, permission changes, admin actions, exports), structured format without personal data or secrets, tamper-resistant storage with retention, tested alerts and correlation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4390,7 +4390,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-logging-detection/SKILL.md",
-    "sha256": "616f6fa637bbe8f815cce73c923765095687df4295762fc6b7afa2cfdb958a03",
+    "sha256": "7b4f58bb47b7eddf6f7361a6a16d0f457649d662dd2b15322ba75f971920515e",
     "department": "security"
   },
   {
@@ -4402,7 +4402,7 @@
       "pt": "Use para configurar cabeçalhos de segurança HTTP sem quebrar o site: Content-Security-Policy estrita com nonce ou hash e implantação primeiro em report-only, Strict-Transport-Security (HSTS) com preload só depois de validar subdomínios, frame-ancestors contra clickjacking, Referrer-Policy, Permissions-Policy, X-Content-Type-Options e isolamento entre origens (COOP). Não use para corrigir a origem do XSS (xss-prevention) nem para CORS de API (api-engineering).",
       "en": "Configure HTTP security headers safely: strict Content-Security-Policy with nonces or hashes rolled out in report-only first, HSTS with preload only after validation, frame-ancestors, Referrer-Policy, Permissions-Policy, nosniff and COOP."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4413,7 +4413,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/browser-security-headers/SKILL.md",
-    "sha256": "4374205450e89127c8067a60df220cbc4ad19d2f62bbed73e64cd4eced64f550",
+    "sha256": "0259514f713442f718a43a5ddb8bbe014d7a31bb669e7d7fc28fdcdb72757d93",
     "department": "security"
   },
   {
@@ -4425,7 +4425,7 @@
       "pt": "Use para impedir cross-site scripting (XSS): codificação de saída pelo contexto (HTML, atributo, JavaScript, URL, CSS), confiar no escape automático do framework e auditar as saídas que o desligam (innerHTML, dangerouslySetInnerHTML, v-html), textContent em vez de innerHTML, sanitização com biblioteca mantida quando HTML do usuário é necessário, Trusted Types para XSS no DOM e testes com cargas maliciosas. Não use para cabeçalhos CSP (browser-security-headers).",
       "en": "Prevent cross-site scripting: context-aware output encoding, framework auto-escaping with audited escape hatches, textContent instead of innerHTML, maintained sanitizers for user HTML, Trusted Types for DOM XSS and payload tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4436,7 +4436,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/xss-prevention/SKILL.md",
-    "sha256": "5d3815b5a3fadf81e04ed4a2613086168a8c55411da23e3b05994a922a51ad07",
+    "sha256": "7c81a10e7e6689fdb85e29b5a5398800dcce6d5c31315361bca073f9d1df36e9",
     "department": "security"
   },
   {
@@ -4448,7 +4448,7 @@
       "pt": "Use para impedir injeção em interpretadores no servidor: consulta parametrizada em SQL e em bancos NoSQL, ORM sem trechos de texto concatenados, chamada de processos sem shell e com argumentos em lista, templates do servidor que nunca recebem o modelo do usuário, LDAP e XPath com escape próprio, lista de permitidos para nomes de colunas e ordenação e usuário do banco com menor privilégio. Não use para validar formatos de entrada (input-validation) nem para XSS (xss-prevention).",
       "en": "Prevent server-side injection: parameterized SQL and NoSQL queries, ORMs without concatenated fragments, processes without a shell, user data never as templates, allowlists for column names and a least-privilege database user."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4459,7 +4459,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/injection-prevention/SKILL.md",
-    "sha256": "804f2ab07dcac2ac32ca6bccc24256df3b53ade10d17c08cad26e9b8dcf6ffc3",
+    "sha256": "b48e191013e6382738d7e2636b6e626d9389b0e402157fc3a421b482ed678d6b",
     "department": "security"
   },
   {
@@ -4471,7 +4471,7 @@
       "pt": "Use para impedir server-side request forgery (SSRF) quando o servidor busca URLs informadas por usuários (webhooks, prévia de links, importação por URL, imagens remotas): lista de permitidos de destinos, resolução de DNS e checagem do IP final contra redes internas e o endereço de metadados da nuvem (169.254.169.254), proteção contra DNS rebinding, redirecionamentos desligados ou revalidados, proxy de saída isolado e metadados da nuvem protegidos (IMDSv2). Não use para assinar webhooks (webhook-delivery).",
       "en": "Prevent SSRF when the server fetches user-supplied URLs: destination allowlists, resolved-IP checks against internal ranges and the cloud metadata address, DNS rebinding protection, controlled redirects, isolated egress proxy and IMDSv2."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4482,7 +4482,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ssrf-prevention/SKILL.md",
-    "sha256": "df9ea530d12c4a8451d53fade71cd0ec08aeea2acba146105c7f45114ee8cfaa",
+    "sha256": "35feccaff8aba1b3ed1c62ba32a574d06ddd691a1b51e907843e36e9a014c94b",
     "department": "security"
   },
   {
@@ -4494,7 +4494,7 @@
       "pt": "Use para impedir cross-site request forgery (CSRF) em aplicações com sessão por cookie: GET nunca muda estado, cookies com SameSite (Lax ou Strict), token anti-CSRF sincronizado ou duplo assinado em formulários e requisições que mudam estado, checagem de Origin e dos cabeçalhos Fetch Metadata (Sec-Fetch-Site), CORS restrito e teste com formulário de outra origem. Não use para login e sessão em geral (authentication-security).",
       "en": "Prevent CSRF for cookie-based sessions: safe GET, SameSite cookies, synchronizer or signed double-submit tokens, Origin and Fetch Metadata checks, restricted CORS, re-authentication for critical actions and cross-origin tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4505,7 +4505,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/csrf-protection/SKILL.md",
-    "sha256": "e6e2a53ded423d2278a1379b2b5961374d9a8789de7eb6b51bb2a8eddbb7caf0",
+    "sha256": "028a3e1e4a1793f4402ab2daa6ece130788a7bc3a8cc02595ab8395b52b10438",
     "department": "security"
   },
   {
@@ -4514,10 +4514,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Segurança da cadeia de suprimentos de software",
     "description": {
-      "pt": "Use para proteger como o software é construído e distribuído: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor).",
+      "pt": "Use para proteger como o software é construído e distribuído e provar que o pacote publicado veio do nosso CI: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor).",
       "en": "Protect how software is built and shipped: isolated CI builds, SLSA provenance and attestations, Sigstore signing verified before deploy, SHA-pinned actions with minimal permissions, SBOM per release and OpenSSF Scorecard reviews."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4528,7 +4528,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/supply-chain-security/SKILL.md",
-    "sha256": "e72d9f51fd8c4d1035d08f82e75a136d731e6ef4481b212a2906775c064873a8",
+    "sha256": "df709edd824b8c90173ae33d40746c9061cde37d677e5a0ce7f43c49d694af9e",
     "department": "security"
   },
   {
@@ -4540,7 +4540,7 @@
       "pt": "Use para aplicar criptografia sem criar fraquezas: nunca criptografia própria, algoritmos com autenticação (AES-GCM, ChaCha20-Poly1305 ou AEAD da biblioteca), hash de senha com Argon2id, TLS 1.2 ou 1.3 com configuração atual, gerador aleatório seguro (CSPRNG) para tokens, chaves em KMS ou cofre com rotação, separação de chaves por finalidade e criptografia de envelope. Não use para login e senhas em si (authentication-security) nem para criptografia do banco (database-security).",
       "en": "Use cryptography without creating weaknesses: no home-made crypto, AEAD such as AES-GCM with unique nonces, Argon2id for passwords, current TLS 1.2/1.3, CSPRNG tokens, keys in KMS with rotation and per-purpose separation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4551,7 +4551,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cryptography-practices/SKILL.md",
-    "sha256": "af7f620891542b6b2ad6cb7f210be964f46d0540cca33fb43a59a86e0547fb78",
+    "sha256": "075707ba30fa3a6df4a2538e393e00f1a40f2f5e2ea2722f1be8d82ee8942df8",
     "department": "security"
   },
   {
@@ -4560,10 +4560,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Limites de taxa e defesa contra abuso",
     "description": {
-      "pt": "Use para conter abuso automatizado: limite de taxa por conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance).",
+      "pt": "Use para conter abuso automatizado: limite de taxa de requisições por usuário ou conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance).",
       "en": "Contain automated abuse: rate limits per account, IP and costly resource, credential stuffing defenses, signup and SMS abuse limits, 429 with Retry-After, API quotas, risk-based CAPTCHA and blocking metrics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4574,7 +4574,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/abuse-rate-limiting/SKILL.md",
-    "sha256": "105559b8dc1019d63ac44eab022cf16bd3d28c8b6b1e23f35055c348181b0f41",
+    "sha256": "e2a578253cdbc65d2a11589774bce856d14f77d9d1c311827c7dee37f8f0db0d",
     "department": "security"
   },
   {
@@ -4584,9 +4584,9 @@
     "title": "Upload de arquivos seguro",
     "description": {
       "pt": "Use para receber arquivos de usuários sem riscos: lista de permitidos de tipos conferidos pelo conteúdo (assinatura mágica) e não só pela extensão, limite de tamanho e de quantidade, nome aleatório gerado pelo servidor, armazenamento fora da raiz da web ou em bucket privado, entrega com Content-Disposition e tipo fixo, varredura de malware, reprocessamento de imagens para remover conteúdo ativo e metadados, e SVG tratado como código. Não use para a interface do upload (file-upload-ui) nem para o armazenamento em si (object-storage).",
-      "en": "Accept user files safely: content-based type allowlists, size limits, server-generated random names, storage outside the web root or in private buckets, safe delivery headers, malware scanning, image re-encoding and SVG treated as code."
+      "en": "Accept user files safely: validate the file type by content (magic bytes), not by extension, size limits, server-generated random names, storage outside the web root or in private buckets, safe delivery headers, malware scanning, image re-encoding and SVG treated as code."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4597,7 +4597,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/secure-file-upload/SKILL.md",
-    "sha256": "7854157f0edee0a0f8ff0cebd4d78f4042e6eb34b021a73754fd7b118f5ab509",
+    "sha256": "85d8dcaf17a6809f76a4a905b3867ffb07ee28021f41f69da69c035a33d49a02",
     "department": "security"
   },
   {
@@ -4606,10 +4606,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Divulgação coordenada de vulnerabilidades",
     "description": {
-      "pt": "Use para receber e divulgar falhas de segurança no próprio produto: política de divulgação coordenada com escopo, canal de relato e porto seguro revisado pelo jurídico, arquivo security.txt (RFC 9116), relato privado de vulnerabilidades no GitHub, prazos de resposta e correção, triagem, aviso de segurança (advisory) com CVE quando aplicável e agradecimento a quem relatou. Não use para vulnerabilidades de dependências de terceiros (vulnerability-management).",
+      "pt": "Use para receber e divulgar falhas de segurança no próprio produto, com um canal para pesquisadores reportarem o que encontraram: política de divulgação coordenada com escopo, canal de relato e porto seguro revisado pelo jurídico, arquivo security.txt (RFC 9116), relato privado de vulnerabilidades no GitHub, prazos de resposta e correção, triagem, aviso de segurança (advisory) com CVE quando aplicável e agradecimento a quem relatou. Não use para vulnerabilidades de dependências de terceiros (vulnerability-management).",
       "en": "Receive and disclose vulnerabilities in your own product: coordinated disclosure policy with legal-reviewed safe harbor, security.txt (RFC 9116), GitHub private vulnerability reporting, response deadlines, advisories with CVEs and acknowledgements."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4620,7 +4620,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/vulnerability-disclosure/SKILL.md",
-    "sha256": "7bcff07a192075e63f4e0b3e24b1f273a0c3ca283f9f77f07af88e1a88a23554",
+    "sha256": "d3d39f58cbc3c4bb3e37122c0dce7bd218d9b18318b579f9f1b12de01e12d2b2",
     "department": "security"
   },
   {
@@ -4632,7 +4632,7 @@
       "pt": "Use para automatizar testes de segurança no CI sem paralisar a equipe: varredura de segredos, análise estática de segurança (SAST), análise de dependências, DAST com varredura de linha de base do ZAP contra ambiente de teste, regras ajustadas a partir de uma linha de base, bloqueio (gate) só para achados novos e graves, triagem de falso positivo com registro e relatório SARIF. Não use para adotar linters em geral (static-analysis) nem para revisar um diff (security-auditor).",
       "en": "Automate security testing in CI without blocking the team: secret scanning, SAST, dependency scanning, ZAP baseline DAST against test environments, baselines, gates only for new severe findings, recorded false positives and SARIF."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4643,7 +4643,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-testing-pipeline/SKILL.md",
-    "sha256": "1c276c21dbd731f73b32547eec24a864fdcc5634b8e697b77e44dd851770b398",
+    "sha256": "a5f482e4d766934f83549f4cbb7163c1dd9a25a916ec7baec5aa5af6947a8ac7",
     "department": "security"
   },
   {

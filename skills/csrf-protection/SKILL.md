@@ -3,7 +3,7 @@ name: csrf-protection
 description: "Use para impedir cross-site request forgery (CSRF) em aplicações com sessão por cookie: GET nunca muda estado, cookies com SameSite (Lax ou Strict), token anti-CSRF sincronizado ou duplo assinado em formulários e requisições que mudam estado, checagem de Origin e dos cabeçalhos Fetch Metadata (Sec-Fetch-Site), CORS restrito e teste com formulário de outra origem. Não use para login e sessão em geral (authentication-security)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · CSRF"
   department: "security"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ def bloquear_entre_sites(req):
 - Sucesso: todas as tentativas recusadas e o uso normal funciona.
 - Falha esperada: requisição sem token recebe 403.
 - Limites: navegadores antigos não enviam Fetch Metadata; o token continua necessário.
+
+## Capacidades e verificação
+
+- **Com terminal:** envie formulário e fetch de outra origem no teste.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** as rotas que mudam estado.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate sessões de teste como dados.
+- **Interrompa se:** a correção exigir liberar CORS com credenciais para qualquer origem.
 
 ## Referências
 

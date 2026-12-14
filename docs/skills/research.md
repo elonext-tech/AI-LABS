@@ -675,3 +675,14 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de mobile criadas antes da exp
 | `android-updater` | Android, *In-app updates*, *PackageInstaller*; Play, *Device and Network Abuse* (2026-12-14) | In-App Updates na Play e certificado conferido fora dela | nunca baixar APK por conta própria em app da Play |
 | `mobile-app-engineering` | Android, *Request runtime permissions*; Apple, *Managing your app’s life cycle*; Play, *Data safety* (2026-12-14) | ciclo de vida, permissões e requisitos de loja numa só revisão | sem aparelho, pendências declaradas |
 | `udp-android-oauth-check` | Android, *Credential Manager*; Google, *Client authentication*, *Verify the ID token* (2026-12-14) | cliente OAuth por par pacote e SHA-1 | ID token validado no servidor |
+
+## Fase 7.0 · Segurança: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de segurança criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `authentication-security` | RFC 9700 (OAuth 2.0 Security BCP); OWASP, *Authentication Cheat Sheet*; NIST SP 800-63B-4 (2026-12-14) | PKCE, state e nonce e sessão invalidada no servidor | comprimento de senha conforme MFA |
+| `dependency-intelligence` | npm, *audit* e *explain*; OSV-Scanner v2; GitHub Advisory Database; SPDX (2026-12-14) | instalação isolada pelo lockfile e decisão com rollback | nunca forçar hash divergente nem peer dependencies |
+| `security-audit` | OWASP ASVS, Top 10 e API Security Top 10 (2026-12-14) | casos positivos e negativos por fronteira | achado crítico em produção não é reproduzido além do necessário |
+| `security-auditor` | GitHub Docs, *Secure use reference* e *GITHUB_TOKEN permissions*; OpenSSF Scorecard (2026-12-14) | diff classificado por risco, workflows primeiro | não aprovar partes não lidas |
