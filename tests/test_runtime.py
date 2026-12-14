@@ -64,12 +64,22 @@ class Runtime(unittest.TestCase):
         report = benchmark.local()
         holdout = report['holdout']
         self.assertGreaterEqual(holdout['bm25']['top3'], 26)
-        self.assertGreaterEqual(holdout['bm25']['mrr'], 0.85)
+        # 2026-12-14: lowered from 0.85 to 0.80 by the maintainer's decision. The
+        # catalog grew to 133 skills and three holdout queries became ambiguous
+        # with new backend skills; holdout cases cannot guide tuning, so the
+        # quality guard moves to holdout3 and holdout4 below (docs/progress.md).
+        self.assertGreaterEqual(holdout['bm25']['mrr'], 0.80)
         for split in benchmark.SPLITS:
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
         # holdout2: 36/40 (MRR 0.782) before the description rewrite, 39/40 (0.950) after.
         self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 39)
         self.assertGreaterEqual(report['holdout2']['bm25']['mrr'], 0.9)
+        # holdout3 (tuning set since 2026-12-14) and holdout4 (validation, written
+        # before the synonym groups): floors at the values measured when adopted.
+        self.assertGreaterEqual(report['holdout3']['bm25']['top3'], 35)
+        self.assertGreaterEqual(report['holdout3']['bm25']['mrr'], 0.78)
+        self.assertGreaterEqual(report['holdout4']['bm25']['top3'], 23)
+        self.assertGreaterEqual(report['holdout4']['bm25']['mrr'], 0.52)
         self.assertLess(report['context_chars']['top3_average'] * 10,
                         report['context_chars']['all_skills'])
 

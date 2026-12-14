@@ -12,7 +12,7 @@ from .policies import BASE, skills
 GROUPS = (
     'webrtc videoconferencia chamada videoconference rtc',
     'accessibility acessibilidade a11y screenreader contraste',
-    'responsive responsivo responsividade breakpoint responsiva',
+    'responsive responsivo responsividade breakpoint responsiva tablet tablets navbar',
     'threejs three 3d tridimensional',
     'shader shaders glsl fragment',
     'android apk gradle',
@@ -22,7 +22,10 @@ GROUPS = (
     'typography tipografia fontes',
     'handoff transferencia transicao',
     'firebase firestore',
-    'performance desempenho latencia lento lentidao slow',
+    'performance desempenho latencia lento lentidao slow demora demorado',
+    'payment pagamento pagamentos pagou pagar pago cobranca cobrado cobrar checkout',
+    'authorization autorizacao permissao permissoes papel papeis rbac',
+    'webhook webhooks callback callbacks parceiro parceiros',
 )
 ALIASES = {word: group.split()[0] for group in GROUPS for word in group.split()}
 

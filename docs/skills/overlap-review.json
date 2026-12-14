@@ -714,6 +714,159 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "api-authorization|web-components": {
+   "decision": "distinct",
+   "reason": "distintas: \"attribute\" de controle de acesso × atributos de elementos HTML; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "implement role and attribute based access control in the API"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-for-frontend|dependency-intelligence": {
+   "decision": "distinct",
+   "reason": "distintas: \"vale a pena\" aparece no critério de quando usar um BFF; a consulta é sobre adotar biblioteca. Coincidência lexical, sem ajuste para o caso.",
+   "signals": {
+    "selection": "vale a pena adicionar essa biblioteca ao projeto?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-for-frontend|professional-web-builder": {
+   "decision": "boundary",
+   "reason": "fronteira: professional-web-builder monta o site inteiro; backend-for-frontend é a camada de agregação no servidor para uma interface. A consulta pede agregação de APIs internas, então backend-for-frontend é resposta plausível; caso não alterado depois do resultado.",
+   "signals": {
+    "selection": "agregar várias APIs internas numa resposta para o site"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-observability|threejs-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: \"three\" (três serviços) × Three.js; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "we cannot follow a request across three services"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-performance|performance-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: performance-engineering cobre carregamento e interação no navegador; backend-performance cobre latência e capacidade do servidor. Exclusão já está na descrição de backend-performance. \"Lento\" sem contexto é ambíguo; quedas no benchmark registradas no relatório, sem ajuste.",
+   "signals": {
+    "selection": "o site ficou lento depois da última versão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-performance|webhook-delivery": {
+   "decision": "distinct",
+   "reason": "distintas: vocabulário comum (endpoint); webhook-delivery trata entrega e verificação de eventos. Sem fusão.",
+   "signals": {
+    "selection": "profile the slow endpoint and find the bottleneck"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-compatibility|structured-output": {
+   "decision": "distinct",
+   "reason": "distintas: nenhuma mudou neste lote; candidato surgiu pela mudança de IDF do corpus. Sem fusão.",
+   "signals": {
+    "selection": "posso usar essa API nova do navegador em produção?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "data-import-export|spreadsheet-report": {
+   "decision": "boundary",
+   "reason": "fronteira: spreadsheet-report produz planilhas e resumos para pessoas; data-import-export move dados em massa pelo backend com validação por linha. Exclusão já está na descrição de data-import-export. Queda de top-1 no holdout registrada, sem ajuste.",
+   "signals": {
+    "selection": "clean a CSV export and build a pivot summary"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "file-upload-ui|input-validation": {
+   "decision": "boundary",
+   "reason": "colaboração, não duplicidade: file-upload-ui cuida do envio no navegador; input-validation impõe os limites no servidor. Fronteira já explícita nas duas descrições.",
+   "signals": {
+    "selection": "limitar tamanho de upload e de campos de texto no servidor"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "input-validation|structured-output": {
+   "decision": "distinct",
+   "reason": "distintas: esquema de saída de LLM × validação de entrada no servidor; vocabulário comum (schema, strict). Sem fusão.",
+   "signals": {
+    "selection": "extract fields from invoices into a strict JSON schema with an LLM"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "input-validation|webhook-delivery": {
+   "decision": "distinct",
+   "reason": "distintas: vocabulário comum (JSON body); webhook-delivery verifica assinatura do corpo bruto. Falha de seleção registrada no relatório do lote, sem ajuste para o caso.",
+   "signals": {
+    "selection": "user can set isAdmin by adding it to the JSON body"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "model-routing|server-caching": {
+   "decision": "distinct",
+   "reason": "distintas: fallback de provedor de LLM × fallback quando o cache cai; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "fallback to another LLM provider when the main one is down"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "regression-testing|service-lifecycle": {
+   "decision": "distinct",
+   "reason": "distintas: nenhuma relação de responsabilidade; vocabulário comum (dependência). Sem fusão.",
+   "signals": {
+    "selection": "which tests should I run after upgrading this dependency"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "release-engineering|service-lifecycle": {
+   "decision": "distinct",
+   "reason": "distintas: build versionado e reproduzível × inicialização e desligamento do processo; vocabulário comum (versão, configuração). Sem fusão.",
+   "signals": {
+    "selection": "make the build reproducible and versioned"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "server-caching|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "distintas: \"vale\" e versão; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "vale atualizar o Next.js para a versão nova?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-engineering|webhook-delivery": {
+   "decision": "boundary",
+   "reason": "fronteira: backend-engineering cobre handlers idempotentes em geral; webhook-delivery é a skill específica de webhooks e é resposta plausível para a consulta. Mudou com o grupo de sinônimos de webhook; caso mantido sem ajuste.",
+   "signals": {
+    "selection": "make the webhook handler safe to retry"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "payment-integration|webhook-delivery": {
+   "decision": "boundary",
+   "reason": "colaboração, não duplicidade: payment-integration confirma pagamentos por webhook verificado e colabora com webhook-delivery, que cuida de assinatura, duplicatas e novas tentativas. Ativação subiu com os sinônimos de pagamento e webhook.",
+   "signals": {
+    "activation": 0.505
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
