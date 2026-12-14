@@ -1,19 +1,85 @@
 ---
 name: deployment-engineering
-description: Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.
+description: "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Cloud · implantação"
+  reviewed: "2026-12-13"
 ---
+# Implantação e rollback
 
-# Implantação verificável
+## Ativação
 
-Ferramentas — Git, executor de CI do projeto, gerenciador do lockfile e verificador de integridade compatível.
+Use ao configurar ou executar um deploy, criar staging, automatizar publicação ou quando um deploy quebrou produção.
+Não use para versionar e empacotar (`release-engineering`) nem para rollout gradual de apps em loja (`release-manager`).
 
-1. Confira `git status --short` e `git rev-parse HEAD`. Identifique ambiente de destino, regras de proteção, identidade de execução, limites de custo, dependências de infraestrutura e revisão anterior disponível.
-2. Em ambiente isolado, reproduza o pipeline da revisão usando instalação congelada. Exemplo — apenas para npm com lockfile e scripts correspondentes, execute `npm ci`, `npm test` e `npm run build`. Verifique que a suíte executou casos reais.
-3. Associe o artefato à revisão e registre SHA-256. Examine a lista de arquivos e exclua segredos. Se houver migração, separe expansão compatível de remoções e documente como restaurar os dados sem perda.
-4. Publique só no destino autorizado. Valide a revisão servida, uma operação funcional, métricas de erro e recuperação. Promova o mesmo artefato aprovado, sem recompilar com configuração diferente.
+## Entrada
 
-**Aprovação.** A revisão, o checksum, o ambiente e a operação verificada coincidem. Diferencie compilação, implantação e homologação.
+- `git status --short` limpo e `git rev-parse HEAD`; destino, regras de proteção e quem aprova.
+- Plataforma (GitHub Pages, Firebase Hosting, Cloudflare Pages/Workers, VPS, Kubernetes) e como ela guarda versões.
+- Variáveis e segredos por ambiente; migrações pendentes; versão atual em produção.
 
-**Falhas e limites.** Suspenda a promoção diante de regressão. Restaure a versão anterior apenas se o plano autorizado e a compatibilidade dos dados permitirem. Sem acesso, entregue o artefato e liste o passo externo pendente.
+## Procedimento
 
-[Ambientes de entrega GitHub](https://docs.github.com/en/actions/deployment/targeting-different-environments) · [Proveniência](https://slsa.dev/spec/v1.0/provenance)
+1. Pipeline: instalação congelada (`npm ci` ou equivalente), testes, build, artefato com SHA-256 ligado ao commit.
+2. Um build, vários ambientes: o mesmo artefato vai para staging e depois para produção; configuração por variáveis, não por rebuild.
+3. Segredos no cofre do CI ou da plataforma, por ambiente, com escopo mínimo; ambientes protegidos com aprovação manual para produção.
+4. Migrações: expandir antes do deploy, contrair depois que a versão nova estabilizar.
+5. Smoke tests após publicar: rota principal 200, versão servida = commit, uma operação funcional, sem erros novos no monitoramento.
+6. Cache: arquivos com hash no nome e cache longo; HTML com cache curto ou revalidação; invalide a CDN quando necessário; atualize o service worker com cuidado.
+7. Rollback: saiba antes como voltar (versão anterior da plataforma, redeploy do artefato anterior) e quanto tempo leva; ensaie em staging.
+8. Registre: commit, artefato, ambiente, horário, quem aprovou e resultado dos smoke tests.
+
+## Exemplo
+
+```yaml
+jobs:
+  deploy:
+    environment: production   # exige aprovação configurada no repositório
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/download-artifact@<sha-fixado>
+        with: { name: site-${{ github.sha }} }
+      - run: sha256sum -c SHA256SUMS
+      - run: ./scripts/publicar.sh && curl -fsS https://exemplo.com/version | grep "${{ github.sha }}"
+```
+
+## Erros e alternativas
+
+- Funciona no staging e não em produção: variável ou segredo diferente; compare a configuração, não o código.
+- Usuários veem versão antiga: cache do HTML ou do service worker.
+- Rollback impossível por migração: publique uma correção compatível em vez de voltar.
+
+## Segurança
+
+- Permissões: deploy em produção só com autorização; tokens com escopo mínimo e OIDC quando disponível.
+- Dados privados: segredos nunca em logs ou no artefato; staging sem dados reais de clientes.
+- Valide a entrada (hash do artefato, commit aprovado) e a saída (versão servida e smoke tests).
+- Rollback e migrações destrutivas com plano escrito, backup e responsável.
+
+## Aprovação
+
+- [ ] Mesmo artefato em staging e produção, com hash conferido.
+- [ ] Aprovação registrada para produção.
+- [ ] Smoke tests passaram; versão servida = commit.
+- [ ] Rollback conhecido e ensaiado.
+
+## Colaboração
+
+- `release-engineering` — para gerar o artefato.
+- `github-maintainer` — para proteger branches e ambientes.
+
+## Validação
+
+- Reproduzível: o pipeline com smoke tests em staging.
+- Sucesso: `/version` retorna o commit publicado e a rota principal responde 200.
+- Falha esperada: um artefato com hash diferente é recusado antes de publicar.
+- Limites: smoke tests não cobrem todos os fluxos; monitore após o deploy.
+
+## Referências
+
+- [Ambientes de implantação (GitHub)](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+- [OpenID Connect no Actions (GitHub)](https://docs.github.com/en/actions/concepts/security/openid-connect)
+- [Firebase Hosting: reverter versões](https://firebase.google.com/docs/hosting/manage-hosting-resources)
+- Origem: EloNext, MIT.

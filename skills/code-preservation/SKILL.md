@@ -1,38 +1,78 @@
 ---
 name: code-preservation
-description: "Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar."
+description: "Use ao editar código existente sem perder trabalho: registrar git status, diff e revisão antes, preservar mudanças do usuário e de outros agentes, testes de caracterização, edição mínima no escopo, contratos públicos mantidos, git diff --check e diff final explicável linha a linha com rollback só da sua mudança. Não use para dados, migrações e versões do app em produção (project-preservation)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Engenharia · preservação de código"
+  reviewed: "2026-12-13"
 ---
+# Preservação de código
 
-# Preservação de código e dados
+## Ativação
 
-## Ferramentas
+Use em toda edição de código que já existe, especialmente com trabalho não commitado ou outros agentes ativos.
+Não use para proteger dados, migrações e compatibilidade do app publicado (`project-preservation`).
 
-Git, documentação do projeto, comparador de arquivos e testes existentes. Para dados persistentes, use uma cópia de teste anonimizada.
+## Entrada
+
+- Instruções do projeto (AGENTS.md, CLAUDE.md) e o pedido.
+- `git rev-parse HEAD`, `git status --short`, `git diff --stat`, `git diff --cached --stat`.
+- Consumidores do código afetado (chamadas, APIs, testes).
 
 ## Procedimento
 
-1. Leia as instruções aplicáveis. Registre a revisão, a árvore de trabalho e o índice com `git rev-parse HEAD`, `git status --short`, `git diff --stat` e `git diff --cached --stat`. Em repositório sem commits, registre o estado inicial com o status.
-2. Mapeie o fluxo afetado, consumidores e invariantes públicos. Registre falhas preexistentes e cenários válidos com testes de caracterização.
-3. Edite somente os trechos necessários. Preserve arquivos do usuário, autenticação, design aprovado, esquemas e formatos solicitados. Antes de alterar configuração existente, faça cópia protegida fora do conteúdo publicável.
-4. Confira as diferenças finais contra o estado inicial, inclusive arquivos novos. Execute `git diff --check` e `git diff --cached --check`. Rode os testes de caracterização e documente como reverter apenas sua mudança.
+1. Registre o estado inicial; em repositório sem commits, guarde o status e hashes dos arquivos.
+2. Mapeie o fluxo afetado, consumidores e contratos públicos (assinaturas, formatos, rotas).
+3. Testes de caracterização para o comportamento atual que deve continuar; anote falhas preexistentes.
+4. Edite só os trechos necessários; não reformate arquivos vizinhos nem renomeie o que não foi pedido.
+5. Não toque em mudanças do usuário ou de outro agente; se o mesmo trecho mudou, releia e reconcilie só o inequívoco.
+6. Antes de alterar configuração existente, guarde cópia fora do conteúdo publicável.
+7. Compare o diff final com o estado inicial, inclusive arquivos novos; `git diff --check` e `git diff --cached --check`.
+8. Rode caracterização e testes; documente como reverter só a sua mudança (commit próprio ou patch).
 
 ## Exemplo
 
-Para corrigir uma mensagem de validação, compare a resposta HTTP e os dados persistidos antes e depois. Não renomeie o campo da API nem reformate arquivos vizinhos.
+```sh
+git status --short > /tmp/estado-inicial.txt; git diff > /tmp/usuario.patch
+# ...edição...
+git diff --stat; git diff --check
+git add -p calc.py && git commit -m "fix: valida entrada negativa em soma"   # só o seu trecho
+```
 
-## Critérios de aprovação
+## Erros e alternativas
 
-O diff é explicável linha por linha, o trabalho anterior continua presente e os consumidores afetados mantêm os contratos previstos.
+- Diff com centenas de linhas de formatação: reverta a formatação e refaça a edição mínima.
+- Conflito com edição simultânea: não restaure a árvore inteira; isole o trecho duvidoso e pergunte.
+- Sem Git: cópia datada e hashes dos arquivos alterados.
 
-## Tratamento de erros
+## Segurança
 
-Se houver edições simultâneas no mesmo trecho, releia o arquivo e reconcilie somente o que for inequívoco. Não restaure a árvore inteira. Isole qualquer trecho duvidoso.
+- Permissões: não altere arquivos fora do escopo nem configurações sensíveis sem autorização.
+- Dados privados: patches e cópias de segurança fora do conteúdo público.
+- Valide a entrada (estado inicial registrado) e a saída (diff explicável linha a linha, testes passando).
+- Proibido `git reset --hard`, `git checkout -- .`, `git clean` ou force push sobre trabalho alheio; rollback é reverter o seu commit.
 
-## Limitações
+## Aprovação
 
-Um diff limpo não garante integridade do banco ou de arquivos ignorados. Sem Git, use uma cópia datada protegida e compare hashes dos arquivos relevantes.
+- [ ] Estado inicial registrado e trabalho anterior presente no final.
+- [ ] Diff mínimo, explicável e sem formatação alheia.
+- [ ] Contratos públicos mantidos; caracterização passa.
+- [ ] Rollback da mudança documentado.
 
-## Referências oficiais
+## Colaboração
 
-- [Git status](https://git-scm.com/docs/git-status)
-- [Git diff](https://git-scm.com/docs/git-diff)
+Não encaminha para outras skills; termina com o diff conferido e o rollback documentado.
+
+## Validação
+
+- Reproduzível: árvore com uma mudança não commitada do usuário antes da edição.
+- Sucesso: a mudança do usuário continua intacta e o diff contém só o pedido.
+- Falha esperada: uma edição que reformata o arquivo inteiro é recusada.
+- Limites: diff limpo não garante integridade de banco ou de arquivos ignorados.
+
+## Referências
+
+- [git status](https://git-scm.com/docs/git-status) · [git diff](https://git-scm.com/docs/git-diff)
+- [git add --patch](https://git-scm.com/docs/git-add)
+- Origem: EloNext, MIT.

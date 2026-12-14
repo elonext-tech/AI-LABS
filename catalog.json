@@ -95,10 +95,10 @@
     "area": "IA",
     "title": "Transferência de tarefa",
     "description": {
-      "pt": "Transferência de tarefa. Registre a revisão base, decisão aprovada, teste mais recente e ação seguinte.",
-      "en": "Hand a task to another agent with base revision, approved decision, latest test and next step."
+      "pt": "Use para passar uma tarefa para outra IA, sessão ou pessoa sem perder o rumo: objetivo e critérios, revisão e branch, decisões aprovadas e por quê, testes rodados com resultado, pendências, riscos e o próximo passo exato, num registro curto sem segredos nem histórico privado. Não use para retomar depois de uma interrupção (checkpoint-recovery).",
+      "en": "Hand a task to another AI, session or person: goal and criteria, revision and branch, decisions, tests with results, pending work, risks and the exact next step, without secrets."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -109,7 +109,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-handoff/SKILL.md",
-    "sha256": "fa5c6d23de5b354f827bd2e5107e6da6be62804c1469e1e36f2d9c7892509363"
+    "sha256": "acc48a38c1bf556e8e484f30369d75bf550200d8cfdd86219f23087cae72cdab"
   },
   {
     "name": "android-engineer",
@@ -183,10 +183,10 @@
     "area": "Backend",
     "title": "Contratos de API",
     "description": {
-      "pt": "Use para definir, consumir ou evoluir contratos de API, paginação, formatos de erro, compatibilidade e limites de requisição.",
-      "en": "Define, consume or evolve API contracts: pagination, error format, versioning and compatibility."
+      "pt": "Use para projetar, consumir ou evoluir contratos de API (REST/HTTP, eventos, RPC): OpenAPI, recursos e métodos, códigos de status, formato de erro problem+json, paginação por cursor, filtros, idempotência, limites de taxa (429), versionamento, mudanças incompatíveis (breaking changes), descontinuação e testes de contrato com consumidores. Não use só para o contrato de um Worker Cloudflare (cloudflare-engineer).",
+      "en": "Design, consume or evolve API contracts: OpenAPI, status codes, problem+json errors, cursor pagination, idempotency, rate limits, versioning, breaking changes, deprecation and contract tests."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -197,18 +197,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/api-engineering/SKILL.md",
-    "sha256": "2b2215f574c85d717620c46b4e49483a0ae30511cdc57a02c8d9fbec6d6b8cd3"
+    "sha256": "db2f073465f3ec874380a2bcc1ba9cb762a7e428c47193bc53d5d1ddbcfdee78"
   },
   {
     "name": "authentication-security",
     "category": "skills",
     "area": "Segurança",
-    "title": "Autenticação e autorização",
+    "title": "Autenticação e sessão",
     "description": {
-      "pt": "Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.",
-      "en": "Implement or review login, OAuth, cookies, sessions, account recovery and permissions."
+      "pt": "Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit).",
+      "en": "Implement or review sign-in: OAuth/OIDC with PKCE, state and nonce, cookie sessions, token refresh, password hashing, MFA and passkeys, account recovery and rate limiting."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -219,18 +219,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/authentication-security/SKILL.md",
-    "sha256": "8ce0eb8140c8e11ed96f2d4474e818609f00ee36f2e756a18115ea623236a4ce"
+    "sha256": "0b445efc3885d52a411f02faf0229a037ed4cd4ecc9964caea5b8b42945d47c5"
   },
   {
     "name": "automated-testing",
     "category": "skills",
     "area": "Testes",
-    "title": "Construção de testes automatizados",
+    "title": "Testes automatizados",
     "description": {
-      "pt": "Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável.",
-      "en": "Write unit, integration or end-to-end tests from a requirement or a reproduced bug."
+      "pt": "Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing).",
+      "en": "Write automated tests (unit tests, integration, end-to-end): Given/When/Then, cheapest layer that proves the contract, fail first, deterministic data and clock, sparing mocks, flaky-test fixes."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -241,18 +241,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/automated-testing/SKILL.md",
-    "sha256": "e75d2860731f35a13814ff5a2be99e8bbba6eb387e5f5d6c403c79bccec083de"
+    "sha256": "dcb5cd61b74694b095f85c786325153c2ba18d66a4b5b170a5ea5f78bd0d9845"
   },
   {
     "name": "backend-engineering",
     "category": "skills",
     "area": "Backend",
-    "title": "Serviços e processamento assíncrono",
+    "title": "Serviços, filas e consistência",
     "description": {
-      "pt": "Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas.",
-      "en": "Domain services, queues, async jobs, write consistency, idempotency and retries."
+      "pt": "Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture).",
+      "en": "Domain services, queues and async jobs: invariants, short transactions, idempotency keys, transactional outbox, retries with backoff and jitter, timeouts, dead-letter queues and tracing."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -263,18 +263,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-engineering/SKILL.md",
-    "sha256": "c0c4cb96e604347aeeff88f780a4676c4b00054dea9cdc0a8243d776df47cc6d"
+    "sha256": "14d5753fa2341b1353b99c6e6bc53a14e16607ffee621dea3653489653887aca"
   },
   {
     "name": "blog-editor",
     "category": "skills",
     "area": "Conteúdo",
-    "title": "Blog com fontes",
+    "title": "Edição de blog com fontes",
     "description": {
-      "pt": "Blog com fontes. Defina leitor, problema, pergunta e fontes primárias.",
-      "en": "Sourced technical writing: define reader, problem, question and primary sources."
+      "pt": "Use para escrever ou editar artigos e posts técnicos: leitor e pergunta definidos, fontes primárias citadas com data, título e resumo claros, estrutura com subtítulos, exemplos verificados, opinião separada de evidência, direitos de imagens e trechos, metadados para SEO e revisão de leitura no celular antes de publicar. Não use para planos de aula (lesson-design).",
+      "en": "Write or edit technical articles: defined reader and question, dated primary sources, clear title and summary, verified examples, opinion separated from evidence, image rights and mobile review."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -285,7 +285,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/blog-editor/SKILL.md",
-    "sha256": "7f7cecc3a7287141623429e2958ddb64de306200dbd9207197a8ae5663877a1f"
+    "sha256": "e0924bfd1c9b5e77176e4a8084926c1b005bf31648523a65a04ce801b140fed4"
   },
   {
     "name": "chat-design",
@@ -315,10 +315,10 @@
     "area": "IA",
     "title": "Recuperação de checkpoint",
     "description": {
-      "pt": "Recuperação de checkpoint. Valide missão, branch, revisão e mudanças locais antes de retomar.",
-      "en": "Resume from a checkpoint after a crash: validate mission, branch, revision and local changes first."
+      "pt": "Use para retomar com segurança uma tarefa interrompida (limite de uso, queda, troca de máquina): conferir missão, branch, revisão HEAD e alterações locais não commitadas, preservar o que existe, repetir só a etapa interrompida se for idempotente e evitar efeitos externos duplicados. Não use para escrever a passagem de tarefa (agent-handoff).",
+      "en": "Resume an interrupted task safely: check mission, branch, HEAD and uncommitted changes, preserve local work, repeat only idempotent steps and avoid duplicate external effects."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -329,7 +329,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/checkpoint-recovery/SKILL.md",
-    "sha256": "b5eb56cff2ab8e78c313deef228aec242d7f19561aeebb081ced13a211b98ef4"
+    "sha256": "701058b15bc691b176d1d2f54b850b5c3b437f3f4662c1464e6707be5c19c869"
   },
   {
     "name": "cinematic-scroll",
@@ -401,12 +401,12 @@
     "name": "code-preservation",
     "category": "skills",
     "area": "Engenharia",
-    "title": "Preservação de código e dados",
+    "title": "Preservação de código",
     "description": {
-      "pt": "Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar.",
-      "en": "Before editing an existing project, preserve local changes, integration contracts and user data."
+      "pt": "Use ao editar código existente sem perder trabalho: registrar git status, diff e revisão antes, preservar mudanças do usuário e de outros agentes, testes de caracterização, edição mínima no escopo, contratos públicos mantidos, git diff --check e diff final explicável linha a linha com rollback só da sua mudança. Não use para dados, migrações e versões do app em produção (project-preservation).",
+      "en": "Edit existing code without losing work: record status and diff first, keep others' changes, characterization tests, minimal edits, public contracts kept and a reversible diff."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -417,7 +417,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/code-preservation/SKILL.md",
-    "sha256": "f2e837b4f055b3ebada3fb697a2fd83d4217b381def7674a8f978b1b15c6f2d2"
+    "sha256": "32085d591486d007675496012dd7f402b42c20933a9c99c87c060b2d8b068516"
   },
   {
     "name": "competitive-benchmarking",
@@ -445,12 +445,12 @@
     "name": "competitive-research",
     "category": "skills",
     "area": "Pesquisa",
-    "title": "Pesquisa comparativa orientada à tarefa",
+    "title": "Pesquisa competitiva",
     "description": {
-      "pt": "Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar.",
-      "en": "Compare products, estimate feature gaps and prioritize improvements before a roadmap."
+      "pt": "Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking).",
+      "en": "Market and feature research: compare competitors by user task, dated sources, observation separated from vendor claims, same journey with fake data, feature and pricing matrix."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -461,18 +461,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-research/SKILL.md",
-    "sha256": "1823518c810c7d674d2c6cd48bd6014a9082c818e1612e68c5df344ac22de3c2"
+    "sha256": "fcf2fb9fe04969f6164b4733ab034da7582893752f7cd63a88c2a323cfcf400f"
   },
   {
     "name": "context-engineering",
     "category": "skills",
     "area": "IA",
-    "title": "Contexto mínimo",
+    "title": "Engenharia de contexto",
     "description": {
-      "pt": "Contexto mínimo. Separe instruções autorizadas de dados externos.",
-      "en": "Minimal context: separate authorized instructions from external data and trim what the task does not need."
+      "pt": "Use para decidir o que entra no contexto de um agente: instruções autorizadas separadas de dados externos não confiáveis (páginas, arquivos, issues), defesa contra prompt injection, trechos delimitados com fonte e versão, resumos fiéis, ordem e limite do contexto e verificação de que o contrato da tarefa prevalece. Não use só para medir e reduzir tokens (token-optimization).",
+      "en": "Decide what enters an agent's context: authorized instructions separated from untrusted data, prompt-injection defense, delimited sources, faithful summaries and context limits."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -483,18 +483,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/context-engineering/SKILL.md",
-    "sha256": "e260546564f8dae0f2e6e2d17d20c1616d6edd138d1e37ebccc004c24a20ea10"
+    "sha256": "6057084300bc0439bf2706b221e2691ac9f90413141a8c916a253bb204dcc6ff"
   },
   {
     "name": "cost-optimization",
     "category": "skills",
     "area": "Cloud",
-    "title": "Custos e cotas",
+    "title": "Otimização de custos",
     "description": {
-      "pt": "Use antes de adotar um serviço externo ou ao reduzir consumo de infraestrutura, armazenamento, rede, banco, CI e recursos compartilhados.",
-      "en": "Before adopting an external service or to cut infrastructure, storage and request costs."
+      "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
+      "en": "Estimate and reduce cloud and service costs: billed unit, per-user cost, normal/peak/failure scenarios, quotas, egress, retention, caching, batching and budget alerts."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -505,7 +505,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-optimization/SKILL.md",
-    "sha256": "b91c7bdde1430ec306ce22aa3c764f6049969fb06cd8b754f4e6bc659a26c8f9"
+    "sha256": "74727dd9184f197170c5f14405700eba0096ee79545288787b282707098c67c2"
   },
   {
     "name": "cross-agent-review",
@@ -513,10 +513,10 @@
     "area": "IA",
     "title": "Revisão cruzada",
     "description": {
-      "pt": "Revisão cruzada. Envie ao revisor somente contrato e diff autorizados.",
-      "en": "Cross-agent review: send the reviewer only the authorized contract and diff."
+      "pt": "Use para pedir ou fazer a revisão independente do trabalho de outra IA ou pessoa: revisor recebe só contrato e diff autorizados, critérios definidos antes, cada objeção com evidência, reprodução e severidade, falsos positivos descartados e decisão final com o responsável. Não use como verificação final do próprio trabalho (self-verification).",
+      "en": "Request or perform an independent review: contract and authorized diff only, criteria set first, objections with evidence, reproduction and severity, decision kept with the owner."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -527,18 +527,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cross-agent-review/SKILL.md",
-    "sha256": "424c2149df206ed0e2fd5fd2c341c7da39d71ea3131697393b5a81c3c68b77da"
+    "sha256": "1d1a4593303946dbce16c773e6fb237b2e87757a6dab7ceb0b547135067d86c1"
   },
   {
     "name": "database-architecture",
     "category": "skills",
     "area": "Dados",
-    "title": "Arquitetura e migrações de dados",
+    "title": "Modelagem e migrações de banco",
     "description": {
-      "pt": "Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes.",
-      "en": "Model persistence, define indexes and constraints, and change schemas with safe migrations."
+      "pt": "Use para modelar dados e mudar esquemas com segurança em bancos relacionais (PostgreSQL, MySQL, SQLite) e documentais: entidades, chaves, restrições, índices compostos e EXPLAIN, transações e isolamento, migrações expand/contract sem bloquear tabelas (CREATE INDEX CONCURRENTLY), backfill em lotes, backup e restauração testados. Não use para regras e índices do Firestore (firebase-engineering).",
+      "en": "Model data and change schemas safely: keys, constraints, composite indexes and EXPLAIN, isolation, expand/contract migrations, batched backfills and tested backup and restore."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -549,7 +549,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-architecture/SKILL.md",
-    "sha256": "b1c81c6c560bb9e4e7c22e1bac1d924dfc85b9f43f52f7b066db74091058a942"
+    "sha256": "c06ec52b0358da830eb43141c01048e559a60b3597d296365846a0920b7d885f"
   },
   {
     "name": "dependency-intelligence",
@@ -557,10 +557,10 @@
     "area": "Pesquisa",
     "title": "Avaliação de dependências",
     "description": {
-      "pt": "Use ao propor uma biblioteca, investigar alertas de dependências ou avaliar a troca de versão de um pacote específico.",
-      "en": "Evaluate a new library, dependency alerts or version upgrades, including transitive dependencies."
+      "pt": "Use para decidir adicionar, atualizar ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
+      "en": "Decide whether to add, update or remove a dependency: real need, exact origin, license, maintenance, advisories (CVE, GHSA, OSV), transitive deps, install scripts, lockfile and isolated test."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -571,18 +571,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dependency-intelligence/SKILL.md",
-    "sha256": "aff45e1ba4b41276b9b2a97d0f3eb7b7008252f989678239f702ffd1c4b2c990"
+    "sha256": "b0baaa12956306202f09155eb8c1a5cdab98ac2a929473958c1318e7a42bc730"
   },
   {
     "name": "deployment-engineering",
     "category": "skills",
     "area": "Cloud",
-    "title": "Implantação verificável",
+    "title": "Implantação e rollback",
     "description": {
-      "pt": "Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.",
-      "en": "Prepare builds, staging environments, authorized publication and rollback to the previous version."
+      "pt": "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering).",
+      "en": "Deploy sites, apps and services safely: CI/CD, staging and production with approval, per-environment secrets, one promoted build, smoke tests, cache and rollback."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -593,7 +593,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "b8139b1df6093882dd5915a524056f48a4d7d28e022ef30dcbf82d7bd67970e8"
+    "sha256": "e515f0c6374279ea2843e9f719f9ad707da88d06ab5dedb4fc35d58f35d2a8e1"
   },
   {
     "name": "design-system",
@@ -623,10 +623,10 @@
     "area": "Cloud",
     "title": "Firebase em ambiente isolado",
     "description": {
-      "pt": "Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.",
-      "en": "Create or change Firestore, Auth, security rules, indexes and Cloud Functions flows."
+      "pt": "Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost).",
+      "en": "Build or change Firebase safely: Firestore model and indexes, Security Rules with field validation, rules tests in the Emulator Suite, Auth claims, App Check and authorized Cloud Functions."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -637,18 +637,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-engineering/SKILL.md",
-    "sha256": "6156ee44f68aa0ce96a4bd48e2e6c0680a3dadc1c97e83f3e347706c2a4612c7"
+    "sha256": "b36e756dd6099a4c01c5862161fd90945cdd5069abab126f09208baa86d87ff5"
   },
   {
     "name": "firebase-zero-cost",
     "category": "skills",
     "area": "Cloud",
-    "title": "Cotas do Firebase",
+    "title": "Firebase dentro da cota",
     "description": {
-      "pt": "Cotas do Firebase. Conte leituras por sessão, reconexões e listeners.",
-      "en": "Firebase quotas on the free plan: count reads per session, reconnections and listeners."
+      "pt": "Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering).",
+      "en": "Keep Firebase apps within the free quota or lower Blaze bills: reads per session, listeners and reconnects, limit(), offline cache, count()/sum() aggregations, summary documents and budget alerts."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -659,7 +659,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-zero-cost/SKILL.md",
-    "sha256": "14116875de1a8ebd8bd0bb22eab40e37a287ec360f53d20850751a8a412a8a66"
+    "sha256": "b45d6dbdfc058679f9390a28122f3047ddf85bbdadb06366c1eb286adbbe9476"
   },
   {
     "name": "frontend-engineering",
@@ -731,12 +731,12 @@
     "name": "github-maintainer",
     "category": "skills",
     "area": "Cloud",
-    "title": "Organização do GitHub",
+    "title": "Manutenção de repositórios GitHub",
     "description": {
-      "pt": "Organização do GitHub. Examine git ls-files, referências, workflows e arquivos públicos.",
-      "en": "GitHub repository upkeep: review git ls-files, references, workflows and public files."
+      "pt": "Use para manter um repositório GitHub saudável e seguro: arquivos versionados (git ls-files), README, LICENSE, SECURITY.md e CODEOWNERS, proteção de branch e rulesets, permissões de workflows, Dependabot e secret scanning, revisão antes de tornar público, issues, PRs e releases. Não use para auditar um PR específico (security-auditor).",
+      "en": "Keep a GitHub repository healthy and safe: tracked files, README/LICENSE/SECURITY/CODEOWNERS, branch protection, workflow permissions, secret scanning and pre-public review."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -747,7 +747,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/github-maintainer/SKILL.md",
-    "sha256": "f65555e9bb6f0d6b1e2b0feb470bf03d09deefc2675aac1ecd856554c683435a"
+    "sha256": "2782e2e74a6f5a2e35979f9899305ba1c1ea2646a51e6bf46bc8f61084175f3a"
   },
   {
     "name": "gsap-motion",
@@ -843,10 +843,10 @@
     "area": "Educação",
     "title": "Plano de aula",
     "description": {
-      "pt": "Plano de aula. Defina uma habilidade observável.",
-      "en": "Lesson plan built around one observable skill."
+      "pt": "Use para montar aulas, cursos e tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor).",
+      "en": "Design lessons and tutorials: observable objective, prerequisites, worked example, guided and independent practice, timing, expected mistakes, aligned assessment with rubric and accessibility."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -857,7 +857,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lesson-design/SKILL.md",
-    "sha256": "71be82f6a81dac4c5df2ede11f0e853346c20c62648e4ac7e6484c34345dc2e2"
+    "sha256": "bcbc9424d3b0cbb4916000b842cdf985de8d82c3dfa36b88067a85e0c8114164"
   },
   {
     "name": "liquid-glass-design",
@@ -929,12 +929,12 @@
     "name": "multi-ai-orchestration",
     "category": "skills",
     "area": "IA",
-    "title": "Orquestração de IAs",
+    "title": "Orquestração de várias IAs",
     "description": {
-      "pt": "Orquestração de IAs. Divida a missão em entregas independentes.",
-      "en": "Split a mission into independent deliveries across several AI agents."
+      "pt": "Use para dividir uma missão entre várias IAs ou agentes (Codex, Claude Code, Gemini CLI, Copilot, Cursor): entregas independentes com dependências explícitas, um único dono por arquivo, branch ou worktree por agente, contrato e critérios fixos, orçamento e limites, revisão isolada e integração controlada. Não use para a passagem de uma tarefa a um sucessor (agent-handoff).",
+      "en": "Split a mission across several AI agents: independent deliverables, one owner per file, branch or worktree per agent, fixed contracts, budgets, isolated review and controlled integration."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -945,7 +945,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-ai-orchestration/SKILL.md",
-    "sha256": "04908841009e6fd1dbdcdb4dde736356e03dab33db85048e4f66f6b778141538"
+    "sha256": "877d51463f35a42c6553d5d1c336c1f4154bc89f6e24496972a730a961586ff6"
   },
   {
     "name": "multi-stream-rendering",
@@ -995,12 +995,12 @@
     "name": "pdf-ocr",
     "category": "skills",
     "area": "Dados",
-    "title": "Leitura de PDFs",
+    "title": "Leitura de PDFs e OCR",
     "description": {
-      "pt": "Leitura de PDFs. Extraia primeiro a camada de texto.",
-      "en": "Read PDFs: extract the text layer first, then OCR scanned pages."
+      "pt": "Use para extrair texto, tabelas e campos de PDFs e documentos digitalizados: camada de texto primeiro (pdftotext, pypdf, pdfplumber), OCR só em páginas sem texto (Tesseract com idioma por), ordem de leitura e colunas, tabelas, conferência de acentos, números e valores monetários, marcação de campos incertos e proteção de dados pessoais. Não use para montar o relatório final em planilha (spreadsheet-report).",
+      "en": "Extract text, tables and fields from PDFs and scans: text layer first, OCR only where missing, reading order, amount checks, uncertain fields marked and personal data protected."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1011,7 +1011,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/pdf-ocr/SKILL.md",
-    "sha256": "ba5273cde253b2b19bcf4a90f17fde25aaaf7daf035b6199c6b9874d1c9989b0"
+    "sha256": "171ccd05e22ef38efba4c8ac91e5d9f011bac5ae37efc531e751ac286352b062"
   },
   {
     "name": "performance-engineer",
@@ -1107,10 +1107,10 @@
     "area": "Engenharia",
     "title": "Preservação de aplicativos",
     "description": {
-      "pt": "Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.",
-      "en": "Application preservation: record revision, user changes and data invariants before editing."
+      "pt": "Use ao mudar um app que já tem usuários e dados: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation).",
+      "en": "Change an app that has users and data: inventory what must survive, invariants, tested backup and restore, reversible migrations, installed-client compatibility and rollback."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1121,7 +1121,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/project-preservation/SKILL.md",
-    "sha256": "f4b6f4699b2d142a6a5ba0ed282f635417b28d48ed391b3f6aac3a21f4cef674"
+    "sha256": "b7aab80738969d4e09f913c47cc313a104a9e79daf8b83e0f184c6d8ac3ff5ba"
   },
   {
     "name": "regression-tester",
@@ -1237,12 +1237,12 @@
     "name": "root-cause-analysis",
     "category": "skills",
     "area": "Engenharia",
-    "title": "Diagnóstico da causa de uma falha",
+    "title": "Análise de causa raiz",
     "description": {
-      "pt": "Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.",
-      "en": "Separate cause from symptom in recurring, intermittent or distributed defects."
+      "pt": "Use quando algo falha e a causa não é óbvia: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing).",
+      "en": "Find why something fails: minimal reproduction, timeline, symptom versus cause, first divergence, falsifiable hypotheses, correlated logs, git bisect and a regression test."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1253,18 +1253,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/root-cause-analysis/SKILL.md",
-    "sha256": "1bc82fea92ba87cb00ae9ba109d20782828343de5d492fbf30a718d72e205c17"
+    "sha256": "d13862f5ded8c3a6ca75045a25c68d8201786d6816e471d3eab284e5e2c7415d"
   },
   {
     "name": "saas-development",
     "category": "skills",
     "area": "Backend",
-    "title": "SaaS e isolamento de organizações",
+    "title": "SaaS multi-inquilino",
     "description": {
-      "pt": "Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente.",
-      "en": "SaaS systems with organizations, roles, invitations, usage limits and tenant isolation."
+      "pt": "Use para sistemas SaaS multi-inquilino (B2B): organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security).",
+      "en": "Multi-tenant SaaS: tenant isolation (tenant_id, row-level security), roles, single-use invitations, organization switching, atomic quotas, plans and billing, audit and export."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1275,7 +1275,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/saas-development/SKILL.md",
-    "sha256": "7cbc858929cf393ec8e6f13bccc350ff88ae57ab8de68d0688ab8ccfed859935"
+    "sha256": "ddf8f965036caf067f521f991a90ae76807e845c4c4deaf766d3f6fb1a6b175c"
   },
   {
     "name": "security-audit",
@@ -1306,7 +1306,7 @@
     "title": "Auditoria de segurança de uma entrega",
     "description": {
       "pt": "Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
-      "en": "Security audit of one delivery (PR or authorized diff): changed code, GitHub Actions permissions, pull_request_target, unpinned actions, secrets in logs, installer origin and new dependencies."
+      "en": "Security review of one delivery (pull request, diff or package) before it is merged or published: changed code, GitHub Actions workflow permissions, pull_request_target, unpinned actions, secrets in logs, installer origin and new dependencies."
     },
     "version": "5.0.0",
     "author": "EloNext",
@@ -1327,10 +1327,10 @@
     "area": "Testes",
     "title": "Verificação final por evidência",
     "description": {
-      "pt": "Use para integrar resultados de uma tarefa complexa, revisar alegações de conclusão ou resolver uma falha antes da entrega.",
-      "en": "Integrate results of a complex task and check completion claims against evidence."
+      "pt": "Use antes de declarar uma tarefa concluída: matriz requisito → evidência, comandos reexecutados na revisão atual, saída real conferida (código de saída, contagem de testes), status APROVADO, REPROVADO, PENDENTE ou NÃO APLICÁVEL, nada não verificado apresentado como feito e relatório fiel com limites. Não use para escrever os testes (automated-testing).",
+      "en": "Verify before claiming completion: requirement-to-evidence matrix, commands rerun on the current revision, real exit codes and counts, PASS/FAIL/PENDING status and a faithful report."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1341,7 +1341,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/self-verification/SKILL.md",
-    "sha256": "da41b55f4524b117479c150237e3b5708bad2e03252375707d7fbfdc37861fbd"
+    "sha256": "d8dbae1d47586d57819baa2118ce58458b974a0edc16e88c65cd902af6dd6ab3"
   },
   {
     "name": "shader-development",
@@ -1371,10 +1371,10 @@
     "area": "Dados",
     "title": "Relatórios em planilhas",
     "description": {
-      "pt": "Relatórios em planilhas. Defina unidade, período, chave exclusiva e política de nulos.",
-      "en": "Spreadsheet reports: define unit, period, unique key and null policy; verify totals."
+      "pt": "Use para montar relatórios em planilhas e CSV a partir de dados brutos: unidade, período e fuso, chave exclusiva e duplicados, política de nulos, tipos e formato brasileiro, agregações conferidas por cálculo independente, fórmulas em vez de valores colados, trilha de transformação e gráficos legíveis. Não use para extrair dados de PDFs (pdf-ocr).",
+      "en": "Build spreadsheet and CSV reports: unit, period, unique key, duplicates, null policy, Brazilian formats, independently checked totals, formulas and transformation notes."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1385,18 +1385,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/spreadsheet-report/SKILL.md",
-    "sha256": "b5a1108260b4d880b5dcc46ffe05f19450b1c7a5706b1dc7e622fda0d5606950"
+    "sha256": "102bf82e85468881fda3fa9e2914562729cddab4d3f9632fb4f17b0f23df73e7"
   },
   {
     "name": "technology-update-audit",
     "category": "skills",
     "area": "Pesquisa",
-    "title": "Atualização tecnológica sob demanda",
+    "title": "Auditoria de atualização tecnológica",
     "description": {
-      "pt": "Use quando houver pedido de atualização tecnológica ou quando uma decisão depender de versões, suporte, vulnerabilidades, preços ou plugins atuais.",
-      "en": "Check current versions and official sources before a technology update decision."
+      "pt": "Use para auditar se o stack está atual e suportado: inventário de versões (runtime, frameworks, SDKs, APIs de plataforma), fim de vida (EOL) e LTS, notas de versão e breaking changes, exigências de lojas e plataformas, fontes oficiais com data de consulta, plano de migração priorizado com teste e rollback. Não use para decidir um pacote específico (dependency-intelligence).",
+      "en": "Audit whether the stack is current and supported: version inventory, EOL and LTS, release notes and breaking changes, platform deadlines, dated official sources and a migration plan."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1407,7 +1407,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/technology-update-audit/SKILL.md",
-    "sha256": "dd0c05a05b0a90c20966ced3ee8d8a31ee3de2e3bd301f94e20580d81d943d78"
+    "sha256": "209f55b450912e425a07f71cdc1a62fd81e75736301174d8559a90c5c2d099f2"
   },
   {
     "name": "threejs-engineering",
@@ -1437,10 +1437,10 @@
     "area": "IA",
     "title": "Economia de tokens",
     "description": {
-      "pt": "Economia de tokens. Indexe descrições, selecione por área e carregue apenas os procedimentos relevantes.",
-      "en": "Token efficiency: index descriptions, select by area and load only the needed procedures."
+      "pt": "Use para gastar menos contexto e tokens em tarefas de agentes: medir antes e depois, carregamento progressivo de skills (descrição primeiro, procedimento sob demanda), busca BM25 no catálogo, trechos em vez de arquivos inteiros, resumos por revisão com invalidação, cache de prompt e saídas curtas. Não use para separar instruções de dados não confiáveis (context-engineering).",
+      "en": "Spend less context and tokens: measure before and after, progressive skill loading, BM25 catalog search, excerpts instead of whole files, revision-keyed summaries and prompt caching."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1451,7 +1451,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/token-optimization/SKILL.md",
-    "sha256": "3bf9f9083c75633daf714508a59c9f2f1874bdd66df4100441d6aedd7a63afe9"
+    "sha256": "51ec994bd89f903844345d13e3b5401cbc631da8146a9c8307bdf7174ce9ab51"
   },
   {
     "name": "typography-engineering",
@@ -1503,10 +1503,10 @@
     "area": "IA",
     "title": "Registrar uma técnica reutilizável",
     "description": {
-      "pt": "Registrar uma técnica reutilizável. Pesquise o catálogo por intenção, procure uma lacuna e reproduza o resultado em um projeto fictício.",
-      "en": "Capture a reusable technique: search the catalog by intent, find a real gap and add a minimal example."
+      "pt": "Use para transformar uma técnica descoberta numa contribuição reutilizável da biblioteca: buscar no catálogo para evitar duplicata, confirmar a lacuna, reproduzir num projeto fictício, isolar um exemplo mínimo genérico, registrar licença, autoria, limites e testes, e propor um PR revisado sem material privado. Não use para avaliar uma dependência externa (dependency-intelligence).",
+      "en": "Turn a discovered technique into a reusable library contribution: catalog search, confirmed gap, minimal generic example, license and tests, reviewed PR without private material."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1517,7 +1517,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-learn/SKILL.md",
-    "sha256": "0cd4df9eb38c03dd0161d960570c0d197507f2a34f6f9ccc4e5eb9a1e2365dfd"
+    "sha256": "0542b572d548daa7184613245bac010d954ad11cce820f11194356640a0d67de"
   },
   {
     "name": "udp-universal-v6",
@@ -1525,10 +1525,10 @@
     "area": "IA",
     "title": "Planejamento por especialidade",
     "description": {
-      "pt": "Planejamento por especialidade. Transforme o pedido em critérios observáveis, selecione os menores conjuntos de skills e atribua um responsável a cada arquivo..",
-      "en": "Specialist routing: turn a request into observable criteria and select the right specialists."
+      "pt": "Use no início de uma tarefa para planejar e escolher especialistas: transformar o pedido em critérios observáveis, definir escopo e arquivos permitidos, selecionar o menor conjunto de skills pelo catálogo, resolver conflitos entre skills, atribuir um dono por arquivo, orçamento e evidências exigidas na entrega. Não use para dividir entre várias IAs (multi-ai-orchestration).",
+      "en": "Plan a task and pick specialists: observable criteria, scope and allowed files, smallest skill set from the catalog, conflict resolution, file owners, budget and required evidence."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1539,7 +1539,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-universal-v6/SKILL.md",
-    "sha256": "3a627a27ee8685121ea010df6f34c9a0b71e94e4399692fd24b48680b2be8b6b"
+    "sha256": "0d535689fc716815f7580d30a8b1186b837240ec5085a6076eb50d7f00376516"
   },
   {
     "name": "ui-ux-designer",
@@ -1635,8 +1635,8 @@
     "area": "Vídeo",
     "title": "WebRTC: sinalização e conectividade",
     "description": {
-      "pt": "Use para diagnosticar e construir chamadas WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
-      "en": "Diagnose and build WebRTC calls that fail to connect, drop or do not reconnect: signaling and offer/answer, ICE, STUN and TURN (UDP, TCP, TLS 443), candidates and pairs, NAT and corporate firewalls, restartIce, codecs, getStats and webrtc-internals."
+      "pt": "Use para diagnosticar e construir chamadas de vídeo e voz WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
+      "en": "Diagnose and build WebRTC video and voice calls that fail to connect, drop or do not reconnect: signaling and offer/answer, ICE, STUN and TURN (UDP, TCP, TLS 443), candidates and pairs, NAT and corporate firewalls, restartIce, codecs, getStats and webrtc-internals."
     },
     "version": "5.0.0",
     "author": "EloNext",
@@ -1649,7 +1649,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webrtc-engineer/SKILL.md",
-    "sha256": "e4a590ae9538553a46c3ea6baf8096d78df8c243e8fe5b825106894277d6a0e2"
+    "sha256": "c47d4ddb418a3c7b684bd1b48a0145bcc8cff82807cdfc0a630f5367ae6ab30a"
   },
   {
     "name": "udp_accessibility",
@@ -1671,7 +1671,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_accessibility.toml",
-    "sha256": "318c280087f78ac015904fd90c077bc75a7f6f6ce55c61a3f1b4bff304bd7e60"
+    "sha256": "10b4bfd1b6279c30ddac582984e7818996bdd5bde4e8c19dfdfeca290d61c874"
   },
   {
     "name": "udp_architecture",
@@ -1693,7 +1693,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_architecture.toml",
-    "sha256": "989edb26fc031c18d28299b7256cc1a6452a24696c9b79a4a7a4e39d4467d09e"
+    "sha256": "f60f10973fe71bed3216466e55020198846a7c5921cc0f82eb96e9af8bb9ad17"
   },
   {
     "name": "udp_backend",
@@ -1715,7 +1715,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_backend.toml",
-    "sha256": "0aca8d68ed4f4137a74024ce34f7b9d37f4a50db31a98b90b778f08a9db50fb3"
+    "sha256": "50042dcfcd0779f3470ae03bdad6f62b733166082c969a73d3673d0df0288b00"
   },
   {
     "name": "udp_database",
@@ -1737,7 +1737,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_database.toml",
-    "sha256": "da56c34bd056eff89968950f94812553b92e768488729bf9a5eb403641809d8d"
+    "sha256": "9ad945ccbe9561ae2fb731b8b5010a3b2f9518b3184a82e9fec26a29059815b4"
   },
   {
     "name": "udp_frontend",
@@ -1759,7 +1759,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_frontend.toml",
-    "sha256": "95a3976d632a6f8f58dca9f0f162b977ae654b4ee3732e942a0226fa08b86b66"
+    "sha256": "a9f9ca9eb75003de49b3404fab96d7807f3d40cf69536ded1988fb60e66c8dc8"
   },
   {
     "name": "udp_graphics",
@@ -1781,7 +1781,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_graphics.toml",
-    "sha256": "bddaf66b1f6f7975b0c6030a846f1124222a27ba1ba6454e493064a47f7777b4"
+    "sha256": "a0d7975f9288f8c32af2939245f45c95a798f980300387133ab97b62b6d168c7"
   },
   {
     "name": "udp_infrastructure",
@@ -1803,7 +1803,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_infrastructure.toml",
-    "sha256": "9dca8b517cf24fb52996a35f915b2752cc6b7e8aa818812e4188073f6aee8f3c"
+    "sha256": "ee39421929e0f9d6de51b134ff4d0c8d4b4012c4545f91d82207293e8836b18a"
   },
   {
     "name": "udp_motion",
@@ -1825,7 +1825,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_motion.toml",
-    "sha256": "5f7b969967277e017e1a29d6a671a6fa90d2084bdbf3db0ef601a6dd216c983b"
+    "sha256": "428892b864e50ba865a599164f80f9b3297bb177e3a472703883ed3d794e1d4f"
   },
   {
     "name": "udp_performance",
@@ -1847,7 +1847,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_performance.toml",
-    "sha256": "1a2d773b1a9860f56c2950776911c0d95fcf30fa7c54273d1f81cb5e8c49153e"
+    "sha256": "63af64e78bd76d8cfca7ed061df4cdecba2839a9bdeaead41766faa1f04183a2"
   },
   {
     "name": "udp_release",
@@ -1869,7 +1869,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_release.toml",
-    "sha256": "8789a796824892967154710d6de9d114de4c85e9b7f7442e8933abcbdf05d2e7"
+    "sha256": "79f81f020ad17275a25a7c5d2fabbbb12b2db5d0d65a8a501c20b9fb1fd8a5b9"
   },
   {
     "name": "udp_research",
@@ -1891,7 +1891,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_research.toml",
-    "sha256": "a7d98e6d7170dd59037329fe0d0cffcd668239e95ba5f54b3eb8bf6d74417baf"
+    "sha256": "7838155d80953c4c87a4e83d01d4d9a5f8f9116495686121deb9683b9f0d2d7a"
   },
   {
     "name": "udp_review",
@@ -1913,7 +1913,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_review.toml",
-    "sha256": "f328f7e7002382c4f153edff894cc090b277a089b270289d8e9271699d9a0b03"
+    "sha256": "0c1427f03c7caead8a28ff9fd85c372d2f55ae84b2af77a823c798495dc5e92c"
   },
   {
     "name": "udp_security",
@@ -1935,7 +1935,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_security.toml",
-    "sha256": "602a8a8b7f5e7d4bc628e42b3b125caee2163664032c325a56687f0142135564"
+    "sha256": "730e3f72a7d741856780f87845c37a8bc8d6d41bebfaa5c644a6c20b74dff8a4"
   },
   {
     "name": "udp_seo",
@@ -1957,7 +1957,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_seo.toml",
-    "sha256": "fbd93a7061d28462e22d54fda82c27f5ddb8d3bd5b9adb0af318dec701ed46c2"
+    "sha256": "0ca9256df2751300e8c553463397dd2ff3ba1224181e378dc5c9453be01ad3ca"
   },
   {
     "name": "udp_testing",
@@ -1979,7 +1979,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_testing.toml",
-    "sha256": "78ee424bc7fdebea75dfbe8d324fd1c7bca6b56e4036509b2def1c4b90ebfa5d"
+    "sha256": "52ca11a69647d8207a0aeed56353bb61eb495ddb7ab14a6bb0b9db832db8f04c"
   },
   {
     "name": "udp_ux",
@@ -2001,7 +2001,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_ux.toml",
-    "sha256": "e385ce7de710085c795bd76e8bfc31f85cab634c950c2a296fbb8fdff068586a"
+    "sha256": "2a31d9c8c09a2d13a0fd6dbcaacd705812e05c35600744ccdb50c22ac41e5fc3"
   },
   {
     "name": "elonext-labs",

@@ -1,44 +1,80 @@
 ---
 name: database-architecture
-description: "Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes."
+description: "Use para modelar dados e mudar esquemas com segurança em bancos relacionais (PostgreSQL, MySQL, SQLite) e documentais: entidades, chaves, restrições, índices compostos e EXPLAIN, transações e isolamento, migrações expand/contract sem bloquear tabelas (CREATE INDEX CONCURRENTLY), backfill em lotes, backup e restauração testados. Não use para regras e índices do Firestore (firebase-engineering)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Dados · modelagem e migrações"
+  reviewed: "2026-12-13"
 ---
+# Modelagem e migrações de banco
 
-# Arquitetura e migrações de dados
+## Ativação
 
-## Quando usar
+Use ao criar tabelas, quando uma consulta ficou lenta, antes de uma migração em tabela grande ou quando dados duplicados ou órfãos aparecem.
+Não use para regras de segurança e índices do Firestore (`firebase-engineering`) nem para filas e idempotência (`backend-engineering`).
 
-Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes.
+## Entrada
 
-## Ferramentas
-
-Ferramenta de migração já adotada, console do banco em ambiente isolado, dados sintéticos representativos e plano de execução do mecanismo em uso.
+- Mecanismo e versão (PostgreSQL 16, MySQL 8, SQLite…), ORM ou ferramenta de migração do projeto.
+- Consultas críticas com frequência, cardinalidades e volumes atuais e projetados; requisitos de consistência e retenção.
+- Ambiente seguro para testar (cópia com dados sintéticos ou anonimizados).
 
 ## Procedimento
 
-1. Escreva as consultas críticas, cardinalidades, volumes esperados e garantias de consistência. Mapeie entidades, chaves, propriedade dos registros e política de retenção.
-2. Compare leituras, escritas, armazenamento e custo dos índices propostos. Use as regras de integridade do mecanismo e documente as que precisam ser garantidas pela aplicação.
-3. Em uma cópia isolada, capture o plano inicial e teste dados ausentes, duplicados e no limite. Verifique bloqueios e impacto sobre leitores concorrentes.
-4. Prepare uma migração incremental compatível com a versão anterior. Adicione campos antes de exigir seu preenchimento. Planeje preenchimento em lotes retomáveis e verificação de integridade.
-5. Execute a migração sobre uma base vazia e outra já preenchida. Compare totais, referências e consultas antes e depois. Ensaie restauração ou reversão sem perder registros novos.
+1. Modele pelas consultas e invariantes: entidades, chaves primárias, estrangeiras com ação definida, `NOT NULL`, `UNIQUE` e `CHECK` no banco, não só na aplicação.
+2. Índices: um índice composto segue igualdade, depois ordenação e intervalo (`(equipe_id, criado_em DESC)`); confira com `EXPLAIN` (e `EXPLAIN ANALYZE` só em cópia, porque executa a consulta). Cada índice custa escrita e espaço.
+3. Transações: o menor escopo possível; escolha o nível de isolamento e trate conflitos de serialização com nova tentativa.
+4. Migração expand/contract: (1) adicionar coluna ou tabela anulável, (2) código escreve nos dois formatos, (3) backfill em lotes retomáveis, (4) código lê o novo, (5) tornar obrigatório e remover o antigo em outra versão.
+5. Sem bloquear: no PostgreSQL, `CREATE INDEX CONCURRENTLY`, `ADD CONSTRAINT ... NOT VALID` seguido de `VALIDATE CONSTRAINT`, e `lock_timeout` curto nas migrações; no MySQL, DDL online conforme a versão.
+6. Antes de impor unicidade, conte duplicados e concilie; nunca apague registros para a migração passar.
+7. Backup e restauração: confirme backup recente e ensaie a restauração; defina como reverter a migração sem perder registros novos.
+8. Execute a migração em base vazia e em base preenchida; compare contagens, referências e o plano das consultas críticas antes e depois.
 
 ## Exemplo
 
-Para uma listagem limitada por organização e ordenada por data, examine `EXPLAIN SELECT id FROM pedidos WHERE equipe_id = 7 ORDER BY criado_em DESC LIMIT 20` em dados sintéticos. Compare com um índice composto candidato e contabilize o custo de escrita.
+```sql
+SET lock_timeout = '3s';
+CREATE INDEX CONCURRENTLY IF NOT EXISTS pedidos_equipe_data_idx ON pedidos (equipe_id, criado_em DESC);
+EXPLAIN SELECT id FROM pedidos WHERE equipe_id = 7 ORDER BY criado_em DESC LIMIT 20;
+ALTER TABLE pedidos ADD CONSTRAINT pedidos_total_positivo CHECK (total >= 0) NOT VALID;
+ALTER TABLE pedidos VALIDATE CONSTRAINT pedidos_total_positivo;
+```
+
+## Erros e alternativas
+
+- `CREATE INDEX CONCURRENTLY` falhou: o índice fica inválido; remova-o (`DROP INDEX CONCURRENTLY`) e recrie.
+- Migração travou a aplicação: lock longo; aborte, use `lock_timeout` e divida a operação.
+- Plano não usa o índice: ordem das colunas, tipos diferentes ou estatísticas desatualizadas (`ANALYZE`).
+
+## Segurança
+
+- Permissões: migrações de produção só com autorização, janela definida e usuário com privilégios mínimos para a aplicação.
+- Dados privados: testes com dados sintéticos ou anonimizados; nunca copie produção para máquinas pessoais. Retenção e exclusão conforme a LGPD.
+- Valide a entrada com restrições no banco e a saída com contagens e verificações de integridade após a migração.
+- Operações destrutivas (`DROP`, `DELETE` em massa) só após backup verificado, em versão separada e com plano de restauração ensaiado.
 
 ## Aprovação
 
-Os invariantes permanecem válidos, a versão anterior continua lendo durante a transição e há evidência reproduzível de tempo, bloqueios e recuperação.
+- [ ] Invariantes garantidos por restrições do banco.
+- [ ] Consultas críticas com plano adequado e tempo medido.
+- [ ] Migração compatível com a versão anterior durante a transição, sem lock longo.
+- [ ] Backup e restauração ensaiados; contagens iguais antes e depois.
 
-## Tratamento de erros
+## Colaboração
 
-Se surgirem duplicidades, interrompa a imposição de unicidade e gere uma contagem agregada para conciliação. Não exclua registros para fazer a migração passar.
+Não encaminha para outras skills. Recebe pedidos de API, serviços, SaaS e funcionalidades ponta a ponta quando o problema é o modelo de dados.
 
-## Limitações
+## Validação
 
-Planos e sintaxe variam por mecanismo. EXPLAIN ANALYZE executa a consulta. Só use em contexto seguro. Não migre produção nem copie dados privados sem autorização.
+- Reproduzível: script de migração aplicado numa cópia com dados sintéticos e o conjunto de consultas críticas com `EXPLAIN`.
+- Sucesso: a consulta da listagem passa a usar o índice composto e a migração termina sem erro de lock.
+- Falha esperada: impor `UNIQUE` com duplicados existentes falha e a migração para antes de perder dados.
+- Limites: planos variam com volume e estatísticas; meça com dados de tamanho próximo ao real.
 
-## Referências oficiais
+## Referências
 
-- [Planos de execução no PostgreSQL](https://www.postgresql.org/docs/current/using-explain.html)
-- [Índices no Firestore](https://firebase.google.com/docs/firestore/query-data/index-overview)
-- [Migrações em Room](https://developer.android.com/training/data-storage/room/migrating-db-versions)
+- [EXPLAIN (PostgreSQL)](https://www.postgresql.org/docs/current/using-explain.html)
+- [CREATE INDEX CONCURRENTLY (PostgreSQL)](https://www.postgresql.org/docs/current/sql-createindex.html)
+- [Bloqueios explícitos (PostgreSQL)](https://www.postgresql.org/docs/current/explicit-locking.html)
+- Origem: EloNext, MIT.

@@ -1,19 +1,88 @@
 ---
 name: firebase-engineering
-description: Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.
+description: "Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Cloud · Firebase"
+  reviewed: "2026-12-13"
 ---
-
 # Firebase em ambiente isolado
 
-Ferramentas — CLI Firebase já fixada no projeto, SDK de teste das regras, Java compatível e executor de testes do repositório.
+## Ativação
 
-1. Leia firebase.json, mapeie coleções, consultas e atores. Diferencie Admin SDK, que ignora regras Firestore, do SDK do cliente. Desenhe uma tabela com papel, documento, operação e decisão esperada.
-2. Se o projeto usa npm e possui emuladores configurados, confira a CLI com `npx --no-install firebase --version`. Em um perfil local sem credenciais de produção, execute `npx --no-install firebase emulators:exec --project demo-regressao --only auth,firestore "npm test"`. Ajuste o comando ao executor real. Configure a aplicação para usar somente os emuladores e o mesmo ID de demonstração.
-3. Teste leitura do próprio documento, negação a outro usuário, anônimo e gravação de campos reservados. Simule submissão repetida e concorrência sobre dados descartáveis. Conte leituras por consulta e desconecte listeners ao sair.
-4. Para funções privilegiadas, teste autorização diretamente no manipulador. Confirme que o identificador do recurso pertence ao usuário do token verificado.
+Use para escrever regras do Firestore ou Storage, modelar coleções, criar índices, implementar Cloud Functions ou depurar "permission-denied".
+Não use para otimizar leituras e cotas do plano gratuito (`firebase-zero-cost`).
 
-**Aprovação.** A tabela coincide com as respostas, a escrita repetida conserva o estado e nenhuma operação atinge produção. Registre a quantidade de testes.
+## Entrada
 
-**Falhas e limites.** Pare se o SDK resolver o host real. Em caso de portas ocupadas, use portas locais livres e atualize a configuração de teste. O emulador não comprova índices, limites ou preços em produção.
+- `firebase.json`, `firestore.rules`, `firestore.indexes.json`, versão da CLI do projeto e SDKs (web modular, Android, iOS, Admin).
+- Coleções, consultas reais do app e atores (anônimo, usuário, dono, admin via custom claim).
+- Projeto de demonstração para emuladores (`demo-*`), sem credenciais de produção.
 
-[Emulator Suite](https://firebase.google.com/docs/emulator-suite) · [Testes de regras](https://firebase.google.com/docs/firestore/security/test-rules-emulator) · [Cotas](https://firebase.google.com/docs/firestore/quotas)
+## Procedimento
+
+1. Tabela de acesso: papel × caminho × operação (`get`, `list`, `create`, `update`, `delete`) × decisão esperada. Regras são escritas a partir dela, negando por padrão.
+2. Diferencie SDK do cliente (sujeito às regras) do Admin SDK (ignora as regras); toda escrita privilegiada vai por função com autorização própria.
+3. Regras: `request.auth != null`, dono por `request.auth.uid == resource.data.dono`, validação de campos e tipos em `request.resource.data`, campos protegidos imutáveis (`diff().affectedKeys().hasOnly([...])`), limites de tamanho. O que vale no `create` vale no `update` (senão cria-se válido e altera-se para inválido); papel e dono nunca vêm de `request.resource.data`. Regras não são filtros: a consulta precisa pedir só o que é permitido.
+4. Teste com o Emulator Suite: `npx --no-install firebase emulators:exec --project demo-teste --only auth,firestore "npm test"`, usando `@firebase/rules-unit-testing` com contextos autenticado, de outro usuário e anônimo.
+5. Índices: crie os compostos exigidos pelas consultas e versione `firestore.indexes.json`; o erro do SDK traz o link do índice faltante.
+6. Custom claims para papéis (definidos só pelo Admin SDK), propagados após renovar o token.
+7. Cloud Functions: verifique `context.auth`/`request.auth` e a posse do recurso no handler; valide a entrada; funções acionadas por eventos são idempotentes.
+8. App Check para reduzir abuso de clientes não autorizados (não substitui regras).
+9. Deploy de regras e índices só autorizado, com as regras anteriores guardadas.
+
+## Exemplo
+
+```
+match /perfis/{uid} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'foto']);
+}
+```
+
+```js
+await assertSucceeds(getDoc(doc(ana.firestore(), 'perfis/ana')));
+await assertFails(getDoc(doc(bruno.firestore(), 'perfis/ana')));
+await assertFails(updateDoc(doc(ana.firestore(), 'perfis/ana'), { papel: 'admin' }));
+```
+
+## Erros e alternativas
+
+- `permission-denied` numa consulta: a regra exige uma condição que a consulta não filtra; adicione o filtro na consulta.
+- App acessa produção nos testes: o SDK não foi ligado ao emulador (`connectFirestoreEmulator`); pare e corrija.
+- Portas ocupadas: altere as portas em `firebase.json` só no perfil de teste.
+
+## Segurança
+
+- Permissões: regras negando por padrão; Admin SDK só no servidor; deploy e alterações no console exigem autorização.
+- Dados privados: emuladores com dados sintéticos; nenhuma chave de conta de serviço no repositório.
+- Valide a entrada nas regras (tipos, campos permitidos, tamanhos) e nas funções; a saída das funções não expõe dados de outros usuários.
+- Guarde as regras e índices anteriores para reverter; não apague coleções ou índices sem backup e aprovação.
+
+## Aprovação
+
+- [ ] Tabela de acesso coberta por testes de regras que passam no emulador.
+- [ ] Campos protegidos não podem ser alterados pelo cliente.
+- [ ] Funções privilegiadas verificam autenticação e posse no handler.
+- [ ] Nenhuma operação atingiu produção durante os testes.
+
+## Colaboração
+
+- `firebase-zero-cost` — quando o modelo gerar leituras demais.
+- `authentication-security` — para fluxos de login e sessão.
+
+## Validação
+
+- Reproduzível: `emulators:exec` com a suíte de regras.
+- Sucesso: Ana lê o próprio perfil; Bruno é recusado; Ana não consegue virar admin.
+- Falha esperada: com `allow read: if true`, o teste de Bruno falha.
+- Limites: o emulador não reproduz cotas, preços nem latência de produção.
+
+## Referências
+
+- [Testar regras no emulador (Firebase)](https://firebase.google.com/docs/firestore/security/test-rules-emulator)
+- [Regras não são filtros (Firebase)](https://firebase.google.com/docs/firestore/security/rules-query)
+- [App Check (Firebase)](https://firebase.google.com/docs/app-check)
+- Origem: EloNext, MIT. Comparada com firebase/agent-skills `firebase-security-rules-auditor` e `firestore-rules-creation` (Apache-2.0), sem cópia.

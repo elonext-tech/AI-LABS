@@ -40,11 +40,13 @@ Na raiz, execute `python3 -m orchestration.benchmark`. A avaliação usa 52 cons
 
 | Método / Method | Dev top-3 | Dev MRR | Holdout top-3 | Holdout MRR |
 |---|---|---|---|---|
-| literal | 14/24 | 0.524 | 21/28 | 0.702 |
-| concepts | 21/24 | 0.788 | 22/28 | 0.729 |
-| bm25 | 23/24 | 0.839 | 27/28 | 0.893 |
+| literal | 16/24 | 0.626 | 21/28 | 0.652 |
+| concepts | 21/24 | 0.793 | 21/28 | 0.650 |
+| bm25 | 24/24 | 0.972 | 28/28 | 0.905 |
 
-Carregar as três primeiras skills usa em média 4.205 caracteres, contra 106.602 para todas (cerca de 4%). Loading the top three averages 4,205 characters versus 106,602 for every skill. Characters are not billable tokens. Measured on 2026-12-13 with Python 3.13 on Linux. `tests/test_runtime.py` keeps holdout floors (top-3 ≥ 26, MRR ≥ 0.85) as a regression check. The labels are small and authored by one maintainer, so treat the numbers as a regression signal, not a general quality claim.
+holdout2 (40 consultas): literal 32/40 e 0.714, concepts 31/40 e 0.669, bm25 40/40 e 0.921.
+
+Com as skills no padrão 5.0, carregar as três primeiras inteiras usa em média 13.402 caracteres, contra 328.126 para todas (cerca de 4%). Pelo MCP, `skill_procedure` devolve só o núcleo (ativação, procedimento, segurança e aprovação), em média 2.719 caracteres por skill. Loading the top three whole skills averages 13,402 characters versus 328,126 for every skill; the MCP core averages 2,719 characters per skill. Characters are not billable tokens. Measured on 2026-12-13 with Python 3.13 on Linux. `tests/test_runtime.py` keeps holdout floors (top-3 ≥ 26, MRR ≥ 0.85) as a regression check. The labels are small and authored by one maintainer, so treat the numbers as a regression signal, not a general quality claim.
 
 ### Contexto e controle / Context and control
 

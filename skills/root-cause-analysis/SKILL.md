@@ -1,38 +1,79 @@
 ---
 name: root-cause-analysis
-description: "Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma."
+description: "Use quando algo falha e a causa não é óbvia: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Qualidade · diagnóstico"
+  reviewed: "2026-12-13"
 ---
+# Análise de causa raiz
 
-# Diagnóstico da causa de uma falha
+## Ativação
 
-## Ferramentas
+Use para erros, dados sumindo, comportamento intermitente ou regressões sem causa conhecida.
+Não use para escrever testes de cobertura geral (`automated-testing`).
 
-Logs sanitizados, depurador, rastros de rede autorizados, Git e executor de testes do projeto.
+## Entrada
+
+- Sintoma: esperado versus observado, frequência, desde quando, quem é afetado.
+- Revisão, versões, ambiente e mudanças recentes (deploys, dependências, configuração).
+- Logs, rastros e métricas sanitizados.
 
 ## Procedimento
 
-1. Registre entrada mínima, saída esperada e observada, revisão, versões e frequência. Preserve ambiente e dados originais.
-2. Divida o caminho em fronteiras observáveis. Correlacione chamadas por identificador temporário sem registrar dados privados. Localize a primeira divergência.
-3. Ordene hipóteses por evidência. Para cada uma, descreva uma previsão e um experimento que possa refutá-la. Altere uma variável por vez, com controle negativo.
-4. Registre a causa demonstrada e crie um teste que falhe pelo motivo original. Corrija no ponto responsável. Repita nas mesmas condições e também com entradas vizinhas.
+1. Reproduza com a menor entrada possível; sem reprodução, colete o que falta antes de mexer no código.
+2. Linha do tempo: quando começou, o que mudou perto disso.
+3. Divida o caminho em fronteiras observáveis (cliente, rede, API, fila, banco); ache a primeira divergência entre esperado e observado.
+4. Hipóteses ordenadas por evidência; para cada uma, uma previsão e um experimento que pode refutá-la; mude uma variável por vez, com controle.
+5. Regressão entre duas revisões: `git bisect` com um teste automático, numa worktree descartável.
+6. Causa raiz: a condição verificável que, removida, elimina o sintoma; pergunte "por que" até chegar a algo corrigível.
+7. Escreva o teste que falha pelo motivo original, corrija no ponto responsável e repita nas mesmas condições e com entradas vizinhas.
+8. Registre sintoma, causa, correção e como evitar.
 
 ## Exemplo
 
-Uma busca exibe resultados antigos quando duas chamadas terminam em ordem inversa. Controle a ordem de resolução com duas promessas, teste as duas ordens e verifique se só a última consulta atualiza a tela.
+Busca mostra resultados antigos quando duas respostas chegam fora de ordem. Teste controla a ordem de duas promessas; a correção ignora respostas de consultas anteriores (contador ou `AbortController`); o teste passa nas duas ordens.
 
-## Critérios de aprovação
+```sh
+git worktree add /tmp/bisect HEAD && cd /tmp/bisect
+git bisect start HEAD v2.3.0 && git bisect run npm test -- busca
+```
 
-O teste reproduz a falha anterior, passa com a correção e preserva o caso de controle. A explicação liga uma condição verificável ao efeito observado.
+## Erros e alternativas
 
-## Tratamento de erros
+- Intermitente: repita um lote limitado e conte falhas por tentativas; procure concorrência, tempo e cache.
+- Correlação temporal sem mecanismo: não é causa; teste a hipótese.
+- Corrigiu o sintoma (try/catch, retry): o defeito volta; ache o ponto responsável.
 
-Se o defeito for intermitente, repita um lote limitado e registre falhas por tentativas. Sem reprodução, identifique qual observação falta e não declare causa confirmada.
+## Segurança
 
-## Limitações
+- Permissões: diagnóstico em produção só leitura e com autorização; experimentos em ambiente de teste.
+- Dados privados: logs e rastros sem dados pessoais ou segredos; correlacione por ids temporários.
+- Valide a entrada (reprodução confirmada) e a saída (teste falha antes e passa depois, controle preservado).
+- `git bisect` e experimentos em worktree descartável; não altere a árvore com trabalho local, para poder reverter.
 
-Evite alternar revisões em árvore com trabalho local. Use git bisect apenas em contexto descartável compatível com a tarefa. Correlação temporal sozinha não demonstra causalidade.
+## Aprovação
 
-## Referências oficiais
+- [ ] Reprodução mínima documentada.
+- [ ] Causa demonstrada por experimento, não por suposição.
+- [ ] Teste de regressão falha pelo motivo original e passa com a correção.
+- [ ] Registro de sintoma, causa e prevenção.
 
-- [Git bisect](https://git-scm.com/docs/git-bisect)
-- [Chrome DevTools, rede](https://developer.chrome.com/docs/devtools/network/)
+## Colaboração
+
+Não encaminha para outras skills; entrega a causa demonstrada e o teste.
+
+## Validação
+
+- Reproduzível: o teste de regressão e a entrada mínima.
+- Sucesso: o sintoma some nas mesmas condições e em entradas vizinhas.
+- Falha esperada: reverter a correção faz o teste falhar.
+- Limites: sem reprodução, o resultado é hipótese e deve ser apresentado assim.
+
+## Referências
+
+- [git bisect](https://git-scm.com/docs/git-bisect)
+- [Chrome DevTools: rede](https://developer.chrome.com/docs/devtools/network/)
+- [Google SRE: postmortem sem culpados](https://sre.google/sre-book/postmortem-culture/)
+- Origem: EloNext, MIT.
