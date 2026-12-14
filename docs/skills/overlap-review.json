@@ -2739,6 +2739,42 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "advanced-ui-ux|frontend-engineering": {
+   "decision": "distinct",
+   "reason": "Consulta nova da fase 7.0 com as duas no top 3: envio duplicado na interface é advanced-ui-ux; estado e mutação no componente é frontend-engineering. Sem fusão.",
+   "signals": {
+    "selection": "o botão de salvar envia duas vezes e o estado fica errado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cinematic-scroll|webxr-experiences": {
+   "decision": "distinct",
+   "reason": "Falha de seleção anterior à fase 7.0 (webxr fora do top 1 também no main); será tratada no lote de gráficos. Escopos diferentes.",
+   "signals": {
+    "selection": "botão para entrar em VR no site 3D"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "landing-page-builder|lms-course-setup": {
+   "decision": "distinct",
+   "reason": "Consulta nova da fase 7.0 com as duas no top 3: página de inscrição é landing-page-builder; configurar o curso na plataforma é lms-course-setup.",
+   "signals": {
+    "selection": "página de inscrição com um único botão para o webinar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "social-ads|third-party-scripts": {
+   "decision": "boundary",
+   "reason": "Fronteira: o pixel depois do consentimento é configurado em social-ads e governado em third-party-scripts; as duas ficam no top 2.",
+   "signals": {
+    "selection": "carregar o pixel de anúncios só depois do consentimento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

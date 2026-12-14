@@ -605,3 +605,14 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de engenharia criadas antes da
 | `project-preservation` | PostgreSQL, *Backup and Restore*; Firebase, *Export and import*; Android, *uses-sdk* (2026-12-14) | backup restaurado numa cópia e invariantes antes e depois | compatibilidade com clientes instalados |
 | `root-cause-analysis` | Git, *git bisect*; Google SRE Book, *Effective Troubleshooting* (2026-12-14) | hipóteses refutáveis e bisect automático | bisect em worktree descartável |
 | `technology-update-audit` | Node.js, *Previous releases*; Android, *Target API level requirements*; GitHub Advisory Database (2026-12-14) | calendário de suporte e prazos de plataforma com data | cada afirmação com fonte oficial e data de consulta |
+
+## Fase 7.0 · Frontend: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de frontend criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `fullstack-development` | OpenAPI Specification; Playwright, *API testing*; OWASP, *Authorization Cheat Sheet* (2026-12-14) | fatia vertical com contrato e migração compatível | autorização sobre o recurso no servidor e cliente antigo testado |
+| `interactive-portfolio` | W3C WAI, *Page structure*; MDN, *History API*; Three.js, *Picking* (2026-12-14) | índice HTML navegável e cena como melhoria progressiva | resultados nunca inventados e direito de uso das imagens |
+| `professional-web-builder` | Google Search Central, *SEO starter guide* e *LocalBusiness*; MDN, *Structuring documents* (2026-12-14) | mapa do site raso e SEO técnico por página | pilha pelo menor custo de manutenção |
+| `responsive-design` | MDN, *Container queries*; W3C, *WCAG 2.2 Reflow* e *Target Size (Minimum)*; web.dev, *Responsive images* (2026-12-14) | consultas ao contêiner e refluxo a 400% | verificação automática de rolagem lateral por largura |

@@ -164,12 +164,14 @@
       "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]]
     },
     "frontend-engineering": {
-      "queries": [["componente React renderiza várias vezes e perde o estado", ["frontend-engineering"]], ["sync the filter state with the URL in a single-page app", ["frontend-engineering"]]],
-      "concepts": [["estado", "state"], ["URL"], ["acessib", "accessib"], ["bundle"], ["hidrata", "hydrat"], ["teste", "test"], ["erro", "error"], ["carregamento", "loading"]]
+      "queries": [["componente React renderiza várias vezes e perde o estado", ["frontend-engineering"]], ["sync the filter state with the URL in a single-page app", ["frontend-engineering"]], ["o botão de salvar envia duas vezes e o estado fica errado", ["frontend-engineering"]]],
+      "concepts": [["estado", "state"], ["URL"], ["acessib", "accessib"], ["bundle"], ["hidrata", "hydrat"], ["teste", "test"], ["erro", "error"], ["carregamento", "loading"]],
+      "scenarios": [{"type": "success", "situation": "busca que cancela a resposta anterior", "expect": [["abortcontroller"]]}, {"type": "failure", "situation": "atualização dupla em modo estrito", "expect": [["efeito sem limpeza"]]}, {"type": "invalid", "situation": "div clicável no lugar de botão", "expect": [["controles nativos"]]}, {"type": "ambiguous", "situation": "onde guardar um filtro", "expect": [["ficam na url"]]}, {"type": "adverse", "situation": "aviso de hidratação silenciado", "expect": [["não silencie"]]}]
     },
     "fullstack-development": {
-      "queries": [["criar a funcionalidade de comentários do banco até a tela", ["fullstack-development"]], ["build an end-to-end feature with API, database and UI", ["fullstack-development"]]],
-      "concepts": [["contrato", "contract"], ["migra"], ["validação", "validation"], ["autoriza", "authoriz"], ["teste", "test"], ["fatia vertical", "vertical slice"], ["feature flag", "sinalizador"]]
+      "queries": [["criar a funcionalidade de comentários do banco até a tela", ["fullstack-development"]], ["build an end-to-end feature with API, database and UI", ["fullstack-development"]], ["criar a funcionalidade inteira com tela, API e banco", ["fullstack-development"]]],
+      "concepts": [["contrato", "contract"], ["migra"], ["validação", "validation"], ["autoriza", "authoriz"], ["teste", "test"], ["fatia vertical", "vertical slice"], ["feature flag", "sinalizador"]],
+      "scenarios": [{"type": "success", "situation": "fatia vertical com banco e tela", "expect": [["fatia vertical"], ["expandir e depois contrair"]]}, {"type": "failure", "situation": "tela e banco divergem", "expect": [["correlação"]]}, {"type": "invalid", "situation": "autorização só no cliente", "expect": [["autorização sobre o recurso"]]}, {"type": "ambiguous", "situation": "funcionalidade incompleta", "expect": [["feature flag"]]}, {"type": "adverse", "situation": "serviço indisponível", "expect": [["dublê"]]}]
     },
     "game-loop": {
       "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]]],
@@ -188,12 +190,14 @@
       "concepts": [["proporção", "aspect ratio"], ["luz", "light"], ["espaço para texto", "space for text", "área livre"], ["texto alternativo", "alt"], ["direito", "licen", "rights"], ["formato", "format"], ["referência", "reference"]]
     },
     "interactive-portfolio": {
-      "queries": [["montar um portfólio com projetos interativos", ["interactive-portfolio"]], ["case study pages for a designer portfolio", ["interactive-portfolio"]]],
-      "concepts": [["estudo de caso", "case study"], ["navega"], ["fallback"], ["desempenho", "performance"], ["acessib"], ["imagens", "images"], ["SEO", "metadados"]]
+      "queries": [["montar um portfólio com projetos interativos", ["interactive-portfolio"]], ["case study pages for a designer portfolio", ["interactive-portfolio"]], ["portfólio de designer com os projetos em 3D", ["interactive-portfolio"]]],
+      "concepts": [["estudo de caso", "case study"], ["navega"], ["fallback"], ["desempenho", "performance"], ["acessib"], ["imagens", "images"], ["SEO", "metadados"]],
+      "scenarios": [{"type": "success", "situation": "índice HTML com cena 3D opcional", "expect": [["índice html"], ["pôster"]]}, {"type": "failure", "situation": "navegação só pela cena", "expect": [["navegação só pela cena"]]}, {"type": "invalid", "situation": "resultado sem dado", "expect": [["nunca inventados"]]}, {"type": "ambiguous", "situation": "cena pesada no celular", "expect": [["só o pôster"]]}, {"type": "adverse", "situation": "movimento incomoda", "expect": [["prefers-reduced-motion"]]}]
     },
     "landing-page-builder": {
-      "queries": [["criar uma página de vendas para o lançamento", ["landing-page-builder"]], ["landing page with one call to action and lead form", ["landing-page-builder"]]],
-      "concepts": [["conversão", "conversion"], ["CTA", "chamada"], ["LCP"], ["formulário", "form"], ["consentimento", "consent", "LGPD"], ["Open Graph"], ["prova", "proof", "depoimento"]]
+      "queries": [["criar uma página de vendas para o lançamento", ["landing-page-builder"]], ["landing page with one call to action and lead form", ["landing-page-builder"]], ["página de inscrição com um único botão para o webinar", ["landing-page-builder"]]],
+      "concepts": [["conversão", "conversion"], ["CTA", "chamada"], ["LCP"], ["formulário", "form"], ["consentimento", "consent", "LGPD"], ["Open Graph"], ["prova", "proof", "depoimento"]],
+      "scenarios": [{"type": "success", "situation": "página de campanha com CTA único", "expect": [["cta principal"], ["prova"]]}, {"type": "failure", "situation": "formulário não envia", "expect": [["painel de rede"]]}, {"type": "invalid", "situation": "serviço de destino inexistente", "expect": [["não simule sucesso"]]}, {"type": "ambiguous", "situation": "prova sem dado autorizado", "expect": [["autorizada"]]}, {"type": "adverse", "situation": "LCP alto com imagem pesada", "expect": [["fetchpriority"]]}]
     },
     "legacy-migration": {
       "queries": [["substituir aos poucos um sistema legado em PHP por um serviço novo", ["legacy-migration"]], ["strangler fig migration from a monolith without a big bang rewrite", ["legacy-migration"]], ["rodar o sistema antigo e o novo em paralelo comparando os resultados", ["legacy-migration"]]],
@@ -286,8 +290,9 @@
       "concepts": [["hierarquia", "hierarchy"], ["tipografia", "typography"], ["paleta", "palette"], ["grid", "grade"], ["espaço", "spacing", "whitespace"], ["contraste", "contrast"], ["genéric"]]
     },
     "professional-web-builder": {
-      "queries": [["fazer o site institucional completo da empresa", ["professional-web-builder"]], ["build a multi-page business website with SEO", ["professional-web-builder"]]],
-      "concepts": [["arquitetura de informação", "information architecture", "mapa do site", "sitemap"], ["SEO"], ["acessib"], ["desempenho", "performance"], ["conteúdo", "content"], ["formulário", "form"], ["analytics", "métrica"]]
+      "queries": [["fazer o site institucional completo da empresa", ["professional-web-builder"]], ["build a multi-page business website with SEO", ["professional-web-builder"]], ["site institucional da clínica com várias páginas", ["professional-web-builder"]]],
+      "concepts": [["arquitetura de informação", "information architecture", "mapa do site", "sitemap"], ["SEO"], ["acessib"], ["desempenho", "performance"], ["conteúdo", "content"], ["formulário", "form"], ["analytics", "métrica"]],
+      "scenarios": [{"type": "success", "situation": "site institucional de cinco páginas", "expect": [["mapa do site"], ["sitemap.xml"]]}, {"type": "failure", "situation": "rota falha ao recarregar", "expect": [["falha ao recarregar"]]}, {"type": "invalid", "situation": "texto de exemplo publicado", "expect": [["não publique texto de exemplo"]]}, {"type": "ambiguous", "situation": "framework ou estático", "expect": [["custo de manutenção"]]}, {"type": "adverse", "situation": "analytics sem consentimento", "expect": [["só com consentimento"]]}]
     },
     "project-preservation": {
       "queries": [["antes de mexer, registrar como o app está funcionando", ["project-preservation", "code-preservation"]], ["snapshot the app behaviour and data before a risky change", ["project-preservation"]], ["nova versão do app não pode apagar as contas e os dados de quem já usa", ["project-preservation"]]],
@@ -335,8 +340,9 @@
       "scenarios": [{"type": "success", "situation": "pedido de agendamento rápido e fácil", "expect": [["dado um"], ["sem número"]]}, {"type": "failure", "situation": "requisito sem critério de aceite", "expect": [["recusado na revisão"]]}, {"type": "invalid", "situation": "requisito que já é solução (usar Redis)", "expect": [["volte ao problema"]]}, {"type": "ambiguous", "situation": "partes interessadas em conflito", "expect": [["decisão do responsável"]]}, {"type": "adverse", "situation": "requisitos mudam toda semana", "expect": [["congele uma versão"]]}]
     },
     "responsive-design": {
-      "queries": [["o site quebra no celular pequeno", ["responsive-design"]], ["fix the layout between 320px and 1920px", ["responsive-design"]]],
-      "concepts": [["container quer", "@container"], ["clamp("], ["zoom", "200%", "400%"], ["320"], ["viewport"], ["toque", "touch", "24", "44"], ["imagens", "srcset", "images"], ["orienta"]]
+      "queries": [["o site quebra no celular pequeno", ["responsive-design"]], ["fix the layout between 320px and 1920px", ["responsive-design"]], ["aparece uma rolagem lateral no iPhone", ["responsive-design"]]],
+      "concepts": [["container quer", "@container"], ["clamp("], ["zoom", "200%", "400%"], ["320"], ["viewport"], ["toque", "touch", "24", "44"], ["imagens", "srcset", "images"], ["orienta"]],
+      "scenarios": [{"type": "success", "situation": "grade de cards de 320 a 1920 px", "expect": [["auto-fit"], ["scrollwidth"]]}, {"type": "failure", "situation": "um elemento com largura fixa estoura", "expect": [["width: 400px"]]}, {"type": "invalid", "situation": "overflow hidden para esconder o problema", "expect": [["corrija a origem"]]}, {"type": "ambiguous", "situation": "componente reutilizado em larguras diferentes", "expect": [["consultas ao contêiner"]]}, {"type": "adverse", "situation": "conteúdo some atrás da barra do navegador móvel", "expect": [["dvh"]]}]
     },
     "root-cause-analysis": {
       "queries": [["o erro aparece de vez em quando e ninguém sabe por quê", ["root-cause-analysis"]], ["find the root cause of an intermittent production failure", ["root-cause-analysis"]], ["achar a causa raiz de um bug que ninguém consegue explicar", ["root-cause-analysis"]]],
@@ -451,59 +457,73 @@
     },
     "client-routing": {
       "queries": [["o botão voltar do navegador não funciona na minha SPA", ["client-routing"]], ["links profundos para uma tela do app dão 404 ao recarregar", ["client-routing"]], ["restore scroll position when the user navigates back", ["client-routing"]]],
-      "concepts": [["history", "pushState"], ["link profundo", "deep link"], ["rolagem", "scroll"], ["foco", "focus"], ["404", "fallback"], ["título", "title"], ["view transition", "transição de página"], ["parâmetros", "query string", "url"]]
+      "concepts": [["history", "pushState"], ["link profundo", "deep link"], ["rolagem", "scroll"], ["foco", "focus"], ["404", "fallback"], ["título", "title"], ["view transition", "transição de página"], ["parâmetros", "query string", "url"]],
+      "scenarios": [{"type": "success", "situation": "voltar restaura a tela e a rolagem", "expect": [["popstate"], ["restaure a posição"]]}, {"type": "failure", "situation": "404 ao recarregar uma rota", "expect": [["falta o fallback"]]}, {"type": "invalid", "situation": "parâmetro de rota inválido", "expect": [["/pedidos/abc"]]}, {"type": "ambiguous", "situation": "estado na URL ou fora dela", "expect": [["estado efêmero"]]}, {"type": "adverse", "situation": "redirecionamento pós-login para site externo", "expect": [["caminhos internos"]]}]
     },
     "rendering-strategies": {
       "queries": [["devo usar SSR, SSG ou renderização no cliente nesse site", ["rendering-strategies"]], ["a página aparece em branco até o JavaScript carregar", ["rendering-strategies"]], ["hydration mismatch errors after moving to server rendering", ["rendering-strategies", "frontend-engineering"]]],
-      "concepts": [["ssr"], ["ssg", "estática"], ["csr", "cliente"], ["hidratação", "hydration"], ["streaming"], ["cache"], ["ttfb"], ["seo", "indexação"]]
+      "concepts": [["ssr"], ["ssg", "estática"], ["csr", "cliente"], ["hidratação", "hydration"], ["streaming"], ["cache"], ["ttfb"], ["seo", "indexação"]],
+      "scenarios": [{"type": "success", "situation": "rotas classificadas por mudança e personalização", "expect": [["ssg"], ["personalizada"]]}, {"type": "failure", "situation": "dado de um usuário aparece para outro", "expect": [["private"]]}, {"type": "invalid", "situation": "Date.now() na renderização", "expect": [["date.now()"]]}, {"type": "ambiguous", "situation": "SSG com revalidação ou SSR com cache", "expect": [["revalidação"]]}, {"type": "adverse", "situation": "hidratação pesada", "expect": [["ilhas"]]}]
     },
     "css-architecture": {
       "queries": [["o CSS virou uma bagunça de !important e seletores gigantes", ["css-architecture"]], ["organizar o CSS de um projeto grande sem conflitos entre componentes", ["css-architecture"]], ["use cascade layers to control specificity", ["css-architecture"]]],
-      "concepts": [["especificidade", "specificity"], ["@layer", "cascade layers", "camadas"], ["!important"], ["custom properties", "variáveis css"], ["escopo", "@scope", "css modules"], ["css não usado", "unused css", "coverage"], ["stylelint", "lint"], ["convenção de nomes", "naming"]]
+      "concepts": [["especificidade", "specificity"], ["@layer", "cascade layers", "camadas"], ["!important"], ["custom properties", "variáveis css"], ["escopo", "@scope", "css modules"], ["css não usado", "unused css", "coverage"], ["stylelint", "lint"], ["convenção de nomes", "naming"]],
+      "scenarios": [{"type": "success", "situation": "ordem de camadas declarada", "expect": [["@layer"], [":where()"]]}, {"type": "failure", "situation": "regra em camada não aplica", "expect": [["fora de camada"]]}, {"type": "invalid", "situation": "novo !important sem motivo", "expect": [["sobrescritas"]]}, {"type": "ambiguous", "situation": "tema por seletor ou variável", "expect": [["custom properties"]]}, {"type": "adverse", "situation": "remoção quebrou estado raro", "expect": [["estado raro"]]}]
     },
     "progressive-web-app": {
       "queries": [["transformar o site em app instalável que funciona offline", ["progressive-web-app"]], ["usuários ficam presos numa versão antiga depois do deploy por causa do service worker", ["progressive-web-app"]], ["web app manifest icons and install prompt", ["progressive-web-app"]]],
-      "concepts": [["manifest"], ["service worker"], ["offline"], ["atualização", "update", "skipWaiting"], ["estratégia de cache", "cache-first", "network-first", "stale-while-revalidate"], ["https"], ["ícones", "icons"], ["instalação", "install"]]
+      "concepts": [["manifest"], ["service worker"], ["offline"], ["atualização", "update", "skipWaiting"], ["estratégia de cache", "cache-first", "network-first", "stale-while-revalidate"], ["https"], ["ícones", "icons"], ["instalação", "install"]],
+      "scenarios": [{"type": "success", "situation": "app instalável com página offline", "expect": [["maskable"], ["network-first"]]}, {"type": "failure", "situation": "usuários presos na versão antiga", "expect": [["presos na versão antiga"]]}, {"type": "invalid", "situation": "start_url fora do escopo", "expect": [["fora de `scope`"]]}, {"type": "ambiguous", "situation": "skipWaiting automático", "expect": [["quando o usuário aceitar"]]}, {"type": "adverse", "situation": "remover o PWA", "expect": [["unregister"]]}]
     },
     "frontend-build-tooling": {
       "queries": [["o build do front ficou lento e o bundle enorme", ["frontend-build-tooling", "performance-engineering"]], ["configurar Vite com divisão de código e source maps", ["frontend-build-tooling"]], ["a chave da API apareceu no JavaScript publicado", ["frontend-build-tooling"]]],
-      "concepts": [["bundler", "vite", "esbuild"], ["divisão de código", "code splitting"], ["tree shaking"], ["source map"], ["variáveis de ambiente", "import.meta.env"], ["lockfile", "npm ci"], ["hash", "cache busting"], ["análise do bundle", "bundle analyzer"]]
+      "concepts": [["bundler", "vite", "esbuild"], ["divisão de código", "code splitting"], ["tree shaking"], ["source map"], ["variáveis de ambiente", "import.meta.env"], ["lockfile", "npm ci"], ["hash", "cache busting"], ["análise do bundle", "bundle analyzer"]],
+      "scenarios": [{"type": "success", "situation": "build reproduzível no CI", "expect": [["npm ci"], ["lockfile"]]}, {"type": "failure", "situation": "página em branco no subdiretório", "expect": [["`base` ausente"]]}, {"type": "invalid", "situation": "chave privada com prefixo público", "expect": [["públicas por definição"]]}, {"type": "ambiguous", "situation": "source maps públicos ou privados", "expect": [["modo oculto"]]}, {"type": "adverse", "situation": "bundle dobrou com dependência nova", "expect": [["bundle dobrou"]]}]
     },
     "web-internationalization": {
       "queries": [["traduzir o site para inglês e espanhol sem duplicar páginas", ["web-internationalization"]], ["datas e moedas aparecem no formato errado para clientes de Portugal", ["web-internationalization"]], ["support right-to-left languages and plural rules", ["web-internationalization"]]],
-      "concepts": [["intl"], ["locale", "localidade"], ["plural"], ["rtl", "direção"], ["lang"], ["moeda", "currency"], ["fuso", "time zone"], ["hreflang"]]
+      "concepts": [["intl"], ["locale", "localidade"], ["plural"], ["rtl", "direção"], ["lang"], ["moeda", "currency"], ["fuso", "time zone"], ["hreflang"]],
+      "scenarios": [{"type": "success", "situation": "site em pt-BR e espanhol", "expect": [["icu"], ["hreflang"]]}, {"type": "failure", "situation": "\"1 itens\" na tela", "expect": [["concatenação"]]}, {"type": "invalid", "situation": "idioma fora da lista", "expect": [["lista suportada"]]}, {"type": "ambiguous", "situation": "zero item em pt-BR", "expect": [["=0"]]}, {"type": "adverse", "situation": "data um dia antes", "expect": [["timezone"]]}]
     },
     "web-components": {
       "queries": [["criar um componente reutilizável sem framework com custom elements", ["web-components"]], ["shadow DOM breaks my form submission and styles", ["web-components"]], ["compartilhar um widget entre sites React e Vue", ["web-components"]]],
-      "concepts": [["custom element", "customElements"], ["shadow dom"], ["slot"], ["::part", "part"], ["form-associated", "ElementInternals"], ["atributos", "attributes", "propriedades"], ["eventos", "CustomEvent"], ["ciclo de vida", "connectedCallback"]]
+      "concepts": [["custom element", "customElements"], ["shadow dom"], ["slot"], ["::part", "part"], ["form-associated", "ElementInternals"], ["atributos", "attributes", "propriedades"], ["eventos", "CustomEvent"], ["ciclo de vida", "connectedCallback"]],
+      "scenarios": [{"type": "success", "situation": "campo customizado enviado no formulário", "expect": [["formassociated"], ["setformvalue"]]}, {"type": "failure", "situation": "evento não chega ao site", "expect": [["composed: true"]]}, {"type": "invalid", "situation": "texto do usuário em innerHTML", "expect": [["textcontent"]]}, {"type": "ambiguous", "situation": "atributo ou propriedade", "expect": [["propriedades para dados ricos"]]}, {"type": "adverse", "situation": "registro duplicado do elemento", "expect": [["registro duplicado"]]}]
     },
     "browser-compatibility": {
       "queries": [["o site quebra no Safari antigo mas funciona no Chrome", ["browser-compatibility"]], ["posso usar essa API nova do navegador em produção?", ["browser-compatibility"]], ["decide which browsers we support and add polyfills only where needed", ["browser-compatibility"]]],
-      "concepts": [["baseline"], ["browserslist"], ["detecção de recurso", "feature detection", "@supports"], ["polyfill"], ["melhoria progressiva", "progressive enhancement"], ["safari", "webkit"], ["matriz de suporte", "support matrix"], ["dados de uso", "analytics"]]
+      "concepts": [["baseline"], ["browserslist"], ["detecção de recurso", "feature detection", "@supports"], ["polyfill"], ["melhoria progressiva", "progressive enhancement"], ["safari", "webkit"], ["matriz de suporte", "support matrix"], ["dados de uso", "analytics"]],
+      "scenarios": [{"type": "success", "situation": "matriz com Browserslist compartilhado", "expect": [["baseline widely available"], ["browserslist"]]}, {"type": "failure", "situation": "data inválida só no Safari", "expect": [["sem `t`"]]}, {"type": "invalid", "situation": "detecção pelo user agent", "expect": [["detecção de recurso"]]}, {"type": "ambiguous", "situation": "recurso novo e não essencial", "expect": [["melhoria progressiva"]]}, {"type": "adverse", "situation": "polyfill grande para todos", "expect": [["checagem falhar"]]}]
     },
     "client-side-storage": {
       "queries": [["guardar dados no navegador para funcionar sem internet", ["client-side-storage", "progressive-web-app"]], ["localStorage is full and the app crashes", ["client-side-storage"]], ["o navegador apagou os dados salvos do usuário", ["client-side-storage"]]],
-      "concepts": [["indexeddb"], ["localstorage"], ["cota", "quota"], ["persist", "persistente"], ["migração", "versão do esquema"], ["token", "sessão"], ["sincronização", "sync"], ["limpar", "logout"]]
+      "concepts": [["indexeddb"], ["localstorage"], ["cota", "quota"], ["persist", "persistente"], ["migração", "versão do esquema"], ["token", "sessão"], ["sincronização", "sync"], ["limpar", "logout"]],
+      "scenarios": [{"type": "success", "situation": "rascunhos guardados no IndexedDB", "expect": [["onupgradeneeded"], ["quotaexceedederror"]]}, {"type": "failure", "situation": "dados somem no iPhone", "expect": [["7 dias"]]}, {"type": "invalid", "situation": "token de sessão no localStorage", "expect": [["httponly"]]}, {"type": "ambiguous", "situation": "conflito do mesmo dado em dois aparelhos", "expect": [["regra definida"]]}, {"type": "adverse", "situation": "dados de um usuário aparecem para outro", "expect": [["ao sair da conta"]]}]
     },
     "frontend-observability": {
       "queries": [["saber quais erros de JavaScript os usuários estão tendo em produção", ["frontend-observability"]], ["stack traces from production are minified and useless", ["frontend-observability"]], ["medir Core Web Vitals reais dos usuários", ["frontend-observability", "performance-engineering"]]],
-      "concepts": [["window.onerror", "error"], ["unhandledrejection"], ["source map"], ["rum", "dados de campo"], ["amostragem", "sampling"], ["dados pessoais", "pii"], ["release", "versão"], ["sendBeacon", "beacon"]]
+      "concepts": [["window.onerror", "error"], ["unhandledrejection"], ["source map"], ["rum", "dados de campo"], ["amostragem", "sampling"], ["dados pessoais", "pii"], ["release", "versão"], ["sendBeacon", "beacon"]],
+      "scenarios": [{"type": "success", "situation": "erros com versão do release", "expect": [["versão do release"], ["sendbeacon"]]}, {"type": "failure", "situation": "\"Script error.\" sem detalhes", "expect": [["crossorigin"]]}, {"type": "invalid", "situation": "envio em unload", "expect": [["não em `unload`"]]}, {"type": "ambiguous", "situation": "quanto amostrar", "expect": [["100% dos erros"]]}, {"type": "adverse", "situation": "gravação de sessão sem consentimento", "expect": [["sem consentimento"]]}]
     },
     "file-upload-ui": {
       "queries": [["fazer upload de arquivos grandes pelo navegador sem travar", ["file-upload-ui"]], ["mostrar prévia e progresso ao enviar fotos", ["file-upload-ui"]], ["resumable upload when the connection drops", ["file-upload-ui"]]],
-      "concepts": [["file api", "input type=\"file\"", "<input type=file"], ["progresso", "progress"], ["prévia", "preview"], ["tamanho", "size"], ["tipo", "mime"], ["retomável", "resumable", "em partes", "chunk"], ["arrastar", "drag"], ["validação no servidor", "servidor"]]
+      "concepts": [["file api", "input type=\"file\"", "<input type=file"], ["progresso", "progress"], ["prévia", "preview"], ["tamanho", "size"], ["tipo", "mime"], ["retomável", "resumable", "em partes", "chunk"], ["arrastar", "drag"], ["validação no servidor", "servidor"]],
+      "scenarios": [{"type": "success", "situation": "foto comprimida e enviada com progresso", "expect": [["progresso"], ["abortcontroller"]]}, {"type": "failure", "situation": "envio recomeça do zero", "expect": [["retomável"]]}, {"type": "invalid", "situation": "extensão confiável", "expect": [["não confia na extensão"]]}, {"type": "ambiguous", "situation": "limites diferentes no cliente e no servidor", "expect": [["configuração única"]]}, {"type": "adverse", "situation": "página trava com fotos grandes", "expect": [["readasdataurl"]]}]
     },
     "large-list-rendering": {
       "queries": [["a tabela com 50 mil linhas trava a página", ["large-list-rendering"]], ["virtualize a long list without breaking accessibility", ["large-list-rendering"]], ["rolagem infinita perde a posição ao voltar", ["large-list-rendering"]]],
-      "concepts": [["virtualização", "virtualization", "windowing"], ["paginação", "pagination"], ["content-visibility"], ["rolagem infinita", "infinite scroll"], ["aria-rowcount", "aria-setsize"], ["key", "chave estável"], ["altura", "height"], ["web worker", "worker"]]
+      "concepts": [["virtualização", "virtualization", "windowing"], ["paginação", "pagination"], ["content-visibility"], ["rolagem infinita", "infinite scroll"], ["aria-rowcount", "aria-setsize"], ["key", "chave estável"], ["altura", "height"], ["web worker", "worker"]],
+      "scenarios": [{"type": "success", "situation": "tabela de 10 mil linhas virtualizada", "expect": [["overscan"], ["aria-rowcount"]]}, {"type": "failure", "situation": "item errado recebe o clique", "expect": [["chave por índice"]]}, {"type": "invalid", "situation": "virtualizar uma lista pequena", "expect": [["sem ganho"]]}, {"type": "ambiguous", "situation": "paginação ou rolagem infinita", "expect": [["procurar ou comparar"]]}, {"type": "adverse", "situation": "Ctrl+F não encontra", "expect": [["content-visibility"]]}]
     },
     "third-party-scripts": {
       "queries": [["os scripts de analytics e chat deixaram o site lento", ["third-party-scripts", "performance-engineering"]], ["carregar o pixel de anúncios só depois do consentimento", ["third-party-scripts"]], ["a vendor script could steal form data, how do we limit it", ["third-party-scripts"]]],
-      "concepts": [["inventário", "inventory"], ["consentimento", "consent"], ["async", "defer"], ["csp", "content security policy"], ["sri", "integrity"], ["fachada", "facade"], ["tag manager"], ["remover", "remoção"]]
+      "concepts": [["inventário", "inventory"], ["consentimento", "consent"], ["async", "defer"], ["csp", "content security policy"], ["sri", "integrity"], ["fachada", "facade"], ["tag manager"], ["remover", "remoção"]],
+      "scenarios": [{"type": "success", "situation": "chat só carrega no clique", "expect": [["fachada", "no clique"], ["consentimento"]]}, {"type": "failure", "situation": "pixel dispara antes do aceite", "expect": [["antes do aceite"]]}, {"type": "invalid", "situation": "tag sem dono nem finalidade", "expect": [["remover", "remova o que não tem dono"]]}, {"type": "ambiguous", "situation": "SRI num arquivo que o fornecedor muda", "expect": [["não use sri"]]}, {"type": "adverse", "situation": "script injetado de origem fora da lista", "expect": [["é bloqueado"]]}]
     },
     "realtime-web-ui": {
       "queries": [["mostrar atualizações em tempo real na tela sem recarregar", ["realtime-web-ui"]], ["the WebSocket reconnects in a loop and duplicates messages", ["realtime-web-ui"]], ["SSE ou WebSocket para notificações do painel?", ["realtime-web-ui"]]],
-      "concepts": [["websocket"], ["server-sent events", "sse", "eventsource"], ["reconexão", "reconnect"], ["backoff", "jitter"], ["ordem", "sequência"], ["duplicad", "idempot"], ["visibilidade", "visibilitychange"], ["atualização otimista", "optimistic"]]
+      "concepts": [["websocket"], ["server-sent events", "sse", "eventsource"], ["reconexão", "reconnect"], ["backoff", "jitter"], ["ordem", "sequência"], ["duplicad", "idempot"], ["visibilidade", "visibilitychange"], ["atualização otimista", "optimistic"]],
+      "scenarios": [{"type": "success", "situation": "placar ao vivo com retomada", "expect": [["último id"], ["jitter"]]}, {"type": "failure", "situation": "mensagens duplicadas na tela", "expect": [["número de sequência"]]}, {"type": "invalid", "situation": "token na URL da conexão", "expect": [["tokens na url"]]}, {"type": "ambiguous", "situation": "SSE ou WebSocket", "expect": [["só servidor"]]}, {"type": "adverse", "situation": "laço de reconexão derruba o servidor", "expect": [["sem teto"]]}]
     },
     "graphql-api-design": {
       "queries": [["criar uma API GraphQL sem consultas que derrubam o servidor", ["graphql-api-design"]], ["the GraphQL resolvers make one database query per item (N+1)", ["graphql-api-design"]], ["como evoluir o schema GraphQL sem quebrar o app", ["graphql-api-design"]]],

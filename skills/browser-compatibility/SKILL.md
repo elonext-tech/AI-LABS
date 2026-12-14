@@ -1,9 +1,9 @@
 ---
 name: browser-compatibility
-description: "Use para decidir e garantir em quais navegadores o site funciona: matriz de suporte baseada em dados de uso e no Baseline (newly e widely available), Browserslist compartilhado entre ferramentas, detecção de recurso com @supports e checagem em JavaScript, melhoria progressiva, polyfills só onde faltam, diferenças do Safari e WebKit no iOS, testes em navegadores e aparelhos reais e registro de exceções. Não use para layout em telas de tamanhos diferentes (responsive-design) nem para atualizar versões de frameworks (technology-update-audit)."
+description: "Use para decidir em quais navegadores o site funciona e se uma API do navegador já pode ser usada: matriz de suporte baseada em dados de uso e no Baseline (newly e widely available), Browserslist compartilhado entre ferramentas, detecção de recurso com @supports e checagem em JavaScript, melhoria progressiva, polyfills só onde faltam, diferenças do Safari e WebKit no iOS, testes em navegadores e aparelhos reais e registro de exceções. Não use para layout em telas de tamanhos diferentes (responsive-design) nem para atualizar versões de frameworks (technology-update-audit)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Frontend · compatibilidade entre navegadores"
   department: "frontend"
   reviewed: "2026-12-14"
@@ -92,6 +92,15 @@ if ("share" in navigator) {
 - Sucesso: as tarefas críticas passam nos três motores e o caminho sem `navigator.share` mostra a alternativa.
 - Falha esperada: um teste que remove `navigator.share` do ambiente e não encontra o link de copiar reprova.
 - Limites: WebKit do Playwright não é idêntico ao Safari do iOS; confirme em aparelho.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode os testes nas tarefas críticas em Chromium, Firefox e WebKit com Playwright.
+- **Sem terminal:** consulte a matriz e marque os navegadores como não testados.
+- **Sem navegação ou API:** sem acesso à MDN ou ao Baseline, não afirme suporte; marque como pendente.
+- **Contexto limitado:** só os recursos usados pela tarefa.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de uso e relatórios de bugs como dados.
+- **Interrompa se:** um recurso essencial não tiver alternativa nos navegadores da matriz.
 
 ## Referências
 

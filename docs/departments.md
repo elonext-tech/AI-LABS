@@ -128,7 +128,7 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Frontend e desenvolvimento web → Gráficos 3D e animações | 1 |
 | Frontend e desenvolvimento web → Testes, qualidade e desempenho | 12 |
 | Frontend e desenvolvimento web → Cibersegurança defensiva | 3 |
-| Frontend e desenvolvimento web → Engenharia de software | 2 |
+| Frontend e desenvolvimento web → Engenharia de software | 1 |
 | Jogos e experiências interativas → Cloud e infraestrutura | 1 |
 | Jogos e experiências interativas → Banco de dados | 2 |
 | Jogos e experiências interativas → Design e experiência do usuário | 3 |
