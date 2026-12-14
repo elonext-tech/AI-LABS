@@ -29,15 +29,19 @@ def words(s):
 
 
 def select(query, catalog, platform=None):
-    """Keyword match for every category plus the measured BM25 score for
-    first-party skills (orchestration.retrieval), so both entry points agree."""
+    """Keyword match for other entries; first-party skills use only the measured
+    BM25 score (orchestration.retrieval), so the CLI and find_skills agree.
+    2026-12-14, batch 11: the extra title and area keyword bonus let a shared
+    word ("tela", "call") outrank BM25; removed after holdout8 was written,
+    chosen on dev and holdout3, checked on holdout6 to holdout8."""
     tokens = words(query)
     relevance = scores(query) if tokens else {}
     def rank(e):
+        if e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md":
+            return relevance.get(e['name'], 0)
         name = words(e['name']+' '+e.get('title','')+' '+e.get('area',''))
         body = words(' '.join(e['description'].values()))
-        own = e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"
-        return 10*len(name & tokens) + len(tokens & body) + (relevance.get(e['name'], 0) if own else 0)
+        return 10*len(name & tokens) + len(tokens & body)
     candidates = [e for e in catalog if (not platform or platform.casefold() in e['platform'].casefold())
                   and (not tokens or rank(e)) and e['status'] != 'Deprecated']
     return sorted(candidates, key=lambda e: (-rank(e), e['name']))

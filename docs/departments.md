@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **220 de 400 skills próprias**, **35 de 60 agentes** associados a um papel, **10 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **236 de 400 skills próprias**, **38 de 60 agentes** associados a um papel, **11 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 220/400 first-party skills, 35/60 agents with a role, 10/20 complete departments.
+Real progress: 236/400 first-party skills, 38/60 agents with a role, 11/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -24,7 +24,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 8 | Desenvolvimento mobile | 20 | 20 | `mobile_architect` | `mobile_engineer` | `mobile_auditor` | `android-engineer`, `android-signing`, `android-updater`, `app-store-release`, `capacitor-hybrid-apps`, `flutter-engineering`, `in-app-purchases`, `ios-app-engineering`, `mobile-accessibility`, `mobile-app-engineering`, `mobile-crash-monitoring`, `mobile-deep-links`, `mobile-offline-sync`, `mobile-performance`, `mobile-privacy-permissions`, `mobile-push-notifications`, `mobile-secure-storage`, `mobile-testing`, `react-native-engineering`, `udp-android-oauth-check` |
 | 9 | Cibersegurança defensiva | 20 | 20 | `security_architect` | `security_engineer` | `udp_security` | `abuse-rate-limiting`, `authentication-security`, `browser-security-headers`, `cryptography-practices`, `csrf-protection`, `dependency-intelligence`, `incident-response`, `injection-prevention`, `secrets-management`, `secure-file-upload`, `security-audit`, `security-auditor`, `security-logging-detection`, `security-testing-pipeline`, `ssrf-prevention`, `supply-chain-security`, `threat-modeling`, `vulnerability-disclosure`, `vulnerability-management`, `xss-prevention` |
 | 10 | Cloud e infraestrutura | 20 | 20 | `cloud_architect` | `udp_infrastructure` | `cloud_auditor` | `autoscaling-capacity`, `cloud-iam-least-privilege`, `cloud-migration-planning`, `cloud-networking`, `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `disaster-recovery-planning`, `dns-tls-certificates`, `docker-containers`, `environment-management`, `firebase-engineering`, `firebase-zero-cost`, `gitops-deployments`, `infrastructure-as-code`, `kubernetes-workloads`, `linux-server-operations`, `load-balancing`, `serverless-functions` |
-| 11 | Comunicação e transmissão digital | 4 | 20 | — | — | — | `competitive-benchmarking`, `multi-stream-rendering`, `performance-engineer`, `webrtc-engineer` |
+| 11 | Comunicação e transmissão digital | 20 | 20 | `communication_architect` | `communication_engineer` | `communication_auditor` | `adaptive-bitrate-streaming`, `call-quality-telemetry`, `call-recording`, `chat-messaging-systems`, `competitive-benchmarking`, `live-captions-transcription`, `live-ingest-protocols`, `media-device-management`, `media-encryption-e2ee`, `multi-stream-rendering`, `performance-engineer`, `screen-sharing`, `sfu-media-servers`, `simulcast-bandwidth`, `sip-telephony`, `turn-server-operations`, `video-player-engineering`, `video-transcoding`, `voice-audio-processing`, `webrtc-engineer` |
 | 12 | Jogos e experiências interativas | 1 | 20 | — | — | — | `game-loop` |
 | 13 | Automação e produtividade | 1 | 20 | — | — | — | `pdf-ocr` |
 | 14 | Testes, qualidade e desempenho | 6 | 20 | `udp_performance` | `udp_testing` | — | `automated-testing`, `performance-engineering`, `regression-tester`, `regression-testing`, `self-verification`, `visual-regression` |
@@ -59,6 +59,13 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Cloud e infraestrutura → Gestão de projetos e publicação | 2 |
 | Cloud e infraestrutura → Cibersegurança defensiva | 9 |
 | Cloud e infraestrutura → Engenharia de software | 2 |
+| Comunicação e transmissão digital → Backend e APIs | 4 |
+| Comunicação e transmissão digital → Cloud e infraestrutura | 2 |
+| Comunicação e transmissão digital → Banco de dados | 3 |
+| Comunicação e transmissão digital → Design e experiência do usuário | 2 |
+| Comunicação e transmissão digital → Frontend e desenvolvimento web | 1 |
+| Comunicação e transmissão digital → Desenvolvimento mobile | 1 |
+| Comunicação e transmissão digital → Cibersegurança defensiva | 3 |
 | Análise de dados e pesquisa de mercado → Comunicação e transmissão digital | 1 |
 | Banco de dados → Inteligência artificial e orquestração | 1 |
 | Banco de dados → Backend e APIs | 8 |

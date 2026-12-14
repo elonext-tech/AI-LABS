@@ -880,6 +880,70 @@
     "cloud-migration-planning": {
       "queries": [["migrar o sistema do servidor da empresa para a nuvem", ["cloud-migration-planning"]], ["rehost versus replatform versus refactor", ["cloud-migration-planning"]], ["inventário de aplicações antes de ir para a nuvem", ["cloud-migration-planning"]]],
       "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]]
+    },
+    "sfu-media-servers": {
+      "queries": [["chamada em grupo com 30 pessoas trava com mesh", ["sfu-media-servers"]], ["choose and scale an SFU media server like LiveKit or mediasoup", ["sfu-media-servers"]], ["servidor de mídia para reunião com muitas câmeras", ["sfu-media-servers"]]],
+      "concepts": [["sfu"], ["mesh"], ["mcu"], ["livekit"], ["mediasoup"], ["encaminha", "forward"], ["sala", "room"], ["cascata", "cascad"]]
+    },
+    "turn-server-operations": {
+      "queries": [["subir servidor TURN próprio com coturn", ["turn-server-operations"]], ["TURN credentials with time-limited REST API and capacity planning", ["turn-server-operations"]], ["custo e banda do servidor de relay das chamadas", ["turn-server-operations"]]],
+      "concepts": [["coturn"], ["turn"], ["credencial temporária", "ephemeral credential"], ["443"], ["relay"], ["banda", "bandwidth"], ["região", "region"], ["realm"]]
+    },
+    "adaptive-bitrate-streaming": {
+      "queries": [["transmissão ao vivo para milhares de pessoas com HLS", ["adaptive-bitrate-streaming"]], ["package video as HLS and DASH with multiple renditions", ["adaptive-bitrate-streaming"]], ["reduzir o atraso da live para poucos segundos", ["adaptive-bitrate-streaming"]]],
+      "concepts": [["hls"], ["dash"], ["segmento", "segment"], ["manifesto", "playlist"], ["low-latency", "baixa latência"], ["cdn"], ["rendition"], ["cmaf"]]
+    },
+    "video-transcoding": {
+      "queries": [["converter vídeos enviados em várias resoluções com ffmpeg", ["video-transcoding"]], ["encoding ladder with H.264 and AV1 bitrates", ["video-transcoding"]], ["fila de processamento de vídeo demora horas", ["video-transcoding"]]],
+      "concepts": [["ffmpeg"], ["codec"], ["h.264"], ["av1"], ["escada", "ladder"], ["taxa de bits", "bitrate"], ["keyframe", "quadro-chave"], ["fila", "queue"]]
+    },
+    "live-ingest-protocols": {
+      "queries": [["receber a transmissão do OBS no nosso servidor", ["live-ingest-protocols"]], ["choose between RTMP, SRT and WHIP for contribution", ["live-ingest-protocols"]], ["a live cai quando a internet do streamer oscila", ["live-ingest-protocols"]]],
+      "concepts": [["rtmp"], ["srt"], ["whip"], ["obs"], ["chave de transmissão", "stream key"], ["ingest"], ["latência", "latency"], ["reconex", "reconnect"]]
+    },
+    "video-player-engineering": {
+      "queries": [["player de vídeo demora a começar e fica carregando", ["video-player-engineering"]], ["build a web video player with hls.js and Media Source Extensions", ["video-player-engineering"]], ["vídeo trava no meio e a qualidade não ajusta", ["video-player-engineering"]]],
+      "concepts": [["hls.js"], ["media source extensions", "mse"], ["buffer"], ["tempo de início", "startup"], ["legendas", "captions"], ["autoplay"], ["qualidade", "quality"], ["erro", "error"]]
+    },
+    "voice-audio-processing": {
+      "queries": [["eco e ruído de fundo na chamada de voz", ["voice-audio-processing"]], ["echo cancellation, noise suppression and automatic gain control", ["voice-audio-processing"]], ["voz robotizada e cortando no áudio", ["voice-audio-processing"]]],
+      "concepts": [["cancelamento de eco", "echo cancellation"], ["supressão de ruído", "noise suppression"], ["ganho", "gain"], ["opus"], ["fec"], ["dtx"], ["fone", "headset"], ["taxa de amostragem", "sample rate"]]
+    },
+    "simulcast-bandwidth": {
+      "queries": [["vídeo de quem tem internet ruim derruba a qualidade de todos", ["simulcast-bandwidth"]], ["configure simulcast and SVC layers for WebRTC", ["simulcast-bandwidth"]], ["limitar a banda de envio da câmera", ["simulcast-bandwidth"]]],
+      "concepts": [["simulcast"], ["svc"], ["camada", "layer"], ["maxbitrate"], ["congestionamento", "congestion"], ["estimativa de banda", "bandwidth estimation"], ["scalabilitymode"], ["degradationpreference"]]
+    },
+    "call-quality-telemetry": {
+      "queries": [["painel com a qualidade de todas as chamadas em produção", ["call-quality-telemetry"]], ["collect WebRTC stats from every call and alert on regressions", ["call-quality-telemetry"]], ["saber quantas chamadas tiveram áudio ruim ontem", ["call-quality-telemetry"]]],
+      "concepts": [["getstats"], ["mos"], ["jitter"], ["perda de pacotes", "packet loss"], ["percentil", "percentile"], ["alerta", "alert"], ["amostra", "sample"], ["consentimento", "consent"]]
+    },
+    "screen-sharing": {
+      "queries": [["compartilhar a tela na reunião pelo navegador", ["screen-sharing"]], ["getDisplayMedia screen share with audio and content hint", ["screen-sharing"]], ["texto da tela compartilhada fica borrado", ["screen-sharing"]]],
+      "concepts": [["getdisplaymedia"], ["contenthint"], ["texto", "text"], ["resolução", "resolution"], ["áudio da aba", "tab audio"], ["permissão", "permission"], ["dados sensíveis", "sensitive"], ["parar", "stop"]]
+    },
+    "call-recording": {
+      "queries": [["gravar as reuniões e guardar os arquivos", ["call-recording"]], ["server-side recording of WebRTC calls with consent", ["call-recording"]], ["aviso de que a chamada está sendo gravada", ["call-recording"]]],
+      "concepts": [["gravação", "recording"], ["consentimento", "consent"], ["composição", "composite"], ["faixa separada", "track"], ["armazenamento", "storage"], ["retenção", "retention"], ["aviso", "notice"], ["criptografia", "encryption"]]
+    },
+    "chat-messaging-systems": {
+      "queries": [["mensagens do chat chegam fora de ordem ou duplicadas", ["chat-messaging-systems"]], ["delivery and read receipts, typing indicators and presence", ["chat-messaging-systems"]], ["histórico de conversas e mensagens não lidas", ["chat-messaging-systems"]]],
+      "concepts": [["ordem", "order"], ["recibo", "receipt"], ["lida", "read"], ["presença", "presence"], ["digitando", "typing"], ["histórico", "history"], ["id da mensagem", "message id"], ["moderação", "moderation"]]
+    },
+    "live-captions-transcription": {
+      "queries": [["legenda automática ao vivo na reunião", ["live-captions-transcription"]], ["real-time speech to text captions for calls", ["live-captions-transcription"]], ["transcrever as chamadas para gerar ata", ["live-captions-transcription"]]],
+      "concepts": [["legenda", "caption"], ["transcrição", "transcription"], ["reconhecimento de fala", "speech recognition"], ["latência", "latency"], ["idioma", "language"], ["webvtt"], ["consentimento", "consent"], ["precisão", "accuracy"]]
+    },
+    "sip-telephony": {
+      "queries": [["ligar para telefone fixo a partir do app", ["sip-telephony"]], ["connect a SIP trunk to the PSTN and handle DTMF", ["sip-telephony"]], ["ura com menu de teclas para atendimento", ["sip-telephony"]]],
+      "concepts": [["sip"], ["pstn"], ["tronco", "trunk"], ["dtmf"], ["ura", "ivr"], ["codec"], ["fraude", "fraud"], ["e.164"]]
+    },
+    "media-encryption-e2ee": {
+      "queries": [["criptografia de ponta a ponta nas chamadas de vídeo", ["media-encryption-e2ee"]], ["end-to-end encryption with SFrame and insertable streams through an SFU", ["media-encryption-e2ee"]], ["o servidor de mídia não pode ver o vídeo das reuniões", ["media-encryption-e2ee"]]],
+      "concepts": [["dtls"], ["srtp"], ["ponta a ponta", "end-to-end"], ["sframe"], ["insertable streams", "encoded transform"], ["chave", "key"], ["rotação", "rotation"], ["verificação", "verification"]]
+    },
+    "media-device-management": {
+      "queries": [["usuário não consegue escolher o microfone certo", ["media-device-management"]], ["handle camera and microphone permissions and device changes with getUserMedia", ["media-device-management"]], ["fone bluetooth conectado no meio da chamada não é usado", ["media-device-management"]]],
+      "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]]
     }
   }
 }

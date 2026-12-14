@@ -147,7 +147,11 @@
    "en": "Real-time communication and streaming",
    "references": "WebRTC, IETF, LiveKit, coturn",
    "regulated": false,
-   "agents": {}
+   "agents": {
+    "communication_architect": "planner",
+    "communication_engineer": "executor",
+    "communication_auditor": "auditor"
+   }
   },
   {
    "id": "games",
@@ -250,6 +254,7 @@
   "graphics",
   "mobile",
   "security",
-  "cloud"
+  "cloud",
+  "communication"
  ]
 }
