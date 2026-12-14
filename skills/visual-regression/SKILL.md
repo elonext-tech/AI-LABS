@@ -1,29 +1,83 @@
 ---
 name: visual-regression
-description: Use para detectar regressões de layout por comparação de imagens. Ative antes e depois de alterações em CSS, temas, componentes, tipografia ou animações.
+description: "Use para detectar mudanças visuais não intencionais comparando capturas antes e depois (Playwright toHaveScreenshot ou equivalente): ambiente fixo, fontes e dados estáveis, animações desligadas, máscaras, limiares, larguras e estados (foco, erro, modal), revisão das diferenças e atualização justificada das referências. Não use para testes funcionais de regressão (regression-testing)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Testes · regressão visual"
+  reviewed: "2026-12-13"
 ---
-
 # Regressão visual
 
-## Ferramentas
+## Ativação
 
-Playwright Test ou equivalente, navegador versionado e diretório protegido de imagens de referência.
+Use quando uma mudança de CSS, componente, fonte ou dependência pode alterar o visual, ou para criar testes de captura no CI.
+Não use para comportamento funcional (`regression-testing`) nem para avaliar se o design é bom (`premium-web-design`).
+
+## Entrada
+
+- Páginas e estados críticos: inicial, foco, menu aberto, modal, formulário com erro, vazio, carregando.
+- Ambiente de captura: navegador e versão, sistema, fontes instaladas, idioma, fuso, escala. As referências só valem nesse ambiente.
+- Ferramentas: Playwright Test (ou a ferramenta já adotada), servidor local com dados sintéticos fixos.
 
 ## Procedimento
 
-1. Registre revisão, navegador, SO, idioma, fuso, escala e fontes. Prepare dados locais estáveis e não sensíveis. Capture o estado aprovado antes da mudança.
-2. Teste larguras de 320, 375, 390, 768, 1024, 1440 e 1920 pixels. Aguarde fontes, imagens e o estado funcional esperado. Congele apenas movimento não essencial para a captura.
-3. Em Playwright Test use `await expect(page).toHaveScreenshot("inicio.png", { animations: "disabled", fullPage: true })`. Inclua foco, modal, formulário com erro e estado vazio quando aplicáveis.
-4. Inspecione esperado, obtido e diferença. Confirme se variações de texto, corte, alinhamento e contraste correspondem ao escopo. Arquive a evidência e justifique cada referência alterada.
+1. Fixe o ambiente: mesma imagem de sistema ou contêiner no CI e localmente; `locale`, `timezoneId` e `deviceScaleFactor` definidos na configuração.
+2. Estabilize a página: dados fixos, relógio controlado (`page.clock`), fontes carregadas (`document.fonts.ready`), imagens com tamanho, animações desligadas.
+3. Mascare o que muda por natureza (data, avatar, anúncio, mapa) com `mask` em vez de aumentar a tolerância.
+4. Capture por largura (320, 375, 768, 1024, 1440, 1920) e por estado; prefira capturas por componente quando a página é longa.
+5. Na primeira execução, revise cada referência gerada antes de versioná-la.
+6. Ao falhar, abra esperado, obtido e diferença. Classifique: intencional (atualize com `--update-snapshots` e justifique no PR), regressão (corrija) ou ruído (estabilize a origem).
+7. Limiar mínimo: `maxDiffPixelRatio` ou `threshold` baixos e justificados; nunca suba para fazer passar.
 
-## Verificação e recuperação
+## Exemplo
 
-**Aprovação** — Não há diferenças inexplicadas nem rolagem horizontal involuntária nas larguras testadas. Alterações intencionais estão documentadas.
+```ts
+test('início em 375 px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.clock.setFixedTime(new Date('2026-01-01T10:00:00Z'));
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot('inicio-375.png', {
+    fullPage: true, animations: 'disabled', mask: [page.getByTestId('avatar')]
+  });
+});
+```
 
-**Se falhar** — Reproduza no ambiente da captura original. Isole fontes, dados instáveis e animações antes de mudar tolerâncias. Não atualize imagens apenas para passar.
+## Erros e alternativas
 
-**Limite** — Sem referência anterior, marque a captura como candidata inicial. Teste movimento e interação também fora do modo estático.
+- Diferença em todo o texto: fonte ou antialiasing diferente entre máquinas; gere e compare no mesmo contêiner.
+- Falha intermitente: animação, carregamento tardio ou dado variável; estabilize antes de repetir.
+- Sem referência anterior: marque as capturas como candidatas iniciais e peça revisão humana.
 
-## Referências oficiais
+## Segurança
 
-[Playwright — comparações visuais](https://playwright.dev/docs/test-snapshots) · [Playwright — emulação](https://playwright.dev/docs/emulation)
+- Permissões: capture apenas ambientes locais ou de teste.
+- Dados privados: dados sintéticos; capturas não podem conter nomes, e-mails ou documentos reais, pois ficam versionadas.
+- Valide a entrada (ambiente igual ao da referência) e a saída (diferenças revisadas por pessoa antes de aceitar).
+- Atualizar referências é irreversível na prática se ninguém revisar: exija justificativa no PR; o Git preserva as anteriores para reverter.
+
+## Aprovação
+
+- [ ] Ambiente e dados fixos documentados.
+- [ ] Nenhuma diferença inexplicada nas larguras e estados testados.
+- [ ] Cada referência atualizada tem justificativa.
+- [ ] Limiar não foi aumentado para esconder falha.
+
+## Colaboração
+
+- `typography-engineering` — quando a diferença vier de troca de fonte, métricas ou carregamento tardio.
+
+## Validação
+
+- Reproduzível: o teste de exemplo no contêiner do CI.
+- Sucesso: duas execuções seguidas sem mudança passam com diferença zero.
+- Falha esperada: mudar o `padding` de um botão em 4 px gera diferença acima do limiar.
+- Limites: capturas estáticas não validam movimento, interação real nem leitores de tela.
+
+## Referências
+
+- [Comparações visuais (Playwright)](https://playwright.dev/docs/test-snapshots)
+- [Relógio (Playwright)](https://playwright.dev/docs/clock)
+- [Emulação (Playwright)](https://playwright.dev/docs/emulation)
+- Origem: EloNext, MIT.

@@ -1,44 +1,91 @@
 ---
 name: frontend-engineering
-description: "Use para implementar componentes interativos, navegação no cliente e sincronização entre estado da interface e dados remotos."
+description: "Use para implementar ou corrigir componentes interativos e estado no cliente (React, Vue, Svelte ou HTML/JS): fonte de verdade, estado na URL, carregamento, erro e vazio, corrida entre respostas, cancelamento, hidratação, foco e tamanho do bundle. Não use para visual e identidade (premium-web-design) nem para uma funcionalidade inteira com API e banco (fullstack-development)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Web · engenharia de interface"
+  reviewed: "2026-12-13"
 ---
-
 # Engenharia de interfaces
 
-## Quando usar
+## Ativação
 
-Use para implementar componentes interativos, navegação no cliente e sincronização entre estado da interface e dados remotos.
+Use quando um componente renderiza errado, perde estado, mostra resultado antigo, duplica envio, quebra o voltar do navegador ou quando é preciso implementar interação no cliente.
+Não use para definir a direção visual (`premium-web-design`) nem para entregar uma funcionalidade que também muda API e banco (`fullstack-development`).
 
-## Ferramentas
+## Entrada
 
-Inspetor do navegador, monitor de rede, testes de componentes e verificador de tipos disponíveis no projeto. Use Playwright para fluxos que dependem de eventos reais.
+- Framework e versão do `package.json`; padrão de estado já adotado (estado local, contexto, store, cache de dados como TanStack Query ou SWR, estado na URL). Siga o padrão existente.
+- Eventos do usuário, dados de entrada e saída e todos os estados: inicial, carregando, sucesso, vazio, erro, cancelado.
+- Ferramentas: DevTools (Elements, Network, Performance), React/Vue DevTools quando houver, testes de componente e Playwright.
 
 ## Procedimento
 
-1. Localize a fonte de verdade de cada dado. Enumere eventos do usuário, entradas, saídas, estados de carregamento, sucesso, ausência, erro e cancelamento.
-2. Escreva um teste que reproduza a transição relevante. Use papéis acessíveis e nomes visíveis para identificar elementos.
-3. Implemente controles HTML nativos sempre que possível. Mantenha o estado local no menor componente responsável, derive valores calculáveis e preserve o foco após alterações.
-4. Descarte respostas antigas com um identificador de solicitação ou AbortController. Libere assinaturas, temporizadores e observadores ao sair. Evite repetir mutações em cliques rápidos.
-5. Inverta a ordem de duas respostas em teste, simule falha e nova tentativa e verifique voltar e avançar do navegador. Execute scripts existentes de tipos, lint e testes.
+1. Fonte de verdade: cada dado tem um único dono. Derive valores calculáveis em vez de duplicar estado. Filtros, abas e paginação que o usuário quer compartilhar ficam na URL.
+2. Escreva primeiro o teste da transição (Testing Library ou Playwright) usando papel e nome acessível (`getByRole('button', { name: 'Salvar' })`).
+3. Controles nativos (`button`, `a`, `input`, `dialog`) antes de `div` clicável. Preserve o foco após atualizações e devolva-o ao fechar um diálogo.
+4. Corrida de respostas: cancele a anterior com `AbortController` ou ignore respostas cujo identificador não é o último. Em React, limpe efeitos (`return () => controller.abort()`).
+5. Mutações: desabilite o botão durante o envio e use chave de idempotência no servidor para cliques repetidos e novas tentativas.
+6. Renderização no servidor: o HTML inicial e a primeira renderização do cliente precisam coincidir; valores de data, aleatórios ou de `window` vão para efeitos ou para o servidor.
+7. Cascatas e bundle: requisições independentes em paralelo (`Promise.all`), importe sob demanda telas e bibliotecas pesadas (`import()`), evite arquivos-barril que puxam módulos inteiros e confira o relatório do build.
+8. Rode tipos, lint e testes do projeto; teste voltar e avançar, recarregar e link direto.
 
 ## Exemplo
 
-Na pesquisa de produtos, solicite “cam” e depois “camisa”. Resolva “camisa” primeiro e confirme que a resposta tardia de “cam” não altera o resultado exibido.
+```js
+let atual;
+async function buscar(termo) {
+  atual?.abort();
+  atual = new AbortController();
+  try {
+    const r = await fetch(`/api/produtos?q=${encodeURIComponent(termo)}`, { signal: atual.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    mostrar(await r.json());
+  } catch (e) {
+    if (e.name !== 'AbortError') mostrarErro('Não foi possível buscar. Tente de novo.');
+  }
+}
+```
+
+Teste: peça "cam" e depois "camisa", resolva "camisa" primeiro; o resultado exibido continua sendo "camisa".
+
+## Erros e alternativas
+
+- Atualização dupla: listeners registrados duas vezes ou efeito sem limpeza (React em modo estrito monta duas vezes no desenvolvimento).
+- Aviso de hidratação: compare o HTML do servidor com a primeira renderização; não silencie o aviso.
+- Estado some ao navegar: ele vivia num componente desmontado; suba para o dono certo ou para a URL.
+
+## Segurança
+
+- Permissões: o cliente nunca decide autorização; esconder um botão não protege a operação.
+- Dados privados: nada de tokens em `localStorage` quando o projeto usa cookie `HttpOnly`; não registre dados pessoais no console.
+- Valide entradas no cliente para ajudar o usuário e de novo no servidor. Na saída, evite `innerHTML`/`dangerouslySetInnerHTML` com dado do usuário; o framework já escapa texto.
+- Mudanças grandes de estado em commits pequenos e reversíveis; não apague dados locais do usuário sem confirmação.
 
 ## Aprovação
 
-Cada evento válido produz a transição prevista. O foco permanece utilizável, a tentativa seguinte funciona e a desmontagem não deixa assinaturas ativas.
+- [ ] Teste cobre a transição corrigida, inclusive respostas fora de ordem.
+- [ ] Estados de carregamento, vazio, erro e nova tentativa visíveis e acessíveis.
+- [ ] Voltar, avançar, recarregar e link direto preservam o estado esperado.
+- [ ] Tipos, lint e testes passam; nenhum aviso novo no console.
 
-## Tratamento de erros
+## Colaboração
 
-Se houver atualização duplicada, registre a sequência de eventos sem dados pessoais. Verifique listeners repetidos e efeitos sem limpeza antes de aplicar qualquer atraso artificial.
+- `accessibility-engineering` — quando o componente tiver foco, diálogo, menu ou leitura por leitor de tela.
+- `performance-engineering` — quando o bundle ou a interação (INP) estiver lenta.
+- `responsive-design` — quando o componente quebrar em telas pequenas.
 
-## Limitações
+## Validação
 
-Cancelar a espera do navegador não desfaz uma operação processada pelo servidor. Para escritas críticas, combine o controle do botão com idempotência no servidor.
+- Reproduzível: teste de componente que resolve as duas requisições em ordem invertida.
+- Sucesso: o resultado final corresponde à última busca.
+- Falha esperada: sem o `abort`, o teste mostra o resultado de "cam".
+- Limites: cancelar no navegador não desfaz o que o servidor já processou.
 
-## Referências oficiais
+## Referências
 
-- [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
-- [Localizadores no Playwright](https://playwright.dev/docs/locators)
-- [Histórico de navegação](https://developer.mozilla.org/en-US/docs/Web/API/History_API)
+- [AbortController (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- [Você talvez não precise de um efeito (React)](https://react.dev/learn/you-might-not-need-an-effect)
+- [Localizadores do Playwright](https://playwright.dev/docs/locators)
+- Origem: EloNext, MIT.

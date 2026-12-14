@@ -1,44 +1,84 @@
 ---
 name: professional-web-builder
-description: "Use ao criar ou ampliar um site profissional quando é preciso definir a arquitetura, a hierarquia de conteúdo e a jornada principal."
+description: "Use para criar ou ampliar um site institucional ou profissional com várias páginas: objetivos, arquitetura de informação e mapa do site, escolha de pilha (HTML estático, gerador ou framework), conteúdo, SEO técnico, formulários, desempenho, acessibilidade, analytics com consentimento e publicação. Não use para uma única página de conversão (landing-page-builder) nem só para a direção visual (premium-web-design)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Web · site profissional"
+  reviewed: "2026-12-13"
 ---
-
 # Construção de sites profissionais
 
-## Quando usar
+## Ativação
 
-Use ao criar ou ampliar um site profissional quando é preciso definir a arquitetura, a hierarquia de conteúdo e a jornada principal.
+Use ao criar ou reestruturar um site de empresa, escritório ou profissional com várias páginas e jornadas.
+Não use para uma página de campanha com um CTA (`landing-page-builder`), portfólio interativo (`interactive-portfolio`) ou só para identidade visual (`premium-web-design`).
 
-## Ferramentas
+## Entrada
 
-Navegador com ferramentas de desenvolvimento, Git e servidor local restrito aos arquivos públicos. Use o gerenciador e o comando de build já adotados quando houver.
+- Quem usa o site, o que precisa encontrar, a ação principal (contato, orçamento, agendamento) e um critério de sucesso observável.
+- Conteúdo disponível (textos, fotos autorizadas, dados da empresa) e o que falta.
+- Restrições: hospedagem (GitHub Pages, Firebase Hosting, Cloudflare Pages, servidor), manutenção por quem, formato exigido (por exemplo arquivo único).
 
 ## Procedimento
 
-1. Registre quem usará o site, o resultado esperado, a principal ação, o conteúdo disponível e um critério de sucesso observável. Marque suposições reversíveis.
-2. Examine rotas, identidade e integrações atuais. Compare duas referências do setor quanto à navegação e legibilidade. Derive uma composição original adequada à marca.
-3. Mapeie páginas, títulos, destinos de navegação e estados vazios. Para conteúdo estático, comece por HTML semântico e CSS. Justifique um framework por estado compartilhado, renderização ou manutenção. Preserve o formato de arquivo único se solicitado.
-4. Implemente primeiro a jornada principal, depois as secundárias. Defina metadados por rota, dimensões das imagens e hierarquia de títulos. Garanta acesso ao conteúdo essencial mesmo se scripts opcionais falharem.
-5. Sirva uma cópia pública local, percorra os caminhos por teclado, abra links diretos e recarregue rotas internas. Confira a versão de produção quando houver etapa de compilação.
+1. Arquitetura de informação: mapa do site com no máximo dois níveis, rótulos na linguagem do visitante, a jornada principal com até 3 cliques.
+2. Pilha pelo menor custo de manutenção: HTML e CSS para conteúdo estático; gerador estático para muitas páginas; framework só quando houver estado compartilhado ou dados dinâmicos. Preserve a pilha existente.
+3. HTML semântico com um `h1` por página, títulos em ordem e regiões; conteúdo essencial funciona sem JavaScript opcional.
+4. SEO técnico por página: `title` único, `meta description`, URL canônica, `sitemap.xml`, `robots.txt`, Open Graph e dados estruturados `Organization` ou `LocalBusiness` com dados reais.
+5. Formulários com validação, estados e destino funcional; proteção contra envio automatizado sem prejudicar acessibilidade.
+6. Desempenho e acessibilidade: imagens dimensionadas e modernas, fontes com `font-display`, metas de Core Web Vitals, contraste e teclado.
+7. Analytics só com consentimento para cookies não essenciais, sem dados pessoais em eventos.
+8. Sirva localmente, navegue por teclado, abra links diretos e recarregue rotas internas; confira o build de produção e páginas 404.
 
 ## Exemplo
 
-Para um escritório de arquitetura, conecte a lista de projetos ao detalhe e ao formulário de orçamento. Verifique que o nome do projeto aparece no envio de teste e sobrevive ao retorno para correção.
+Dados estruturados com informações reais do cliente, num elemento de script do tipo `application/ld+json`:
+
+```json
+{ "@context": "https://schema.org", "@type": "LocalBusiness",
+  "name": "Nome real", "url": "https://exemplo.com.br",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cidade", "addressCountry": "BR" } }
+```
+
+Valide no Teste de Resultados Avançados do Google e no validador do Schema.org.
+
+## Erros e alternativas
+
+- Rota funciona pela navegação e falha ao recarregar: a hospedagem não reescreve para o HTML certo; ajuste a regra ou gere arquivos por rota.
+- Conteúdo pendente: use marcador visível na revisão e liste as pendências; não publique texto de exemplo.
+- Cliente pede framework sem necessidade: explique o custo de manutenção e proponha o estático com caminho de evolução.
+
+## Segurança
+
+- Permissões: publicar e configurar domínio, DNS ou hospedagem exige autorização.
+- Dados privados: não publique telefones, e-mails ou endereços sem confirmação; formulários com aviso de uso dos dados (LGPD).
+- Valide entradas dos formulários no servidor e a saída (sem chaves de API no HTML, sem páginas de teste publicadas).
+- Cabeçalhos de segurança (CSP, `Referrer-Policy`) e HTTPS. Guarde a versão anterior publicada para reverter.
 
 ## Aprovação
 
-A ação principal termina no destino correto, os links internos respondem, a leitura segue uma ordem lógica e o console não apresenta erros novos nas rotas visitadas.
+- [ ] Jornada principal chega ao destino funcional; links internos respondem.
+- [ ] Cada página com título, descrição e canônica; sitemap e robots válidos.
+- [ ] Console sem erros novos; Core Web Vitals e acessibilidade conferidos.
+- [ ] Nenhum dado, depoimento ou imagem inventados; pendências listadas.
 
-## Tratamento de erros
+## Colaboração
 
-Se uma rota falhar apenas após recarregar, compare a URL com os arquivos produzidos e com as regras do servidor. Corrija a regra mínima no ambiente de teste e repita a navegação direta.
+- `premium-web-design` — para a direção visual antes da implementação.
+- `landing-page-builder` — para páginas de campanha dentro do site.
+- `deployment-engineering` — para publicação com staging e rollback.
 
-## Limitações
+## Validação
 
-Não invente depoimentos, dados empresariais ou integrações. Identifique conteúdo pendente, permissões de uso das imagens e etapas que exigem acesso à hospedagem.
+- Reproduzível: servidor local + script que visita todas as URLs do sitemap e verifica status 200 e `h1` único.
+- Sucesso: todas as páginas respondem 200, têm título único e passam no axe.
+- Falha esperada: uma URL do sitemap inexistente retorna 404 e o script falha.
+- Limites: posição em buscadores depende de fatores externos e não é garantida.
 
-## Referências oficiais
+## Referências
 
-- [Estrutura de documentos HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
-- [Fundamentos de desempenho web](https://web.dev/learn/performance/)
-- [Guia de SEO do Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Guia de SEO para iniciantes (Google)](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Dados estruturados de empresa local (Google)](https://developers.google.com/search/docs/appearance/structured-data/local-business)
+- [Estrutura de documentos HTML (MDN)](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
+- Origem: EloNext, MIT.
