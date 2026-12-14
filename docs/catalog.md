@@ -9,9 +9,9 @@ Search with your browser. Review license and requirements before running a tool.
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use quando materiais, iluminação procedural, partículas ou processamento por GPU exigirem escrever, revisar ou depurar shaders.
-[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU.
-[Seleção do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use ao integrar renderização GPU, escolher entre WebGPU e WebGL ou recuperar um canvas após perda de contexto.
+[Shaders em GLSL ES e WGSL](../skills/shader-development/SKILL.md) | skills | Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).
+[Cenas e ativos Three.js](../skills/threejs-engineering/SKILL.md) | skills | Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).
+[Seleção e robustez do caminho de renderização](../skills/webgl-webgpu/SKILL.md) | skills | Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).
 
 ## Agentes
 
@@ -38,10 +38,10 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Narrativa guiada pela rolagem](../skills/cinematic-scroll/SKILL.md) | skills | Use para sincronizar capítulos, movimentos de câmera ou revelações com a posição de rolagem.
-[Sequências GSAP](../skills/gsap-motion/SKILL.md) | skills | Use para sequências com sobreposição, timelines reversíveis e transições FLIP quando o projeto usa GSAP ou exige esse controle.
-[Desempenho de animações](../skills/motion-performance/SKILL.md) | skills | Use para investigar travamentos, custo de composição, excesso de repintura, consumo de memória e degradação de animações em aparelhos móveis.
-[Paralaxe com movimento limitado](../skills/parallax-engineering/SKILL.md) | skills | Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação.
+[Narrativa guiada pela rolagem](../skills/cinematic-scroll/SKILL.md) | skills | Use para narrativas guiadas pela rolagem: capítulos, cenas fixadas (pin), movimentos de câmera 3D ou revelações sincronizadas ao scroll com CSS scroll-driven animations (animation-timeline) ou GSAP ScrollTrigger, sem sequestrar a rolagem, com âncoras, teclado, CLS controlado e movimento reduzido. Não use para paralaxe decorativa simples (parallax-engineering).
+[Sequências com GSAP](../skills/gsap-motion/SKILL.md) | skills | Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll).
+[Desempenho de animações](../skills/motion-performance/SKILL.md) | skills | Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).
+[Paralaxe com movimento limitado](../skills/parallax-engineering/SKILL.md) | skills | Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll).
 
 ## Análise de dados de produto
 
@@ -59,9 +59,9 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Contratos de API](../skills/api-engineering/SKILL.md) | skills | Use para definir, consumir ou evoluir contratos de API, paginação, formatos de erro, compatibilidade e limites de requisição.
-[Serviços e processamento assíncrono](../skills/backend-engineering/SKILL.md) | skills | Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas.
-[SaaS e isolamento de organizações](../skills/saas-development/SKILL.md) | skills | Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente.
+[Contratos de API](../skills/api-engineering/SKILL.md) | skills | Use para projetar, consumir ou evoluir contratos de API (REST/HTTP, eventos, RPC): OpenAPI, recursos e métodos, códigos de status, formato de erro problem+json, paginação por cursor, filtros, idempotência, limites de taxa (429), versionamento, mudanças incompatíveis (breaking changes), descontinuação e testes de contrato com consumidores. Não use só para o contrato de um Worker Cloudflare (cloudflare-engineer).
+[Serviços, filas e consistência](../skills/backend-engineering/SKILL.md) | skills | Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture).
+[SaaS multi-inquilino](../skills/saas-development/SKILL.md) | skills | Use para sistemas SaaS multi-inquilino (B2B): organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security).
 
 ## Cloud
 
@@ -69,11 +69,11 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Contrato entre Worker e clientes](../skills/cloudflare-engineer/SKILL.md) | skills | Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).
 [Cloudflare Workers e Pages](../skills/cloudflare-engineering/SKILL.md) | skills | Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).
-[Custos e cotas](../skills/cost-optimization/SKILL.md) | skills | Use antes de adotar um serviço externo ou ao reduzir consumo de infraestrutura, armazenamento, rede, banco, CI e recursos compartilhados.
-[Implantação verificável](../skills/deployment-engineering/SKILL.md) | skills | Use para preparar builds, ambientes de homologação, publicação autorizada e retorno à versão anterior em pipelines de entrega.
-[Firebase em ambiente isolado](../skills/firebase-engineering/SKILL.md) | skills | Use para criar ou alterar fluxos de Firestore, Auth, regras de acesso, índices e funções Firebase sem tocar nos dados reais.
-[Cotas do Firebase](../skills/firebase-zero-cost/SKILL.md) | skills | Cotas do Firebase. Conte leituras por sessão, reconexões e listeners.
-[Organização do GitHub](../skills/github-maintainer/SKILL.md) | skills | Organização do GitHub. Examine git ls-files, referências, workflows e arquivos públicos.
+[Otimização de custos](../skills/cost-optimization/SKILL.md) | skills | Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).
+[Implantação e rollback](../skills/deployment-engineering/SKILL.md) | skills | Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering).
+[Firebase em ambiente isolado](../skills/firebase-engineering/SKILL.md) | skills | Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost).
+[Firebase dentro da cota](../skills/firebase-zero-cost/SKILL.md) | skills | Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering).
+[Manutenção de repositórios GitHub](../skills/github-maintainer/SKILL.md) | skills | Use para manter um repositório GitHub saudável e seguro: arquivos versionados (git ls-files), README, LICENSE, SECURITY.md e CODEOWNERS, proteção de branch e rulesets, permissões de workflows, Dependabot e secret scanning, revisão antes de tornar público, issues, PRs e releases. Não use para auditar um PR específico (security-auditor).
 [check](../.github/workflows/check.yml) | workflows | Fluxo de trabalho no GitHub Actions.
 [codeql](../.github/workflows/codeql.yml) | workflows | Fluxo de trabalho no GitHub Actions.
 [discovery](../.github/workflows/discovery.yml) | workflows | Fluxo de trabalho no GitHub Actions.
@@ -82,16 +82,16 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Blog com fontes](../skills/blog-editor/SKILL.md) | skills | Blog com fontes. Defina leitor, problema, pergunta e fontes primárias.
+[Edição de blog com fontes](../skills/blog-editor/SKILL.md) | skills | Use para escrever ou editar artigos e posts técnicos: leitor e pergunta definidos, fontes primárias citadas com data, título e resumo claros, estrutura com subtítulos, exemplos verificados, opinião separada de evidência, direitos de imagens e trechos, metadados para SEO e revisão de leitura no celular antes de publicar. Não use para planos de aula (lesson-design).
 [Design de conversas](../skills/chat-design/SKILL.md) | skills | Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering).
 
 ## Dados
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Arquitetura e migrações de dados](../skills/database-architecture/SKILL.md) | skills | Use para modelar persistência, definir índices e restrições ou alterar esquemas de forma compatível com dados existentes.
-[Leitura de PDFs](../skills/pdf-ocr/SKILL.md) | skills | Leitura de PDFs. Extraia primeiro a camada de texto.
-[Relatórios em planilhas](../skills/spreadsheet-report/SKILL.md) | skills | Relatórios em planilhas. Defina unidade, período, chave exclusiva e política de nulos.
+[Modelagem e migrações de banco](../skills/database-architecture/SKILL.md) | skills | Use para modelar dados e mudar esquemas com segurança em bancos relacionais (PostgreSQL, MySQL, SQLite) e documentais: entidades, chaves, restrições, índices compostos e EXPLAIN, transações e isolamento, migrações expand/contract sem bloquear tabelas (CREATE INDEX CONCURRENTLY), backfill em lotes, backup e restauração testados. Não use para regras e índices do Firestore (firebase-engineering).
+[Leitura de PDFs e OCR](../skills/pdf-ocr/SKILL.md) | skills | Use para extrair texto, tabelas e campos de PDFs e documentos digitalizados: camada de texto primeiro (pdftotext, pypdf, pdfplumber), OCR só em páginas sem texto (Tesseract com idioma por), ordem de leitura e colunas, tabelas, conferência de acentos, números e valores monetários, marcação de campos incertos e proteção de dados pessoais. Não use para montar o relatório final em planilha (spreadsheet-report).
+[Relatórios em planilhas](../skills/spreadsheet-report/SKILL.md) | skills | Use para montar relatórios em planilhas e CSV a partir de dados brutos: unidade, período e fuso, chave exclusiva e duplicados, política de nulos, tipos e formato brasileiro, agregações conferidas por cálculo independente, fórmulas em vez de valores colados, trilha de transformação e gráficos legíveis. Não use para extrair dados de PDFs (pdf-ocr).
 
 ## Descoberta de produto
 
@@ -151,16 +151,16 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Plano de aula](../skills/lesson-design/SKILL.md) | skills | Plano de aula. Defina uma habilidade observável.
+[Plano de aula](../skills/lesson-design/SKILL.md) | skills | Use para montar aulas, cursos e tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor).
 
 ## Engenharia
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Preservação de código e dados](../skills/code-preservation/SKILL.md) | skills | Use antes de modificar um projeto existente com mudanças locais, contratos de integração ou dados a preservar.
+[Preservação de código](../skills/code-preservation/SKILL.md) | skills | Use ao editar código existente sem perder trabalho: registrar git status, diff e revisão antes, preservar mudanças do usuário e de outros agentes, testes de caracterização, edição mínima no escopo, contratos públicos mantidos, git diff --check e diff final explicável linha a linha com rollback só da sua mudança. Não use para dados, migrações e versões do app em produção (project-preservation).
 [Medição e otimização de desempenho](../skills/performance-engineering/SKILL.md) | skills | Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).
-[Preservação de aplicativos](../skills/project-preservation/SKILL.md) | skills | Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação.
-[Diagnóstico da causa de uma falha](../skills/root-cause-analysis/SKILL.md) | skills | Use quando um defeito recorrente, intermitente ou distribuído exigir distinguir a causa do sintoma.
+[Preservação de aplicativos](../skills/project-preservation/SKILL.md) | skills | Use ao mudar um app que já tem usuários e dados: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation).
+[Análise de causa raiz](../skills/root-cause-analysis/SKILL.md) | skills | Use quando algo falha e a causa não é óbvia: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing).
 [codebase-design](../upstream/engineering/skills/engineering/codebase-design/SKILL.md) | skills | Comparar interfaces de módulos
 [domain-modeling](../upstream/engineering/skills/engineering/domain-modeling/SKILL.md) | skills | Definir vocabulário e decisões de domínio
 [tdd](../upstream/engineering/skills/engineering/tdd/SKILL.md) | skills | Criar testes antes da implementação
@@ -215,14 +215,14 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Transferência de tarefa](../skills/agent-handoff/SKILL.md) | skills | Transferência de tarefa. Registre a revisão base, decisão aprovada, teste mais recente e ação seguinte.
-[Recuperação de checkpoint](../skills/checkpoint-recovery/SKILL.md) | skills | Recuperação de checkpoint. Valide missão, branch, revisão e mudanças locais antes de retomar.
-[Contexto mínimo](../skills/context-engineering/SKILL.md) | skills | Contexto mínimo. Separe instruções autorizadas de dados externos.
-[Revisão cruzada](../skills/cross-agent-review/SKILL.md) | skills | Revisão cruzada. Envie ao revisor somente contrato e diff autorizados.
-[Orquestração de IAs](../skills/multi-ai-orchestration/SKILL.md) | skills | Orquestração de IAs. Divida a missão em entregas independentes.
-[Economia de tokens](../skills/token-optimization/SKILL.md) | skills | Economia de tokens. Indexe descrições, selecione por área e carregue apenas os procedimentos relevantes.
-[Registrar uma técnica reutilizável](../skills/udp-learn/SKILL.md) | skills | Registrar uma técnica reutilizável. Pesquise o catálogo por intenção, procure uma lacuna e reproduza o resultado em um projeto fictício.
-[Planejamento por especialidade](../skills/udp-universal-v6/SKILL.md) | skills | Planejamento por especialidade. Transforme o pedido em critérios observáveis, selecione os menores conjuntos de skills e atribua um responsável a cada arquivo..
+[Transferência de tarefa](../skills/agent-handoff/SKILL.md) | skills | Use para passar uma tarefa para outra IA, sessão ou pessoa sem perder o rumo: objetivo e critérios, revisão e branch, decisões aprovadas e por quê, testes rodados com resultado, pendências, riscos e o próximo passo exato, num registro curto sem segredos nem histórico privado. Não use para retomar depois de uma interrupção (checkpoint-recovery).
+[Recuperação de checkpoint](../skills/checkpoint-recovery/SKILL.md) | skills | Use para retomar com segurança uma tarefa interrompida (limite de uso, queda, troca de máquina): conferir missão, branch, revisão HEAD e alterações locais não commitadas, preservar o que existe, repetir só a etapa interrompida se for idempotente e evitar efeitos externos duplicados. Não use para escrever a passagem de tarefa (agent-handoff).
+[Engenharia de contexto](../skills/context-engineering/SKILL.md) | skills | Use para decidir o que entra no contexto de um agente: instruções autorizadas separadas de dados externos não confiáveis (páginas, arquivos, issues), defesa contra prompt injection, trechos delimitados com fonte e versão, resumos fiéis, ordem e limite do contexto e verificação de que o contrato da tarefa prevalece. Não use só para medir e reduzir tokens (token-optimization).
+[Revisão cruzada](../skills/cross-agent-review/SKILL.md) | skills | Use para pedir ou fazer a revisão independente do trabalho de outra IA ou pessoa: revisor recebe só contrato e diff autorizados, critérios definidos antes, cada objeção com evidência, reprodução e severidade, falsos positivos descartados e decisão final com o responsável. Não use como verificação final do próprio trabalho (self-verification).
+[Orquestração de várias IAs](../skills/multi-ai-orchestration/SKILL.md) | skills | Use para dividir uma missão entre várias IAs ou agentes (Codex, Claude Code, Gemini CLI, Copilot, Cursor): entregas independentes com dependências explícitas, um único dono por arquivo, branch ou worktree por agente, contrato e critérios fixos, orçamento e limites, revisão isolada e integração controlada. Não use para a passagem de uma tarefa a um sucessor (agent-handoff).
+[Economia de tokens](../skills/token-optimization/SKILL.md) | skills | Use para gastar menos contexto e tokens em tarefas de agentes: medir antes e depois, carregamento progressivo de skills (descrição primeiro, procedimento sob demanda), busca BM25 no catálogo, trechos em vez de arquivos inteiros, resumos por revisão com invalidação, cache de prompt e saídas curtas. Não use para separar instruções de dados não confiáveis (context-engineering).
+[Registrar uma técnica reutilizável](../skills/udp-learn/SKILL.md) | skills | Use para transformar uma técnica descoberta numa contribuição reutilizável da biblioteca: buscar no catálogo para evitar duplicata, confirmar a lacuna, reproduzir num projeto fictício, isolar um exemplo mínimo genérico, registrar licença, autoria, limites e testes, e propor um PR revisado sem material privado. Não use para avaliar uma dependência externa (dependency-intelligence).
+[Planejamento por especialidade](../skills/udp-universal-v6/SKILL.md) | skills | Use no início de uma tarefa para planejar e escolher especialistas: transformar o pedido em critérios observáveis, definir escopo e arquivos permitidos, selecionar o menor conjunto de skills pelo catálogo, resolver conflitos entre skills, atribuir um dono por arquivo, orçamento e evidências exigidas na entrega. Não use para dividir entre várias IAs (multi-ai-orchestration).
 [EloNext Labs](../plugins/elonext/plugin.json) | plugins | Instala as skills públicas no Codex CLI.
 [Labs CLI](../scripts/labs.py) | tools | Busca, composição e instalação local.
 [Orquestrador](../orchestration/__init__.py) | tools | Coordenar tarefas e checkpoints locais.
@@ -232,7 +232,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Simulação de jogos](../skills/game-loop/SKILL.md) | skills | Simulação de jogos. Separe atualização em passo fixo da renderização.
+[Loop de jogo e simulação](../skills/game-loop/SKILL.md) | skills | Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion).
 
 ## Marketing e crescimento
 
@@ -251,20 +251,20 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Ciclo de vida Android](../skills/android-engineer/SKILL.md) | skills | Ciclo de vida Android. Mapeie Activity, ViewModel e serviço.
-[Assinatura Android](../skills/android-signing/SKILL.md) | skills | Assinatura Android. Use apksigner verify --print-certs no APK final.
-[Atualizações de APK](../skills/android-updater/SKILL.md) | skills | Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote.
-[Aplicativos móveis](../skills/mobile-app-engineering/SKILL.md) | skills | Use ao desenvolver ou corrigir aplicativos móveis nativos ou multiplataforma com permissões, ciclo de vida, armazenamento e empacotamento.
-[Login Google no Android](../skills/udp-android-oauth-check/SKILL.md) | skills | Login Google no Android. Extraia package e SHA-1 do APK instalado.
+[Ciclo de vida Android](../skills/android-engineer/SKILL.md) | skills | Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).
+[Assinatura Android](../skills/android-signing/SKILL.md) | skills | Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check).
+[Atualizações de apps Android](../skills/android-updater/SKILL.md) | skills | Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager).
+[Aplicativos móveis](../skills/mobile-app-engineering/SKILL.md) | skills | Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer).
+[Login com Google no Android](../skills/udp-android-oauth-check/SKILL.md) | skills | Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing).
 
 ## Pesquisa
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Comparação de apps de comunicação](../skills/competitive-benchmarking/SKILL.md) | skills | Comparação de apps de comunicação. Fixe duração, dispositivos, rede e mídia iguais para os produtos permitidos.
-[Pesquisa comparativa orientada à tarefa](../skills/competitive-research/SKILL.md) | skills | Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar.
-[Avaliação de dependências](../skills/dependency-intelligence/SKILL.md) | skills | Use ao propor uma biblioteca, investigar alertas de dependências ou avaliar a troca de versão de um pacote específico.
-[Atualização tecnológica sob demanda](../skills/technology-update-audit/SKILL.md) | skills | Use quando houver pedido de atualização tecnológica ou quando uma decisão depender de versões, suporte, vulnerabilidades, preços ou plugins atuais.
+[Benchmark de apps de comunicação](../skills/competitive-benchmarking/SKILL.md) | skills | Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).
+[Pesquisa competitiva](../skills/competitive-research/SKILL.md) | skills | Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking).
+[Avaliação de dependências](../skills/dependency-intelligence/SKILL.md) | skills | Use para decidir adicionar, atualizar ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).
+[Auditoria de atualização tecnológica](../skills/technology-update-audit/SKILL.md) | skills | Use para auditar se o stack está atual e suportado: inventário de versões (runtime, frameworks, SDKs, APIs de plataforma), fim de vida (EOL) e LTS, notas de versão e breaking changes, exigências de lojas e plataformas, fontes oficiais com data de consulta, plano de migração priorizado com teste e rollback. Não use para decidir um pacote específico (dependency-intelligence).
 [GitHub Discovery](../discovery/discover.py) | tools | Pesquisar e classificar repositórios públicos.
 
 ## Pesquisa de mercado
@@ -330,7 +330,7 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
 [Guard](../scripts/guard.py) | security | Analisa o índice Git e, com --history, todo o histórico, sem exibir os valores encontrados.
-[Autenticação e autorização](../skills/authentication-security/SKILL.md) | skills | Use para implementar ou revisar login, OAuth, cookies, sessões, recuperação de conta e permissões por recurso em código próprio.
+[Autenticação e sessão](../skills/authentication-security/SKILL.md) | skills | Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit).
 [Revisão defensiva de segurança](../skills/security-audit/SKILL.md) | skills | Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).
 [Auditoria de segurança de uma entrega](../skills/security-auditor/SKILL.md) | skills | Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).
 
@@ -338,19 +338,19 @@ Recurso / Resource | Tipo / Type | Uso / Purpose
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Construção de testes automatizados](../skills/automated-testing/SKILL.md) | skills | Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável.
+[Testes automatizados](../skills/automated-testing/SKILL.md) | skills | Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing).
 [Regressão entre dispositivos e redes](../skills/regression-tester/SKILL.md) | skills | Use para testar regressão de fluxos com dois lados (chamada, chat, envio de arquivo, pareamento) numa matriz de aparelhos, sistemas, versões do app e redes (Wi-Fi, 4G, perda), com evidência por combinação. Não use para regressão de código após uma correção (regression-testing).
 [Testes de regressão](../skills/regression-testing/SKILL.md) | skills | Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression).
-[Verificação final por evidência](../skills/self-verification/SKILL.md) | skills | Use para integrar resultados de uma tarefa complexa, revisar alegações de conclusão ou resolver uma falha antes da entrega.
+[Verificação final por evidência](../skills/self-verification/SKILL.md) | skills | Use antes de declarar uma tarefa concluída: matriz requisito → evidência, comandos reexecutados na revisão atual, saída real conferida (código de saída, contagem de testes), status APROVADO, REPROVADO, PENDENTE ou NÃO APLICÁVEL, nada não verificado apresentado como feito e relatório fiel com limites. Não use para escrever os testes (automated-testing).
 [Regressão visual](../skills/visual-regression/SKILL.md) | skills | Use para detectar mudanças visuais não intencionais comparando capturas antes e depois (Playwright toHaveScreenshot ou equivalente): ambiente fixo, fontes e dados estáveis, animações desligadas, máscaras, limiares, larguras e estados (foco, erro, modal), revisão das diferenças e atualização justificada das referências. Não use para testes funcionais de regressão (regression-testing).
 
 ## Vídeo
 
 Recurso / Resource | Tipo / Type | Uso / Purpose
 ---|---|---
-[Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Grade de transmissões. Associe cada origem a uma chave estável e um elemento de vídeo.
+[Grade de transmissões](../skills/multi-stream-rendering/SKILL.md) | skills | Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).
 [Desempenho de mídia em tempo real](../skills/performance-engineer/SKILL.md) | skills | Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).
-[Diagnóstico WebRTC](../skills/webrtc-engineer/SKILL.md) | skills | Diagnóstico WebRTC. Siga a cadeia captura, encoder, RTP, ICE, decodificação e reprodução.
+[WebRTC: sinalização e conectividade](../skills/webrtc-engineer/SKILL.md) | skills | Use para diagnosticar e construir chamadas de vídeo e voz WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).
 
 ## Web
 

@@ -1,18 +1,79 @@
 ---
 name: project-preservation
-description: "Preservação de aplicativos. Registre a revisão, mudanças do usuário e invariantes de dados e autenticação."
+description: "Use ao mudar um app que já tem usuários e dados: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Engenharia · preservação de aplicativos"
+  reviewed: "2026-12-13"
 ---
-
 # Preservação de aplicativos
+
+## Ativação
+
+Use antes de refatorações grandes, trocas de banco ou provedor, mudanças de autenticação, migrações e novas versões de apps publicados.
+Não use para a disciplina de diff na edição (`code-preservation`) nem para modelagem de esquema (`database-architecture`).
+
+## Entrada
+
+- Revisão atual, versão publicada e versões de cliente ainda em uso.
+- Dados persistidos (banco, storage, localStorage, arquivos), contas e sessões.
+- Contratos externos: URLs, APIs, deep links, formatos de exportação.
 
 ## Procedimento
 
-Registre a revisão, mudanças do usuário e invariantes de dados e autenticação. Delimite o diff e planeje reversão sem apagar dados.
+1. Inventário do que precisa sobreviver: dados, contas e sessões, URLs e links, configurações do usuário, integrações.
+2. Invariantes verificáveis: contagem de registros, totais, login de uma conta de teste, URLs respondendo.
+3. Backup antes da mudança e restauração testada numa cópia (backup não testado não conta).
+4. Migrações compatíveis: expandir, migrar em lotes, contrair depois; versão nova lê dados antigos.
+5. Clientes instalados: a API continua atendendo a versão antiga do app até a adoção da nova.
+6. Ensaie numa cópia com dados anonimizados: migração, login, fluxo principal e retorno à versão anterior.
+7. Rollback escrito: como voltar código e dados, quanto tempo leva, quem decide.
+8. Após publicar, confira os invariantes e guarde o backup pelo período combinado.
 
-## Exemplo de validação
+## Exemplo
 
-Compare login, migração e retorno à versão compatível em uma cópia.
+```sh
+pg_dump -Fc app > backup-$(date +%F).dump            # backup
+createdb app_ensaio && pg_restore -d app_ensaio backup-$(date +%F).dump   # restauração testada
+psql app_ensaio -c "select count(*) from pedidos"    # invariante antes e depois da migração
+```
 
-## Limites
+## Erros e alternativas
 
-Trabalhe com dados sintéticos ou autorizados. Informe ambiente, evidência e pendências. Se não puder executar o teste, entregue o roteiro e identifique a lacuna.
+- Restauração falha: o backup não serve; pare a mudança até corrigir.
+- App antigo quebra após deploy: contrato removido cedo; restaure o campo ou rota.
+- Rollback impossível por migração: publique correção compatível em vez de voltar.
+
+## Segurança
+
+- Permissões: mudanças em produção e restaurações só com autorização do responsável.
+- Dados privados: ensaios com cópia anonimizada; backups criptografados pelo serviço e com acesso restrito.
+- Valide a entrada (inventário e invariantes antes) e a saída (mesmos invariantes depois).
+- Nenhuma exclusão de dados ou contas sem backup restaurável e aprovação; prefira desativar a apagar.
+
+## Aprovação
+
+- [ ] Inventário e invariantes escritos.
+- [ ] Backup restaurado com sucesso numa cópia.
+- [ ] Versão antiga do cliente testada contra o servidor novo.
+- [ ] Rollback de código e dados documentado e ensaiado.
+
+## Colaboração
+
+- `code-preservation` — para a disciplina de diff durante a edição.
+- `database-architecture` — para migrações de esquema.
+
+## Validação
+
+- Reproduzível: ensaio em cópia com migração, login e rollback.
+- Sucesso: invariantes iguais antes e depois, e após o rollback.
+- Falha esperada: uma migração sem backup testado é bloqueada.
+- Limites: cópias anonimizadas podem não reproduzir todos os casos de produção.
+
+## Referências
+
+- [PostgreSQL: backup e restauração](https://www.postgresql.org/docs/current/backup.html)
+- [Android: compatibilidade de versões](https://developer.android.com/guide/topics/manifest/uses-sdk-element)
+- [Firestore: exportar e importar](https://firebase.google.com/docs/firestore/manage-data/export-import)
+- Origem: EloNext, MIT.

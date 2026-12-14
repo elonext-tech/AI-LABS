@@ -1,44 +1,83 @@
 ---
 name: backend-engineering
-description: "Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas."
+description: "Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Backend · serviços e filas"
+  reviewed: "2026-12-13"
 ---
+# Serviços, filas e consistência
 
-# Serviços e processamento assíncrono
+## Ativação
 
-## Quando usar
+Use quando um job processa o mesmo evento duas vezes, um webhook precisa ser seguro para repetir, mensagens se perdem, há condições de corrida ou é preciso desenhar processamento assíncrono.
+Não use para o formato público da API (`api-engineering`) nem para esquema e índices (`database-architecture`).
 
-Use para serviços de domínio, filas, tarefas assíncronas, consistência de escrita, idempotência e recuperação de falhas.
+## Entrada
 
-## Ferramentas
-
-Executor de testes do serviço, persistência isolada, relógio controlável e coletor de logs ou métricas. Use a fila existente quando o fluxo exigir processamento assíncrono.
+- Operação: pré-condições, invariantes (saldo nunca negativo, pedido pago uma vez), efeitos externos (pagamento, e-mail) e ponto de confirmação.
+- Infraestrutura: banco, fila ou broker (garantia de entrega, ordenação, visibilidade), executores de jobs.
+- Comportamento esperado em duplicidade, falha temporária e falha permanente.
 
 ## Procedimento
 
-1. Identifique pré-condições, invariantes do domínio, efeitos externos e ponto de confirmação da operação. Defina o comportamento esperado em duplicidade ou indisponibilidade.
-2. Valide entradas e autorização na fronteira do serviço. Separe a regra de negócio das chamadas de rede para exercitá-la em testes.
-3. Agrupe escritas relacionadas em uma transação curta. Quando a publicação de um evento precisar acompanhar a confirmação, avalie uma caixa de saída transacional já suportada.
-4. Defina prazo de espera, limite de tentativas e atraso crescente com variação para erros transitórios. Só repita operações que tolerem duplicação ou tenham garantia de idempotência.
-5. Teste sucesso, entrada inválida, entrega repetida e interrupção após confirmar a escrita. Registre duração e resultado por identificador de operação sem dados sensíveis.
+1. Valide entrada e autorização na fronteira; regra de negócio separada da rede para ser testável.
+2. Idempotência: chave por operação (id do evento, `Idempotency-Key`) gravada com o resultado na mesma transação; repetição retorna o resultado gravado.
+3. Transações curtas, sem chamadas de rede dentro; use restrições do banco (único, verificação) para garantir invariantes sob concorrência.
+4. Publicar evento junto com a escrita: outbox transacional (grava evento na mesma transação, um processo publica depois).
+5. Retries só para erros transitórios, com timeout por tentativa, backoff exponencial com jitter e limite; erros permanentes vão direto para a fila de mensagens mortas (DLQ) com motivo.
+6. Consumidores assumem entrega pelo menos uma vez e possivelmente fora de ordem; use versão ou sequência quando a ordem importa.
+7. Efeitos externos sem transação comum: saga com compensação explícita.
+8. Observabilidade: log estruturado e trace com id da operação, duração, tentativa e resultado, sem dados sensíveis; métricas de fila (idade da mensagem, DLQ).
+9. Teste sucesso, entrada inválida, entrega repetida, concorrência e queda após a escrita e antes da confirmação.
 
 ## Exemplo
 
-Em um processamento de pedido, grave a chave do evento e o resultado na mesma transação. Reentregue o evento após uma falha simulada e confira se o saldo muda apenas uma vez.
+```sql
+BEGIN;
+INSERT INTO eventos_processados (evento_id, resultado) VALUES ($1, 'ok')
+  ON CONFLICT (evento_id) DO NOTHING;
+-- se nenhuma linha foi inserida, o evento já foi processado: ROLLBACK e retorne o resultado anterior
+UPDATE contas SET saldo = saldo - $2 WHERE id = $3 AND saldo >= $2;
+COMMIT;
+```
+
+## Erros e alternativas
+
+- Saldo alterado duas vezes: falta chave de idempotência ou ela é gravada fora da transação.
+- Fila cresce sem parar: consumidor falhando em loop; confira a DLQ e o limite de tentativas.
+- Sem suporte a outbox na pilha: registre o risco de evento perdido e use reconciliação periódica.
+
+## Segurança
+
+- Permissões: credenciais de serviço com menor privilégio; reprocessar ou reenviar efeitos de produção exige autorização.
+- Dados privados: mensagens e logs sem dados pessoais desnecessários; criptografia em trânsito.
+- Valide a entrada de cada mensagem (esquema, versão, origem assinada em webhooks) e a saída (efeito aplicado uma vez).
+- Reprocessamento da DLQ é potencialmente destrutivo: ensaie em cópia, com idempotência garantida e plano de reversão.
 
 ## Aprovação
 
-A regra de negócio permanece válida após reexecução. As falhas permanentes têm destino observável e as temporárias não geram repetição ilimitada.
+- [ ] Repetir o mesmo evento não muda o resultado.
+- [ ] Erros transitórios com retry limitado; permanentes na DLQ com motivo.
+- [ ] Invariantes garantidos sob concorrência.
+- [ ] Logs e métricas por id de operação, sem dados sensíveis.
 
-## Tratamento de erros
+## Colaboração
 
-Se o consumidor travar, compare o último estado confirmado ao estado da fila. Reproduza o ponto de interrupção em isolamento antes de planejar reprocessamento.
+- `database-architecture` — para restrições, índices e migrações que garantem os invariantes.
+- `root-cause-analysis` — quando a duplicidade for intermitente e sem causa clara.
 
-## Limitações
+## Validação
 
-Transações locais não garantem atomicidade com terceiros. Declare as condições de compensação e não reenvie efeitos de produção sem autorização.
+- Reproduzível: teste que entrega o mesmo evento duas vezes e em paralelo.
+- Sucesso: o saldo muda uma vez e a segunda entrega retorna o resultado gravado.
+- Falha esperada: sem a tabela de eventos processados, o saldo muda duas vezes.
+- Limites: transação local não garante atomicidade com terceiros; compensação depende do provedor.
 
-## Referências oficiais
+## Referências
 
-- [Transações no PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html)
-- [Mensagens e confirmação no RabbitMQ](https://www.rabbitmq.com/docs/confirms)
-- [Observabilidade com OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/)
+- [Transactional outbox (microservices.io)](https://microservices.io/patterns/data/transactional-outbox.html)
+- [Timeouts, retries e backoff com jitter (AWS Builders' Library)](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [CloudEvents](https://cloudevents.io/)
+- Origem: EloNext, MIT.

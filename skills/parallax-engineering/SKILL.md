@@ -1,46 +1,89 @@
 ---
 name: parallax-engineering
-description: "Use para deslocar camadas decorativas em função do ponteiro ou da rolagem sem interferir com a leitura e a navegação."
+description: "Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Animação · paralaxe"
+  reviewed: "2026-12-13"
 ---
-
 # Paralaxe com movimento limitado
 
-## Ferramentas
+## Ativação
 
-CSS transform, Pointer Events ou scroll, requestAnimationFrame e emulação de movimento reduzido.
+Use para dar profundidade a um hero ou fundo com camadas que se movem levemente com o ponteiro ou a rolagem.
+Não use para narrativas por capítulos com pin (`cinematic-scroll`) nem para cenas 3D (`threejs-engineering`).
 
-## Execução
+## Entrada
 
-1. Separe conteúdo interativo de camadas decorativas. Defina amplitude máxima por camada e margem para que as bordas não apareçam.
-2. Normalize coordenadas pelo tamanho real do contêiner. Recalcule a geometria quando o layout mudar e trate dimensões zero.
-3. Armazene a entrada mais recente, agende no máximo uma escrita por quadro e transforme somente a camada decorativa.
-4. Em dispositivos sem hover, use composição estática para efeitos de ponteiro. Zere deslocamentos e cancele callbacks ao perder foco, sair ou ativar movimento reduzido.
+- Camadas: quais são decorativas (podem se mover) e quais são conteúdo (texto, botões; nunca se movem).
+- Gatilho: ponteiro, rolagem ou ambos; amplitude máxima aceitável (por exemplo 8 a 24 px).
+- Aparelhos-alvo, incluindo toque sem hover.
+
+## Procedimento
+
+1. Separe as camadas decorativas do conteúdo interativo; só as decorativas recebem `transform`. Dê margem para as bordas não aparecerem no deslocamento máximo.
+2. Rolagem simples: prefira CSS (`animation-timeline: scroll()` com `@supports`) antes de JavaScript.
+3. Em JavaScript, ouvintes `pointermove` e `scroll` com `{ passive: true }` só armazenam o último valor; um único `requestAnimationFrame` aplica `translate3d` por quadro.
+4. Normalize pela caixa do contêiner (medida no início e em `ResizeObserver`), não pelo elemento animado; trate largura zero.
+5. Não leia layout (`getBoundingClientRect`) dentro do quadro de escrita; isso força layout síncrono.
+6. Sem hover (`@media (hover: none)`), desligue paralaxe por ponteiro; evite sensores de orientação sem necessidade e permissão.
+7. `prefers-reduced-motion: reduce`, perda de foco da janela e aba oculta zeram deslocamentos e cancelam o quadro agendado.
+8. `will-change: transform` só nas camadas animadas, enquanto animam.
 
 ## Exemplo
 
-Calcule o deslocamento horizontal em pixels sem ultrapassar a amplitude configurada.
-
 ```js
-function offsetX(pointerX, left, width, amplitude = 8) {
-  if (width <= 0) return 0;
-  const x = 2 * (pointerX - left) / width - 1;
-  return Math.max(-1, Math.min(1, x)) * amplitude;
+function deslocamento(x, inicio, largura, amplitude = 8) {
+  if (largura <= 0) return 0;
+  const n = Math.max(-1, Math.min(1, (2 * (x - inicio)) / largura - 1));
+  return n * amplitude;
 }
-console.assert(offsetX(50, 0, 100) === 0);
-console.assert(offsetX(125, 0, 100) === 8);
+let ultimo = null, agendado = false;
+palco.addEventListener('pointermove', (e) => {
+  ultimo = e.clientX;
+  if (!agendado) { agendado = true; requestAnimationFrame(() => {
+    agendado = false;
+    camada.style.transform = `translate3d(${deslocamento(ultimo, caixa.left, caixa.width)}px,0,0)`;
+  }); }
+}, { passive: true });
+console.assert(deslocamento(50, 0, 100) === 0 && deslocamento(125, 0, 100) === 8);
 ```
+
+## Erros e alternativas
+
+- Camada treme: o cálculo usa a caixa do elemento que está se movendo; meça o contêiner fixo.
+- Rolagem perde fluidez: leitura de layout no caminho de escrita ou ouvinte não passivo.
+- Bordas aparecem: aumente a margem da camada ou reduza a amplitude.
+
+## Segurança
+
+- Permissões: sensores de movimento só com permissão explícita e necessidade real.
+- Dados privados: não registre posição do ponteiro ou de rolagem do usuário.
+- Valide a entrada (largura do contêiner > 0, valores finitos) e a saída (deslocamento limitado à amplitude).
+- Desligar o efeito (classe ou preferência) volta ao layout estático, que é o caminho de reversão.
 
 ## Aprovação
 
-No centro o deslocamento é zero. Os extremos não geram rolagem horizontal. A posição clicável de botões permanece previsível, inclusive com zoom de 200%.
+- [ ] Conteúdo e botões nunca se movem; cliques previsíveis com zoom de 200%.
+- [ ] Deslocamento zero no centro e limitado nos extremos, sem rolagem lateral.
+- [ ] Desligado com movimento reduzido, sem hover e com aba oculta.
+- [ ] Uma escrita por quadro, ouvintes passivos.
 
-## Falhas e limites
+## Colaboração
 
-Se a camada oscilar, meça o contêiner fixo em vez do elemento animado. Se a rolagem perder fluidez, remova leituras de layout do caminho de escrita.
+- `motion-performance` — quando a paralaxe causar queda de quadros.
 
-Evite sensores de orientação sem necessidade e consentimento. Deslocamentos planos não representam uma cena tridimensional com oclusão.
+## Validação
 
-## Referências oficiais
+- Reproduzível: as asserções da função `deslocamento` e um teste Playwright com `reducedMotion: 'reduce'` verificando `transform` nulo.
+- Sucesso: centro = 0, extremo = amplitude, movimento reduzido sem transformação.
+- Falha esperada: largura zero sem guarda retorna `NaN` e a asserção falha.
+- Limites: deslocamento plano não reproduz oclusão de uma cena 3D.
 
-- [MDN, Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
-- [MDN, movimento reduzido](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+## Referências
+
+- [Pointer Events (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+- [prefers-reduced-motion (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+- [Evitar layout síncrono forçado (web.dev)](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+- Origem: EloNext, MIT.

@@ -1,43 +1,81 @@
 ---
 name: saas-development
-description: "Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente."
+description: "Use para sistemas SaaS multi-inquilino (B2B): organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Backend · SaaS multi-inquilino"
+  reviewed: "2026-12-13"
 ---
+# SaaS multi-inquilino
 
-# SaaS e isolamento de organizações
+## Ativação
 
-## Quando usar
+Use para apps com várias empresas ou equipes, papéis de usuário, convites, planos e limites de uso.
+Não use para o fluxo de login, OAuth e sessão (`authentication-security`) nem para modelagem geral do banco (`database-architecture`).
 
-Use ao desenvolver sistemas SaaS com organizações, papéis, convites, limites de uso e separação de dados por cliente.
+## Entrada
 
-## Ferramentas
-
-Ambiente de teste com duas organizações sintéticas, banco isolado, cliente HTTP e automação de sessões independentes.
+- Recursos por organização e o que é compartilhado intencionalmente entre organizações.
+- Papéis (dono, admin, membro, leitor) e a matriz de permissões por operação (ler, escrever, administrar, exportar, cobrar).
+- Planos, limites e provedor de cobrança (com ambiente de teste).
 
 ## Procedimento
 
-1. Liste os recursos por organização e desenhe a matriz de leitura, escrita, administração, exportação e cobrança. Identifique dados compartilhados intencionalmente.
-2. Derive o contexto de organização da sessão e das associações verificadas no servidor. Verifique a permissão em cada operação e inclua o contexto nas chaves de cache, tarefas e relatórios.
-3. Modele o ciclo de vida de convites com validade, revogação e consumo único. Defina o que acontece ao perder a associação ou trocar de organização.
-4. Aplique os limites de uso no servidor com atualização atômica. Use apenas planos e provedores já autorizados, substituindo efeitos externos por ambientes de teste declarados.
-5. Exercite o cenário com duas organizações e diferentes papéis. Troque de organização, reabra a sessão e confira se consultas e exportações continuam restritas.
+1. Estratégia de isolamento: coluna `tenant_id` em todas as tabelas com filtro obrigatório, row-level security (RLS) no PostgreSQL ou esquema por tenant; registre a escolha e o motivo.
+2. Contexto do tenant vem da sessão e de uma associação verificada no servidor, nunca de parâmetro do cliente; inclua o tenant em chaves de cache, filas, arquivos e relatórios.
+3. Autorização em cada operação conforme a matriz; negação por padrão; testes com dois tenants e todos os papéis.
+4. Convites: token aleatório, guardado como hash, com validade, uso único e revogação; aceitar exige o e-mail convidado; defina o que acontece ao remover um membro (sessões, dados criados).
+5. Troca de organização: limpe estado e caches do cliente; o servidor valida a associação a cada requisição.
+6. Limites de uso aplicados no servidor com operação atômica (contador com restrição ou `UPDATE ... WHERE usado < limite`).
+7. Cobrança: o estado do plano vem dos webhooks do provedor, verificados por assinatura e idempotentes; teste upgrade, downgrade, falha de pagamento e cancelamento no modo de teste.
+8. Auditoria: registre quem fez o quê em ações administrativas; exportação e exclusão de dados por organização.
 
 ## Exemplo
 
-Em uma equipe de teste com limite de três membros e duas vagas ocupadas, processe dois convites simultâneos. Verifique que o total não passa de três e que o convite excedente informa a indisponibilidade.
+```sql
+ALTER TABLE projetos ENABLE ROW LEVEL SECURITY;
+CREATE POLICY isolamento ON projetos
+  USING (tenant_id = current_setting('app.tenant_id')::uuid);
+-- a aplicação define o tenant da sessão verificada em cada transação:
+-- SET LOCAL app.tenant_id = '<uuid da organização ativa>';
+```
+
+## Erros e alternativas
+
+- Dados de outra organização aparecem: consulta ou cache sem tenant; pare a entrega, reproduza com dados fictícios e adicione teste de regressão.
+- Dois convites simultâneos estouram o limite: verificação e escrita separadas; use operação atômica.
+- Webhook de cobrança processado duas vezes: falta idempotência pelo id do evento.
+
+## Segurança
+
+- Permissões: matriz por papel aplicada no servidor; o papel de dono não pode ser removido sem transferência.
+- Dados privados: isolamento verificado em consultas, caches, buscas, arquivos e logs; exportação só para administradores (LGPD).
+- Valide a entrada (tenant da sessão, token de convite, assinatura dos webhooks) e a saída (nenhum registro de outro tenant).
+- Exclusão de organização é irreversível: período de carência, exportação prévia e confirmação explícita.
 
 ## Aprovação
 
-As permissões observadas coincidem com a matriz, a organização ativa não recebe dados da anterior e as operações concorrentes respeitam a cota.
+- [ ] Testes com dois tenants e todos os papéis seguem a matriz.
+- [ ] Convites com validade, uso único e revogação.
+- [ ] Limites atômicos sob concorrência.
+- [ ] Cobrança testada no modo de teste; auditoria das ações administrativas.
 
-## Tratamento de erros
+## Colaboração
 
-Se o isolamento falhar, interrompa a entrega. Reproduza com dados fictícios, identifique a consulta ou cache sem contexto e crie um teste de regressão para o caminho corrigido.
+- `authentication-security` — para sessão e login.
+- `database-architecture` — para RLS, índices por tenant e migrações.
 
-## Limitações
+## Validação
 
-Não mude o plano real, ative cobrança ou altere associações reais para testar. Regras de retenção e conformidade dependem do contrato e da jurisdição.
+- Reproduzível: suíte com duas organizações e um usuário de cada papel.
+- Sucesso: com limite de 3 membros e 2 ocupados, dois convites simultâneos resultam em 3 membros e um erro claro.
+- Falha esperada: remover o filtro de tenant de uma consulta faz o teste de isolamento falhar.
+- Limites: retenção e conformidade dependem do contrato e da jurisdição.
 
-## Referências oficiais
+## Referências
 
-- [OWASP, segurança multi-tenant](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
-- [Políticas de linha do PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [Row Security Policies (PostgreSQL)](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [Autorização (OWASP Cheat Sheet)](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Webhooks de cobrança (Stripe)](https://docs.stripe.com/webhooks)
+- Origem: EloNext, MIT.

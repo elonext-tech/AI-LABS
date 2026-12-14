@@ -71,6 +71,29 @@ def stems(text):
     return out
 
 
+HANDOFF = re.compile(r'\s*(?:Não use|Nao use|Do not use|Don\'t use)\b.*$', re.I | re.S)
+
+
+def handoff(description):
+    """Drop the trailing 'Não use … (other-skill)' clause of a description."""
+    return HANDOFF.sub('', description)
+
+
+def own_text(body):
+    """Skill text minus the parts that point to *other* skills: legacy scope
+    notes ('> ...'), 'Não use …' lines and the '## Colaboração' section.
+    Indexing them would rank a skill for the work it explicitly hands off."""
+    out, skip = [], False
+    for line in body.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith('## '):
+            skip = stripped[3:].strip().lower() in ('colaboração', 'colaboracao', 'collaboration')
+        if skip or stripped.startswith('>') or HANDOFF.match(stripped):
+            continue
+        out.append(line)
+    return '\n'.join(out)
+
+
 @lru_cache(maxsize=2)
 def _index(digest):
     """Hash-verified skill names, descriptions and procedure text (BM25 fields)."""
@@ -82,12 +105,9 @@ def _index(digest):
     docs = []
     for item in items:
         name = item['name']
-        head = ' '.join((name.replace('-', ' '),) * 2 + (item['description']['pt'],
-                                                       item['description']['en']))
-        # Scope notes ('> ...') point to *other* skills; indexing them would
-        # rank a skill for the work it explicitly hands off.
-        body = '\n'.join(line for line in bodies[name].splitlines()
-                         if not line.lstrip().startswith('>'))
+        head = ' '.join((name.replace('-', ' '),) * 2 + (handoff(item['description']['pt']),
+                                                       handoff(item['description']['en'])))
+        body = own_text(bodies[name])
         docs.append((name, Counter(stems(head)), Counter(stems(body))))
     frequency = Counter(term for _, head, body in docs for term in set(head) | set(body))
     size = len(docs)

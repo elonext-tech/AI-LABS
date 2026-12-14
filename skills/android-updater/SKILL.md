@@ -1,18 +1,82 @@
 ---
 name: android-updater
-description: "Atualizações de APK. Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote."
+description: "Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Mobile · atualização de apps"
+  reviewed: "2026-12-13"
 ---
+# Atualizações de apps Android
 
-# Atualizações de APK
+## Ativação
+
+Use quando o app precisa avisar ou instalar uma versão nova, quando a atualização instala versão errada ou corrompida, ou ao desenhar um atualizador para distribuição fora da loja.
+Não use para assinar o pacote (`android-signing`) nem para o rollout na Play Console (`release-manager`).
+
+## Entrada
+
+- Canal: Play Store ou distribuição direta (site, MDM, loja alternativa). A política da Play proíbe apps distribuídos pela Play de se atualizarem por fora dela.
+- Manifesto de versões no servidor: `versionCode`, `versionName`, `minSdk`, URL, SHA-256, tamanho, obrigatoriedade.
+- Certificado de assinatura esperado (SHA-256).
 
 ## Procedimento
 
-Confira versionCode crescente, minSdk, origem HTTPS, hash e certificado do pacote. Use a confirmação do instalador do Android e descarte downloads parciais.
+1. Pela Play: use a biblioteca Play In-App Updates (fluxo flexível ou imediato) e a prioridade definida no lançamento; não baixe APK por conta própria.
+2. Fora da loja, verificação antes do download: `versionCode` remoto maior que o instalado, `minSdk` compatível com o aparelho, URL HTTPS do domínio esperado.
+3. Download retomável para armazenamento interno do app; arquivo parcial nunca é instalado. Confira tamanho e SHA-256 após o download.
+4. Antes de instalar, leia o certificado do APK baixado (`PackageManager.getPackageArchiveInfo` com `GET_SIGNING_CERTIFICATES`) e compare com o do app instalado; diferente, recuse.
+5. Instalação pela `PackageInstaller` (sessão) com a confirmação do sistema; o usuário precisa permitir "instalar apps desconhecidos" para este app (`REQUEST_INSTALL_PACKAGES`).
+6. Trate recusa, cancelamento, falta de espaço e falha de instalação com mensagens claras e sem loop de tentativas.
+7. Atualização obrigatória só para versões com falha crítica ou incompatibilidade de servidor; dê prazo e explique.
+8. Teste: download interrompido e retomado, arquivo truncado, hash errado, certificado diferente, `minSdk` maior e versão menor.
 
-## Exemplo de validação
+## Exemplo
 
-Interrompa um download em um emulador, retome e rejeite uma cópia truncada.
+```kotlin
+fun podeInstalar(apk: File, esperado: Manifesto, instalado: Long): Boolean {
+  if (esperado.versionCode <= instalado) return false
+  if (Build.VERSION.SDK_INT < esperado.minSdk) return false
+  if (apk.length() != esperado.tamanho) return false
+  return sha256(apk).equals(esperado.sha256, ignoreCase = true) && mesmoCertificado(apk)
+}
+```
 
-## Limites
+## Erros e alternativas
 
-Trabalhe com dados sintéticos ou autorizados. Informe ambiente, evidência e pendências. Se não puder executar o teste, entregue o roteiro e identifique a lacuna.
+- Instala versão menor: comparação por `versionName` (texto) em vez de `versionCode`.
+- `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: certificado diferente; não instale e investigue o build.
+- Usuário negou instalar apps desconhecidos: mostre como permitir nas configurações e ofereça baixar depois.
+
+## Segurança
+
+- Permissões: `REQUEST_INSTALL_PACKAGES` só em apps fora da Play que precisam; nunca contorne a confirmação do usuário.
+- Dados privados: o manifesto de versões não envia identificadores do aparelho sem necessidade.
+- Valide a entrada (manifesto assinado ou servido por HTTPS do domínio esperado, SHA-256 e certificado) e a saída (versão instalada igual à anunciada).
+- Arquivos parciais ou inválidos são apagados; mantenha a versão anterior publicada para reverter o manifesto.
+
+## Aprovação
+
+- [ ] Canal respeitado (Play usa In-App Updates).
+- [ ] Hash, tamanho, certificado, `versionCode` e `minSdk` conferidos antes de instalar.
+- [ ] Download interrompido não instala arquivo parcial.
+- [ ] Recusas e falhas com mensagem clara, sem loop.
+
+## Colaboração
+
+- `android-signing` — para confirmar o certificado esperado.
+- `release-manager` — para publicar o manifesto de versão de forma gradual.
+
+## Validação
+
+- Reproduzível: emulador com servidor local servindo manifesto e APKs de teste.
+- Sucesso: versão maior, mesmo certificado e hash correto instala após confirmação.
+- Falha esperada: APK truncado ou de outro certificado é recusado antes da instalação.
+- Limites: comportamento de fabricantes e lojas alternativas varia; teste nos aparelhos-alvo.
+
+## Referências
+
+- [In-App Updates (Android)](https://developer.android.com/guide/playcore/in-app-updates)
+- [PackageInstaller (Android)](https://developer.android.com/reference/android/content/pm/PackageInstaller)
+- [Política de abuso de dispositivo e rede (Play)](https://support.google.com/googleplay/android-developer/answer/9888379)
+- Origem: EloNext, MIT.

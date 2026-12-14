@@ -1,47 +1,89 @@
 ---
 name: threejs-engineering
-description: "Use para criar ou manter cenas Three.js e React Three Fiber, importar glTF ou diagnosticar iluminação, câmera e recursos GPU."
+description: "Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "3D · Three.js"
+  reviewed: "2026-12-13"
 ---
-
 # Cenas e ativos Three.js
 
-## Ferramentas
+## Ativação
 
-Versão instalada de Three.js, carregador correspondente, validador glTF e ferramentas de rede e desempenho do navegador.
+Use quando um modelo aparece escuro, cortado ou pesado, a cena trava, a memória cresce ao navegar ou é preciso montar um visualizador 3D.
+Não use para escrever GLSL/WGSL (`shader-development`) nem para a API gráfica crua (`webgl-webgpu`).
 
-## Execução
+## Entrada
 
-1. Confirme versões e imports no manifesto e lockfile. Use a mesma distribuição para o núcleo e os addons. Confira os pares React e Fiber quando existentes.
-2. Valide origem, licença, dimensão real e orientação do ativo. Confira o GLB no validador Khronos e registre recursos externos ou decodificadores necessários.
-3. Meça o volume da cena com Box3. Enquadre para os dois eixos considerando o aspecto. Ajuste near, far, luz ambiente e gerenciamento de cores.
-4. Renderize somente após mudanças se a cena for estática. Atualize aspecto e projeção ao redimensionar. Reduza textura e sombras antes de sacrificar legibilidade.
-5. Remova ouvintes e callbacks ao desmontar. Libere geometria, textura, material e alvos de renderização sob responsabilidade exclusiva da cena.
+- Versão do `three` no lockfile (a API muda entre revisões; não confie em exemplos antigos) e, se houver, `@react-three/fiber` e `drei` compatíveis.
+- Ativo: origem, licença, formato, número de vértices, materiais e tamanho das texturas.
+- Alvo: aparelho mais fraco, orçamento de quadro (16,7 ms a 60 Hz) e o que acontece sem WebGL.
+
+## Procedimento
+
+1. Imports da mesma distribuição (`three` e `three/addons/...`); uma só cópia de `three` no bundle.
+2. Ativo: valide o GLB no glTF Validator; comprima geometria (Draco ou Meshopt) e texturas (KTX2/Basis) com `gltf-transform`; configure `DRACOLoader`, `KTX2Loader` ou `MeshoptDecoder` com os decodificadores servidos localmente.
+3. Enquadramento: meça com `Box3` e `getSize`/`getCenter`, posicione a câmera para caber nos dois eixos considerando o aspecto, ajuste `near`/`far` à cena.
+4. Cor e luz: `renderer.outputColorSpace = SRGBColorSpace` (padrão atual), texturas de cor com `colorSpace = SRGBColorSpace`, mapas de dados lineares; mapa de ambiente (`RoomEnvironment` ou HDR) antes de multiplicar luzes; `toneMapping` consciente.
+5. Desempenho: `setPixelRatio(Math.min(devicePixelRatio, 2))`; meça `renderer.info.render.calls`; agrupe objetos repetidos em `InstancedMesh` ou mescle geometrias estáticas; sombras só onde importam; renderize sob demanda em cenas estáticas.
+6. Redimensionamento: atualize `camera.aspect`, `updateProjectionMatrix()` e o tamanho do renderer; pause o loop quando a aba ou o canvas não estiverem visíveis.
+7. Memória: ao desmontar, `dispose()` em geometrias, materiais, texturas e render targets que a cena possui, remova ouvintes e pare o loop; confira `renderer.info.memory` após três ciclos de abrir e fechar.
+8. WebGPU: `WebGPURenderer` (de `three/webgpu`) usa WebGL 2 como alternativa automática; materiais personalizados nele usam TSL. Teste os dois caminhos.
+9. Sem WebGL: pôster estático com o mesmo conteúdo essencial.
 
 ## Exemplo
 
-Em uma cena que já usa módulos ES e possui `scene`, carregue um ativo autorizado.
-
 ```js
+import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const model = await new GLTFLoader().loadAsync('/assets/produto.glb');
-scene.add(model.scene);
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+const draco = new DRACOLoader().setDecoderPath('/draco/');
+const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/modelos/produto.glb');
+const box = new THREE.Box3().setFromObject(gltf.scene);
+const size = box.getSize(new THREE.Vector3()).length();
+camera.position.copy(box.getCenter(new THREE.Vector3())).add(new THREE.Vector3(0, size * 0.2, size));
+camera.near = size / 100; camera.far = size * 10; camera.updateProjectionMatrix();
+scene.add(gltf.scene);
 ```
 
-Capture falhas no inicializador e mantenha um pôster acessível enquanto o ativo carrega.
+## Erros e alternativas
+
+- Modelo escuro: falta mapa de ambiente ou o espaço de cor das texturas está errado; não edite a malha.
+- Modelo invisível: escala absurda, `near`/`far` errados ou câmera dentro do objeto.
+- Memória cresce: recursos recriados a cada montagem sem `dispose`; texturas compartilhadas não devem ser descartadas por uma cena só.
+- Carregador falha: veja o status HTTP, o caminho dos decodificadores e as extensões exigidas pelo GLB.
+
+## Segurança
+
+- Permissões: use apenas ativos com licença registrada; não carregue modelos de origens não confiáveis sem validar.
+- Dados privados: cenas e capturas de teste sem dados de clientes.
+- Valide a entrada (GLB validado, tamanho máximo de arquivo e textura) e a saída (quadro renderizado conferido por captura).
+- Mudanças de versão do `three` são potencialmente quebradoras: faça em branch, compare capturas e mantenha o lockfile anterior para reverter.
 
 ## Aprovação
 
-O objeto cabe na tela em retrato e paisagem, tem materiais legíveis e não há crescimento contínuo de renderer.info.memory após três ciclos de abertura e fechamento.
+- [ ] Objeto enquadrado em retrato e paisagem, cores corretas, sem avisos no console.
+- [ ] Draw calls e tempo de quadro dentro do orçamento no aparelho-alvo.
+- [ ] `renderer.info.memory` estável após três ciclos de montar e desmontar.
+- [ ] Pôster ou alternativa sem WebGL; licença do ativo registrada.
 
-## Falhas e limites
+## Colaboração
 
-Se ficar escuro, confira iluminação de ambiente e espaços de cor antes de editar a malha. Caso o carregador falhe, examine o erro HTTP e as extensões declaradas no ativo.
+- `shader-development` — quando o efeito exigir shader personalizado.
+- `webgl-webgpu` — quando for preciso tratar perda de contexto ou limites da GPU.
+- `motion-performance` — quando a queda de quadros vier de animação ou composição.
 
-Evite descartar recursos compartilhados por outras cenas. A contagem de objetos do renderer não mede sozinha a memória total.
+## Validação
 
-## Referências oficiais
+- Reproduzível: página de teste que carrega o GLB, captura um quadro e registra `renderer.info` antes e depois de três ciclos.
+- Sucesso: contagem de geometrias e texturas volta ao valor inicial após desmontar.
+- Falha esperada: sem `dispose`, a contagem cresce a cada ciclo.
+- Limites: `renderer.info` não mede toda a memória da GPU; confirme no aparelho real.
 
-- [Three.js GLTFLoader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader)
-- [Descarte de recursos](https://threejs.org/manual/en/cleanup.html)
-- [React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/introduction)
-- [Validador Khronos](https://github.khronos.org/glTF-Validator/)
+## Referências
+
+- [Manual do Three.js: descarte de recursos](https://threejs.org/manual/en/cleanup.html)
+- [GLTFLoader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader) · [Gerenciamento de cor](https://threejs.org/manual/en/color-management.html)
+- [glTF Validator (Khronos)](https://github.khronos.org/glTF-Validator/)
+- Origem: EloNext, MIT.

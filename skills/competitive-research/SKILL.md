@@ -1,38 +1,77 @@
 ---
 name: competitive-research
-description: "Use ao comparar produtos, estimar lacunas de uma funcionalidade ou priorizar melhorias antes de implementar."
+description: "Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Pesquisa · concorrência e produto"
+  reviewed: "2026-12-13"
 ---
+# Pesquisa competitiva
 
-# Pesquisa comparativa orientada à tarefa
+## Ativação
 
-## Ferramentas
+Use antes de decidir funcionalidades, preços ou posicionamento comparando com concorrentes.
+Não use para medições técnicas em condições controladas (`competitive-benchmarking`) nem para referências visuais (`visual-benchmarking`).
 
-Navegador autorizado, documentação de produto, histórico de versões e uma tabela Markdown. Use um perfil isolado quando a comparação exigir cadastro de teste.
+## Entrada
+
+- Tarefa do usuário, público e plataforma, e a métrica que importa.
+- Produto sob análise com o desempenho atual nessa tarefa.
+- Concorrentes candidatos e o que é acessível (planos gratuitos, testes, documentação pública).
 
 ## Procedimento
 
-1. Defina a tarefa, o público, a plataforma e uma métrica observável. Registre o desempenho atual do produto sob análise.
-2. Escolha referências com público e restrições comparáveis. Para cada recurso, anote URL, data UTC, plano, região e versão. Separe observação direta, alegação do fornecedor e inferência.
-3. Reproduza a mesma jornada e os mesmos estados de erro com dados fictícios. Registre passos, barreiras de acessibilidade e custo por operação quando disponível.
-4. Monte uma matriz por recurso com diferença, impacto, esforço, dependências e riscos. Aplique os mesmos critérios a todos. Recomende adotar, adaptar ou descartar e escreva um teste para a proposta prioritária.
+1. Defina a pergunta: qual decisão a pesquisa vai apoiar.
+2. Escolha referências com público e restrições comparáveis; justifique cada uma.
+3. Fonte de cada dado: URL, data, plano, região e versão; separe observação direta, alegação do fornecedor e inferência.
+4. Reproduza a mesma jornada e os mesmos erros em cada produto com dados fictícios; anote passos, barreiras e acessibilidade.
+5. Matriz: recurso, quem tem, como, preço e limite, evidência; mesmos critérios para todos.
+6. Lacunas: o que falta no seu produto e o que é diferencial; impacto, esforço, dependências e risco.
+7. Recomende adotar, adaptar ou descartar, com um teste ou métrica para validar a prioridade.
 
 ## Exemplo
 
-Para cadastro em celular, compare digitação, navegação por teclado e recuperação de e-mail inválido. Um critério útil é manter os demais campos preenchidos após o erro.
+```md
+| Recurso | Produto A | Produto B | Nosso | Fonte (data) |
+|---|---|---|---|---|
+| Exportar CSV | grátis | plano Pro | não | a.com/precos (2026-12-10); b.com/docs (2026-12-10) |
+| Mantém campos após erro | sim (observado) | não (observado) | não | jornada com dados fictícios |
+```
 
-## Critérios de aprovação
+## Erros e alternativas
 
-Cada recomendação aponta para evidência datada, uma necessidade do usuário e um resultado verificável. A proposta tem identidade própria.
+- Recurso só em plano pago: marque pendente; não compre acesso sem autorização.
+- Interface diferente do manual: registre as duas, com datas.
+- Uma amostra local não representa a base de usuários; não extrapole.
 
-## Tratamento de erros
+## Segurança
 
-Se o acesso exigir assinatura ou conta indisponível, marque o comportamento como pendente. Se a interface divergir do manual, informe as duas versões com suas datas.
+- Permissões: contas de teste só com autorização; respeite termos de uso, sem raspagem proibida.
+- Dados privados: só dados fictícios nas jornadas; nada do seu produto enviado a concorrentes.
+- Valide a entrada (fonte e data de cada dado) e a saída (cada recomendação ligada a evidência).
+- Não copie interface, textos, ativos ou código; a proposta tem identidade própria. Cancele contas de teste criadas ao terminar; mudanças no produto decorrentes da pesquisa seguem PR com rollback, nunca direto.
 
-## Limitações
+## Aprovação
 
-Não copie interface, ativos ou código protegido. Não extrapole de um teste local para a base de usuários. Não compre acesso.
+- [ ] Pergunta e decisão definidas.
+- [ ] Fonte e data em todo dado; observação separada de alegação.
+- [ ] Mesmos critérios para todos os produtos.
+- [ ] Recomendações com evidência e forma de validar.
 
-## Referências oficiais
+## Colaboração
 
-- [W3C, avaliação de acessibilidade](https://www.w3.org/WAI/test-evaluate/)
-- [Google, métricas de experiência](https://web.dev/articles/vitals)
+- `competitive-benchmarking` — quando a decisão depender de medidas técnicas comparáveis.
+
+## Validação
+
+- Reproduzível: a jornada com dados fictícios descrita passo a passo.
+- Sucesso: outra pessoa refaz a jornada e encontra o mesmo resultado na mesma data.
+- Falha esperada: um dado sem fonte é removido da matriz.
+- Limites: preços e recursos mudam; a pesquisa vale para as datas registradas.
+
+## Referências
+
+- [W3C: avaliação de acessibilidade](https://www.w3.org/WAI/test-evaluate/)
+- [web.dev: métricas de experiência](https://web.dev/articles/vitals)
+- Origem: EloNext, MIT.

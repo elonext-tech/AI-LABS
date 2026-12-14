@@ -1,39 +1,89 @@
 ---
 name: automated-testing
-description: "Use para criar ou ampliar testes unitários, de integração ou ponta a ponta a partir de um requisito observável."
+description: "Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Qualidade · testes automatizados"
+  reviewed: "2026-12-13"
 ---
+# Testes automatizados
 
-# Construção de testes automatizados
+## Ativação
 
-## Ferramentas
+Use para criar ou melhorar testes unitários (unit tests), de integração ou de ponta a ponta.
+Não use para avaliar o impacto de uma mudança sobre o que já funcionava (`regression-testing`) nem para a verificação final da entrega (`self-verification`).
 
-Executor já adotado, ferramentas de isolamento e, para web, navegador automatizado quando necessário. Prefira o runner nativo em projetos pequenos.
+## Entrada
+
+- Requisito ou comportamento a provar, com exemplos de entrada e saída.
+- Runner já adotado (pytest, node:test, Vitest, Jest, JUnit, Playwright) e comando de execução.
+- Dependências externas (rede, banco, relógio) e como isolá-las.
 
 ## Procedimento
 
-1. Transforme cada requisito em cenário Dado, Quando e Então. Liste a resposta esperada, efeitos colaterais permitidos e invariantes. Inclua sucesso, limite e falha recuperável.
-2. Escolha a camada mais barata que verifica o contrato. Use integração para fronteiras entre componentes e navegador para navegação, foco e eventos reais.
-3. Escreva um caso que falhe pelo comportamento ausente. Controle dados, relógio e dependências externas. Isole cada teste e limpe somente os recursos que ele criou.
-4. Implemente a mudança mínima se estiver no escopo. Rode o caso e a suíte relacionada. Confira a quantidade de testes, os códigos de saída e os artefatos gerados.
+1. Cenários Dado/Quando/Então: sucesso, limite e falha recuperável; efeitos colaterais permitidos e invariantes.
+2. Camada mais barata que prova o contrato: testes unitários para lógica pura; integração para fronteiras (banco, API); navegador só para navegação, foco e eventos reais.
+3. Escreva o teste e veja-o falhar pelo motivo certo antes da mudança.
+4. Determinismo: fixe relógio, semente aleatória, fuso e locale; dados criados pelo próprio teste; rede simulada ou servidor local.
+5. Mocks só na fronteira que você não controla; prefira fakes simples e verifique o contrato real separadamente.
+6. Isolamento: cada teste limpa só o que criou e roda sozinho e em qualquer ordem.
+7. Implemente o mínimo, rode o teste e a suíte relacionada; confira a contagem de testes coletados e o código de saída.
+8. Documente o comando e o que foi simulado.
 
 ## Exemplo
 
-Com Playwright, use localizadores por papel e nome para abrir um modal. Verifique foco inicial, fechamento por Escape e restauração do foco no botão que abriu o modal.
+```js
+// node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { pontos } from './pontos.js';
+test('vitória sem empate vale 3 pontos', () => assert.equal(pontos({ v: 1, e: 0 }), 3));
+test('entrada negativa é rejeitada', () => assert.throws(() => pontos({ v: -1, e: 0 }), RangeError));
+```
 
-## Critérios de aprovação
+```js
+// Playwright: modal acessível
+await page.getByRole('button', { name: 'Excluir' }).click();
+await expect(page.getByRole('dialog')).toBeFocused();
+await page.keyboard.press('Escape');
+await expect(page.getByRole('button', { name: 'Excluir' })).toBeFocused();
+```
 
-Os testes detectam o defeito esperado, passam após a correção e executam de forma independente. Documente o comando de execução e as integrações simuladas.
+## Erros e alternativas
 
-## Tratamento de erros
+- Teste instável: troque esperas fixas por condição observável; fixe relógio e dados; registre o trace.
+- Runner coletou zero testes: revise o padrão de descoberta; zero não é sucesso.
+- Mock passa e produção falha: falta teste de contrato com o provedor real em ambiente de teste.
 
-Se um teste oscilar, substitua esperas fixas por uma condição observável e registre o trace sanitizado. Se o runner coletar zero casos, revise padrões de descoberta.
+## Segurança
 
-## Limitações
+- Permissões: testes não usam contas, chaves ou bancos de produção.
+- Dados privados: fixtures sintéticas; nada de dados reais de clientes nos testes ou traces.
+- Valide a entrada (dados inválidos e limites) e a saída (asserções específicas, não só "não lançou erro").
+- Testes que apagam dados rodam só em banco descartável criado para eles; nunca contra dados compartilhados.
 
-Um mock exercita o consumidor de um contrato. Mantenha a integração real pendente quando o provedor não tiver sido exercitado.
+## Aprovação
 
-## Referências oficiais
+- [ ] O teste falhou antes e passa depois.
+- [ ] Determinístico e isolado (roda sozinho e em qualquer ordem).
+- [ ] Contagem de testes e código de saída conferidos.
+- [ ] Simulações documentadas.
 
-- [Node.js Test Runner](https://nodejs.org/api/test.html)
-- [Playwright, boas práticas](https://playwright.dev/docs/best-practices)
+## Colaboração
+
+- `root-cause-analysis` — quando um teste revelar falha sem causa clara.
+
+## Validação
+
+- Reproduzível: o comando documentado roda em ambiente limpo.
+- Sucesso: a suíte passa três vezes seguidas sem variação.
+- Falha esperada: reverter a correção faz o teste novo falhar.
+- Limites: mocks não provam a integração real; marque-a pendente.
+
+## Referências
+
+- [Node.js test runner](https://nodejs.org/api/test.html) · [pytest](https://docs.pytest.org/)
+- [Playwright: boas práticas](https://playwright.dev/docs/best-practices)
 - [Vitest](https://vitest.dev/guide/)
+- Origem: EloNext, MIT.
