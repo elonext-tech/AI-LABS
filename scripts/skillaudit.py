@@ -51,7 +51,8 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'martinfowler\.com|refactoring\.com|adr\.github\.io|c4model\.com|builder\.aws\.com|clig\.dev|'
                       r'no-color\.org|typescriptlang\.org|mypy\.readthedocs\.io|import-linter\.readthedocs\.io|archunit\.org|'
                       r'docs\.semgrep\.dev|eslint\.org|docs\.astral\.sh|api-extractor\.com|go\.dev|clang\.llvm\.org|'
-                      r'google\.aip\.dev|iso\.org|cucumber\.io|github\.com/sverweij)\S*')
+                      r'google\.aip\.dev|iso\.org|cucumber\.io|github\.com/sverweij|'
+                      r'vite\.dev|stylelint\.io|tus\.io|github\.com/GoogleChrome|github\.com/browserslist)\S*')
 PROVIDER_SPECIFIC = re.compile(r'\b(?:TodoWrite|apply_patch|Bash tool|Read tool|Edit tool|'
                                r'\$ARGUMENTS|allowed-tools)\b')
 TOKEN = re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|'

@@ -1,8 +1,8 @@
 # Padrão das skills próprias · First-party skill standard
 
-Este guia define o formato das skills próprias em `skills/` (102 em 2026-12-14), a forma de avaliá-las e o ciclo de evolução. As skills seguem a [especificação Agent Skills](https://agentskills.io/specification): um diretório com `SKILL.md`, frontmatter YAML e corpo em Markdown.
+Este guia define o formato das skills próprias em `skills/` (116 em 2026-12-14), a forma de avaliá-las e o ciclo de evolução. As skills seguem a [especificação Agent Skills](https://agentskills.io/specification): um diretório com `SKILL.md`, frontmatter YAML e corpo em Markdown.
 
-This guide defines the format of the first-party skills in `skills/` (102 on 2026-12-14), how they are scored and how they evolve. Skills follow the [Agent Skills specification](https://agentskills.io/specification).
+This guide defines the format of the first-party skills in `skills/` (116 on 2026-12-14), how they are scored and how they evolve. Skills follow the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Formato · Format
 

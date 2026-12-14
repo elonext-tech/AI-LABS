@@ -408,6 +408,62 @@
     "webrtc-engineer": {
       "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
       "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]]
+    },
+    "client-routing": {
+      "queries": [["o botão voltar do navegador não funciona na minha SPA", ["client-routing"]], ["links profundos para uma tela do app dão 404 ao recarregar", ["client-routing"]], ["restore scroll position when the user navigates back", ["client-routing"]]],
+      "concepts": [["history", "pushState"], ["link profundo", "deep link"], ["rolagem", "scroll"], ["foco", "focus"], ["404", "fallback"], ["título", "title"], ["view transition", "transição de página"], ["parâmetros", "query string", "url"]]
+    },
+    "rendering-strategies": {
+      "queries": [["devo usar SSR, SSG ou renderização no cliente nesse site", ["rendering-strategies"]], ["a página aparece em branco até o JavaScript carregar", ["rendering-strategies"]], ["hydration mismatch errors after moving to server rendering", ["rendering-strategies", "frontend-engineering"]]],
+      "concepts": [["ssr"], ["ssg", "estática"], ["csr", "cliente"], ["hidratação", "hydration"], ["streaming"], ["cache"], ["ttfb"], ["seo", "indexação"]]
+    },
+    "css-architecture": {
+      "queries": [["o CSS virou uma bagunça de !important e seletores gigantes", ["css-architecture"]], ["organizar o CSS de um projeto grande sem conflitos entre componentes", ["css-architecture"]], ["use cascade layers to control specificity", ["css-architecture"]]],
+      "concepts": [["especificidade", "specificity"], ["@layer", "cascade layers", "camadas"], ["!important"], ["custom properties", "variáveis css"], ["escopo", "@scope", "css modules"], ["css não usado", "unused css", "coverage"], ["stylelint", "lint"], ["convenção de nomes", "naming"]]
+    },
+    "progressive-web-app": {
+      "queries": [["transformar o site em app instalável que funciona offline", ["progressive-web-app"]], ["usuários ficam presos numa versão antiga depois do deploy por causa do service worker", ["progressive-web-app"]], ["web app manifest icons and install prompt", ["progressive-web-app"]]],
+      "concepts": [["manifest"], ["service worker"], ["offline"], ["atualização", "update", "skipWaiting"], ["estratégia de cache", "cache-first", "network-first", "stale-while-revalidate"], ["https"], ["ícones", "icons"], ["instalação", "install"]]
+    },
+    "frontend-build-tooling": {
+      "queries": [["o build do front ficou lento e o bundle enorme", ["frontend-build-tooling", "performance-engineering"]], ["configurar Vite com divisão de código e source maps", ["frontend-build-tooling"]], ["a chave da API apareceu no JavaScript publicado", ["frontend-build-tooling"]]],
+      "concepts": [["bundler", "vite", "esbuild"], ["divisão de código", "code splitting"], ["tree shaking"], ["source map"], ["variáveis de ambiente", "import.meta.env"], ["lockfile", "npm ci"], ["hash", "cache busting"], ["análise do bundle", "bundle analyzer"]]
+    },
+    "web-internationalization": {
+      "queries": [["traduzir o site para inglês e espanhol sem duplicar páginas", ["web-internationalization"]], ["datas e moedas aparecem no formato errado para clientes de Portugal", ["web-internationalization"]], ["support right-to-left languages and plural rules", ["web-internationalization"]]],
+      "concepts": [["intl"], ["locale", "localidade"], ["plural"], ["rtl", "direção"], ["lang"], ["moeda", "currency"], ["fuso", "time zone"], ["hreflang"]]
+    },
+    "web-components": {
+      "queries": [["criar um componente reutilizável sem framework com custom elements", ["web-components"]], ["shadow DOM breaks my form submission and styles", ["web-components"]], ["compartilhar um widget entre sites React e Vue", ["web-components"]]],
+      "concepts": [["custom element", "customElements"], ["shadow dom"], ["slot"], ["::part", "part"], ["form-associated", "ElementInternals"], ["atributos", "attributes", "propriedades"], ["eventos", "CustomEvent"], ["ciclo de vida", "connectedCallback"]]
+    },
+    "browser-compatibility": {
+      "queries": [["o site quebra no Safari antigo mas funciona no Chrome", ["browser-compatibility"]], ["posso usar essa API nova do navegador em produção?", ["browser-compatibility"]], ["decide which browsers we support and add polyfills only where needed", ["browser-compatibility"]]],
+      "concepts": [["baseline"], ["browserslist"], ["detecção de recurso", "feature detection", "@supports"], ["polyfill"], ["melhoria progressiva", "progressive enhancement"], ["safari", "webkit"], ["matriz de suporte", "support matrix"], ["dados de uso", "analytics"]]
+    },
+    "client-side-storage": {
+      "queries": [["guardar dados no navegador para funcionar sem internet", ["client-side-storage", "progressive-web-app"]], ["localStorage is full and the app crashes", ["client-side-storage"]], ["o navegador apagou os dados salvos do usuário", ["client-side-storage"]]],
+      "concepts": [["indexeddb"], ["localstorage"], ["cota", "quota"], ["persist", "persistente"], ["migração", "versão do esquema"], ["token", "sessão"], ["sincronização", "sync"], ["limpar", "logout"]]
+    },
+    "frontend-observability": {
+      "queries": [["saber quais erros de JavaScript os usuários estão tendo em produção", ["frontend-observability"]], ["stack traces from production are minified and useless", ["frontend-observability"]], ["medir Core Web Vitals reais dos usuários", ["frontend-observability", "performance-engineering"]]],
+      "concepts": [["window.onerror", "error"], ["unhandledrejection"], ["source map"], ["rum", "dados de campo"], ["amostragem", "sampling"], ["dados pessoais", "pii"], ["release", "versão"], ["sendBeacon", "beacon"]]
+    },
+    "file-upload-ui": {
+      "queries": [["fazer upload de arquivos grandes pelo navegador sem travar", ["file-upload-ui"]], ["mostrar prévia e progresso ao enviar fotos", ["file-upload-ui"]], ["resumable upload when the connection drops", ["file-upload-ui"]]],
+      "concepts": [["file api", "input type=\"file\"", "<input type=file"], ["progresso", "progress"], ["prévia", "preview"], ["tamanho", "size"], ["tipo", "mime"], ["retomável", "resumable", "em partes", "chunk"], ["arrastar", "drag"], ["validação no servidor", "servidor"]]
+    },
+    "large-list-rendering": {
+      "queries": [["a tabela com 50 mil linhas trava a página", ["large-list-rendering"]], ["virtualize a long list without breaking accessibility", ["large-list-rendering"]], ["rolagem infinita perde a posição ao voltar", ["large-list-rendering"]]],
+      "concepts": [["virtualização", "virtualization", "windowing"], ["paginação", "pagination"], ["content-visibility"], ["rolagem infinita", "infinite scroll"], ["aria-rowcount", "aria-setsize"], ["key", "chave estável"], ["altura", "height"], ["web worker", "worker"]]
+    },
+    "third-party-scripts": {
+      "queries": [["os scripts de analytics e chat deixaram o site lento", ["third-party-scripts", "performance-engineering"]], ["carregar o pixel de anúncios só depois do consentimento", ["third-party-scripts"]], ["a vendor script could steal form data, how do we limit it", ["third-party-scripts"]]],
+      "concepts": [["inventário", "inventory"], ["consentimento", "consent"], ["async", "defer"], ["csp", "content security policy"], ["sri", "integrity"], ["fachada", "facade"], ["tag manager"], ["remover", "remoção"]]
+    },
+    "realtime-web-ui": {
+      "queries": [["mostrar atualizações em tempo real na tela sem recarregar", ["realtime-web-ui"]], ["the WebSocket reconnects in a loop and duplicates messages", ["realtime-web-ui"]], ["SSE ou WebSocket para notificações do painel?", ["realtime-web-ui"]]],
+      "concepts": [["websocket"], ["server-sent events", "sse", "eventsource"], ["reconexão", "reconnect"], ["backoff", "jitter"], ["ordem", "sequência"], ["duplicad", "idempot"], ["visibilidade", "visibilitychange"], ["atualização otimista", "optimistic"]]
     }
   }
 }

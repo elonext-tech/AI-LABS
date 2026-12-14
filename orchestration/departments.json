@@ -44,7 +44,9 @@
    "references": "MDN, WHATWG, W3C, React, Vercel, web.dev",
    "regulated": false,
    "agents": {
-    "udp_frontend": "executor"
+    "frontend_architect": "planner",
+    "udp_frontend": "executor",
+    "frontend_auditor": "auditor"
    }
   },
   {
@@ -226,6 +228,7 @@
  ],
  "standard_6": [
   "ai",
-  "software"
+  "software",
+  "frontend"
  ]
 }
