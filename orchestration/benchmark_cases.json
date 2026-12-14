@@ -2761,5 +2761,332 @@
         "memory-leak-profiling"
       ]
     ]
+  ],
+  "about11": "Escrito em 2026-12-14 durante o lote 17, antes de qualquer mudança no roteamento e sem executar a busca nessas consultas. Três consultas por departamento concluído (1 a 17). Valida a correção do tamanho médio das rotas com 17 departamentos. Written during batch 17, before any routing change, without running retrieval on these queries.",
+  "holdout11": [
+    [
+      "o robô de atendimento inventa respostas que não estão nos manuais",
+      [
+        "rag-engineering",
+        "llm-evaluation"
+      ]
+    ],
+    [
+      "reduce how much we pay per month for the language model API",
+      [
+        "llm-cost-control",
+        "model-routing"
+      ]
+    ],
+    [
+      "fazer o modelo devolver sempre um JSON válido",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "split this giant service into modules with clear boundaries",
+      [
+        "modular-design",
+        "software-architecture"
+      ]
+    ],
+    [
+      "o sistema antigo em PHP precisa ir para uma stack nova aos poucos",
+      [
+        "legacy-migration"
+      ]
+    ],
+    [
+      "record why we picked a message queue instead of direct calls",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "a página pisca sem estilo antes de carregar o CSS",
+      [
+        "css-architecture",
+        "rendering-strategies"
+      ]
+    ],
+    [
+      "the site should work in three languages with dates in each format",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "lista com dez mil linhas trava a rolagem",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "receber avisos de pagamento do parceiro sem processar duas vezes",
+      [
+        "webhook-delivery",
+        "payment-integration"
+      ]
+    ],
+    [
+      "users of one company must never see another company's records",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "a API demora quando muitos clientes pedem o mesmo relatório",
+      [
+        "server-caching",
+        "backend-performance"
+      ]
+    ],
+    [
+      "a consulta de vendas ficou lenta depois que a tabela cresceu",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "restore yesterday's database after someone deleted rows by mistake",
+      [
+        "backup-and-recovery"
+      ]
+    ],
+    [
+      "buscar produtos por significado e não só por palavra exata",
+      [
+        "vector-search",
+        "full-text-search"
+      ]
+    ],
+    [
+      "testar com cinco pessoas se encontram o botão de exportar",
+      [
+        "usability-testing"
+      ]
+    ],
+    [
+      "organize the menu so people find settings faster",
+      [
+        "information-architecture"
+      ]
+    ],
+    [
+      "os ícones do app têm estilos diferentes entre si",
+      [
+        "iconography",
+        "design-system"
+      ]
+    ],
+    [
+      "fumaça e faíscas saindo do carro no jogo em 3D",
+      [
+        "particle-systems"
+      ]
+    ],
+    [
+      "the character model needs walk and run animations",
+      [
+        "skeletal-animation"
+      ]
+    ],
+    [
+      "material de metal parece plástico na cena",
+      [
+        "pbr-materials"
+      ]
+    ],
+    [
+      "o app no iPhone precisa funcionar sem internet e sincronizar depois",
+      [
+        "mobile-offline-sync",
+        "ios-app-engineering"
+      ]
+    ],
+    [
+      "open the right screen when someone taps a link to the app",
+      [
+        "mobile-deep-links"
+      ]
+    ],
+    [
+      "publicar o app na loja sem ser rejeitado",
+      [
+        "app-store-release"
+      ]
+    ],
+    [
+      "someone keeps trying thousands of passwords on the login",
+      [
+        "abuse-rate-limiting",
+        "authentication-security"
+      ]
+    ],
+    [
+      "um pesquisador achou uma falha e quer nos avisar",
+      [
+        "vulnerability-disclosure"
+      ]
+    ],
+    [
+      "chaves de API estão no código do repositório",
+      [
+        "secrets-management"
+      ]
+    ],
+    [
+      "the app should scale up when traffic spikes at lunch",
+      [
+        "autoscaling-capacity"
+      ]
+    ],
+    [
+      "certificado do domínio venceu e o site ficou inseguro",
+      [
+        "dns-tls-certificates"
+      ]
+    ],
+    [
+      "subir a aplicação em contêiner com imagem pequena",
+      [
+        "docker-containers"
+      ]
+    ],
+    [
+      "video call freezes when people join from mobile data",
+      [
+        "simulcast-bandwidth",
+        "call-quality-telemetry"
+      ]
+    ],
+    [
+      "transmitir a palestra ao vivo para milhares de pessoas",
+      [
+        "live-ingest-protocols",
+        "adaptive-bitrate-streaming"
+      ]
+    ],
+    [
+      "gravar as reuniões e guardar com permissão de todos",
+      [
+        "call-recording"
+      ]
+    ],
+    [
+      "the enemy should chase the player but avoid walls",
+      [
+        "game-ai-behavior"
+      ]
+    ],
+    [
+      "o jogador perde a fase quando fecha o jogo no meio",
+      [
+        "game-save-systems"
+      ]
+    ],
+    [
+      "jogo online com atraso entre os jogadores",
+      [
+        "multiplayer-netcode"
+      ]
+    ],
+    [
+      "toda segunda copiar dados de um sistema para outro sem ninguém fazer na mão",
+      [
+        "scheduled-jobs",
+        "n8n-workflows"
+      ]
+    ],
+    [
+      "the script fails halfway and leaves half the files moved",
+      [
+        "automation-error-recovery",
+        "shell-scripting"
+      ]
+    ],
+    [
+      "um gerente precisa aprovar antes do robô pagar a nota",
+      [
+        "human-in-the-loop-approvals"
+      ]
+    ],
+    [
+      "simular mil compras ao mesmo tempo antes da black friday",
+      [
+        "load-testing"
+      ]
+    ],
+    [
+      "tests pass but nobody knows if they would catch a real bug",
+      [
+        "mutation-testing",
+        "code-coverage-analysis"
+      ]
+    ],
+    [
+      "o time de mobile quebra o contrato da API do backend",
+      [
+        "contract-testing"
+      ]
+    ],
+    [
+      "ligar a funcionalidade nova só para 5% dos clientes",
+      [
+        "feature-flags"
+      ]
+    ],
+    [
+      "the team never finishes what it starts this sprint",
+      [
+        "scrum-practices",
+        "kanban-flow"
+      ]
+    ],
+    [
+      "ninguém sabe quem decide o preço do plano novo",
+      [
+        "raci-decision-rights"
+      ]
+    ],
+    [
+      "criar prova com questões que não deem a resposta",
+      [
+        "assessment-item-writing"
+      ]
+    ],
+    [
+      "the course platform does not mark the module as complete",
+      [
+        "elearning-packaging",
+        "lms-course-setup"
+      ]
+    ],
+    [
+      "certificado do curso que dá para verificar online",
+      [
+        "digital-credentials"
+      ]
+    ],
+    [
+      "site sumiu do Google depois que mudamos o domínio",
+      [
+        "technical-seo"
+      ]
+    ],
+    [
+      "which ad brought the most paying customers last month",
+      [
+        "marketing-attribution",
+        "utm-campaign-tracking"
+      ]
+    ],
+    [
+      "nossos e-mails de promoção estão indo para o lixo eletrônico",
+      [
+        "email-deliverability"
+      ]
+    ]
   ]
 }
