@@ -828,5 +828,256 @@
         "architecture-decision-records"
       ]
     ]
+  ],
+  "about4": "Escrito em 2026-12-14 depois do experimento por departamento e antes de ampliar o vocabulário, sem executar a busca nessas consultas. Valida a ampliação de sinônimos, que só pode usar falhas do dev e do holdout3. Written before the synonym expansion, without running retrieval on these queries.",
+  "holdout4": [
+    [
+      "a compra foi cobrada em dobro",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "estorno do valor para o comprador",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "o app leva muito tempo para carregar a primeira tela",
+      [
+        "performance-engineering",
+        "mobile-app-engineering",
+        "performance-engineer"
+      ]
+    ],
+    [
+      "a API está lenta para devolver os resultados",
+      [
+        "backend-performance"
+      ]
+    ],
+    [
+      "um usuário acessou o pedido de outra pessoa",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "permissões diferentes para administrador e funcionário",
+      [
+        "api-authorization",
+        "authentication-security"
+      ]
+    ],
+    [
+      "entrar com conta Google no site",
+      [
+        "authentication-security"
+      ]
+    ],
+    [
+      "um microsserviço precisa provar quem é para outro",
+      [
+        "service-authentication"
+      ]
+    ],
+    [
+      "avisar o sistema do parceiro quando algo acontece aqui",
+      [
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "mandar SMS e push para o usuário",
+      [
+        "notification-delivery"
+      ]
+    ],
+    [
+      "onde guardar os PDFs que os clientes enviam",
+      [
+        "object-storage"
+      ]
+    ],
+    [
+      "arrastar e soltar arquivos para enviar",
+      [
+        "file-upload-ui"
+      ]
+    ],
+    [
+      "baixar todos os registros em CSV",
+      [
+        "data-import-export"
+      ]
+    ],
+    [
+      "painel de vendas em planilha com gráfico",
+      [
+        "spreadsheet-report"
+      ]
+    ],
+    [
+      "mensagens aparecem na hora para todos os conectados",
+      [
+        "realtime-backend",
+        "realtime-web-ui"
+      ]
+    ],
+    [
+      "guardar resultado pesado para não recalcular",
+      [
+        "server-caching"
+      ]
+    ],
+    [
+      "a mesma mensagem foi processada duas vezes pelo consumidor",
+      [
+        "event-streaming"
+      ]
+    ],
+    [
+      "o processo morre sem terminar o que estava fazendo",
+      [
+        "service-lifecycle"
+      ]
+    ],
+    [
+      "one screen calls eight endpoints to render",
+      [
+        "backend-for-frontend"
+      ]
+    ],
+    [
+      "the database query is slow under load",
+      [
+        "backend-performance",
+        "database-architecture"
+      ]
+    ],
+    [
+      "clients over-fetch fields they do not need",
+      [
+        "graphql-api-design"
+      ]
+    ],
+    [
+      "define the protobuf messages for the service",
+      [
+        "grpc-services"
+      ]
+    ],
+    [
+      "logs from different services cannot be correlated",
+      [
+        "backend-observability"
+      ]
+    ],
+    [
+      "the chatbot should cite the source document",
+      [
+        "rag-engineering"
+      ]
+    ],
+    [
+      "force the model to answer in a fixed format",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "pick a cheaper model for simple requests",
+      [
+        "model-routing",
+        "llm-cost-control"
+      ]
+    ],
+    [
+      "the menu does not fit on small phones",
+      [
+        "responsive-design"
+      ]
+    ],
+    [
+      "buttons cannot be reached with the keyboard",
+      [
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "text is hard to read on the hero",
+      [
+        "typography-engineering"
+      ]
+    ],
+    [
+      "keep one visual style across all screens",
+      [
+        "design-system"
+      ]
+    ],
+    [
+      "the app should work without internet",
+      [
+        "progressive-web-app"
+      ]
+    ],
+    [
+      "show dates and currency in the user locale",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "the list with ten thousand rows freezes the page",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "analytics script slows the page down",
+      [
+        "third-party-scripts"
+      ]
+    ],
+    [
+      "the bug only happens sometimes and we do not know why",
+      [
+        "root-cause-analysis"
+      ]
+    ],
+    [
+      "tests to make sure an old bug does not come back",
+      [
+        "regression-testing",
+        "regression-tester"
+      ]
+    ],
+    [
+      "move the old system to the new stack step by step",
+      [
+        "legacy-migration"
+      ]
+    ],
+    [
+      "break the monolith into clear modules",
+      [
+        "modular-design",
+        "software-architecture"
+      ]
+    ],
+    [
+      "handle errors so the user sees a useful message",
+      [
+        "error-handling-design"
+      ]
+    ],
+    [
+      "two requests change the same record at the same time",
+      [
+        "concurrency-engineering"
+      ]
+    ]
   ]
 }
