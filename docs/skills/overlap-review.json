@@ -2892,6 +2892,24 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "cross-team-dependencies|risk-based-test-planning": {
+   "decision": "distinct",
+   "reason": "distintas: risk-based-test-planning passou a citar nova versão; cross-team-dependencies continua no top-3 e mapeia dependências entre equipes, enquanto risk-based-test-planning decide o que testar primeiro. Sem fusão.",
+   "signals": {
+    "selection": "várias equipes trabalhando no mesmo lançamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "disaster-recovery-planning|load-testing": {
+   "decision": "distinct",
+   "reason": "distintas: load-testing passou a citar muitos acessos ao mesmo tempo; disaster-recovery-planning continua no top-3 e define RTO e RPO, enquanto load-testing mede a carga suportada. Sem fusão.",
+   "signals": {
+    "selection": "quanto tempo ficamos fora do ar se perdermos o datacenter"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

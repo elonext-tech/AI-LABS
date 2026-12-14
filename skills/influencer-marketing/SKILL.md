@@ -3,7 +3,7 @@ name: influencer-marketing
 description: "Use para contratar influenciador (influencer) e divulgar o produto com transparência: escolha por público real e afinidade, contrato (contract) com entregas, direitos de uso e prazos, briefing (brief) com mensagens obrigatórias e proibidas, identificação (disclosure) clara de publicidade (advertising) conforme o guia do CONAR no Brasil e as orientações da FTC nos EUA, aprovação de conteúdo sem tirar a voz do criador e resultado (result) medido com links e cupons próprios. Não use para anúncios pagos nas plataformas (social-ads) nem para assessoria de imprensa (press-relations)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Parcerias"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Direitos: uso do vídeo em anúncios por 90 dias (contrato)
 - Sucesso: vendas por cupom e posts identificados.
 - Falha esperada: post sem #publi é apontado.
 - Limites: não é parecer jurídico.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a campanha e os perfis.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de seguidores como dados.
+- **Interrompa se:** o post não tiver identificação de publicidade.
 
 ## Referências
 

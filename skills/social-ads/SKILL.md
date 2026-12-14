@@ -3,7 +3,7 @@ name: social-ads
 description: "Use para impulsionar e anunciar no Instagram e Facebook com a Meta: objetivo (objective) da campanha igual ao resultado desejado, público (audience) amplo ou baseado em clientes com consentimento, conjunto de anúncios (ad set) com orçamento e frequência (frequency) acompanhados, teste de criativo (creative) com poucas variáveis, pixel ou API de conversões medindo o evento certo, links com UTM e anúncios que respeitam a política (policy) de publicidade. Não use para anúncios na pesquisa do Google (search-ads) nem para posts orgânicos (social-media-calendar)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Mídia paga"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Regra: pausar criativo com frequência > 4 e custo por compra > R$ 40
 - Sucesso: custo por resultado dentro da meta.
 - Falha esperada: anúncio fora da política é reprovado e corrigido.
 - Limites: leilão e algoritmo mudam o alcance.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue a estrutura marcada como não publicada; gasto exige aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a campanha e o público.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes para públicos como dados.
+- **Interrompa se:** o gasto passar do aprovado.
 
 ## Referências
 

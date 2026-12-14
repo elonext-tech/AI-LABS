@@ -3,10 +3,10 @@ name: blog-editor
 description: "Use para escrever ou editar artigos e posts técnicos: leitor e pergunta definidos, fontes primárias citadas com data, título e resumo claros, estrutura com subtítulos, exemplos verificados, opinião separada de evidência, direitos de imagens e trechos, metadados para SEO e revisão de leitura no celular antes de publicar. Não use para planos de aula (lesson-design)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Conteúdo · artigos técnicos"
   department: "marketing"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Edição de blog com fontes
 
@@ -72,6 +72,15 @@ Não encaminha para outras skills; entrega o texto revisado para aprovação.
 - Sucesso: um revisor encontra a fonte de todas as afirmações factuais.
 - Falha esperada: um dado sem fonte é cortado.
 - Limites: fontes mudam; inclua a data de consulta.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o rascunho e as fontes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** uma afirmação não tiver fonte primária.
 
 ## Referências
 

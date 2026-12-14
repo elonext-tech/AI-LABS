@@ -3,7 +3,7 @@ name: utm-campaign-tracking
 description: "Use para saber de qual post, e-mail ou anúncio veio cada visita e venda: parâmetros UTM (utm_source, utm_medium, utm_campaign, utm_content, utm_term) em todo link externo de campanha, padrão de nomes (naming convention) em minúsculas, origem (source) e mídia (medium) de uma lista fechada, registro central dos links, sem UTM em links internos e conferência para que nada apareça como tráfego direto (direct) por engano. Não use para configurar eventos do Analytics (ga4-analytics) nem para modelos de atribuição (marketing-attribution)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Analytics"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -70,6 +70,15 @@ https://loja.exemplo.com/promo?utm_source=newsletter&utm_medium=email&utm_campai
 - Sucesso: tráfego direto cai e campanhas aparecem separadas.
 - Falha esperada: valor fora da lista é detectado na revisão.
 - Limites: cliques em apps que removem parâmetros continuam sem origem.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** os links e a lista de valores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o link for interno.
 
 ## Referências
 

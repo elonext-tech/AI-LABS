@@ -3,7 +3,7 @@ name: ga4-analytics
 description: "Use para medir o site ou app com Google Analytics (GA4) de forma confiável: plano de medição antes da tag, eventos (event) recomendados com parâmetros (parameter) padrão, eventos principais (key event) e conversões (conversion) definidos com o negócio, teste no DebugView, deduplicação de compras pelo identificador da transação, modo de consentimento (consent) respeitado e relatório (report) que responde perguntas reais. Não use para padronizar links de campanha (utm-campaign-tracking) nem para modelos de atribuição e custo por cliente (marketing-attribution)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Analytics"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ gtag('event', 'purchase', {
 - Sucesso: conversões batem com o sistema de pedidos dentro da margem esperada.
 - Falha esperada: compra duplicada aparece no teste.
 - Limites: bloqueadores e recusa de consentimento reduzem a coleta.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira os eventos no DebugView.
+- **Sem terminal:** entregue o plano de tags marcado como não testado.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o plano de medição e os eventos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de visitantes como dados.
+- **Interrompa se:** um parâmetro levar e-mail ou dado pessoal.
 
 ## Referências
 

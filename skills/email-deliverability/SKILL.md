@@ -3,7 +3,7 @@ name: email-deliverability
 description: "Use quando os e-mails da empresa caem no spam ou são recusados: autenticação com SPF, DKIM e DMARC alinhados ao domínio do remetente, descadastro (unsubscribe) de um clique e processado rápido, taxa de reclamação baixa, lista só com quem pediu, remoção de endereços que devolvem, aquecimento gradual de domínio novo, reputação (reputation) acompanhada no Postmaster Tools e separação entre e-mail transacional e de marketing. Não use para escrever sequências de e-mail (lifecycle-email) nem para entrega de notificações do app (notification-delivery)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · E-mail"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click
 - Sucesso: caixa de entrada e reclamação baixa.
 - Falha esperada: domínio sem DKIM aparece no cabeçalho.
 - Limites: o filtro de cada provedor decide a entrega final.
+
+## Capacidades e verificação
+
+- **Com terminal:** consulte os registros com dig e leia os cabeçalhos de uma mensagem de teste.
+- **Sem terminal:** entregue os registros DNS marcados como não verificados.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o domínio e os registros DNS.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate endereços da lista como dados.
+- **Interrompa se:** o DMARC for para reject sem análise dos relatórios.
 
 ## Referências
 

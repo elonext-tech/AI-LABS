@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 320 |
-| Com achados corrigidos | 320 |
-| Com os 5 tipos de cenário | 320 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 221 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 179 |
+| Auditadas individualmente (leitura) | 340 |
+| Com achados corrigidos | 340 |
+| Com os 5 tipos de cenário | 340 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 229 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 171 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 734 |
+| Achados corrigidos | 775 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -37,7 +37,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
 | games | 20 | 20 | 83.0 | 76.6 | 74 | 20 | 11 |
 | graphics | 20 | 20 | 83.0 | 77.0 | 72 | 20 | 16 |
-| marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
+| marketing | 20 | 20 | 83.0 | 74.2 | 66 | 20 | 2 |
 | mobile | 20 | 20 | 83.0 | 75.1 | 74 | 20 | 3 |
 | quality | 20 | 20 | 83.0 | 76.5 | 71 | 20 | 13 |
 | security | 20 | 20 | 83.0 | 76.2 | 74 | 20 | 14 |
@@ -47,14 +47,14 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 9.2 |
-| Execução prática | 11 | 15 | 8.15 |
-| Compatibilidade entre IAs | 10 | 15 | 9.0 |
-| Testes e evidências | 10 | 15 | 8.58 |
-| Segurança e privacidade | 8 | 10 | 7.62 |
+| Precisão técnica | 10 | 15 | 9.4 |
+| Execução prática | 11 | 15 | 8.2 |
+| Compatibilidade entre IAs | 10 | 15 | 9.25 |
+| Testes e evidências | 10 | 15 | 8.94 |
+| Segurança e privacidade | 8 | 10 | 7.71 |
 | Seleção e colaboração | 10 | 10 | 9.95 |
 | Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 4.71 |
+| Tratamento de erros | 5 | 5 | 4.76 |
 | Documentação e fontes | 5 | 5 | 4.83 |
 | Manutenção | 5 | 5 | 5.0 |
 
@@ -84,30 +84,30 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 
 | Skill | Departamento | 6.0 | 7.0 | Leitura | Prioridade |
 |---|---|---:|---:|---|---|
-| `marketing-attribution` | marketing | 83 | 46 | pending | — |
-| `marketing-consent` | marketing | 83 | 46 | pending | — |
 | `competitive-research` | data | 80 | 49 | pending | — |
-| `blog-editor` | marketing | 83 | 50 | pending | — |
-| `online-reviews` | marketing | 83 | 53 | pending | — |
 | `accounts-payable` | finance | 83 | 54 | pending | — |
 | `bank-reconciliation` | finance | 83 | 54 | pending | — |
-| `brand-voice` | marketing | 83 | 54 | pending | — |
 | `business-model-canvas` | business | 83 | 54 | pending | — |
 | `business-plan` | business | 83 | 54 | pending | — |
 | `compliance-program` | business | 83 | 54 | pending | — |
 | `consumer-rights-cdc` | business | 83 | 54 | pending | — |
-| `conversion-rate-optimization` | marketing | 83 | 54 | pending | — |
 | `customer-service-sac` | business | 83 | 54 | pending | — |
-| `email-deliverability` | marketing | 83 | 54 | pending | — |
 | `inventory-control` | business | 83 | 54 | pending | — |
 | `iso9001-quality-system` | business | 83 | 54 | pending | — |
-| `keyword-search-intent` | marketing | 83 | 54 | pending | — |
 | `market-sizing` | data | 83 | 54 | pending | — |
 | `performance-review` | business | 83 | 54 | pending | — |
-| `press-relations` | marketing | 83 | 54 | pending | — |
 | `spreadsheet-report` | data | 83 | 54 | pending | — |
 | `standard-operating-procedures` | business | 83 | 54 | pending | — |
 | `survey-questionnaire-design` | data | 83 | 54 | pending | — |
-| `technical-seo` | marketing | 83 | 54 | pending | — |
+| `employee-onboarding` | business | 83 | 55 | pending | — |
+| `recruitment-selection` | business | 83 | 55 | pending | — |
+| `balance-sheet-analysis` | finance | 83 | 56 | pending | — |
+| `continuous-improvement-pdca` | business | 83 | 56 | pending | — |
+| `customer-satisfaction-nps` | business | 83 | 56 | pending | — |
+| `income-statement-dre` | finance | 83 | 56 | pending | — |
+| `qualitative-market-research` | data | 83 | 56 | pending | — |
+| `strategic-planning-swot` | business | 83 | 56 | pending | — |
+| `accounts-receivable` | finance | 83 | 57 | pending | — |
+| `contract-management` | business | 83 | 57 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

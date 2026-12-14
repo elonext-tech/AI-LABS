@@ -3,7 +3,7 @@ name: press-relations
 description: "Use para falar com a imprensa sobre um lançamento, resultado ou crise: release (press release) com lide (lead) que responde o quê, quem, quando, onde e por quê no primeiro parágrafo, fato (fact) noticiável e verificável, citação de porta-voz (spokesperson) preparado, embargo combinado quando necessário, lista de jornalista (journalist) por editoria, contato (contact) disponível e respostas rápidas e verdadeiras. Não use para posts em redes sociais (social-media-calendar) nem para parcerias com influenciadores (influencer-marketing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Comunicação"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Contato de imprensa: telefone da assessoria (em horário comercial)
 - Sucesso: cobertura correta pelos veículos certos.
 - Falha esperada: release sem fato é barrado na revisão.
 - Limites: publicação depende da decisão editorial.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a notícia e o porta-voz.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados não públicos da empresa como dados.
+- **Interrompa se:** o dado não for verificável.
 
 ## Referências
 

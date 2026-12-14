@@ -3,7 +3,7 @@ name: lifecycle-email
 description: "Use para montar sequências automáticas de e-mail ao longo do ciclo de vida (lifecycle) do cliente: boas-vindas (welcome), ativação depois do cadastro, carrinho abandonado, pós-compra, reativação (win-back) de quem sumiu, cada uma com gatilho (trigger), segmento (segment), objetivo e regra de saída, frequência (frequency) máxima por pessoa, texto curto com uma ação e teste (test) contra grupo de controle. Não use para autenticação e spam (email-deliverability) nem para a newsletter editorial (content-strategy)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · E-mail"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Controle: 10% não recebe | Medida: compras em 30 dias vs controle
 - Sucesso: grupo que recebe supera o controle.
 - Falha esperada: fluxo sem saída é apontado no teste.
 - Limites: automação não corrige produto ruim.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** os fluxos e os gatilhos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** o fluxo não tiver regra de saída.
 
 ## Referências
 

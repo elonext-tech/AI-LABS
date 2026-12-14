@@ -285,7 +285,7 @@
       "pt": "Use para escrever ou editar artigos e posts técnicos: leitor e pergunta definidos, fontes primárias citadas com data, título e resumo claros, estrutura com subtítulos, exemplos verificados, opinião separada de evidência, direitos de imagens e trechos, metadados para SEO e revisão de leitura no celular antes de publicar. Não use para planos de aula (lesson-design).",
       "en": "Write or edit technical articles: defined reader and question, dated primary sources, clear title and summary, verified examples, opinion separated from evidence, image rights and mobile review."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -296,7 +296,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/blog-editor/SKILL.md",
-    "sha256": "c7d5004157622745c8f324718bc59bb1a3cfc0889db8a6d19001ce343a9300fb",
+    "sha256": "b51a77e10cf042502d720fd729de15d2659851043d9d3884e4e886b5312b446a",
     "department": "marketing"
   },
   {
@@ -308,7 +308,7 @@
       "pt": "Use quando o Google não indexa ou indexa errado as páginas do site: rastreamento (crawl) liberado no robots.txt, páginas que respondem com o status HTTP certo, URL canônica (canonical) para conteúdo duplicado, sitemap XML atualizado, redirecionamento (redirect) 301 em mudanças de endereço, conteúdo visível sem depender de script e verificação no Search Console. Não use para escolher palavras-chave (keyword-search-intent) nem para marcação de resultados avançados (structured-data-markup).",
       "en": "Fix pages Google does not index or indexes wrongly: crawling allowed in robots.txt, correct HTTP status codes, canonical URLs for duplicate content, an up-to-date XML sitemap, 301 redirects when addresses change, content visible without scripts and checks in Search Console."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -319,7 +319,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/technical-seo/SKILL.md",
-    "sha256": "4dafd1a1ab345996e5b2d43e023a82abda96e5b6ae669d6d940f774a552a65f3",
+    "sha256": "25e0b17a7424b88c2d09587a89565d22f2f3285b7f3ae412891114961e394889",
     "department": "marketing"
   },
   {
@@ -331,7 +331,7 @@
       "pt": "Use para descobrir o que as pessoas pesquisam antes de escrever ou ajustar uma página: lista de palavra-chave (keyword) a partir de clientes e do Keyword Planner, intenção (intent) de busca (informar, comparar, comprar, chegar a um lugar), volume e concorrência (competition) como faixas, termos de cauda longa (long tail), agrupamento de termos por página e conferência do resultado da busca (search result) real antes de decidir. Não use para problemas de indexação (technical-seo) nem para o plano editorial do trimestre (content-strategy).",
       "en": "Find out what people search before writing or adjusting a page: keyword lists from customers and Keyword Planner, search intent (informational, comparison, transactional, local), volume and competition as ranges, long tail terms, one keyword group per page and a check of the real search results before deciding."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -342,7 +342,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/keyword-search-intent/SKILL.md",
-    "sha256": "e0f3c0607519ca0f412fbcd0749b95569650b3b0a5342e214a046767a0fad77b",
+    "sha256": "065553ca9ce0f36f8fd12b3481c86bd788615c802bd13807ea7db9d8807fc0ec",
     "department": "marketing"
   },
   {
@@ -354,7 +354,7 @@
       "pt": "Use para descrever produtos, artigos, receitas, eventos ou empresa com dados estruturados (structured data) do schema.org em JSON-LD: tipo e propriedade (property) obrigatória e recomendada conforme a documentação do Google, dados iguais ao conteúdo visível (visible) na página, validação no teste de pesquisa aprimorada (rich results test), monitoramento no Search Console e sem marcar o que não existe. Não use para indexação e canonical (technical-seo) nem para o perfil da empresa no Maps (local-seo).",
       "en": "Describe products, articles, recipes, events or the business with schema.org structured data in JSON-LD: required and recommended properties per Google documentation, data matching the visible page, validation in the Rich Results Test, monitoring in Search Console and nothing marked up that is not there."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -365,7 +365,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/structured-data-markup/SKILL.md",
-    "sha256": "b5ead9f1f3e1cbf736ab82974cc9dc1a3ca82dafa1842683e50a0d7828211ce6",
+    "sha256": "ef9bf2da01cadf9cc0b2612591f820627581d12a7e38a4b364b2518a43d28408",
     "department": "marketing"
   },
   {
@@ -377,7 +377,7 @@
       "pt": "Use quando a loja ou o serviço não aparece no mapa quando buscam perto de mim: perfil da empresa (Business Profile) verificado no Google, nome real sem palavras extras, categoria (category) principal correta, endereço (address) ou área de atendimento, horário (hours) atualizado inclusive em feriados, fotos reais, avaliações (reviews) respondidas e dados iguais no site e em diretórios; o ranking local considera relevância (relevance), proximidade (distance) e destaque. Não use para responder avaliações em geral (online-reviews) nem para SEO do site inteiro (technical-seo).",
       "en": "Get a shop or service to show up on the map for nearby searches: a verified Google Business Profile, the real business name without extra keywords, the right primary category, address or service area, up-to-date hours including holidays, real photos, answered reviews and the same details on the site and directories."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -388,7 +388,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/local-seo/SKILL.md",
-    "sha256": "16d6273d06f8082d01118f8c8c692a51ad2854158ce8f33aa6007fed1d61104d",
+    "sha256": "c6a82482d4855b83912e0948302439203175ad3ff5537b9382bfeca89bb93795",
     "department": "marketing"
   },
   {
@@ -400,7 +400,7 @@
       "pt": "Use para medir o site ou app com Google Analytics (GA4) de forma confiável: plano de medição antes da tag, eventos (event) recomendados com parâmetros (parameter) padrão, eventos principais (key event) e conversões (conversion) definidos com o negócio, teste no DebugView, deduplicação de compras pelo identificador da transação, modo de consentimento (consent) respeitado e relatório (report) que responde perguntas reais. Não use para padronizar links de campanha (utm-campaign-tracking) nem para modelos de atribuição e custo por cliente (marketing-attribution).",
       "en": "Measure a site or app reliably with Google Analytics 4: a measurement plan before tagging, recommended events with standard parameters, key events agreed with the business, DebugView testing, purchase deduplication by transaction id, consent mode respected and reports tied to business decisions."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -411,7 +411,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ga4-analytics/SKILL.md",
-    "sha256": "d96c6e83a25ad8b76bb7848db1784743361558ff9615b6c99f586113dedac8c3",
+    "sha256": "78164ee6a4ac857bbf51efa64c8efa2370f668e05ae923669825fdaf2ea81931",
     "department": "marketing"
   },
   {
@@ -423,7 +423,7 @@
       "pt": "Use para saber de qual post, e-mail ou anúncio veio cada visita e venda: parâmetros UTM (utm_source, utm_medium, utm_campaign, utm_content, utm_term) em todo link externo de campanha, padrão de nomes (naming convention) em minúsculas, origem (source) e mídia (medium) de uma lista fechada, registro central dos links, sem UTM em links internos e conferência para que nada apareça como tráfego direto (direct) por engano. Não use para configurar eventos do Analytics (ga4-analytics) nem para modelos de atribuição (marketing-attribution).",
       "en": "Find which post, email or ad brought each visit and sale: UTM parameters on every external campaign link, a lowercase naming convention, source and medium from a closed list, a central link register, no UTM on links between pages of the same site and checks so nothing shows up as direct traffic by mistake."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -434,7 +434,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/utm-campaign-tracking/SKILL.md",
-    "sha256": "cf7e7aa37fec680e2612e57f90f0fb0f1bfdef13375314d31a6f77977c991e74",
+    "sha256": "9533e45b384a24cb7f63029b995dcc9c8e5ef92efa3279e47e7c1e175bcc898e",
     "department": "marketing"
   },
   {
@@ -446,7 +446,7 @@
       "pt": "Use quando os e-mails da empresa caem no spam ou são recusados: autenticação com SPF, DKIM e DMARC alinhados ao domínio do remetente, descadastro (unsubscribe) de um clique e processado rápido, taxa de reclamação baixa, lista só com quem pediu, remoção de endereços que devolvem, aquecimento gradual de domínio novo, reputação (reputation) acompanhada no Postmaster Tools e separação entre e-mail transacional e de marketing. Não use para escrever sequências de e-mail (lifecycle-email) nem para entrega de notificações do app (notification-delivery).",
       "en": "Keep company email out of spam and from being rejected: SPF, DKIM and DMARC aligned with the sender domain, one-click unsubscribe processed quickly, low complaint rates, lists of people who opted in, bounce removal, gradual warm-up of new domains, reputation tracked in Postmaster Tools and separate transactional and marketing streams."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -457,7 +457,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/email-deliverability/SKILL.md",
-    "sha256": "25bc3a88238377939c342b3be36b1fd9555e3bba99d9b2c4f16ef85804586511",
+    "sha256": "50410cce3f3f932470bf631abb8e3496c7dc75adbfc92dc5617d9ef74d0cee45",
     "department": "marketing"
   },
   {
@@ -469,7 +469,7 @@
       "pt": "Use para montar sequências automáticas de e-mail ao longo do ciclo de vida (lifecycle) do cliente: boas-vindas (welcome), ativação depois do cadastro, carrinho abandonado, pós-compra, reativação (win-back) de quem sumiu, cada uma com gatilho (trigger), segmento (segment), objetivo e regra de saída, frequência (frequency) máxima por pessoa, texto curto com uma ação e teste (test) contra grupo de controle. Não use para autenticação e spam (email-deliverability) nem para a newsletter editorial (content-strategy).",
       "en": "Build automated email sequences across the customer lifecycle: welcome, activation after signup, abandoned cart, post-purchase and win-back, each with a trigger, segment, goal and exit rule, a maximum frequency per person, short copy with one action and tests against a control group."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -480,7 +480,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lifecycle-email/SKILL.md",
-    "sha256": "70b0915ddf607754602df08e3f366b4bfa41eb340da859525b5990a5ffb1a846",
+    "sha256": "cd3f9568b6b0da83f3dbaf9a29a64b4cf589a5fb58ac19ddc216555fd992c828",
     "department": "marketing"
   },
   {
@@ -492,7 +492,7 @@
       "pt": "Use para planejar posts das redes sociais (social media) com constância: pilares (pillar) de conteúdo ligados aos objetivos, calendário (calendar) mensal com formato (format) por rede (carrossel, vídeo curto, story), frequência (cadence) que a equipe sustenta, fluxo de aprovação (approval) antes de publicar, resposta à comunidade (community) nos comentários, métricas de engajamento (engagement) revistas por mês e conteúdo reaproveitado entre redes. Não use para anúncios pagos (social-ads) nem para o tom de voz da marca (brand-voice).",
       "en": "Plan social media posts consistently: content pillars tied to goals, a monthly calendar with formats per network, a cadence the team can sustain, an approval flow before publishing, community replies, monthly engagement review and content reused across networks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -503,7 +503,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/social-media-calendar/SKILL.md",
-    "sha256": "b7be31de9925cf017495e90a8efde2fcc90dc1bb5c79040b389ef92a61397991",
+    "sha256": "f2d235eafcbfc36c89bd0d1677ac26b043b6293e7e67bb780920a2ffd4a7e0f4",
     "department": "marketing"
   },
   {
@@ -515,7 +515,7 @@
       "pt": "Use para criar e ajustar campanha de pesquisa (search campaign) no Google Ads: palavras-chave por intenção de compra, tipos de correspondência (match type) escolhidos com cuidado, palavra-chave negativa (negative keyword) para cortar cliques inúteis, anúncio responsivo (responsive search ad) com títulos variados, página de destino coerente, índice de qualidade (quality score) como diagnóstico, lance (bid) e orçamento (budget) com teto e conversões importadas para otimizar. Não use para anúncios em redes sociais (social-ads) nem para pesquisa orgânica de palavras (keyword-search-intent).",
       "en": "Create and tune Google Ads search campaigns: purchase-intent keywords, carefully chosen match types, negative keywords to cut useless clicks, responsive search ads, a consistent landing page, Quality Score as a diagnostic, bids and budget with a ceiling and imported conversions for optimization."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -526,7 +526,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/search-ads/SKILL.md",
-    "sha256": "eafd610e4bc9d0d8f024e5505d7437c53e30d1856ead360383ed8efdaed466e9",
+    "sha256": "8e542b9af760c2e642acf9a1fde78d2fff4a922dc2e1ea691cc15134534a35ec",
     "department": "marketing"
   },
   {
@@ -538,7 +538,7 @@
       "pt": "Use para impulsionar e anunciar no Instagram e Facebook com a Meta: objetivo (objective) da campanha igual ao resultado desejado, público (audience) amplo ou baseado em clientes com consentimento, conjunto de anúncios (ad set) com orçamento e frequência (frequency) acompanhados, teste de criativo (creative) com poucas variáveis, pixel ou API de conversões medindo o evento certo, links com UTM e anúncios que respeitam a política (policy) de publicidade. Não use para anúncios na pesquisa do Google (search-ads) nem para posts orgânicos (social-media-calendar).",
       "en": "Advertise on Instagram and Facebook with Meta: a campaign objective matching the desired result, broad or consented customer-based audiences, ad sets with budget and frequency tracked, creative tests with few variables, the pixel or Conversions API measuring the right event, UTM links and ads that follow advertising policy."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -549,7 +549,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/social-ads/SKILL.md",
-    "sha256": "0647666f8787f39c68498d263147fe1c140514093f319e9749513016899e9af5",
+    "sha256": "1bf0077e5b1b40cedd3e3a583dd5f7c217b1e35604cf2aa146d4b82a250f228d",
     "department": "marketing"
   },
   {
@@ -561,7 +561,7 @@
       "pt": "Use quando há muita visita e pouca conversão: funil (funnel) medido etapa por etapa, pesquisa qualitativa do motivo da desistência, hipótese (hypothesis) escrita com mudança e resultado esperado, teste A/B (A/B test) com uma variante (variant) por vez para saber qual versão de botão, título ou oferta converte mais, tamanho de amostra (sample) calculado antes, significância (significance) e duração mínima respeitadas, redução de fricção (friction) no formulário e na compra e registro do aprendizado. Não use para construir a página do zero (landing-page-builder) nem para anúncios (search-ads).",
       "en": "Raise conversion when traffic is high and sales are low: a funnel measured step by step, qualitative research on drop-off, a written hypothesis, A/B tests with one variant at a time, sample size calculated beforehand, significance and minimum duration respected, less friction in forms and checkout and recorded learnings."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -572,7 +572,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/conversion-rate-optimization/SKILL.md",
-    "sha256": "6d19796e14ad8966f8c1c4a95202432f996b03a73d710862f168d46cd4aa4329",
+    "sha256": "5530116fa41cff78311e7c05cfba8b89b416befa1285a5f495470cdbd8a3f071",
     "department": "marketing"
   },
   {
@@ -584,7 +584,7 @@
       "pt": "Use para que cookies e comunicações de marketing respeitem a lei de dados: banner de cookie com escolha real (aceitar, recusar e configurar com o mesmo destaque), categorias por finalidade (purpose), tags de marketing bloqueadas até o consentimento (consent), opt-in para e-mail e mensagens promocionais, registro (record) de quando e como cada pessoa consentiu, forma simples de revogar (withdraw), base legal confirmada com jurídico à luz da LGPD e do guia de cookies da ANPD. Não use para retenção e exclusão em banco (personal-data-retention) nem para medir eventos (ga4-analytics).",
       "en": "Make cookies and marketing messages respect data protection law: a cookie banner with a real choice (accept, reject and configure equally prominent), categories by purpose, marketing tags blocked until consent, opt-in for promotional email and messages, a record of each consent, easy withdrawal and the legal basis confirmed with counsel under LGPD and the ANPD cookie guide."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -595,7 +595,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/marketing-consent/SKILL.md",
-    "sha256": "c41c4cb53361d966c26dcad802fd884127ac0fb519e0166e17fe46dd769d5f21",
+    "sha256": "a8c6d4b336244140b5ef805709a76c3d019632fcdd9a752c8a0d0344a875b67a",
     "department": "marketing"
   },
   {
@@ -607,7 +607,7 @@
       "pt": "Use para que todos escrevam com a mesma voz (voice) da marca (brand) em site, posts, e-mails e respostas: princípios de voz em poucas palavras com exemplo (example) do que fazer e do que evitar (avoid), tom (tone) que muda conforme a situação (venda, erro, suporte, crise), público (audience) e vocabulário, glossário de termos, guia (guide) curto acessível a todos e revisão periódica para manter a consistência (consistency). Não use para textos de interface do produto (ux-writing) nem para o calendário de posts (social-media-calendar).",
       "en": "Get everyone writing in the same brand voice: a few voice principles with examples to follow and avoid, tone that changes by situation (sales, error, support, crisis), audience and vocabulary, a glossary, a short guide everyone can access and periodic reviews for consistency."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -618,7 +618,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/brand-voice/SKILL.md",
-    "sha256": "3b99148f4fbbfae4f5ce1bc87d4b4b289af9f9050987ad3037f67c964cd701b2",
+    "sha256": "3f8a81d34a3e73418e8683e81fe760b2bc143f8c91739e053216fa7542acb11e",
     "department": "marketing"
   },
   {
@@ -630,7 +630,7 @@
       "pt": "Use para decidir que conteúdos o site, o blog ou a newsletter devem ter: objetivo e público (audience) de cada conteúdo, necessidade (need) real do leitor, auditoria (audit) do que já existe para atualizar (update), juntar ou retirar, pilares (pillar) temáticos, calendário editorial (editorial calendar) que a equipe sustenta, conteúdo útil feito para pessoas antes de buscadores, dono por peça e métrica (metric) de sucesso revista. Não use para escrever um artigo (blog-editor) nem para pesquisa de palavras-chave (keyword-search-intent).",
       "en": "Plan the content of a site, blog or newsletter: the goal and audience of each piece, the reader's real need, an audit of existing content to update, merge or retire, content pillars, an editorial calendar the team can sustain, people-first helpful content, an owner per piece and success metrics reviewed."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -641,7 +641,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/content-strategy/SKILL.md",
-    "sha256": "ba30f367d94c28226d3a8f33a96afa69a95c7c6f647a22e9f1238f68b723e452",
+    "sha256": "50bd8acd9dbb3874cb08f14274976dbd6198a3281a2e16fbaa8a2411dc6bc028",
     "department": "marketing"
   },
   {
@@ -653,7 +653,7 @@
       "pt": "Use para contratar influenciador (influencer) e divulgar o produto com transparência: escolha por público real e afinidade, contrato (contract) com entregas, direitos de uso e prazos, briefing (brief) com mensagens obrigatórias e proibidas, identificação (disclosure) clara de publicidade (advertising) conforme o guia do CONAR no Brasil e as orientações da FTC nos EUA, aprovação de conteúdo sem tirar a voz do criador e resultado (result) medido com links e cupons próprios. Não use para anúncios pagos nas plataformas (social-ads) nem para assessoria de imprensa (press-relations).",
       "en": "Hire influencers to promote a product transparently: selection by real audience and fit, a contract with deliverables, usage rights and dates, a brief with required and forbidden messages, clear ad disclosure following CONAR guidance in Brazil and FTC guidance in the US, content review that keeps the creator's voice and results measured with dedicated links and coupons."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -664,7 +664,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/influencer-marketing/SKILL.md",
-    "sha256": "883d27bb013e0a5f7610a4961f7131f7f6062b79065f846bf537cf05c4323802",
+    "sha256": "1ea65ba1b25cf7eccfc5e37266ae15d2fc15e56e2dc57a1b9c5d67bfff04802e",
     "department": "marketing"
   },
   {
@@ -676,7 +676,7 @@
       "pt": "Use para falar com a imprensa sobre um lançamento, resultado ou crise: release (press release) com lide (lead) que responde o quê, quem, quando, onde e por quê no primeiro parágrafo, fato (fact) noticiável e verificável, citação de porta-voz (spokesperson) preparado, embargo combinado quando necessário, lista de jornalista (journalist) por editoria, contato (contact) disponível e respostas rápidas e verdadeiras. Não use para posts em redes sociais (social-media-calendar) nem para parcerias com influenciadores (influencer-marketing).",
       "en": "Work with the press on a launch, result or crisis: a press release whose lead gives the essential facts in the first paragraph, a newsworthy verifiable fact, a quote from a prepared spokesperson, an agreed embargo when needed, journalists chosen by beat, an available contact and quick, truthful answers."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -687,7 +687,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/press-relations/SKILL.md",
-    "sha256": "2a5ce44d7951a66f7b8ebb14eedca5596298fc6573f90180100c5d67a152a6a1",
+    "sha256": "6f95404a5ced0cca19055741ff16786353d3a7d4e2b80e9085a29b86bf4e7f7a",
     "department": "marketing"
   },
   {
@@ -699,7 +699,7 @@
       "pt": "Use para saber quanto custa conquistar cada cliente e qual canal (channel) traz retorno (return): custo de aquisição (acquisition cost, CAC) com todos os custos, valor do cliente no tempo (LTV, lifetime value) com margem, modelo (model) de atribuição (attribution) escolhido e explicado, comparação entre modelos, testes incrementais (incremental) quando possível e decisão de orçamento com faixas de incerteza. Não use para configurar eventos (ga4-analytics) nem para marcar links (utm-campaign-tracking).",
       "en": "Measure what each customer costs to acquire and which channel pays back: customer acquisition cost with all costs, lifetime value with margin, a documented attribution model, model comparison, incrementality tests when possible and budget decisions with uncertainty ranges."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -710,7 +710,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/marketing-attribution/SKILL.md",
-    "sha256": "315929a2697d12a04f51d135962c1304b1a0a677e91b351cb43bd52997a5150f",
+    "sha256": "5064b21089e50ad41468587d2eab17f3b6b3dc3c4231722f907ce9e976a48153",
     "department": "marketing"
   },
   {
@@ -722,7 +722,7 @@
       "pt": "Use para cuidar das avaliações (review) de clientes e da reputação (reputation) da empresa: pedir avaliação a todo cliente (customer) sem incentivo (incentive) condicionado à nota, resposta (response) educada e rápida, inclusive às negativas, sem expor dados do cliente, denúncia (report) de avaliação falsa (fake) ou abusiva pelo canal da plataforma, nunca comprar ou escrever avaliações, respeito à política (policy) de cada plataforma e às regras da FTC e do consumidor, e aprendizado levado ao produto. Não use para o cadastro no mapa (local-seo) nem para marcar estrelas no site (structured-data-markup).",
       "en": "Look after customer reviews and the company's reputation: ask every customer without incentives tied to the rating, reply politely and quickly including to negative reviews, never expose customer data, report fake or abusive reviews through the platform, never buy or write reviews, follow each platform's policy and FTC and consumer rules, and feed lessons back to the product."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -733,7 +733,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/online-reviews/SKILL.md",
-    "sha256": "6138f9cf6d9377117463afd74c1d23a8fae3bd1e8b188c008ac9a8442bcb9da6",
+    "sha256": "2ce9122891aeb6272224522799347c3f0426b7523dc08d02e1f3b12d10c0179c",
     "department": "marketing"
   },
   {
@@ -9980,7 +9980,7 @@
     "area": "Backend e APIs",
     "title": "Desempenho do backend",
     "description": {
-      "pt": "Use para medir e otimizar a latência e a capacidade de serviços de backend: linha de base em p50, p95 e p99 com carga realista, perfilador em produção ou réplica e flame graphs, consultas N+1 e lentas, tamanho do pool de conexões, I/O bloqueante e concorrência, serialização, chamadas externas em paralelo, teste de carga com limites aprovados (k6, Locust) e verificação de regressão no CI. Não use para velocidade de páginas no navegador (performance-engineering) nem para cache em si (server-caching).",
+      "pt": "Use para medir e otimizar a latência e a capacidade de serviços de backend (API lenta com mais acessos): linha de base em p50, p95 e p99 com carga realista, perfilador em produção ou réplica e flame graphs, consultas N+1 e lentas, tamanho do pool de conexões, I/O bloqueante e concorrência, serialização, chamadas externas em paralelo, teste de carga com limites aprovados (k6, Locust) e verificação de regressão no CI. Não use para velocidade de páginas no navegador (performance-engineering) nem para cache em si (server-caching).",
       "en": "Measure and optimize backend latency and capacity: profile slow endpoints to find the bottleneck, p50/p95/p99 baselines, flame graphs, N+1 and slow queries, pool sizing, blocking I/O, approved load tests and CI regression checks."
     },
     "version": "7.0.0",
@@ -9994,7 +9994,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-performance/SKILL.md",
-    "sha256": "0940591a0986de131bdf80caa8b4c0467343bc2865ec168dcefcc2780dc85cd8",
+    "sha256": "9484c57901732310d2a3b79a0c05874c769b120d5a67be45eacd3fbf04856cd9",
     "department": "backend"
   },
   {

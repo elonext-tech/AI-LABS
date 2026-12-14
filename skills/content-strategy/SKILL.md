@@ -3,7 +3,7 @@ name: content-strategy
 description: "Use para decidir que conteúdos o site, o blog ou a newsletter devem ter: objetivo e público (audience) de cada conteúdo, necessidade (need) real do leitor, auditoria (audit) do que já existe para atualizar (update), juntar ou retirar, pilares (pillar) temáticos, calendário editorial (editorial calendar) que a equipe sustenta, conteúdo útil feito para pessoas antes de buscadores, dono por peça e métrica (metric) de sucesso revista. Não use para escrever um artigo (blog-editor) nem para pesquisa de palavras-chave (keyword-search-intent)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Conteúdo"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Pilar "Cuidar da roupa": 2 artigos/mês | dono: Ana | revisão: mar/2027
 - Sucesso: menos páginas, mais visitas úteis.
 - Falha esperada: peça sem dono é apontada.
 - Limites: resultado leva meses.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o inventário e os objetivos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a produção começar sem auditoria do que existe.
 
 ## Referências
 

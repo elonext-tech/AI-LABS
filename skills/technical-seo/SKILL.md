@@ -3,7 +3,7 @@ name: technical-seo
 description: "Use quando o Google não indexa ou indexa errado as páginas do site: rastreamento (crawl) liberado no robots.txt, páginas que respondem com o status HTTP certo, URL canônica (canonical) para conteúdo duplicado, sitemap XML atualizado, redirecionamento (redirect) 301 em mudanças de endereço, conteúdo visível sem depender de script e verificação no Search Console. Não use para escolher palavras-chave (keyword-search-intent) nem para marcação de resultados avançados (structured-data-markup)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · SEO"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -72,6 +72,15 @@ Não use para pesquisa de palavras-chave (`keyword-search-intent`) nem para dado
 - Sucesso: páginas importantes indexadas.
 - Falha esperada: página com noindex é apontada.
 - Limites: indexação não garante posição; o Google decide o ranking.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira status, canonical e robots com curl.
+- **Sem terminal:** entregue as correções marcadas como não verificadas.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o site e o sitemap.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a mudança de domínio não tiver mapa de 301.
 
 ## Referências
 

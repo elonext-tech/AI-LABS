@@ -3,7 +3,7 @@ name: social-media-calendar
 description: "Use para planejar posts das redes sociais (social media) com constância: pilares (pillar) de conteúdo ligados aos objetivos, calendário (calendar) mensal com formato (format) por rede (carrossel, vídeo curto, story), frequência (cadence) que a equipe sustenta, fluxo de aprovação (approval) antes de publicar, resposta à comunidade (community) nos comentários, métricas de engajamento (engagement) revistas por mês e conteúdo reaproveitado entre redes. Não use para anúncios pagos (social-ads) nem para o tom de voz da marca (brand-voice)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Redes sociais"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Não use para anúncios (`social-ads`) nem para tom de voz (`brand-voice`).
 - Sucesso: constância mantida e engajamento estável ou crescente.
 - Falha esperada: post sem aprovação é barrado.
 - Limites: o alcance depende do algoritmo de cada rede.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** os pilares e a equipe.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a frequência não couber na equipe.
 
 ## Referências
 
