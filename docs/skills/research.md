@@ -380,3 +380,28 @@ Consulted 2026-12-14. Official workflow, scheduler, protocol and platform docume
 | `workflow-monitoring` | Apache Airflow, *Logging and Monitoring*; OpenTelemetry, *Observability primer*; Google SRE Book, *Monitoring Distributed Systems* (2026-12-14) | métricas, logs, alertas | inventário com dono e revisão trimestral para desligar automações |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 14: Testes, qualidade e desempenho
+
+Consultado em 2026-12-14. Documentação oficial de Grafana k6, Pact, Hypothesis, fast-check, Stryker, factory_boy, ANPD, Testcontainers, Schemathesis, OpenAPI, Martin Fowler, ISTQB, Coverage.py, Vitest, Istanbul, Mozilla, MDN, Chrome DevTools, Node.js, Principles of Chaos Engineering, AWS FIS, WireMock, Mock Service Worker e DORA, localizada por busca e citada por título e endereço, sem cópia de texto. As skills existentes `automated-testing`, `performance-engineering`, `regression-tester`, `regression-testing`, `self-verification` e `visual-regression` foram mantidas. Carga e caos em produção exigem aprovação humana; dados pessoais reais não entram em testes. Problemas reais priorizados: sites que caem com muitos acessos, mudanças de API que quebram clientes, casos de borda esquecidos, cobertura alta com testes fracos, dados de teste instáveis ou reais, APIs que aceitam dados inválidos, falta de prioridade nos testes, código sem teste, bugs que só pessoas acham, relatos irreproduzíveis, vazamentos de memória, falhas de dependências não testadas, parceiros fora do ar e métricas de qualidade que viram meta.
+
+Consulted 2026-12-14. Official testing, performance and reliability documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `load-testing` | Grafana k6, *Scenarios*, *Options reference*, *Test for performance* (2026-12-14) | rampa, limiares de p95 e erro | jornadas a partir do tráfego real e gargalo correlacionado com métricas do servidor |
+| `contract-testing` | Pact Docs, *Can I Deploy*, *Pact Broker*, *CI/CD Setup Guide* (2026-12-14) | contrato pelo consumidor, can-i-deploy | contrato só com o que o consumidor usa |
+| `property-based-testing` | Hypothesis, *API Reference*, *Strategies Reference*; fast-check, *What is Property-Based Testing* (2026-12-14) | propriedades, geradores, redução | casos reduzidos viram exemplos fixos de regressão |
+| `mutation-testing` | Stryker Mutator, *What is mutation testing*, *Mutant states and metrics*, *Configuration* (2026-12-14) | pontuação de mutação, sobreviventes | começar por módulo crítico e modo incremental no CI |
+| `test-data-management` | factory_boy, *Examples*; ANPD, *Estudo técnico sobre anonimização*; Testcontainers (2026-12-14) | fábricas, banco descartável | nenhum dado pessoal real e anonimização irreversível com aprovação |
+| `api-testing` | Schemathesis, *Introduction*, *CI/CD Integration Guide*; OpenAPI Specification (2026-12-14) | fuzz guiado pelo esquema | casos negativos e de autorização por endpoint |
+| `risk-based-test-planning` | Martin Fowler, *The Practical Test Pyramid*, *Testing guide*; ISTQB Glossary (2026-12-14) | pirâmide de testes, sessão | matriz de risco com critério de saída combinado antes |
+| `code-coverage-analysis` | Coverage.py, *Branch coverage measurement*; Vitest, *Coverage*; Istanbul (2026-12-14) | cobertura de ramo, relatórios | meta por módulo crítico e cobertura do diff |
+| `exploratory-testing` | ISTQB Glossary, *exploratory testing*, *session-based testing*; Martin Fowler, *The Practical Test Pyramid* (2026-12-14) | missão e sessão com tempo limitado | heurísticas e personas, achados graves viram testes |
+| `bug-reporting-triage` | Mozilla, *Bug Writing Guidelines*; Firefox Source Docs, *Filing good bugs*; MDN, *When and how to file bugs with browsers* (2026-12-14) | passos, esperado e obtido | severidade separada de prioridade e fechamento com teste |
+| `memory-leak-profiling` | Chrome DevTools, *Fix memory problems*, *Memory terminology*; Node.js, *Using Heap Snapshot* (2026-12-14) | heap snapshot, retentores | cenário repetível e teste de memória após a correção |
+| `chaos-engineering` | Principles of Chaos Engineering; AWS FIS, *What is AWS FIS*, *Experiment template components* (2026-12-14) | estado estável, hipótese, condição de parada | começo em ambiente de teste e achados com dono |
+| `service-virtualization-mocking` | WireMock, *Simulating Faults*, *Service Virtualization*; Mock Service Worker, *Philosophy* (2026-12-14) | mock na fronteira de rede, falhas simuladas | chamada inesperada falha e alinhamento com o contrato |
+| `quality-metrics` | DORA, *DORA metrics: the four keys*, *History of DORA metrics*; Martin Fowler, *Testing guide* (2026-12-14) | taxa de falha de mudança, tempo de recuperação | métricas ligadas a decisões e nenhuma meta individual |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.

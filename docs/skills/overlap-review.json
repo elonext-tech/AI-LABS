@@ -1911,6 +1911,159 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "authentication-security|contract-testing": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'reused' e termos de API; link de redefinição reutilizável é autenticação, não contrato. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "password reset link can be reused"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "autoscaling-capacity|load-testing": {
+   "decision": "boundary",
+   "reason": "ambas tratam de picos; load-testing mede o limite com carga controlada e autoscaling-capacity ajusta a capacidade. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "o servidor não aguenta o pico da Black Friday"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "autoscaling-capacity|test-data-management": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'mudam' e 'banco'; dados de teste instáveis não são escalonamento. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "os testes dependem de dados que mudam no banco compartilhado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-for-frontend|load-testing": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'site' e 'acessa'; BFF não é teste de carga. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o site cai quando muita gente acessa ao mesmo tempo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-performance|mobile-performance": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'slow' e 'profile'; par antigo que reapareceu pela mudança de IDF do lote 14. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "profile the slow endpoint and find the bottleneck"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "chaos-engineering|load-testing": {
+   "decision": "boundary",
+   "reason": "ambas testam resiliência; load-testing aumenta a carga e chaos-engineering injeta falhas com hipótese e condição de parada. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "o que acontece se o banco cair no meio do dia"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "chaos-engineering|software-architecture": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'small' e 'team'; escolha de estilo de arquitetura não é caos. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "which architecture style fits a small team with one product"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-coverage-analysis|mutation-testing": {
+   "decision": "boundary",
+   "reason": "ambas avaliam a suíte; cobertura mostra o que rodou e mutação mostra se os testes pegam defeitos. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.507
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-coverage-analysis|risk-based-test-planning": {
+   "decision": "boundary",
+   "reason": "ambas apontam lacunas; risk-based-test-planning prioriza por risco antes de testar e code-coverage-analysis mede o código executado depois. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.508
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-coverage-analysis|safe-refactoring": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'safely' e 'lines'; dividir uma classe grande é refatoração, não cobertura. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "this class has grown to 2000 lines, how do I split it safely"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "contract-testing|input-validation": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'JSON body'; atribuição em massa é validação de entrada, não contrato. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "user can set isAdmin by adding it to the JSON body"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-testing|test-data-management": {
+   "decision": "boundary",
+   "reason": "ambas usam bancos em testes; database-testing testa migrações e consultas e test-data-management organiza fábricas, isolamento e anonimização. Fronteira explícita nas descrições.",
+   "signals": {
+    "description": 0.512
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "exploratory-testing|motion-performance": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'find'; travamento de animação é desempenho de movimento. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "find what causes jank during the hero animation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "exploratory-testing|risk-based-test-planning": {
+   "decision": "boundary",
+   "reason": "ambas decidem o que testar; o plano por risco prioriza antes e a sessão exploratória investiga sem roteiro. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "testar manualmente uma funcionalidade nova sem roteiro"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-performance-profiling|memory-leak-profiling": {
+   "decision": "boundary",
+   "reason": "ambas usam perfis de memória; game-performance-profiling cuida do orçamento de quadro e memory-leak-profiling de crescimento contínuo de memória. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.531
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "lesson-design|risk-based-test-planning": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'plano'; plano de testes não é plano de aula. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "montar plano de testes para a nova versão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "memory-leak-profiling|performance-engineering": {
+   "decision": "boundary",
+   "reason": "ambas tratam de desempenho; performance-engineering cobre Web Vitals e carregamento e memory-leak-profiling investiga vazamentos. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.52
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

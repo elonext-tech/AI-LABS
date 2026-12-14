@@ -1096,6 +1096,62 @@
     "workflow-monitoring": {
       "queries": [["saber quais automações falharam esta semana", ["workflow-monitoring"]], ["monitor workflow runs with success rate, duration and alerts", ["workflow-monitoring"]], ["painel de execuções das automações", ["workflow-monitoring"]]],
       "concepts": [["execuç", "run"], ["taxa de sucesso", "success rate"], ["duração", "duration"], ["alerta", "alert"], ["heartbeat"], ["dono", "owner"], ["inventário", "inventory"], ["log"]]
+    },
+    "load-testing": {
+      "queries": [["o site cai quando muita gente acessa ao mesmo tempo", ["load-testing"]], ["k6 load test with thresholds for p95 latency and error rate", ["load-testing"]], ["quantos usuários simultâneos o sistema aguenta", ["load-testing"]]],
+      "concepts": [["carga", "load"], ["k6"], ["p95"], ["limiar", "threshold"], ["usuários virtuais", "virtual users"], ["rampa", "ramp"], ["estresse", "stress"], ["gargalo", "bottleneck"]]
+    },
+    "contract-testing": {
+      "queries": [["mudança na API quebrou o app sem ninguém perceber", ["contract-testing"]], ["consumer-driven contract tests with Pact between services", ["contract-testing"]], ["garantir que front e back concordam com o formato da resposta", ["contract-testing"]]],
+      "concepts": [["contrato", "contract"], ["pact"], ["consumidor", "consumer"], ["provedor", "provider"], ["broker"], ["can-i-deploy"], ["compatib"], ["esquema", "schema"]]
+    },
+    "property-based-testing": {
+      "queries": [["testar a função com milhares de entradas geradas automaticamente", ["property-based-testing"]], ["property-based tests with Hypothesis or fast-check and shrinking", ["property-based-testing"]], ["achar casos de borda que ninguém pensou", ["property-based-testing"]]],
+      "concepts": [["propriedade", "property"], ["hypothesis"], ["fast-check"], ["gerador", "generator"], ["redução", "shrink"], ["invariante", "invariant"], ["semente", "seed"], ["caso de borda", "edge case"]]
+    },
+    "mutation-testing": {
+      "queries": [["a cobertura é alta mas os testes não pegam bugs", ["mutation-testing"]], ["mutation testing with Stryker to measure test suite strength", ["mutation-testing"]], ["saber se os testes realmente verificam alguma coisa", ["mutation-testing"]]],
+      "concepts": [["mutação", "mutation"], ["mutante", "mutant"], ["stryker"], ["sobrevivente", "surviv"], ["pontuação", "score"], ["asserç", "assert"], ["incremental"], ["equivalente", "equivalent"]]
+    },
+    "test-data-management": {
+      "queries": [["os testes dependem de dados que mudam no banco compartilhado", ["test-data-management"]], ["test data factories and anonymized fixtures", ["test-data-management"]], ["usar cópia da produção nos testes sem expor clientes", ["test-data-management"]]],
+      "concepts": [["dados de teste", "test data"], ["fábrica", "factory"], ["fixture"], ["anonimiz", "anonymi"], ["isolamento", "isolation"], ["semente", "seed"], ["dados pessoais", "personal data"], ["limpeza", "cleanup"]]
+    },
+    "api-testing": {
+      "queries": [["testar os endpoints da API automaticamente", ["api-testing"]], ["API tests generated from the OpenAPI schema with negative cases", ["api-testing"]], ["a API aceita dados inválidos e devolve erro 500", ["api-testing"]]],
+      "concepts": [["api"], ["openapi"], ["status"], ["caso negativo", "negative"], ["autentica", "auth"], ["esquema", "schema"], ["idempot"], ["fuzz"]]
+    },
+    "risk-based-test-planning": {
+      "queries": [["o que testar primeiro com pouco tempo antes do lançamento", ["risk-based-test-planning"]], ["risk-based test plan with coverage matrix", ["risk-based-test-planning"]], ["montar plano de testes para a nova versão", ["risk-based-test-planning"]]],
+      "concepts": [["risco", "risk"], ["plano de testes", "test plan"], ["matriz", "matrix"], ["impacto", "impact"], ["probabilidade", "likelihood"], ["critério de saída", "exit criteria"], ["pirâmide", "pyramid"], ["prioridade", "priorit"]]
+    },
+    "code-coverage-analysis": {
+      "queries": [["qual parte do código não tem teste", ["code-coverage-analysis"]], ["branch coverage report with coverage.py or Istanbul in CI", ["code-coverage-analysis"]], ["a cobertura caiu neste pull request", ["code-coverage-analysis"]]],
+      "concepts": [["cobertura", "coverage"], ["ramo", "branch"], ["linha", "line"], ["istanbul"], ["coverage.py"], ["diff"], ["meta", "target"], ["exclus", "exclu"]]
+    },
+    "exploratory-testing": {
+      "queries": [["testar manualmente uma funcionalidade nova sem roteiro", ["exploratory-testing"]], ["session-based exploratory testing with charters", ["exploratory-testing"]], ["encontrar bugs que os testes automáticos não pegam", ["exploratory-testing"]]],
+      "concepts": [["exploratório", "exploratory"], ["missão", "charter"], ["sessão", "session"], ["heurística", "heuristic"], ["anotações", "notes"], ["tempo", "timebox"], ["oráculo", "oracle"], ["persona"]]
+    },
+    "bug-reporting-triage": {
+      "queries": [["relatório de bug que ninguém consegue reproduzir", ["bug-reporting-triage"]], ["bug triage with severity, priority and reproduction steps", ["bug-reporting-triage"]], ["fila de bugs enorme sem prioridade", ["bug-reporting-triage"]]],
+      "concepts": [["bug"], ["reprodu"], ["severidade", "severity"], ["prioridade", "priority"], ["triagem", "triage"], ["esperado", "expected"], ["evidência", "evidence"], ["duplicad", "duplicate"]]
+    },
+    "memory-leak-profiling": {
+      "queries": [["o uso de memória cresce até o processo cair", ["memory-leak-profiling"]], ["find memory leaks with heap snapshots and retainers", ["memory-leak-profiling"]], ["página fica lenta depois de horas aberta", ["memory-leak-profiling"]]],
+      "concepts": [["memória", "memory"], ["vazamento", "leak"], ["heap"], ["snapshot"], ["retentor", "retain"], ["coletor de lixo", "garbage"], ["listener"], ["comparação", "compar"]]
+    },
+    "chaos-engineering": {
+      "queries": [["o que acontece se o banco cair no meio do dia", ["chaos-engineering"]], ["chaos experiments with fault injection and blast radius", ["chaos-engineering"]], ["testar se o sistema aguenta a queda de um servidor", ["chaos-engineering"]]],
+      "concepts": [["caos", "chaos"], ["injeção de falha", "fault injection"], ["hipótese", "hypothesis"], ["estado estável", "steady state"], ["raio de impacto", "blast radius"], ["interromper", "abort"], ["game day"], ["latência", "latency"]]
+    },
+    "service-virtualization-mocking": {
+      "queries": [["testar o app sem depender da API do parceiro que vive fora do ar", ["service-virtualization-mocking"]], ["mock HTTP services with WireMock or Mock Service Worker", ["service-virtualization-mocking"]], ["simular respostas lentas e erros de um serviço externo", ["service-virtualization-mocking"]]],
+      "concepts": [["mock"], ["simula", "simulat"], ["wiremock"], ["msw"], ["stub"], ["atraso", "delay"], ["gravação", "record"], ["contrato", "contract"]]
+    },
+    "quality-metrics": {
+      "queries": [["como medir se a qualidade do software está melhorando", ["quality-metrics"]], ["defect escape rate, change failure rate and test suite health metrics", ["quality-metrics"]], ["painel de qualidade para a equipe", ["quality-metrics"]]],
+      "concepts": [["métrica", "metric"], ["defeitos escapados", "escaped"], ["taxa de falha de mudança", "change failure"], ["tempo", "time"], ["tendência", "trend"], ["painel", "dashboard"], ["meta", "target"], ["dora"]]
     }
   }
 }
