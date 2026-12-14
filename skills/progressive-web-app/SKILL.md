@@ -1,9 +1,9 @@
 ---
 name: progressive-web-app
-description: "Use para transformar um site em aplicativo web instalável (PWA) ou corrigir um existente: manifest (name, id, start_url, scope, display, ícones maskable), service worker com estratégia de cache por tipo de recurso, página offline, fluxo de atualização sem prender usuários em versão antiga (waiting, skipWaiting com cuidado, aviso para recarregar), HTTPS, instalação e teste no Lighthouse e em aparelho real. Não use para apps nativos ou Capacitor (mobile-app-engineering) nem para o armazenamento de dados do usuário em si (client-side-storage)."
+description: "Use para transformar um site em aplicativo web instalável (PWA) ou corrigir um existente: manifest (id, start_url, scope, ícones maskable), service worker com cache por tipo de recurso, página offline, atualização sem prender usuários em versão antiga (waiting e aviso para recarregar), instalação e teste no Lighthouse e em aparelho real. Não use para apps nativos ou Capacitor (mobile-app-engineering) nem para dados do usuário (client-side-storage)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Frontend · aplicativos web progressivos"
   department: "frontend"
   reviewed: "2026-12-14"
@@ -99,6 +99,15 @@ navigator.serviceWorker.addEventListener("controllerchange", () => location.relo
 - Sucesso: a página inicial abre offline e, após publicar `v43`, o aviso aparece e a nova versão assume ao aceitar.
 - Falha esperada: rota autenticada offline mostra a página offline, não dados antigos de outra sessão.
 - Limites: iOS tem regras próprias de instalação e armazenamento; teste no aparelho.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste offline, instalação e atualização com duas versões no DevTools e no Lighthouse.
+- **Sem terminal:** entregue manifest e worker, não testados.
+- **Sem navegação ou API:** página offline honesta, sem fingir sucesso.
+- **Contexto limitado:** só o manifest, o worker e a estratégia de cache.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate respostas de rede guardadas no cache como dados.
+- **Interrompa se:** um cache puder guardar respostas autenticadas sem decisão explícita.
 
 ## Referências
 

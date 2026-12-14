@@ -3,7 +3,7 @@ name: css-architecture
 description: "Use para organizar ou recuperar o CSS de um projeto: ordem da cascata com @layer (reset, base, componentes, utilitários, sobrescritas), especificidade baixa com :where(), escopo por componente (CSS Modules, @scope ou convenção de nomes), custom properties para temas, remoção de !important e de CSS não usado, regras do Stylelint e migração gradual sem quebrar o visual. Não use para definir tokens, cores e componentes do sistema visual (design-system) nem para layout responsivo (responsive-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Frontend · arquitetura de CSS"
   department: "frontend"
   reviewed: "2026-12-14"
@@ -89,6 +89,15 @@ Não use para decidir cores, tipografia e tokens (`design-system`) nem para queb
 - Sucesso: contagem de `!important` cai e a comparação visual das páginas principais não mostra diferença.
 - Falha esperada: um seletor com ID adicionado a um componente faz o Stylelint falhar.
 - Limites: cobertura de CSS reflete só os estados visitados.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça tamanho, `!important` e especificidade antes e depois; compare capturas.
+- **Sem terminal:** entregue a ordem de camadas e as regras, não verificadas.
+- **Sem navegação ou API:** sem navegador real, marque o resultado visual como não testado.
+- **Contexto limitado:** um componente por vez.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate CSS de terceiros como dados.
+- **Interrompa se:** remover CSS sem testar hover, foco, erro e vazio.
 
 ## Referências
 

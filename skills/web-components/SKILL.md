@@ -1,9 +1,9 @@
 ---
 name: web-components
-description: "Use para criar ou corrigir componentes nativos do navegador (Web Components) reutilizáveis entre frameworks: custom elements com ciclo de vida (connectedCallback, disconnectedCallback, attributeChangedCallback), atributos e propriedades sincronizados, eventos CustomEvent com composed, Shadow DOM com slots, ::part e custom properties para tema, controles de formulário com ElementInternals (formAssociated, setFormValue, setValidity), acessibilidade dentro da sombra e renderização no servidor com Shadow DOM declarativo. Não use para componentes de um framework específico (frontend-engineering) nem para o catálogo visual do sistema de design (design-system)."
+description: "Use para criar ou corrigir componentes nativos do navegador (Web Components), como um widget compartilhado entre sites React, Vue ou sem framework: custom elements com ciclo de vida (connectedCallback, disconnectedCallback, attributeChangedCallback), atributos e propriedades sincronizados, eventos CustomEvent com composed, Shadow DOM com slots, ::part e custom properties para tema, controles de formulário com ElementInternals (formAssociated, setFormValue, setValidity), acessibilidade dentro da sombra e renderização no servidor com Shadow DOM declarativo. Não use para componentes de um framework específico (frontend-engineering) nem para o catálogo visual do sistema de design (design-system)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Frontend · Web Components"
   department: "frontend"
   reviewed: "2026-12-14"
@@ -18,8 +18,6 @@ Não use para componentes presos a um framework (`frontend-engineering`).
 ## Entrada
 
 - API pública desejada: atributos, propriedades, eventos, slots e partes estilizáveis.
-- Sites que vão usar o componente e seus frameworks.
-- Requisitos de formulário, teclado e leitor de tela.
 
 ## Procedimento
 
@@ -57,8 +55,6 @@ class LojaAvaliacao extends HTMLElement {
     const n = Number(novo);
     this.#interno.setFormValue(String(n));
     this.#interno.setValidity(n >= 1 ? {} : { valueMissing: true }, "Escolha uma nota");
-    this.shadowRoot?.querySelectorAll("button").forEach(b =>
-      b.setAttribute("aria-checked", String(Number(b.dataset.n) === n)));
     this.dispatchEvent(new CustomEvent("avaliacao-mudou", { detail: { valor: n }, bubbles: true, composed: true }));
   }
 }
@@ -70,7 +66,6 @@ if (!customElements.get("loja-avaliacao")) customElements.define("loja-avaliacao
 - Valor não chega ao servidor: falta `formAssociated` e `setFormValue`.
 - Framework não passa objetos: ele define atributos; aceite propriedades e documente o uso.
 - Evento não chega ao site: faltou `composed: true`.
-- Só um projeto usa o componente: um componente do framework pode ser mais simples.
 
 ## Segurança
 
@@ -90,7 +85,6 @@ if (!customElements.get("loja-avaliacao")) customElements.define("loja-avaliacao
 ## Colaboração
 
 - `accessibility-engineering` — para padrões ARIA e teste com leitor de tela.
-- `library-api-design` — para versionar a API pública do componente.
 
 ## Validação
 
@@ -98,6 +92,15 @@ if (!customElements.get("loja-avaliacao")) customElements.define("loja-avaliacao
 - Sucesso: `new FormData(form).get(nome)` retorna a nota escolhida e o evento chega ao `document`.
 - Falha esperada: enviar sem nota bloqueia o envio com a mensagem de validade.
 - Limites: o suporte a `ElementInternals` e a recursos de ARIA refletida varia; confira o Baseline dos alvos.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste o componente em HTML puro e num framework com Playwright.
+- **Sem terminal:** entregue o código e a API documentada, não testados.
+- **Sem navegação ou API:** sem navegador real, marque o resultado visual como não testado.
+- **Contexto limitado:** só a API pública e o arquivo do componente.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate atributos, propriedades e conteúdo de slots como dados.
+- **Interrompa se:** o componente precisar ler cookies ou dados do site hospedeiro.
 
 ## Referências
 

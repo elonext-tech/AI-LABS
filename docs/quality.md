@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 40 |
-| Com achados corrigidos | 40 |
-| Com os 5 tipos de cenário | 40 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 33 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 367 |
+| Auditadas individualmente (leitura) | 60 |
+| Com achados corrigidos | 60 |
+| Com os 5 tipos de cenário | 60 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 48 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 352 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 85 |
+| Achados corrigidos | 127 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/0/0 |
 
 ## Por departamento · By department
@@ -34,7 +34,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | design | 20 | 0 | 81.2 | 51.0 | 47 | 0 | 1 |
 | education | 20 | 0 | 82.8 | 53.8 | 40 | 0 | 4 |
 | finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
-| frontend | 20 | 0 | 81.2 | 52.9 | 47 | 0 | 10 |
+| frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
 | games | 20 | 0 | 83.0 | 56.5 | 54 | 0 | 11 |
 | graphics | 20 | 0 | 81.5 | 54.9 | 49 | 0 | 16 |
 | marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 6.37 |
-| Execução prática | 11 | 15 | 7.45 |
-| Compatibilidade entre IAs | 10 | 15 | 5.5 |
-| Testes e evidências | 10 | 15 | 3.13 |
-| Segurança e privacidade | 8 | 10 | 6.28 |
-| Seleção e colaboração | 10 | 10 | 9.62 |
+| Precisão técnica | 10 | 15 | 6.58 |
+| Execução prática | 11 | 15 | 7.5 |
+| Compatibilidade entre IAs | 10 | 15 | 5.75 |
+| Testes e evidências | 10 | 15 | 3.56 |
+| Segurança e privacidade | 8 | 10 | 6.38 |
+| Seleção e colaboração | 10 | 10 | 9.68 |
 | Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 4.02 |
-| Documentação e fontes | 5 | 5 | 4.73 |
+| Tratamento de erros | 5 | 5 | 4.07 |
+| Documentação e fontes | 5 | 5 | 4.74 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -93,15 +93,12 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `ai-in-education` | education | 83 | 47 | pending | — |
 | `backend-engineering` | backend | 78 | 47 | pending | — |
 | `information-architecture` | design | 80 | 47 | pending | — |
-| `third-party-scripts` | frontend | 80 | 47 | pending | — |
 | `android-engineer` | mobile | 78 | 48 | pending | — |
 | `authentication-security` | security | 78 | 48 | pending | — |
 | `backend-performance` | backend | 80 | 48 | pending | — |
 | `chat-design` | design | 81 | 48 | pending | — |
-| `cost-optimization` | cloud | 74 | 48 | pending | — |
+| `cost-optimization` | cloud | 76 | 48 | pending | — |
 | `image-brief` | design | 79 | 48 | pending | — |
-| `interactive-portfolio` | frontend | 79 | 48 | pending | — |
-| `landing-page-builder` | frontend | 80 | 48 | pending | — |
 | `liquid-glass-design` | design | 81 | 48 | pending | — |
 | `security-auditor` | security | 78 | 48 | pending | — |
 | `self-verification` | quality | 80 | 48 | pending | — |
@@ -109,5 +106,8 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `visual-benchmarking` | design | 79 | 48 | pending | — |
 | `backend-for-frontend` | backend | 80 | 49 | pending | — |
 | `cinematic-scroll` | graphics | 81 | 49 | pending | — |
+| `competitive-research` | data | 80 | 49 | pending | — |
+| `dependency-intelligence` | security | 76 | 49 | pending | — |
+| `motion-design` | graphics | 80 | 49 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

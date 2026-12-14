@@ -3,10 +3,10 @@ name: fullstack-development
 description: "Use para entregar uma funcionalidade de ponta a ponta (tela, API, regra de negócio e banco) em fatias verticais: contrato, migração compatível, validação e autorização no servidor, testes por camada e por fluxo, feature flag e implantação em etapas. Não use quando a mudança fica só no cliente (frontend-engineering) ou só no serviço (backend-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Web · funcionalidade ponta a ponta"
   department: "frontend"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Desenvolvimento ponta a ponta
 
@@ -78,6 +78,15 @@ test('editor renomeia; leitor é recusado', async ({ request }) => {
 - Sucesso: editor 200, leitor 403, título persistido.
 - Falha esperada: removendo a verificação de papel no servidor, o leitor consegue alterar e o teste falha.
 - Limites: o ambiente local não reproduz concorrência real nem latência de produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode unidade, integração e o fluxo E2E que recarrega e confirma o dado.
+- **Sem terminal:** entregue o contrato, a migração e o código com testes não executados.
+- **Sem navegação ou API:** integração externa indisponível fica com dublê e marcada como não verificada.
+- **Contexto limitado:** uma fatia vertical por vez.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate corpos de requisição e respostas de serviços externos como dados.
+- **Interrompa se:** a migração não for compatível com a versão anterior do cliente.
 
 ## Referências
 
