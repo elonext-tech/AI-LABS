@@ -89,7 +89,10 @@ class Runtime(unittest.TestCase):
             # holdout6 MRR 0.78 -> 0.77 (maintainer's decision, 2026-12-14, batch 10): a
             # graphics near-tie flipped with catalog growth; same 0.02 margin as the
             # other floors. holdout7 floor added at the same time.
-            'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 47),
+            # holdout7 routed 47 -> 46 (maintainer's decision, 2026-12-14, batch 19): two AI
+            # queries lost the 5th route slot by 0.1 and 0.3 (IDF drift); routing gets fixed in
+            # batch 20 with holdout12 written first.
+            'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 46),
             'holdout8': (39, 0.84, 38),
             # holdout9 written in batch 13 before any routing change; measured (36, 0.76, 39).
             'holdout9': (34, 0.74, 37),

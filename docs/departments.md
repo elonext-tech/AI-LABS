@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **362 de 400 skills próprias**, **55 de 60 agentes** associados a um papel, **18 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **380 de 400 skills próprias**, **57 de 60 agentes** associados a um papel, **19 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 362/400 first-party skills, 55/60 agents with a role, 18/20 complete departments.
+Real progress: 380/400 first-party skills, 57/60 agents with a role, 19/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`, `business`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`, `business`, `data`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -32,7 +32,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 16 | Educação | 20 | 20 | `learning_designer` | `education_developer` | `education_auditor` | `academic-integrity`, `ai-in-education`, `assessment-item-writing`, `curriculum-mapping`, `digital-credentials`, `educational-video`, `elearning-packaging`, `formative-feedback`, `learning-analytics`, `lesson-design`, `lms-course-setup`, `lti-tool-integration`, `project-based-learning`, `rubric-grading`, `spaced-retrieval-practice`, `student-data-privacy`, `training-evaluation`, `training-needs-analysis`, `tutoring-mentoring`, `universal-design-learning` |
 | 17 | Marketing e produção de conteúdo | 20 | 20 | `marketing_strategist` | `marketing_specialist` | `udp_seo` | `blog-editor`, `brand-voice`, `content-strategy`, `conversion-rate-optimization`, `email-deliverability`, `ga4-analytics`, `influencer-marketing`, `keyword-search-intent`, `lifecycle-email`, `local-seo`, `marketing-attribution`, `marketing-consent`, `online-reviews`, `press-relations`, `search-ads`, `social-ads`, `social-media-calendar`, `structured-data-markup`, `technical-seo`, `utm-campaign-tracking` |
 | 18 | Administração empresarial | 20 | 20 | `business_planner` | `business_operations` | `business_auditor` | `balanced-scorecard`, `business-model-canvas`, `business-plan`, `compliance-program`, `consumer-rights-cdc`, `continuous-improvement-pdca`, `contract-management`, `customer-satisfaction-nps`, `customer-service-sac`, `employee-onboarding`, `inventory-control`, `iso9001-quality-system`, `lgpd-governance`, `performance-review`, `purchasing-procurement`, `recruitment-selection`, `sales-pipeline-crm`, `standard-operating-procedures`, `strategic-planning-swot`, `supplier-management` |
-| 19 | Análise de dados e pesquisa de mercado | 2 | 20 | `udp_research` | — | — | `competitive-research`, `spreadsheet-report` |
+| 19 | Análise de dados e pesquisa de mercado | 20 | 20 | `udp_research` | `data_analyst` | `data_auditor` | `cohort-retention-analysis`, `competitive-research`, `customer-segmentation`, `data-cleaning-pandas`, `data-dictionary`, `data-quality-checks`, `descriptive-statistics`, `exploratory-data-analysis`, `hypothesis-testing`, `ibge-public-data`, `market-sizing`, `predictive-model-evaluation`, `qualitative-market-research`, `regression-analysis`, `reproducible-notebooks`, `sampling-design`, `spreadsheet-report`, `sql-analytics-queries`, `survey-questionnaire-design`, `time-series-forecasting` |
 | 20 | Gestão financeira | 0 | 20 | — | — | — | — |
 
 ## Colaboração entre departamentos · Cross-department collaboration
@@ -84,7 +84,14 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Comunicação e transmissão digital → Frontend e desenvolvimento web | 1 |
 | Comunicação e transmissão digital → Desenvolvimento mobile | 1 |
 | Comunicação e transmissão digital → Cibersegurança defensiva | 3 |
+| Análise de dados e pesquisa de mercado → Inteligência artificial e orquestração | 1 |
+| Análise de dados e pesquisa de mercado → Automação e produtividade | 1 |
+| Análise de dados e pesquisa de mercado → Backend e APIs | 1 |
 | Análise de dados e pesquisa de mercado → Comunicação e transmissão digital | 1 |
+| Análise de dados e pesquisa de mercado → Banco de dados | 2 |
+| Análise de dados e pesquisa de mercado → Design e experiência do usuário | 2 |
+| Análise de dados e pesquisa de mercado → Marketing e produção de conteúdo | 3 |
+| Análise de dados e pesquisa de mercado → Engenharia de software | 1 |
 | Banco de dados → Inteligência artificial e orquestração | 1 |
 | Banco de dados → Backend e APIs | 8 |
 | Banco de dados → Frontend e desenvolvimento web | 2 |

@@ -252,7 +252,9 @@
    "references": "pandas, NumPy, scikit-learn, IBGE",
    "regulated": false,
    "agents": {
-    "udp_research": "planner"
+    "udp_research": "planner",
+    "data_analyst": "executor",
+    "data_auditor": "auditor"
    }
   },
   {
@@ -283,6 +285,7 @@
   "delivery",
   "education",
   "marketing",
-  "business"
+  "business",
+  "data"
  ]
 }

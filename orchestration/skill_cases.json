@@ -1448,6 +1448,78 @@
     "compliance-program": {
       "queries": [["programa de compliance anticorrupção", ["compliance-program"]], ["code of conduct and whistleblowing channel for the company", ["compliance-program"]], ["canal de denúncias com proteção ao denunciante", ["compliance-program"]]],
       "concepts": [["integridade"], ["código de conduta"], ["canal de denúncias"], ["anticorrupção"], ["conflito de interesses"], ["brindes"], ["diligência"], ["agente público", "agentes públicos"]]
+    },
+    "data-cleaning-pandas": {
+      "queries": [["limpar a planilha de vendas com datas como texto e linhas repetidas", ["data-cleaning-pandas"]], ["clean a messy CSV with pandas before analysis", ["data-cleaning-pandas"]], ["CEP perdeu o zero à esquerda ao abrir o arquivo", ["data-cleaning-pandas"]]],
+      "concepts": [["pandas"], ["ausentes", "missing"], ["duplicatas", "drop_duplicates"], ["tipos", "dtype"], ["padronize", "padronizados"], ["original"], ["totais"], ["script"]]
+    },
+    "exploratory-data-analysis": {
+      "queries": [["análise exploratória de uma base nova antes do relatório", ["exploratory-data-analysis"]], ["exploratory data analysis with histograms and boxplots", ["exploratory-data-analysis"]], ["entender a distribuição das vendas antes de concluir", ["exploratory-data-analysis"]]],
+      "concepts": [["exploratória", "eda"], ["histograma"], ["boxplot"], ["distribuição"], ["dispersão"], ["hipótese", "hipóteses"], ["correlação"], ["lacunas"]]
+    },
+    "descriptive-statistics": {
+      "queries": [["média ou mediana para o ticket de vendas", ["descriptive-statistics"]], ["descriptive statistics with median, percentiles and weighted average", ["descriptive-statistics"]], ["diferença entre pontos percentuais e por cento", ["descriptive-statistics"]]],
+      "concepts": [["mediana"], ["média ponderada"], ["desvio padrão"], ["percentis", "percentil"], ["intervalo interquartil"], ["pontos percentuais"], ["denominador"], ["número de casos"]]
+    },
+    "hypothesis-testing": {
+      "queries": [["a diferença entre os dois grupos é real ou acaso", ["hypothesis-testing"]], ["two-sample t-test with effect size and confidence interval", ["hypothesis-testing"]], ["teste qui-quadrado para comparar proporções", ["hypothesis-testing"]]],
+      "concepts": [["hipótese nula"], ["p-valor"], ["tamanho de efeito"], ["intervalo de confiança"], ["poder"], ["múltiplas comparações"], ["qui-quadrado"], ["mann-whitney"]]
+    },
+    "regression-analysis": {
+      "queries": [["regressão linear do efeito do preço nas vendas", ["regression-analysis"]], ["linear regression with statsmodels and residual checks", ["regression-analysis"]], ["regressão logística para saber o que influencia a compra", ["regression-analysis"]]],
+      "concepts": [["regressão"], ["coeficiente", "coeficientes"], ["resíduos"], ["statsmodels"], ["multicolinearidade"], ["logística"], ["associação"], ["variável resposta"]]
+    },
+    "survey-questionnaire-design": {
+      "queries": [["escrever as perguntas do questionário de pesquisa de mercado", ["survey-questionnaire-design"]], ["write unbiased survey questions with balanced scales", ["survey-questionnaire-design"]], ["pergunta que induz a resposta no questionário", ["survey-questionnaire-design"]]],
+      "concepts": [["questionário"], ["escala", "escalas"], ["neutra"], ["piloto"], ["uma ideia por pergunta"], ["não sei"], ["consentimento"], ["viés"]]
+    },
+    "sampling-design": {
+      "queries": [["quantas pessoas preciso entrevistar na pesquisa", ["sampling-design"]], ["sample size for a survey with margin of error", ["sampling-design"]], ["amostra estratificada por região", ["sampling-design"]]],
+      "concepts": [["amostra", "amostragem"], ["margem de erro"], ["população"], ["estratificada"], ["cotas"], ["taxa de resposta"], ["ponderação", "pondere"], ["cadastro"]]
+    },
+    "market-sizing": {
+      "queries": [["calcular o tamanho do mercado TAM SAM SOM", ["market-sizing"]], ["market sizing bottom-up for a new product", ["market-sizing"]], ["quantos clientes potenciais existem na região", ["market-sizing"]]],
+      "concepts": [["tam"], ["sam"], ["som"], ["de baixo para cima"], ["premissa", "premissas"], ["fonte"], ["faixa", "faixas"], ["ibge"]]
+    },
+    "ibge-public-data": {
+      "queries": [["buscar dados de população do IBGE por município", ["ibge-public-data"]], ["query the IBGE SIDRA aggregated data API", ["ibge-public-data"]], ["tabela da PNAD Contínua sobre desemprego", ["ibge-public-data"]]],
+      "concepts": [["ibge"], ["sidra"], ["censo"], ["pnad"], ["api de dados agregados"], ["tabela"], ["unidade"], ["data de acesso"]]
+    },
+    "data-quality-checks": {
+      "queries": [["o painel mostrou número errado depois da carga", ["data-quality-checks"]], ["automated data quality rules before publishing a report", ["data-quality-checks"]], ["verificar se a carga diária chegou completa", ["data-quality-checks"]]],
+      "concepts": [["qualidade"], ["regras", "regra"], ["completude", "não nulo"], ["unicidade", "único"], ["atualidade"], ["volume"], ["bloquear", "bloqueada"], ["dono"]]
+    },
+    "time-series-forecasting": {
+      "queries": [["prever as vendas dos próximos meses", ["time-series-forecasting"]], ["forecast monthly demand with exponential smoothing", ["time-series-forecasting"]], ["previsão de demanda com sazonalidade para o estoque", ["time-series-forecasting"]]],
+      "concepts": [["previsão"], ["sazonalidade"], ["tendência"], ["suavização exponencial", "holt-winters"], ["ingênuo"], ["mae"], ["intervalo"], ["validação"]]
+    },
+    "customer-segmentation": {
+      "queries": [["dividir os clientes em grupos para campanhas", ["customer-segmentation"]], ["customer segmentation with RFM and k-means", ["customer-segmentation"]], ["quem são os clientes mais valiosos", ["customer-segmentation"]]],
+      "concepts": [["segmento", "segmentos"], ["rfm"], ["k-means", "kmeans"], ["recência"], ["padronize", "standardscaler"], ["silhueta", "silhouette"], ["estabilidade"], ["ação", "ações"]]
+    },
+    "cohort-retention-analysis": {
+      "queries": [["clientes novos voltam a comprar depois do primeiro mês", ["cohort-retention-analysis"]], ["cohort retention table by signup month", ["cohort-retention-analysis"]], ["tabela de coortes de recompra", ["cohort-retention-analysis"]]],
+      "concepts": [["coorte", "coortes"], ["retenção"], ["primeira compra"], ["recompra", "retorno"], ["mês 0", "mes 0"], ["incompletas"], ["mapa de calor"], ["curva", "curvas"]]
+    },
+    "sql-analytics-queries": {
+      "queries": [["consulta SQL de receita por mês com crescimento", ["sql-analytics-queries"]], ["SQL window functions for running totals and month-over-month growth", ["sql-analytics-queries"]], ["ranking dos produtos mais vendidos em SQL", ["sql-analytics-queries"]]],
+      "concepts": [["sql"], ["cte", "ctes"], ["funções de janela", "window"], ["lag"], ["grão"], ["join"], ["fuso"], ["somente leitura"]]
+    },
+    "reproducible-notebooks": {
+      "queries": [["o notebook só roda na máquina de quem fez", ["reproducible-notebooks"]], ["make a Jupyter notebook analysis reproducible", ["reproducible-notebooks"]], ["fixar versões e semente do notebook de análise", ["reproducible-notebooks"]]],
+      "concepts": [["jupyter"], ["notebook"], ["versões"], ["semente"], ["caminhos relativos"], ["kernel"], ["checksum"], ["saídas"]]
+    },
+    "predictive-model-evaluation": {
+      "queries": [["avaliar o modelo de churn antes de usar", ["predictive-model-evaluation"]], ["evaluate a classifier with cross-validation and confusion matrix", ["predictive-model-evaluation"]], ["modelo com acurácia alta mas que não ajuda", ["predictive-model-evaluation"]]],
+      "concepts": [["validação cruzada"], ["matriz de confusão"], ["vazamento"], ["linha de base"], ["limiar"], ["recall"], ["subgrupo", "subgrupos"], ["calibração"]]
+    },
+    "data-dictionary": {
+      "queries": [["documentar o significado de cada coluna da base", ["data-dictionary"]], ["data dictionary with metric definitions and owners", ["data-dictionary"]], ["duas áreas calculam a receita de jeitos diferentes", ["data-dictionary"]]],
+      "concepts": [["dicionário de dados"], ["grão"], ["coluna", "colunas"], ["métricas oficiais", "métrica"], ["unidade"], ["sensibilidade"], ["dono"], ["histórico"]]
+    },
+    "qualitative-market-research": {
+      "queries": [["grupo focal com consumidores antes do lançamento", ["qualitative-market-research"]], ["qualitative market research with focus groups and in-depth interviews", ["qualitative-market-research"]], ["entender por que os clientes preferem o concorrente", ["qualitative-market-research"]]],
+      "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]]
     }
   }
 }
