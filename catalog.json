@@ -73,10 +73,10 @@
     "area": "Design",
     "title": "Fluxos e interação",
     "description": {
-      "pt": "Use para corrigir navegação, formulários e recuperação de erros. Ative quando usuários abandonam uma tarefa, perdem dados ou encontram estados ambíguos.",
-      "en": "Fix navigation, forms and error recovery when users abandon or repeat a flow."
+      "pt": "Use para melhorar fluxos e interações em que usuários desistem, erram ou repetem ações: mapa de tarefa e funil, estados (vazio, carregando, erro, sucesso), mensagens de erro úteis, prevenção de envio duplicado, desfazer, confirmação de ações destrutivas, foco, textos de interface e teste de usabilidade. Não use para identidade visual (premium-web-design) nem para controles de chamada (ui-ux-designer).",
+      "en": "Improve flows where users abandon, err or repeat actions: task map and funnel, empty/loading/error/success states, useful error messages, duplicate-submit prevention, undo, destructive-action confirmation, focus, UI copy and usability tests."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -87,7 +87,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/advanced-ui-ux/SKILL.md",
-    "sha256": "ebf66f8bccd27d5fa88923812215afcab57b780c4448549c2d1edd4c9ce7da4c"
+    "sha256": "36c6238aadf5cc438a18a324654f35102939ecfd13586239f7b02cfdc2577dfd"
   },
   {
     "name": "agent-handoff",
@@ -291,12 +291,12 @@
     "name": "chat-design",
     "category": "skills",
     "area": "Conteúdo",
-    "title": "Fluxos de chat",
+    "title": "Design de conversas",
     "description": {
-      "pt": "Fluxos de chat. Modele intenção, contexto indispensável, confirmação de ações e saída para atendimento humano.",
-      "en": "Chat flows: model intent, required context, action confirmation and human handoff."
+      "pt": "Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering).",
+      "en": "Design a chatbot or assistant conversation: intents and examples, minimal context, clarifying questions, confirmation before actions, cancel and correction, fallback, human handoff, tone, privacy and test conversations."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -307,7 +307,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-design/SKILL.md",
-    "sha256": "d90371b87bce08a1c5cacf0d77ae6b62e009c9343115fccd4fc493149ad5e9b0"
+    "sha256": "334109e6c2a202ce63009c7a53c32303683aa9b09f7ddd8a2057f163c57cb661"
   },
   {
     "name": "checkpoint-recovery",
@@ -601,10 +601,10 @@
     "area": "Design",
     "title": "Sistema de design",
     "description": {
-      "pt": "Use para consolidar tokens e componentes compartilhados. Ative diante de inconsistências repetidas entre telas, temas ou bibliotecas de componentes.",
-      "en": "Consolidate shared tokens and components when buttons, spacing or colors drift between screens."
+      "pt": "Use para criar ou consolidar um sistema de design: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes e estados, documentação e migração gradual dos consumidores. Não use para criar a direção visual do zero (premium-web-design).",
+      "en": "Create or consolidate a design system: value inventory, primitive and semantic tokens in CSS custom properties or DTCG format, light and dark themes, components with variants and states, documentation and gradual consumer migration."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -615,7 +615,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-system/SKILL.md",
-    "sha256": "ba97b7762e4f70dde9f6bacbc81b56b6c498746c39cf9af534ae33771e281e85"
+    "sha256": "3db6431760a0f9cc303d9e5e5392d3c982e3f407ee1d986366dd6d9e019eaa0e"
   },
   {
     "name": "firebase-engineering",
@@ -775,12 +775,12 @@
     "name": "image-brief",
     "category": "skills",
     "area": "Design",
-    "title": "Direção de imagem",
+    "title": "Briefing de imagem",
     "description": {
-      "pt": "Direção de imagem. Defina objetivo, proporção, assunto, luz e espaço para texto.",
-      "en": "Image direction: purpose, aspect ratio, subject, light and space for text."
+      "pt": "Use para preparar o briefing de uma imagem (foto, ilustração ou geração por IA): objetivo, onde aparece, proporções e recortes, assunto, luz, composição, espaço para texto, estilo de marca, referências, direitos e licença, texto alternativo, formatos e tamanhos de exportação. Não use para editar ou otimizar arquivos já prontos (performance-engineering).",
+      "en": "Write an image brief (photo, illustration or AI generation): goal, placement, aspect ratios and crops, subject, light, composition, space for text, brand style, references, rights, alt text and export formats."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -791,7 +791,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/image-brief/SKILL.md",
-    "sha256": "8f2127e253496e58382c52f041fbd66b45dc2808f893ca7cafe9cc23f1cced66"
+    "sha256": "19f19f636edd54e4a0139d5e31f5b82a5e1c2fee90cc553b4ef597e6705b4e8e"
   },
   {
     "name": "interactive-portfolio",
@@ -865,10 +865,10 @@
     "area": "Design",
     "title": "Vidro e superfícies translúcidas",
     "description": {
-      "pt": "Use para construir painéis translúcidos, vidro fosco ou materiais refrativos com texto legível e custo de composição controlado.",
-      "en": "Translucent panels, frosted glass or refractive materials with readable text and fallbacks."
+      "pt": "Use para criar superfícies translúcidas, vidro fosco ou material refrativo legíveis: backdrop-filter com @supports e fallback opaco, contraste sobre fundos extremos, prefers-reduced-transparency e forced-colors, custo de composição na GPU e, para refração real em 3D, MeshPhysicalMaterial com transmission. Não use para o visual completo do site (premium-web-design).",
+      "en": "Readable translucent, frosted-glass or refractive surfaces: backdrop-filter with @supports and opaque fallback, contrast over extreme backgrounds, reduced transparency and forced colors, GPU compositing cost and Three.js transmission."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -879,7 +879,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/liquid-glass-design/SKILL.md",
-    "sha256": "4087c363abd7cf734f1742ca644024ad865b3ef5cbc093df6f3c726344fb825b"
+    "sha256": "0874a381f8a4f010a269d10da05dddcc63d7b690b9f800c06c8d9a1786626efd"
   },
   {
     "name": "mobile-app-engineering",
@@ -1063,10 +1063,10 @@
     "area": "Design",
     "title": "Direção visual para web",
     "description": {
-      "pt": "Use para definir uma identidade visual original e coerente. Ative em sites novos ou em revisão visual autorizada, quando a composição e a hierarquia são centrais.",
-      "en": "Define an original, coherent visual identity for a new site or a redesign."
+      "pt": "Use para definir ou refazer a direção visual de um site ou app com identidade própria e acabamento profissional: briefing, plano de tokens (cor, tipo, grade, espaço), hierarquia, composição, imagens, movimento contido e crítica por capturas, evitando a aparência genérica de página gerada. Não use para implementar componentes (frontend-engineering) nem para consolidar tokens existentes (design-system).",
+      "en": "Define or redo the visual direction of a site or app with its own identity: brief, token plan (color, type, grid, spacing), hierarchy, composition, imagery, restrained motion and screenshot critique, avoiding the generic generated-page look."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1077,7 +1077,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/premium-web-design/SKILL.md",
-    "sha256": "8a075b8a6e42064565ceda25835574aad2c7814d6e9764f157dec085856dfd1a"
+    "sha256": "8ae9487e7a4a4fb255f799916ab6220b3468b1d9f0447c945b4355cceb200828"
   },
   {
     "name": "professional-web-builder",
@@ -1459,10 +1459,10 @@
     "area": "Design",
     "title": "Tipografia e leitura",
     "description": {
-      "pt": "Use para ajustar fontes, medidas de texto e estabilidade visual. Ative em problemas de legibilidade, carregamento de fontes, recorte e hierarquia de títulos.",
-      "en": "Fonts, text measure and layout stability; fix legibility and font loading issues."
+      "pt": "Use para escolher, carregar e ajustar fontes web e a leitura: escala tipográfica fluida com clamp(), medida e entrelinha, WOFF2, subset com acentos, preload, font-display, fonte de reserva com size-adjust para evitar CLS, fontes variáveis, licença e espaçamento WCAG. Não use para a direção visual completa (premium-web-design).",
+      "en": "Choose, load and tune web fonts and reading: fluid type scale with clamp(), measure and line height, WOFF2, subsets with accents, preload, font-display, size-adjusted fallbacks to avoid CLS, variable fonts and licensing."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1473,7 +1473,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/typography-engineering/SKILL.md",
-    "sha256": "491dab2f2ea1f376e96035d9d916677163adcc6f5039ebcf638adf7b3c95c555"
+    "sha256": "88715c6916ee044b126d476b476e17566d04b260ea85d2e87b59baf36be565fe"
   },
   {
     "name": "udp-android-oauth-check",
@@ -1545,12 +1545,12 @@
     "name": "ui-ux-designer",
     "category": "skills",
     "area": "Design",
-    "title": "Controles de chamada",
+    "title": "Interface de chamadas",
     "description": {
-      "pt": "Controles de chamada. Priorize vídeo e áudio, agrupe ajustes secundários e use alvos de toque consistentes.",
-      "en": "Call controls: prioritize video and audio, group secondary settings, use adequate touch targets."
+      "pt": "Use para desenhar a tela e os controles de chamadas de vídeo e áudio: microfone, câmera, alto-falante, compartilhar tela, encerrar, estados (conectando, sem rede, mudo, reconectando), alvos de toque, layout em retrato e paisagem, picture-in-picture, teclado e leitor de tela. Não use para fluxos gerais de formulário (advanced-ui-ux) nem para a parte técnica da mídia (webrtc-engineer).",
+      "en": "Design the screen and controls of video and voice calls: mic, camera, speaker, screen share, hang up, connecting/muted/reconnecting states, touch targets, portrait and landscape, picture-in-picture, keyboard and screen readers."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1561,18 +1561,18 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ui-ux-designer/SKILL.md",
-    "sha256": "235d8e40476ae0b439160f0007b8f49d139b479ff30411d926e9da348bd79d76"
+    "sha256": "25ae9dd5d228868e3bd3a6c3cad8b4836e9eae4cf4d5acf8374808f04809e7d2"
   },
   {
     "name": "visual-benchmarking",
     "category": "skills",
     "area": "Design",
-    "title": "Comparação visual",
+    "title": "Comparação visual de referências",
     "description": {
-      "pt": "Use para comparar padrões visuais de produtos de referência. Ative para escolher uma direção por evidências ou avaliar lacunas de composição e interação.",
-      "en": "Compare visual patterns of reference products to choose a design direction."
+      "pt": "Use para estudar referências visuais e de interface antes de decidir uma direção: escolha de referências pertinentes, capturas no mesmo estado e viewport, matriz de critérios (hierarquia, tipografia, navegação, feedback, acessibilidade, movimento), padrões observados e tradução em decisões autorais, respeitando direitos. Não use para pesquisa de mercado ou preços (competitive-research).",
+      "en": "Study visual and UI references before choosing a direction: pertinent references, same-state captures, criteria matrix, observed patterns and authored decisions that respect rights."
     },
-    "version": "4.0.0",
+    "version": "5.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1583,7 +1583,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "0d774ee1f26512d0d6d15c575ae1b17ab498816fecd1277e237e83d452735b9d"
+    "sha256": "58fdd1e96876115908c02063c9cef61b946687b9a7933f0fab7533d927066dcb"
   },
   {
     "name": "visual-regression",

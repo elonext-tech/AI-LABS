@@ -1,29 +1,83 @@
 ---
 name: design-system
-description: Use para consolidar tokens e componentes compartilhados. Ative diante de inconsistências repetidas entre telas, temas ou bibliotecas de componentes.
+description: "Use para criar ou consolidar um sistema de design: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes e estados, documentação e migração gradual dos consumidores. Não use para criar a direção visual do zero (premium-web-design)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Design · tokens e componentes"
+  reviewed: "2026-12-13"
 ---
-
 # Sistema de design
 
-## Ferramentas
+## Ativação
 
-Busca no código, estilos computados, CSS custom properties e Storybook se já adotado.
+Use quando botões, cores, espaços ou raios variam sem motivo entre telas, quando um tema escuro é pedido ou quando vários produtos precisam compartilhar componentes.
+Não use para inventar a identidade visual (`premium-web-design`) nem para corrigir um componente isolado (`frontend-engineering`).
+
+## Entrada
+
+- Código atual: busque cores (`#`, `rgb(`, `hsl(`), espaços, raios e sombras; estilos computados dos componentes mais usados.
+- Consumidores: telas, apps e equipes que usam os componentes, e a API pública deles (props, classes).
+- Ferramentas já adotadas (CSS custom properties, Tailwind, Style Dictionary, Storybook, Figma Variables). Não adicione dependência para um componente só.
 
 ## Procedimento
 
-1. Inventarie valores e variantes com busca por cores, espaçamentos e raios. Compare estilos computados para identificar usos coincidentes com intenções diferentes.
-2. Separe valores primitivos, papéis semânticos e exceções. Exemplo em CSS — defina `--acao-fundo: var(--azul-700)` e use o papel semântico no botão principal.
-3. Descreva contrato, marcação nativa e estados normal, foco, pressionado, desabilitado, espera e erro. Migre um consumidor por vez, preservando a API pública.
-4. Compare instâncias antes e depois em cada tema, idioma longo e tamanho crítico. Documente quando usar cada variante e como migrar as antigas.
+1. Inventário: agrupe valores próximos (por exemplo 15 cinzas) e marque usos com a mesma intenção.
+2. Três camadas: primitivos (`--azul-700`), semânticos por função (`--acao-fundo`, `--texto-suave`) e de componente só quando necessário. Componentes usam semânticos, nunca primitivos.
+3. Escalas: espaço em múltiplos de uma base (4 ou 8 px em rem), tipografia em escala modular, raios e sombras em poucos níveis, durações e curvas de movimento nomeadas.
+4. Temas trocam apenas os semânticos (`[data-tema="escuro"]` ou `prefers-color-scheme`); confira contraste AA em cada tema.
+5. Componente: marcação nativa, variantes (principal, secundária, perigo), tamanhos e estados (padrão, hover, foco visível, pressionado, desabilitado, carregando, erro), com nome acessível.
+6. Documente quando usar cada variante, exemplos do que não fazer e a correspondência com o design (Figma).
+7. Migre um consumidor por vez, preservando a API pública; marque o antigo como obsoleto antes de remover.
+8. Compare antes e depois por tema, idioma com textos longos e larguras críticas.
 
-## Verificação e recuperação
+## Exemplo
 
-**Aprovação** — Os consumidores migrados usam os papéis esperados e preservam comportamento, contraste e dimensões acordadas.
+```css
+:root { --azul-700: #1d4ed8; --cinza-50: #f8fafc; --cinza-900: #0f172a;
+  --acao-fundo: var(--azul-700); --acao-texto: #fff; --superficie: var(--cinza-50); --texto: var(--cinza-900);
+  --espaco-2: 0.5rem; --espaco-4: 1rem; --raio-2: 0.5rem; }
+[data-tema="escuro"] { --superficie: var(--cinza-900); --texto: var(--cinza-50); }
+.botao { background: var(--acao-fundo); color: var(--acao-texto);
+  padding: var(--espaco-2) var(--espaco-4); border-radius: var(--raio-2); }
+.botao:focus-visible { outline: 2px solid var(--acao-fundo); outline-offset: 2px; }
+```
 
-**Se falhar** — Localize a origem na cascata, escopo do tema ou variante. Reverta somente a migração problemática e adicione um caso de teste.
+## Erros e alternativas
 
-**Limite** — Um componente isolado não justifica uma dependência nova. Não transforme todo valor local em token global.
+- Componente muda de cor em um tema só: ele usa primitivo direto; troque pelo semântico.
+- Tokens demais: valor usado uma vez fica local; token global exige pelo menos dois usos com a mesma intenção.
+- Migração quebra consumidor: reverta aquela migração, adicione teste e migre de novo.
 
-## Referências oficiais
+## Segurança
 
-[Design Tokens Community Group](https://www.designtokens.org/) · [Storybook](https://storybook.js.org/docs)
+- Permissões: mudanças de API pública de componentes exigem acordo com os consumidores.
+- Dados privados: exemplos e documentação com dados fictícios.
+- Valide a entrada (valores de token com formato e contraste) e a saída (capturas por tema e estado).
+- Remoção de token ou variante só após período de obsolescência e busca sem usos restantes; mantenha o caminho de reversão.
+
+## Aprovação
+
+- [ ] Primitivos, semânticos e componentes separados; componentes sem primitivos diretos.
+- [ ] Contraste AA em todos os temas para texto e componentes.
+- [ ] Todos os estados documentados e com foco visível.
+- [ ] Consumidores migrados sem mudança de comportamento; obsoletos marcados.
+
+## Colaboração
+
+- `accessibility-engineering` — para os estados de foco, contraste e componentes compostos.
+- `visual-regression` — para fixar cada componente por tema e estado.
+
+## Validação
+
+- Reproduzível: página de catálogo (Storybook ou HTML) com cada componente em cada tema e estado, coberta por capturas.
+- Sucesso: trocar `--acao-fundo` muda todos os botões principais e nenhum outro elemento.
+- Falha esperada: um componente com `#1d4ed8` fixo não muda no tema escuro e a busca por primitivos o encontra.
+- Limites: o sistema não garante uso correto pelas equipes; revisão contínua é necessária.
+
+## Referências
+
+- [Design Tokens Community Group (formato DTCG)](https://www.designtokens.org/)
+- [CSS custom properties (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
+- [Material Design 3: tokens](https://m3.material.io/foundations/design-tokens/overview)
+- Origem: EloNext, MIT.

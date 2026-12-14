@@ -1,29 +1,84 @@
 ---
 name: premium-web-design
-description: Use para definir uma identidade visual original e coerente. Ative em sites novos ou em revisão visual autorizada, quando a composição e a hierarquia são centrais.
+description: "Use para definir ou refazer a direção visual de um site ou app com identidade própria e acabamento profissional: briefing, plano de tokens (cor, tipo, grade, espaço), hierarquia, composição, imagens, movimento contido e crítica por capturas, evitando a aparência genérica de página gerada. Não use para implementar componentes (frontend-engineering) nem para consolidar tokens existentes (design-system)."
+license: MIT
+metadata:
+  version: "5.0.0"
+  specialty: "Design · direção visual"
+  reviewed: "2026-12-13"
 ---
-
 # Direção visual para web
 
-## Ferramentas
+## Ativação
 
-Inventário de marca, editor CSS, inspetor de layout e capturas de tela.
+Use para um site novo, redesenho ou quando o visual parece genérico, sem hierarquia ou sem relação com a marca.
+Não use para padronizar componentes já existentes (`design-system`) nem para lógica de interface (`frontend-engineering`).
+
+## Entrada
+
+- Briefing: público, promessa, ação principal, tom (sóbrio, editorial, lúdico…), concorrentes e o que deve diferenciar.
+- Marca existente: logotipo, cores, fontes, fotos e direitos de uso. O que o briefing fixa é seguido à risca.
+- Conteúdo real ou provisório e as telas prioritárias (início e uma página interna).
 
 ## Procedimento
 
-1. Resuma público, promessa, principal ação e atributos visuais. Mapeie restrições de marca e direitos dos ativos.
-2. Compare duas composições com conteúdo real em escala de cinza. Para uma oficina, experimente foto dominante versus processo ilustrado e compare a facilidade de localizar o orçamento.
-3. Escolha uma direção. Defina ritmo de espaços, largura de leitura, contraste, hierarquia tipográfica e função de cada cor. Use ícones consistentes com nomes acessíveis.
-4. Implemente a seção inicial e uma seção interna. Remova ornamentos que competem com a ação. Confira recortes de imagens, títulos longos, foco e estados interativos tanto no celular quanto no desktop.
+1. Plano antes do código: 4 a 6 cores nomeadas com função (fundo, texto, ação, apoio, alerta), uma ou duas famílias tipográficas com papéis, escala tipográfica, grade e espaçamento base, e dois ou três princípios próprios do projeto.
+2. Revise o plano contra o briefing: o que sairia igual para qualquer cliente parecido é padrão, não escolha. Troque e registre o motivo.
+3. Hierarquia: uma ação principal por tela, títulos que se leem em 5 segundos, ritmo de espaços consistente, largura de leitura até cerca de 70 caracteres.
+4. Composição: alinhe tudo à grade, use a estrutura (bordas, numeração, rótulos) só quando ela informa algo do conteúdo. Concentre a ousadia em um elemento memorável e mantenha o resto calmo.
+5. Imagens próprias ou licenciadas, recortes testados em celular e desktop; ícones de uma só família com nome acessível.
+6. Movimento só quando responde a uma ação ou destaca algo uma vez; respeite `prefers-reduced-motion`.
+7. Implemente a primeira tela e uma interna; capture em 375 e 1440 px e critique: o que remover? O que compete com a ação?
+8. Piso de qualidade sem anunciar: contraste AA, foco visível, responsivo, estados de hover, foco e desabilitado.
 
-## Verificação e recuperação
+## Exemplo
 
-**Aprovação** — Cada seção tem propósito legível, prioridade clara e alinhamento consistente. As ações permanecem identificáveis sem depender da cor.
+```css
+:root {
+  --cor-fundo: #f7f8f6; --cor-texto: #1d2321; --cor-acao: #1f5f4a; --cor-apoio: #8a9a93;
+  --fonte-titulo: "Fraunces", Georgia, serif; --fonte-texto: "Inter", system-ui, sans-serif;
+  --passo: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); --medida: 68ch;
+}
+h1 { font: 600 clamp(2.25rem, 1.5rem + 3vw, 4rem)/1.05 var(--fonte-titulo); }
+.prosa { max-inline-size: var(--medida); }
+```
 
-**Se falhar** — Antes de acrescentar efeitos, reduza variantes de tamanho e peso, verifique respiro e compare outra captura com o mesmo conteúdo.
+## Erros e alternativas
 
-**Limite** — Não copie marcas, textos ou ativos de referência. Preserve o design já aprovado fora do escopo solicitado.
+- Tudo parece importante: reduza tamanhos e pesos para três níveis e uma cor de ação.
+- Visual genérico (cartões idênticos, gradiente decorativo, rótulo em caixa alta acima de cada título, seta em todo botão): troque por elementos ligados ao assunto do cliente.
+- Sem fotos autorizadas: use composição tipográfica forte ou ilustração própria; nunca imagem de terceiros sem licença.
 
-## Referências oficiais
+## Segurança
 
-[Material Design 3](https://m3.material.io/) · [Fluent 2](https://fluent2.microsoft.design/)
+- Permissões: mudanças fora do escopo pedido exigem aprovação; preserve o design já aprovado.
+- Dados privados: capturas de revisão sem dados de clientes.
+- Valide a entrada (direitos de fontes, imagens e marcas) e a saída (contraste, legibilidade e foco medidos).
+- Não copie marcas, textos ou layouts de referências. Guarde a versão anterior para comparar e reverter.
+
+## Aprovação
+
+- [ ] Plano de tokens registrado e revisado contra o briefing.
+- [ ] Ação principal identificável sem depender só da cor, em 375 e 1440 px.
+- [ ] Contraste AA, foco visível e movimento reduzido respeitados.
+- [ ] Nenhum ativo sem licença; nenhuma cópia de referência.
+
+## Colaboração
+
+- `typography-engineering` — para carregar e ajustar as fontes escolhidas.
+- `design-system` — quando a direção precisar virar tokens e componentes reutilizáveis.
+- `visual-benchmarking` — quando for preciso estudar referências antes do plano.
+
+## Validação
+
+- Reproduzível: capturas antes e depois em 375 e 1440 px com o mesmo conteúdo.
+- Sucesso: em teste de 5 segundos, pessoas identificam o que é o site e a ação principal.
+- Falha esperada: em escala de cinza, uma ação que só se distingue pela cor desaparece e é recusada.
+- Limites: preferência estética varia; a validação mede clareza e acessibilidade, não gosto.
+
+## Referências
+
+- [Material Design 3: hierarquia e cor](https://m3.material.io/foundations)
+- [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
+- [Teste de 5 segundos e primeira impressão (NN/g)](https://www.nngroup.com/articles/first-impressions-human-automaticity/)
+- Origem: EloNext, MIT. Comparada com anthropics/skills `frontend-design`, sem cópia.
