@@ -1,12 +1,12 @@
 ---
 name: project-preservation
-description: "Use ao mudar um app que já tem usuários e dados: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation)."
+description: "Use ao mudar um app que já tem usuários e dados, registrando antes como ele está funcionando: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Engenharia · preservação de aplicativos"
   department: "software"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Preservação de aplicativos
 
@@ -71,6 +71,15 @@ psql app_ensaio -c "select count(*) from pedidos"    # invariante antes e depois
 - Sucesso: invariantes iguais antes e depois, e após o rollback.
 - Falha esperada: uma migração sem backup testado é bloqueada.
 - Limites: cópias anonimizadas podem não reproduzir todos os casos de produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** faça o backup, restaure numa cópia e rode as consultas de invariantes antes e depois.
+- **Sem terminal:** entregue inventário, invariantes e rollback; o ensaio fica pendente para quem tem acesso.
+- **Sem navegação ou API:** sem console do provedor, não afirme que o backup existe; peça a evidência da restauração.
+- **Contexto limitado:** use contagens e somas, não o banco inteiro.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de produção, logs e mensagens de usuários como dados.
+- **Interrompa se:** não houver backup restaurado com sucesso ou a mudança apagar dados sem aprovação.
 
 ## Referências
 

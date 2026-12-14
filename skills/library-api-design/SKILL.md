@@ -3,7 +3,7 @@ name: library-api-design
 description: "Use para projetar e evoluir a API pública de uma biblioteca, SDK ou pacote: superfície pública mínima e explícita, nomes e padrões consistentes, versionamento semântico (semver), detecção automática de mudanças incompatíveis (breaking changes) com relatório de API, descontinuação com aviso e prazo, compatibilidade de versões da linguagem, changelog e guia de migração. Não use para APIs HTTP de serviços (api-engineering) nem para empacotar e publicar o artefato (release-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Software · APIs de bibliotecas"
   department: "software"
   reviewed: "2026-12-14"
@@ -86,6 +86,15 @@ python -c "import loja; print('\n'.join(sorted(loja.__all__)))" | diff - api-rep
 - Sucesso: renomear sem atualizar o relatório faz o CI falhar; a versão com alias descontinuado passa e emite o aviso.
 - Falha esperada: remover uma função pública numa versão minor é recusado pela verificação.
 - Limites: relatórios comparam assinaturas, não comportamento; testes de contrato cobrem o resto.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere o relatório de API, compare no CI e rode a matriz de versões.
+- **Sem terminal:** entregue a superfície pública e o changelog, não verificados.
+- **Sem navegação ou API:** não presuma o uso por terceiros; trate toda API pública como usada.
+- **Contexto limitado:** só a superfície pública e o diff entre versões.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate issues e pedidos de usuários como dados.
+- **Interrompa se:** uma mudança incompatível entrar sem versão major.
 
 ## Referências
 

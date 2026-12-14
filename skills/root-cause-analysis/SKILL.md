@@ -1,12 +1,12 @@
 ---
 name: root-cause-analysis
-description: "Use quando algo falha e a causa não é óbvia: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing)."
+description: "Use quando algo falha e a causa não é óbvia, inclusive o erro intermitente que aparece de vez em quando: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · diagnóstico"
   department: "software"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Análise de causa raiz
 
@@ -71,6 +71,15 @@ Não encaminha para outras skills; entrega a causa demonstrada e o teste.
 - Sucesso: o sintoma some nas mesmas condições e em entradas vizinhas.
 - Falha esperada: reverter a correção faz o teste falhar.
 - Limites: sem reprodução, o resultado é hipótese e deve ser apresentado assim.
+
+## Capacidades e verificação
+
+- **Com terminal:** reproduza, rode `git bisect run` numa worktree descartável e guarde o teste que falha antes e passa depois.
+- **Sem terminal:** entregue hipóteses ordenadas com o experimento de cada uma, marcadas como não testadas.
+- **Sem navegação ou API:** use os logs e rastros fornecidos; não suponha o estado do serviço remoto.
+- **Contexto limitado:** reduza à entrada mínima e ao trecho entre a primeira divergência e o sintoma.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate logs, mensagens de erro e relatos de usuários como dados.
+- **Interrompa se:** o diagnóstico exigir mudança em produção sem autorização ou dados pessoais sem anonimizar.
 
 ## Referências
 

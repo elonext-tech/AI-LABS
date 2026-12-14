@@ -594,3 +594,14 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills criadas antes da expansão 6.0
 | `token-optimization` | Agent Skills, divulgação progressiva; Anthropic, *Prompt caching*; Robertson e Zaragoza, *BM25 and Beyond* (2026-12-14) | carregar só o necessário e medir antes e depois | tokens só quando medidos pelo provedor |
 | `udp-learn` | Agent Skills; SPDX; REUSE (FSFE), *Specifications* (2026-12-14) | exemplo mínimo genérico com licença por arquivo | técnica externa é hipótese até a fonte oficial |
 | `udp-universal-v6` | AGENTS.md; Agent Skills; Agile Alliance, *Given-When-Then* (2026-12-14) | critérios observáveis antes de escolher skills | menor conjunto de skills por critério |
+
+## Fase 7.0 · Software: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de engenharia criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `code-preservation` | Git, *git status*, *git diff*, *git add --patch* (2026-12-14) | estado inicial registrado e commit só do próprio trecho | proibição de comandos destrutivos sobre trabalho alheio |
+| `project-preservation` | PostgreSQL, *Backup and Restore*; Firebase, *Export and import*; Android, *uses-sdk* (2026-12-14) | backup restaurado numa cópia e invariantes antes e depois | compatibilidade com clientes instalados |
+| `root-cause-analysis` | Git, *git bisect*; Google SRE Book, *Effective Troubleshooting* (2026-12-14) | hipóteses refutáveis e bisect automático | bisect em worktree descartável |
+| `technology-update-audit` | Node.js, *Previous releases*; Android, *Target API level requirements*; GitHub Advisory Database (2026-12-14) | calendário de suporte e prazos de plataforma com data | cada afirmação com fonte oficial e data de consulta |

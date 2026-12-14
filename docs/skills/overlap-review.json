@@ -2730,6 +2730,15 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "bug-reporting-triage|root-cause-analysis": {
+   "decision": "distinct",
+   "reason": "Consulta nova da fase 7.0 com as duas no top 3: triagem registra e prioriza o relato; causa raiz reproduz e demonstra o motivo. Responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "achar a causa raiz de um bug que ninguém consegue explicar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
