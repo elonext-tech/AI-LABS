@@ -405,3 +405,30 @@ Consulted 2026-12-14. Official testing, performance and reliability documentatio
 | `quality-metrics` | DORA, *DORA metrics: the four keys*, *History of DORA metrics*; Martin Fowler, *Testing guide* (2026-12-14) | taxa de falha de mudança, tempo de recuperação | métricas ligadas a decisões e nenhuma meta individual |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 15: Gestão de projetos e publicação
+
+Consultado em 2026-12-14. Scrum Guide, Kanban Guide, ProKanban, PMI, GOV.UK Service Manual, OpenFeature, Martin Fowler, Atlassian Team Playbook, Prosci e Google re:Work, localizados por busca e citados por título e endereço, sem cópia de texto. As skills existentes `release-check`, `github-maintainer`, `release-engineering` e `release-manager` foram mantidas. Datas, preços e contratos com clientes exigem aprovação humana. Problemas reais priorizados: sprints sem resultado, trabalho começado sem fim, escopo que cresce, prazos furados, roadmaps de promessas, backlogs infinitos, riscos conhecidos ignorados, diretoria sem informação, retrospectivas sem ação, bloqueio entre equipes, metas vagas, lançamentos sem volta, reuniões sem decisão, equipes sobrecarregadas, sistemas não adotados e decisões sem dono.
+
+Consulted 2026-12-14. Official project management and delivery guides cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `scrum-practices` | Scrum Guide 2020 (inglês e português); GOV.UK Service Manual, *Agile tools and techniques* (2026-12-14) | objetivo da sprint, definição de pronto | daily focada no objetivo e incremento demonstrado |
+| `kanban-flow` | The Kanban Guide; ProKanban, *The Basic Metrics of Flow*, *The Kanban Guide* (2026-12-14) | limite de WIP, métricas de fluxo | idade dos itens visível e classe expressa limitada |
+| `project-charter-scoping` | PMI, *Project Charter*, *Lexicon of Project Management Terms*; GOV.UK, *Governance principles for agile service delivery* (2026-12-14) | termo de abertura, partes interessadas | fora do escopo explícito e processo de mudança |
+| `estimation-forecasting` | ProKanban, *Flow Forecasting Pocket Guide*, *What is Throughput*, *Monte Carlo Simulations and Unplanned Work* (2026-12-14) | Monte Carlo sobre a vazão | faixa com probabilidade e crescimento de escopo |
+| `roadmap-planning` | GOV.UK Service Manual, *Developing a roadmap*, *Planning in agile*; ProKanban, *Forecasting a Roadmap* (2026-12-14) | agora, próximo e depois | versões por público e revisão trimestral com dados |
+| `backlog-management` | Scrum Guide 2020; GOV.UK Service Manual, *Agile tools and techniques*, *Planning in agile* (2026-12-14) | refinamento contínuo, ordem pelo dono | custo do atraso e regra de descarte |
+| `project-risk-management` | PMI, *Lexicon*, *Managing and Leading Small Projects*; GOV.UK, *Governance principles* (2026-12-14) | registro com dono e resposta | gatilho e contingência por risco |
+| `stakeholder-communication` | GOV.UK Service Manual, *Measuring and reporting progress*; PMI, *Managing and Leading Small Projects*; Atlassian, *Clean escalations* (2026-12-14) | relatório de progresso, escalonamento | decisão pedida com prazo e más notícias com opções |
+| `retrospectives` | Atlassian Team Playbook, *Plays*, *Working agreements*; Scrum Guide 2020 (2026-12-14) | formatos de retrospectiva | no máximo duas ações com acompanhamento |
+| `cross-team-dependencies` | Atlassian, *Clean escalations*; GOV.UK, *Planning in agile*; Martin Fowler, *Contract Test* (2026-12-14) | escalonamento, contrato de interface | data de necessidade e redução de dependências |
+| `okr-goal-setting` | Google re:Work, *Set goals with OKRs*; GOV.UK, *Measuring and reporting progress*; Atlassian, *Plays* (2026-12-14) | objetivos e resultados-chave | linha de base e separação da avaliação individual |
+| `feature-flags` | OpenFeature, *Flag Evaluation API*, *Evaluation Context*; Martin Fowler, *Feature Toggles* (2026-12-14) | tipos de flag, avaliação por contexto | padrão seguro, dono e data de remoção |
+| `meeting-facilitation` | Atlassian Team Playbook, *DACI*, *Plays*; GOV.UK, *Agile tools and techniques* (2026-12-14) | decisão explícita | ata em 24 horas e alternativa assíncrona |
+| `capacity-planning-teams` | GOV.UK, *Planning in agile*; ProKanban, *Monte Carlo and Unplanned Work*; PMI, *Managing and Leading Small Projects* (2026-12-14) | reserva para não planejado | limite de projetos por pessoa e cortes comunicados |
+| `change-management-adoption` | Prosci, *The ADKAR Model*, *Change Management Process*; GOV.UK, *How the live phase works* (2026-12-14) | ADKAR, patrocinador, reforço | resistência tratada como informação e desligamento do processo antigo |
+| `raci-decision-rights` | Atlassian Team Playbook, *DACI*, *Clean escalations*; PMI, *Lexicon* (2026-12-14) | DACI, papéis de decisão | um aprovador por linha e registro de decisões |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.
