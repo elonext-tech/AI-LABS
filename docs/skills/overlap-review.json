@@ -1695,6 +1695,222 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "agent-memory|web-scraping": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'dados pessoais'; memória de assistente não é coleta de páginas. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "long-term memory for an assistant without storing personal data forever"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "airflow-pipelines|n8n-workflows": {
+   "decision": "boundary",
+   "reason": "ambas orquestram automações; n8n liga aplicativos por fluxo visual e Airflow agenda pipelines de dados com DAG, backfill e partições. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.572
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "api-authorization|browser-automation": {
+   "decision": "distinct",
+   "reason": "seleção acidental por termos de acesso; controle de acesso da API não é robô de navegador. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "implement role and attribute based access control in the API"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "background-job-queues|self-verification": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'tarefa' e 'concluída'; conferir a entrega do agente não é fila de jobs. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "confirmar que a tarefa foi mesmo concluída antes de entregar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-automation|client-side-storage": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'navegador' e 'salvos'; armazenamento no cliente não é automação de portal. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o navegador apagou os dados salvos do usuário"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-automation|release-check": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'arquivos' e 'segredo'; conferência antes do commit não é robô de navegador. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "conferir se não tem segredo nos arquivos antes do commit"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "call-quality-telemetry|reliability-engineering": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'alertas'; plantão afogado em alertas é confiabilidade, não telemetria de chamadas. Par antigo que apareceu pela mudança de IDF do lote 13; falha registrada, sem ajuste.",
+   "signals": {
+    "selection": "our on-call is drowning in alerts that nobody acts on"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "chat-design|mcp-servers": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'assistant' e 'human'; passar a conversa para atendente humano é design de chat, não servidor MCP. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "the assistant should hand off to a human agent"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "chatops-bots|service-lifecycle": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'deploy'; desligamento gracioso do servidor não é bot de chat. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "requests fail during every deploy because the server stops abruptly"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cli-tool-design|task-runners": {
+   "decision": "boundary",
+   "reason": "ambas tratam de comandos para pessoas e CI; cli-tool-design cria a ferramenta (flags, saída, modo não interativo) e task-runners organiza os comandos do projeto. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "o script pede confirmação e quebra quando roda no CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "document-generation|spreadsheet-report": {
+   "decision": "boundary",
+   "reason": "ambas produzem arquivos a partir de dados; document-generation gera PDF e DOCX por modelo e spreadsheet-report monta planilhas e CSV. Fronteira explícita nas descrições.",
+   "signals": {
+    "activation": 0.554
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "domain-driven-design|shell-scripting": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'código' e aspas no texto; linguagem ubíqua não é script de shell. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "a palavra cliente significa coisas diferentes para vendas e suporte no código"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-observability|workflow-monitoring": {
+   "decision": "boundary",
+   "reason": "ambas tratam de erros em produção; frontend-observability cobre erros de JavaScript dos usuários e workflow-monitoring cobre execuções de automações. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "saber quais erros de JavaScript os usuários estão tendo em produção"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "grpc-services|mcp-servers": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'clients' e versão de protocolo; compatibilidade de protobuf não é servidor MCP. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "changing a protobuf field broke the old clients"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "human-in-the-loop-approvals|security-testing-pipeline": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'automáticos' e CI; testes de segurança no CI não são aprovação humana. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "colocar testes de segurança automáticos no CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "human-in-the-loop-approvals|udp-universal-v6": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'right' e roteamento; escolher especialistas não é aprovação humana. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "route this request to the right specialist skills"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "llm-evaluation|mcp-servers": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'prompt' e 'assistente'; avaliar versões de prompt não é servidor MCP. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "como saber se a nova versão do prompt piorou as respostas do assistente"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "media-encryption-e2ee|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'versions'; versões em fim de vida não são criptografia de mídia. Par antigo que apareceu pela mudança de IDF do lote 13; falha registrada, sem ajuste.",
+   "signals": {
+    "selection": "check which framework versions are end of life"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "pdf-ocr|web-scraping": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'extrair dados'; pdf-ocr lê documentos e web-scraping coleta páginas públicas. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "extrair dados de páginas sem ser bloqueado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "regression-testing|workflow-monitoring": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'run'; escolher testes após atualização não é monitorar automações. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "which tests should I run after upgrading this dependency"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "release-engineering|task-runners": {
+   "decision": "boundary",
+   "reason": "ambas tocam o build; release-engineering garante build reproduzível e versionado e task-runners só padroniza os comandos que o chamam. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "make the build reproducible and versioned"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "root-cause-analysis|workflow-monitoring": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'erro' e 'ninguém'; erro intermitente pede análise de causa raiz, não painel de automações. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o erro aparece de vez em quando e ninguém sabe por quê"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "security-logging-detection|workflow-monitoring": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'ninguém percebeu'; detectar invasão é segurança, não monitoramento de automações. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "ninguém percebeu a invasão por semanas"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "google-apps-script|spreadsheet-report": {
+   "decision": "boundary",
+   "reason": "ambas trabalham com planilhas; google-apps-script automatiza Google Sheets, Gmail e Drive por script e spreadsheet-report modela relatórios, fórmulas e agregações. Fronteira explícita nas descrições.",
+   "signals": {
+    "selection": "enviar e-mails a partir de linhas da planilha Google"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

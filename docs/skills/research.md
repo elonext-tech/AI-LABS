@@ -350,3 +350,33 @@ Consulted 2026-12-14. Official engine, platform and rating documentation cited b
 | `game-release-ratings` | IARC, *How IARC Works*; Steamworks, *Release Process*; Ministério da Justiça, *Classificação Indicativa: Guia Prático* (2026-12-14) | classificação etária, revisão da loja | revisão humana para classificação, preços e regras locais |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 13: Automação e produtividade
+
+Consultado em 2026-12-14. Documentação oficial de n8n, Apache Airflow, Temporal, GitHub, Model Context Protocol, Kubernetes, Celery, Amazon (SQS e Builders Library), Playwright, IETF (RFC 9309 e RFC 6749), Python, MDN, Stripe, W3C, GNU (Bash e make), ShellCheck, OMG (BPMN), Microsoft Learn, NIST, Google Apps Script, Slack, just, npm, OpenTelemetry e Google SRE, localizada por busca e citada por título e endereço, sem cópia de texto. A skill existente `pdf-ocr` foi mantida. Pagamentos, envios em massa, exclusões, dados pessoais e coleta de sites exigem revisão humana e respeito aos termos de uso; as skills não definem regras legais. Problemas reais priorizados: fluxos que param sem ninguém saber, pipelines que duplicam dados, processos longos que perdem estado, workflows com permissão demais, servidores MCP inseguros, rotinas cron que rodam em dobro, filas travadas, robôs que quebram a cada mudança, coleta bloqueada ou abusiva, integrações que duplicam registros, documentos com campos vazios, scripts que apagam a pasta errada, automações pela metade, automação do processo errado, aprovações que travam, scripts de planilha lentos, bots forjáveis, comandos esquecidos e automações abandonadas.
+
+Consulted 2026-12-14. Official workflow, scheduler, protocol and platform documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `n8n-workflows` | n8n Docs, *Error handling*, *Error Trigger*, *Key concept glossary* (2026-12-14) | workflow de erro, credenciais no cofre | retenção curta de execuções e fluxos exportados no Git |
+| `airflow-pipelines` | Apache Airflow, *Best Practices*, *Dag Runs*, *Dags* (2026-12-14) | tarefas idempotentes, catchup e backfill | partição substituída por intervalo de dados |
+| `temporal-durable-workflows` | Temporal Docs, *Workflow Definition*, *Activities*, *Durable Execution* (2026-12-14) | determinismo, activities, retry policy | compensação em ordem inversa e teste de replay no CI |
+| `github-actions-workflows` | GitHub Docs, *Secure use reference*, *GITHUB_TOKEN*, *Securely using pull_request_target* (2026-12-14) | permissões mínimas, pin por SHA | foco em automação do repositório, não em deploy |
+| `mcp-servers` | MCP, *Authorization*, *Transports*, *Security Best Practices* (2026-12-14) | stdio e Streamable HTTP, token com audience | confirmação humana em ações de escrita e registro de chamadas |
+| `scheduled-jobs` | Kubernetes, *CronJob*, *CronJob v1 API*; Apache Airflow, *Dag Runs* (2026-12-14) | fuso, concurrencyPolicy, execução perdida | heartbeat monitorado e horário de verão tratado |
+| `background-job-queues` | Celery, *Tasks*; Amazon SQS, *Visibility timeout*; AWS Builders Library, *Timeouts, retries and backoff with jitter* (2026-12-14) | ack tardio, backoff com jitter, dead letter | payload só com ids e alerta de atraso |
+| `browser-automation` | Playwright, *Authentication*, *Test generator*, *API testing* (2026-12-14) | sessão salva, seletores por papel | API oficial primeiro e respeito aos termos de uso |
+| `web-scraping` | RFC 9309, *Robots Exclusion Protocol*; Python, *urllib.robotparser*; MDN, *429 Too Many Requests* (2026-12-14) | robots.txt, limite de taxa | sem dados pessoais sem base legal e origem por registro |
+| `saas-api-integrations` | RFC 6749, *OAuth 2.0*; Stripe API, *Idempotent requests*; MDN, *Retry-After* (2026-12-14) | refresh token, idempotência, Retry-After | fonte da verdade por campo e reconciliação periódica |
+| `document-generation` | W3C, *PDF Techniques for WCAG* (PDF1, PDF3); MDN, *@page* (2026-12-14) | PDF com tags, ordem de leitura | versão do modelo registrada e revisão humana em documentos legais |
+| `shell-scripting` | GNU Bash Manual, *The Set Builtin*, *Bash Reference Manual*; ShellCheck, *SC2086* (2026-12-14) | pipefail, aspas, ShellCheck | validação de caminho antes de apagar e dry-run |
+| `automation-error-recovery` | AWS Builders Library, *Timeouts, retries and backoff with jitter*; Stripe API, *Idempotent requests*; n8n Docs, *Error handling* (2026-12-14) | erro transitório e permanente, idempotência | ponto de retomada por item e quarentena com replay seletivo |
+| `process-discovery` | OMG, *BPMN 2.0.2*; Microsoft Learn, *Process mining and task mining*, *Identify automation opportunities* (2026-12-14) | mapeamento de processo, oportunidades | dono obrigatório, linha de base e custo de manutenção no retorno |
+| `human-in-the-loop-approvals` | Temporal Docs, *Workflow message passing*; n8n Docs, *Human-in-the-loop for tools*; NIST SP 800-53 Rev. 5 (AC-5) (2026-12-14) | espera durável por sinal, segregação de funções | prazo com escalonamento e expiração sem executar |
+| `google-apps-script` | Apps Script, *Quotas*, *Installable Triggers*, *Best Practices* (2026-12-14) | gatilhos, cotas, operações em lote | coluna de status e LockService contra reenvio |
+| `chatops-bots` | Slack, *Verifying requests from Slack*, *Implementing slash commands*, *Using Socket Mode* (2026-12-14) | assinatura com timestamp, resposta em 3 segundos | restrição por canal e pessoa e confirmação em ações de risco |
+| `task-runners` | GNU make, *Special Targets*; Just Programmer's Manual; npm Docs, *scripts* (2026-12-14) | alvos .PHONY, receitas, scripts | alvo help documentado e mesmos alvos no CI |
+| `workflow-monitoring` | Apache Airflow, *Logging and Monitoring*; OpenTelemetry, *Observability primer*; Google SRE Book, *Monitoring Distributed Systems* (2026-12-14) | métricas, logs, alertas | inventário com dono e revisão trimestral para desligar automações |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.
