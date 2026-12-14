@@ -8946,7 +8946,7 @@
     "title": "Saída estruturada de LLM",
     "description": {
       "pt": "Use quando a saída de um LLM alimenta código: JSON Schema com campos obrigatórios, enum e nulos explícitos, modo estrito ou decodificação restrita do provedor quando existir, validação no servidor antes de usar, tratamento de recusa e de resposta truncada, uma nova tentativa com o erro de validação e fila de revisão humana em vez de gravar dado inválido. Não use para escrever o prompt de tarefa (prompt-engineering) nem para projetar ferramentas de agente (agent-tool-design).",
-      "en": "Make LLM output safe for code: strict JSON Schema with explicit nulls and enums, provider strict mode, server-side validation, refusal and truncation handling, one retry and human review."
+      "en": "Make LLM output safe for code, including model JSON that does not parse: strict JSON Schema with explicit nulls and enums, provider strict mode, server-side validation, refusal and truncation handling, one retry and human review."
     },
     "version": "7.0.0",
     "author": "EloNext",
