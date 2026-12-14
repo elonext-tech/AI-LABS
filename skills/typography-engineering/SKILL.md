@@ -3,10 +3,10 @@ name: typography-engineering
 description: "Use para escolher, carregar e ajustar fontes web e a leitura: escala tipográfica fluida com clamp(), medida e entrelinha, WOFF2, subset com acentos, preload, font-display, fonte de reserva com size-adjust para evitar CLS, fontes variáveis, licença e espaçamento WCAG. Não use para a direção visual completa (premium-web-design)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · tipografia web"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Tipografia e leitura
 
@@ -76,6 +76,15 @@ Não encaminha para outras skills. Recebe pedidos de desempenho, responsividade 
 - Sucesso: o CLS atribuído à troca de fonte cai para perto de zero após os overrides.
 - Falha esperada: removendo a fonte de reserva ajustada, o deslocamento volta a aparecer.
 - Limites: a largura de `ch` varia por fonte; CLS de laboratório não substitui dados de campo.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça CLS com a fonte de rede bloqueada e liberada.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem rede, use a fonte local e a reserva.
+- **Contexto limitado:** a escala e os arquivos de fonte.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate arquivos de fonte licenciados como dados.
+- **Interrompa se:** a licença não permitir hospedar a fonte.
 
 ## Referências
 

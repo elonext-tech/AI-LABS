@@ -634,3 +634,18 @@ Consultado em 2026-12-14 na auditoria 7.0.
 | Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
 |---|---|---|---|
 | `database-architecture` | PostgreSQL, *Using EXPLAIN*, *CREATE INDEX*, *Explicit Locking* (2026-12-14) | restrições no banco e migração expand/contract | nunca apagar registros para a migração passar |
+
+## Fase 7.0 · Design: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de design criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `advanced-ui-ux` | W3C WAI, *Form notifications*; NN/g, *Error-Message Guidelines* (2026-12-14) | estados por tela e envio único | duplicidade barrada também no servidor |
+| `chat-design` | Google, *What is conversation design?* (guia legado); NN/g, *Chatbots* (2026-12-14) | intenções com exemplos e passagem para humano | o bot se apresenta como assistente e não confirma o que não aconteceu |
+| `design-system` | Design Tokens Format Module 2025.10; MDN, *Using CSS custom properties* (2026-12-14) | três camadas de tokens e tema que troca só os semânticos | token global só com dois usos de mesma intenção |
+| `image-brief` | web.dev, *Responsive images*; W3C WAI, *Alt decision tree* (2026-12-14) | composição que recorta bem em várias proporções | licença e autorização de imagem antes de publicar |
+| `liquid-glass-design` | MDN, *backdrop-filter* e *prefers-reduced-transparency* (2026-12-14) | vidro como melhoria progressiva sobre fundo opaco | contraste medido no pior fundo |
+| `typography-engineering` | web.dev, *Font best practices*; MDN, *size-adjust*; W3C, *Text Spacing* (2026-12-14) | reserva ajustada para evitar CLS | subset com latim estendido para português |
+| `ui-ux-designer` | Android, *Make apps more accessible* (48dp); Apple HIG, *Layout*; W3C APG, *Toolbar* (2026-12-14) | controles primários sempre visíveis e encerrar separado | estados de mudo e câmera em texto, não só ícone |
+| `visual-benchmarking` | Apple HIG; Material Design 3; NN/g, *Competitive Usability Evaluations* (2026-12-14) | matriz de critérios com evidência em captura | traduzir princípios, não copiar aparência |

@@ -3,7 +3,7 @@ name: data-visualization-design
 description: "Use para desenhar gráficos e painéis que comunicam: pergunta antes do gráfico, escolha pelo tipo de comparação (barras para comparar, linha para tendência, evitar pizza com muitas fatias), eixo começando em zero nas barras, rótulo direto em vez de legenda, paleta categórica ou sequencial acessível, cor nunca como único sinal, texto alternativo e tabela equivalente. Não use para relatórios em planilha (spreadsheet-report) nem para métricas de serviço (backend-observability)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · visualização de dados"
   department: "design"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Tabela equivalente: link "Ver dados" abaixo do gráfico.
 - Sucesso: pessoa que não fez o gráfico responde à pergunta em 5 segundos.
 - Falha esperada: simulação de daltonismo mostra séries indistinguíveis e o gráfico é ajustado.
 - Limites: boas práticas gerais; públicos especializados podem ter convenções próprias.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere o gráfico e confira contraste 3:1 e a tabela equivalente.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem dados reais, use amostra marcada como fictícia.
+- **Contexto limitado:** a pergunta e os dados do gráfico.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de negócio do painel como dados.
+- **Interrompa se:** o gráfico precisar de eixo cortado para parecer melhor.
 
 ## Referências
 

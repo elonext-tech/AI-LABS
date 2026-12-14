@@ -53,9 +53,9 @@
     "title": "Acessibilidade aplicada",
     "description": {
       "pt": "Use para auditar e corrigir barreiras de acessibilidade em interfaces web segundo a WCAG 2.2 AA: semântica, nome acessível, teclado e foco, diálogos e menus (ARIA APG), contraste, alvos de toque, refluxo, mensagens de erro, movimento reduzido e leitores de tela. Não use para layout responsivo em geral (responsive-design) nem para redesenho visual (premium-web-design).",
-      "en": "Audit and fix web accessibility barriers against WCAG 2.2 AA: semantics, accessible names, keyboard and focus, ARIA APG dialogs and menus, contrast, target size, reflow, error messages, reduced motion and screen readers."
+      "en": "Audit and fix web accessibility barriers against WCAG 2.2 AA: semantics, accessible names, keyboard users stuck in or lost from modals and menus (ARIA APG), focus, contrast, target size, reflow, error messages, reduced motion and screen readers."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -66,7 +66,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accessibility-engineering/SKILL.md",
-    "sha256": "333fe1ba1ff4c12d0f5fcd59049c3dd61bd1cca039fe1af9c4dfb0c6f0ab66e3",
+    "sha256": "9f113ed9c26a0cf3b4a805cf73f0c13d895315add7f5d13c0782e817b40683e4",
     "department": "design"
   },
   {
@@ -76,9 +76,9 @@
     "title": "Fluxos e interação",
     "description": {
       "pt": "Use para melhorar fluxos e interações em que usuários desistem, erram ou repetem ações: mapa de tarefa e funil, estados (vazio, carregando, erro, sucesso), mensagens de erro úteis, prevenção de envio duplicado, desfazer, confirmação de ações destrutivas, foco, textos de interface e teste de usabilidade. Não use para identidade visual (premium-web-design) nem para controles de chamada (ui-ux-designer).",
-      "en": "Improve flows where users abandon, err or repeat actions: task map and funnel, empty/loading/error/success states, useful error messages, duplicate-submit prevention, undo, destructive-action confirmation, focus, UI copy and usability tests."
+      "en": "Improve flows where users abandon, err or repeat actions: task map and funnel, empty/loading/error/success states, useful error messages, preventing a form from being submitted twice, undo, destructive-action confirmation, focus, UI copy and usability tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -89,7 +89,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/advanced-ui-ux/SKILL.md",
-    "sha256": "6df2c56587dcbadd2c5577202227c1711e0e52e25fa0758685ae73f745bab2be",
+    "sha256": "bc2f40c77c88062936c22e43477bdc9558043e5e135d47677046ea11a72782f7",
     "department": "design"
   },
   {
@@ -1205,7 +1205,7 @@
       "pt": "Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering).",
       "en": "Design a chatbot or assistant conversation: intents and examples, minimal context, clarifying questions, confirmation before actions, cancel and correction, fallback, human handoff, tone, privacy and test conversations."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1216,7 +1216,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-design/SKILL.md",
-    "sha256": "f4cba65cce1b09fe65156346b3e80a6dadebfaa39f9897c4424be81245afd8d7",
+    "sha256": "4b09b5fadf92a26a4a3e8e7bc2bb629b5fc6e0a927d6993969521d278386c520",
     "department": "design"
   },
   {
@@ -1524,10 +1524,10 @@
     "area": "Design e experiência do usuário",
     "title": "Sistema de design",
     "description": {
-      "pt": "Use para criar ou consolidar um sistema de design: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes e estados, documentação e migração gradual dos consumidores. Não use para criar a direção visual do zero (premium-web-design).",
-      "en": "Create or consolidate a design system: value inventory, primitive and semantic tokens in CSS custom properties or DTCG format, light and dark themes, components with variants and states, documentation and gradual consumer migration."
+      "pt": "Use para criar ou consolidar um sistema de design quando botões, cores e espaçamentos variam de tela para tela: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes, tamanhos e estados, documentação e migração gradual. Não use para criar a direção visual do zero (premium-web-design).",
+      "en": "Create or consolidate a design system when buttons, colors and spacing differ from screen to screen: value inventory, primitive and semantic tokens in CSS custom properties or DTCG format, light and dark themes, components with variants and states, documentation and gradual migration."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1538,7 +1538,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-system/SKILL.md",
-    "sha256": "2c50b46ec6226e82caeabc45661f0d4defc49f819db3138af7ad0003300cffb8",
+    "sha256": "3cbfcc85ea62f87d0f2c823621c7f0180f5f8af90d307b4b253841958efc294c",
     "department": "design"
   },
   {
@@ -2470,7 +2470,7 @@
       "pt": "Use para preparar o briefing de uma imagem (foto, ilustração ou geração por IA): objetivo, onde aparece, proporções e recortes, assunto, luz, composição, espaço para texto, estilo de marca, referências, direitos e licença, texto alternativo, formatos e tamanhos de exportação. Não use para editar ou otimizar arquivos já prontos (performance-engineering).",
       "en": "Write an image brief (photo, illustration or AI generation): goal, placement, aspect ratios and crops, subject, light, composition, space for text, brand style, references, rights, alt text and export formats."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2481,7 +2481,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/image-brief/SKILL.md",
-    "sha256": "866adb9678396d60ec54d9ad24d424884201de2a26b1288f464c01d4b70e5aa8",
+    "sha256": "a2d781a1f08d27d93d02e6bd19d02ff2eb81da7bd3da083db26c8ee11b51fcb2",
     "department": "design"
   },
   {
@@ -2999,7 +2999,7 @@
       "pt": "Use para criar superfícies translúcidas, vidro fosco ou material refrativo legíveis: backdrop-filter com @supports e fallback opaco, contraste sobre fundos extremos, prefers-reduced-transparency e forced-colors, custo de composição na GPU e, para refração real em 3D, MeshPhysicalMaterial com transmission. Não use para o visual completo do site (premium-web-design).",
       "en": "Readable translucent, frosted-glass or refractive surfaces: backdrop-filter with @supports and opaque fallback, contrast over extreme backgrounds, reduced transparency and forced colors, GPU compositing cost and Three.js transmission."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3010,7 +3010,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/liquid-glass-design/SKILL.md",
-    "sha256": "be9a0227d102556afd2e469f954352de9d91a5f1e1d7080404b992a59e498148",
+    "sha256": "2a06e8a398602525d1904611f85377d1ca714353a45c312ed59a484b314f1539",
     "department": "design"
   },
   {
@@ -3643,7 +3643,7 @@
       "pt": "Use para definir ou refazer a direção visual de um site ou app com identidade própria e acabamento profissional: briefing, plano de tokens (cor, tipo, grade, espaço), hierarquia, composição, imagens, movimento contido e crítica por capturas, evitando a aparência genérica de página gerada. Não use para implementar componentes (frontend-engineering) nem para consolidar tokens existentes (design-system).",
       "en": "Define or redo the visual direction of a site or app with its own identity: brief, token plan (color, type, grid, spacing), hierarchy, composition, imagery, restrained motion and screenshot critique, avoiding the generic generated-page look."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3654,7 +3654,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/premium-web-design/SKILL.md",
-    "sha256": "7bbdcac5e9f0688e2fdda6a0cb0a0ce1a6e3b95a2bcf4b136312747a8081f6c9",
+    "sha256": "33538e45944c44f8f7e088baa199b6236a9b7c4b7f13249d580c6e5b3c7d89d5",
     "department": "design"
   },
   {
@@ -5667,7 +5667,7 @@
       "pt": "Use para escolher, carregar e ajustar fontes web e a leitura: escala tipográfica fluida com clamp(), medida e entrelinha, WOFF2, subset com acentos, preload, font-display, fonte de reserva com size-adjust para evitar CLS, fontes variáveis, licença e espaçamento WCAG. Não use para a direção visual completa (premium-web-design).",
       "en": "Choose, load and tune web fonts and reading: fluid type scale with clamp(), measure and line height, WOFF2, subsets with accents, preload, font-display, size-adjusted fallbacks to avoid CLS, variable fonts and licensing."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5678,7 +5678,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/typography-engineering/SKILL.md",
-    "sha256": "041b3aca2f9723421b1164d43970a73ec263bb26ad36b3c309e9508a2190515b",
+    "sha256": "0d2ed4263434200af0fa0afd725df6ad502e1986c5e9dd3b1939f65571c0c19c",
     "department": "design"
   },
   {
@@ -6104,7 +6104,7 @@
       "pt": "Use para desenhar a tela e os controles de chamadas de vídeo e áudio: microfone, câmera, alto-falante, compartilhar tela, encerrar, estados (conectando, sem rede, mudo, reconectando), alvos de toque, layout em retrato e paisagem, picture-in-picture, teclado e leitor de tela. Não use para fluxos gerais de formulário (advanced-ui-ux) nem para a parte técnica da mídia (webrtc-engineer).",
       "en": "Design the screen and controls of video and voice calls: mic, camera, speaker, screen share, hang up, connecting/muted/reconnecting states, touch targets, portrait and landscape, picture-in-picture, keyboard and screen readers."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6115,7 +6115,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ui-ux-designer/SKILL.md",
-    "sha256": "640ea2eebf56d6b07966f3b4805d7a635b116be562ef96cef211843dddc0501b",
+    "sha256": "f252cdc20ceb6ef738136cf1ffd231e1a52d64f6327f9db513b6784a67c72014",
     "department": "design"
   },
   {
@@ -6127,7 +6127,7 @@
       "pt": "Use para estudar referências visuais e de interface antes de decidir uma direção: escolha de referências pertinentes, capturas no mesmo estado e viewport, matriz de critérios (hierarquia, tipografia, navegação, feedback, acessibilidade, movimento), padrões observados e tradução em decisões autorais, respeitando direitos. Não use para pesquisa de mercado ou preços (competitive-research).",
       "en": "Study visual and UI references before choosing a direction: pertinent references and a mood board comparing reference and competitor interfaces, same-state captures, criteria matrix, observed patterns and authored decisions that respect rights."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6138,7 +6138,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "830e9397496acd2e3a6af110642c9ff3ac95a74a6e59ede8bb9085d3d2c0ae72",
+    "sha256": "e1110bdd51634328c31a63147522dcd3786433af6743bf246edb3f4cf42706e8",
     "department": "design"
   },
   {
@@ -10558,7 +10558,7 @@
       "pt": "Use para entrevistar pessoas usuárias e descobrir problemas reais antes de construir: objetivo e perguntas de pesquisa, recrutamento pelo comportamento e não pela opinião, consentimento e dados pessoais, roteiro com perguntas abertas sobre comportamento passado, sem perguntas indutoras, condução e escuta, anotações e síntese por padrões (jobs to be done) com evidências. Não use para testar uma interface com tarefas (usability-testing) nem para análise de mercado e concorrentes (competitive-research).",
       "en": "Interview users to find real problems before building: research questions tied to a decision, recruiting by behavior, consent and personal data, open questions about past behavior without leading questions, note-taking and evidence-based synthesis."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10569,7 +10569,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/user-interviews/SKILL.md",
-    "sha256": "fc4adfc361700230da9dd8569e36fbb94b5dcb64b4929e22a6dabfe5cdceef5b",
+    "sha256": "1668b56d4f0a1f08349fc443acbcaae732271c228652e9f40ee1f737508bc048",
     "department": "design"
   },
   {
@@ -10581,7 +10581,7 @@
       "pt": "Use para testar se pessoas conseguem usar uma interface: objetivo e métricas (taxa de sucesso, tempo, erros), cenários de tarefa realistas sem dar a resposta, teste moderado ou não moderado, protocolo de pensar em voz alta, piloto, cerca de cinco participantes por rodada, observação sem ajudar, severidade dos problemas e reteste após corrigir. Não use para descobrir problemas antes de existir solução (user-interviews) nem para revisão por especialista sem usuários (heuristic-evaluation).",
       "en": "Test whether people can use an interface: success, time and error metrics, realistic task scenarios, moderated or unmoderated sessions, think-aloud, pilot, about five participants per round, severity ratings and retesting after fixes."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10592,7 +10592,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/usability-testing/SKILL.md",
-    "sha256": "4749a25a739f57146fcff47bcf4f735a559fa4b3add734b88adb8060445a60fa",
+    "sha256": "24558af9d3032ae8e6a2e1bce46e7b6c3c5d7742ebae3315377b7d0000b7d790",
     "department": "design"
   },
   {
@@ -10601,10 +10601,10 @@
     "area": "Design e experiência do usuário",
     "title": "Arquitetura de informação",
     "description": {
-      "pt": "Use para organizar conteúdo e navegação de sites e apps: inventário de conteúdo, modelo mental das pessoas, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing para validar antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search).",
+      "pt": "Use para organizar conteúdo e navegação de sites e apps quando as pessoas não acham páginas e funções: inventário de conteúdo, modelo mental, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search).",
       "en": "Organize content and navigation: content inventory, users' mental models, open and closed card sorting, taxonomy and labels in users' words, shallow hierarchy, menus and breadcrumbs, search as a complement and tree testing before building."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10615,7 +10615,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/information-architecture/SKILL.md",
-    "sha256": "7732a9b6fb998757ef864557ba6929adb0b80df30eb2d0b041ad69b96ecb034d",
+    "sha256": "c09b35f33e9708d7f0b10c6d385bc3d981aad98f7b5dc37915993e85d26bed42",
     "department": "design"
   },
   {
@@ -10627,7 +10627,7 @@
       "pt": "Use para escrever e padronizar os textos da interface (microcopy): voz da marca e tom por situação, linguagem simples, botões com verbo que diz o resultado, mensagens de erro que dizem o que aconteceu e como resolver, confirmações, estados vazios, glossário de termos para consistência, inclusão e preparo para tradução. Não use para o fluxo e os estados da tela em si (advanced-ui-ux) nem para textos de marketing e artigos (blog-editor).",
       "en": "Write and standardize interface copy: brand voice and situational tone, plain language, verb-led buttons, error messages that say what happened and how to fix it, empty states, a glossary for consistency and translation-ready strings."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10638,7 +10638,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ux-writing/SKILL.md",
-    "sha256": "f03f9f346e4f3a41e8068e3dd5ce4d18241c900c40beaab47790c5b2249ef104",
+    "sha256": "b20a90ad5ccc8bc45c23190a5890b7991b770e054f8e9aac0fcf5b7befd2061e",
     "department": "design"
   },
   {
@@ -10650,7 +10650,7 @@
       "pt": "Use para estruturar telas e validar fluxos antes do visual final: fluxo de tarefas, wireframe de baixa fidelidade com conteúdo real, todos os estados (vazio, carregando, erro, sucesso), protótipo navegável no Figma ou em código com a fidelidade certa para a pergunta, anotações de comportamento e versões comparáveis para teste. Não use para a direção visual final (premium-web-design) nem para a entrega ao desenvolvimento (design-handoff).",
       "en": "Structure screens and validate flows before visual design: task flows, low-fidelity wireframes with real content, every state, clickable prototypes at the fidelity the question needs, behavior annotations and comparable alternatives."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10661,7 +10661,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/wireframing-prototyping/SKILL.md",
-    "sha256": "76e21548ab3dab5e77a196705eee12d6bcb4e39a30da0ed225072b5edc6a2230",
+    "sha256": "40f4fbc6710e93d51efce81655cc7d56955843c7100728771cb56ead6ade4f99",
     "department": "design"
   },
   {
@@ -10673,7 +10673,7 @@
       "pt": "Use para desenhar gráficos e painéis que comunicam: pergunta antes do gráfico, escolha pelo tipo de comparação (barras para comparar, linha para tendência, evitar pizza com muitas fatias), eixo começando em zero nas barras, rótulo direto em vez de legenda, paleta categórica ou sequencial acessível, cor nunca como único sinal, texto alternativo e tabela equivalente. Não use para relatórios em planilha (spreadsheet-report) nem para métricas de serviço (backend-observability).",
       "en": "Design charts and dashboards that communicate: question first, chart type by comparison, zero-based bars, direct labels, accessible categorical and sequential palettes, color never the only cue, alt text and an equivalent table."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10684,7 +10684,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/data-visualization-design/SKILL.md",
-    "sha256": "ce0b6f3ccbc49e98f966f2acd4d9c272bf4637a342f8da5ddf0c58dbc5d0d839",
+    "sha256": "cb02654778cbc9923aa8f1e8cac5b16cfbb69f4d9ca3388b3c4ad030b71ed3d7",
     "department": "design"
   },
   {
@@ -10696,7 +10696,7 @@
       "pt": "Use para desenhar formulários fáceis de preencher: pedir só o necessário, uma coluna, rótulo visível em vez de placeholder, campos com type, inputmode e autocomplete corretos, formatos brasileiros (CPF, CEP, telefone) sem máscara que trava, obrigatório e opcional indicados, validação no momento certo, resumo de erros e foco no primeiro, e formulários longos divididos em etapas. Não use para validação no servidor (input-validation) nem para o fluxo inteiro e envio duplicado (advanced-ui-ux).",
       "en": "Design forms that are easy to complete: ask only what is needed, single column, visible labels, correct type, inputmode and autocomplete, tolerant Brazilian formats, clear required and optional fields, well-timed validation and an error summary."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10707,7 +10707,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/form-design/SKILL.md",
-    "sha256": "fb6f6c5daa74f9cc54bda720c2356094e1e02e78e89a18c1c77bf856576ef832",
+    "sha256": "460f2478ed4667ed6fc8cf212373a51250a863b535f70b601fffc1680aea117c",
     "department": "design"
   },
   {
@@ -10719,7 +10719,7 @@
       "pt": "Use para criar ou padronizar ícones de interface: quando usar ícone com ou sem texto, metáfora reconhecível, grade e área de segurança, tamanhos fixos, espessura de traço e cantos consistentes, SVG otimizado com currentColor e viewBox, ícone decorativo escondido de leitores de tela, botão só com ícone com nome acessível, contraste e alvo de toque, e licença de bibliotecas. Não use para logotipos e identidade da marca (premium-web-design) nem para briefing de imagens (image-brief).",
       "en": "Create or standardize interface icons: when to pair icons with text, recognizable metaphors, grid and safe area, fixed sizes, consistent stroke, clean SVG with currentColor, accessible names for icon buttons, contrast, target size and licenses."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10730,7 +10730,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/iconography/SKILL.md",
-    "sha256": "30ed7582aea3761da0a866bd178665beefa8c0528f6e5ae612e33f7cdd7e2424",
+    "sha256": "d313b3a89164ab2482156508f509761618e94795f21a9eb580f6f84ed62c750f",
     "department": "design"
   },
   {
@@ -10740,9 +10740,9 @@
     "title": "Entrega de design para desenvolvimento",
     "description": {
       "pt": "Use para entregar design ao desenvolvimento sem retrabalho: arquivo organizado e com status, tokens e componentes do sistema em vez de valores soltos, todos os estados e variações, comportamento responsivo e de conteúdo longo, anotações de interação e acessibilidade, critérios de aceite, Dev Mode ou especificação equivalente, e design QA comparando o que foi construído com o combinado. Não use para criar o sistema de design (design-system) nem para fazer wireframes e protótipos (wireframing-prototyping).",
-      "en": "Hand design over to development without rework: organized files with status, system tokens and components, every state and variant, responsive and long-content behavior, interaction and accessibility notes, acceptance criteria and design QA."
+      "en": "Hand design over to development without rework: organized files with status, system tokens and components, every state and variant, responsive behavior, interaction and accessibility notes, acceptance criteria, Dev Mode specs and design QA of the built screens against the mockup."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10753,7 +10753,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-handoff/SKILL.md",
-    "sha256": "f075db4b630797b02412ac7ce5ea1a1bd0158adda61ac91020e820e92b6be995",
+    "sha256": "82f488f70abc13752d6f91370b03705f04049961cdd2c368f5bbf48779523e20",
     "department": "design"
   },
   {
@@ -10765,7 +10765,7 @@
       "pt": "Use para revisão de usabilidade por especialistas sem usuários: escopo e tarefas, de 3 a 5 avaliadores trabalhando em separado, as 10 heurísticas de Nielsen (visibilidade do estado do sistema, consistência, prevenção de erros, reconhecer em vez de lembrar e outras), achados com evidência por captura, escala de severidade de 0 a 4, consolidação e recomendações priorizadas. Não use para testes com pessoas usuárias (usability-testing) nem para estudar referências visuais (visual-benchmarking).",
       "en": "Expert usability review without users: scope and tasks, three to five independent evaluators, Nielsen's ten heuristics, findings with screenshot evidence, 0 to 4 severity ratings, consolidation and prioritized recommendations."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10776,7 +10776,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/heuristic-evaluation/SKILL.md",
-    "sha256": "b1a5fb6c0e3fa26a9605894dcaf1cb5e89eddc333038d0ad8e0a822c19bab69f",
+    "sha256": "b087db79c3545fa27e517d21454f6f0c022487805eb53b33870b23216be9282c",
     "department": "design"
   },
   {

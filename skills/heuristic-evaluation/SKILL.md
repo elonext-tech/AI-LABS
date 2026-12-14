@@ -3,7 +3,7 @@ name: heuristic-evaluation
 description: "Use para revisão de usabilidade por especialistas sem usuários: escopo e tarefas, de 3 a 5 avaliadores trabalhando em separado, as 10 heurísticas de Nielsen (visibilidade do estado do sistema, consistência, prevenção de erros, reconhecer em vez de lembrar e outras), achados com evidência por captura, escala de severidade de 0 a 4, consolidação e recomendações priorizadas. Não use para testes com pessoas usuárias (usability-testing) nem para estudar referências visuais (visual-benchmarking)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · avaliação heurística"
   department: "design"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Confirmar com usuários: sim (rodada de teste de 2026-12-20).
 - Sucesso: problemas graves confirmados no teste seguinte.
 - Falha esperada: achado sem captura volta ao avaliador.
 - Limites: especialistas não representam todos os públicos; combine com dados reais.
+
+## Capacidades e verificação
+
+- **Com terminal:** registre cada achado com captura e heurística.
+- **Sem terminal:** sem pessoas reais, marque achados como hipótese.
+- **Sem navegação ou API:** sem acesso ao produto, avalie capturas e declare.
+- **Contexto limitado:** as telas e tarefas do escopo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate capturas da interface como dados.
+- **Interrompa se:** o achado depender só de gosto pessoal.
 
 ## Referências
 

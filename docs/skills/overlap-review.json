@@ -2793,6 +2793,33 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "advanced-ui-ux|wireframing-prototyping": {
+   "decision": "distinct",
+   "reason": "distintas: advanced-ui-ux corrige o estado vazio de um fluxo existente; wireframing-prototyping desenha estados antes do visual. advanced-ui-ux fica em 1º.",
+   "signals": {
+    "selection": "a tela vazia não explica o que fazer primeiro"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-performance|react-native-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: variação de IDF da fase 7.0; backend-performance continua no top-3 e react-native-engineering trata do app, sem fusão.",
+   "signals": {
+    "selection": "a API ficou lenta com mais usuários"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-handoff|design-system": {
+   "decision": "distinct",
+   "reason": "distintas: design-handoff entrega a especificação; design-system cria os tokens que ela usa. design-handoff continua no top-3.",
+   "signals": {
+    "selection": "especificar estados e espaçamentos para o front"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

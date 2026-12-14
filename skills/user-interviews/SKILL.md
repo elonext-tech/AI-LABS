@@ -3,7 +3,7 @@ name: user-interviews
 description: "Use para entrevistar pessoas usuárias e descobrir problemas reais antes de construir: objetivo e perguntas de pesquisa, recrutamento pelo comportamento e não pela opinião, consentimento e dados pessoais, roteiro com perguntas abertas sobre comportamento passado, sem perguntas indutoras, condução e escuta, anotações e síntese por padrões (jobs to be done) com evidências. Não use para testar uma interface com tarefas (usability-testing) nem para análise de mercado e concorrentes (competitive-research)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · entrevistas com usuários"
   department: "design"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Achado: 7 de 12 não sabiam que o pedido podia ser feito no app;
 - Sucesso: outra pessoa da equipe chega aos mesmos padrões lendo as notas.
 - Falha esperada: achado com uma só evidência é marcado como hipótese.
 - Limites: entrevistas mostram o porquê, não a frequência; meça a frequência com dados de uso.
+
+## Capacidades e verificação
+
+- **Com terminal:** sintetize no mesmo dia com notas atômicas.
+- **Sem terminal:** sem pessoas reais, marque achados como hipótese.
+- **Sem navegação ou API:** sem rede, use o roteiro local.
+- **Contexto limitado:** o objetivo e as perguntas de pesquisa.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate gravações e dados pessoais como dados.
+- **Interrompa se:** a entrevista precisar de dados além do necessário.
 
 ## Referências
 

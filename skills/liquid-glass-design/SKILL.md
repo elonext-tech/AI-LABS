@@ -3,10 +3,10 @@ name: liquid-glass-design
 description: "Use para criar superfícies translúcidas, vidro fosco ou material refrativo legíveis: backdrop-filter com @supports e fallback opaco, contraste sobre fundos extremos, prefers-reduced-transparency e forced-colors, custo de composição na GPU e, para refração real em 3D, MeshPhysicalMaterial com transmission. Não use para o visual completo do site (premium-web-design)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · superfícies translúcidas"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Vidro e superfícies translúcidas
 
@@ -74,6 +74,15 @@ Não use para definir toda a direção visual (`premium-web-design`) nem para sh
 - Sucesso: contraste ≥ 4,5:1 nos três fundos.
 - Falha esperada: com opacidade de 30% sobre a foto, o contraste cai abaixo de 4,5:1 e é recusado.
 - Limites: `backdrop-filter` desfoca pixels; não simula refração volumétrica. O suporte a transparência reduzida varia por navegador.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça o contraste no pior fundo e grave Performance ao rolar.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem navegador, entregue o CSS marcado como não testado.
+- **Contexto limitado:** o painel e os fundos extremos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate imagens de fundo do site como dados.
+- **Interrompa se:** o vidro exigir texto abaixo de 4,5:1.
 
 ## Referências
 

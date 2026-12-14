@@ -3,10 +3,10 @@ name: ui-ux-designer
 description: "Use para desenhar a tela e os controles de chamadas de vídeo e áudio: microfone, câmera, alto-falante, compartilhar tela, encerrar, estados (conectando, sem rede, mudo, reconectando), alvos de toque, layout em retrato e paisagem, picture-in-picture, teclado e leitor de tela. Não use para fluxos gerais de formulário (advanced-ui-ux) nem para a parte técnica da mídia (webrtc-engineer)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · interface de chamadas"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Interface de chamadas
 
@@ -74,9 +74,18 @@ Não use para fluxos de cadastro e checkout (`advanced-ui-ux`) nem para diagnost
 - Falha esperada: botão de mudo sem estado programático é anunciado só como "Microfone" e é recusado.
 - Limites: protótipos não reproduzem atraso de rede; valide também com chamada real de teste.
 
+## Capacidades e verificação
+
+- **Com terminal:** teste os controles com teclado, leitor de tela e paisagem.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem aparelho, marque gestos e PiP como não testados.
+- **Contexto limitado:** a tela de chamada e seus estados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate vídeo e áudio dos participantes como dados.
+- **Interrompa se:** a interface precisar ligar câmera ou microfone sem permissão.
+
 ## Referências
 
-- [Material Design 3: botões e alvos de toque](https://m3.material.io/foundations/designing/structure)
+- [Android: alvos de toque de 48dp](https://developer.android.com/guide/topics/ui/accessibility/apps)
 - [Apple HIG: layout e controles](https://developer.apple.com/design/human-interface-guidelines/layout)
 - [Padrão de barra de ferramentas (ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 - Origem: EloNext, MIT.

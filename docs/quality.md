@@ -7,16 +7,16 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 100 |
-| Com achados corrigidos | 100 |
-| Com os 5 tipos de cenário | 100 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 78 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 322 |
+| Auditadas individualmente (leitura) | 120 |
+| Com achados corrigidos | 120 |
+| Com os 5 tipos de cenário | 120 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 83 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 317 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 205 |
-| Achados abertos (crítico/alto/médio/baixo) | 0/0/0/0 |
+| Achados corrigidos | 263 |
+| Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
 
@@ -31,7 +31,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | data | 20 | 0 | 82.8 | 57.2 | 49 | 0 | 15 |
 | database | 20 | 20 | 83.0 | 75.8 | 74 | 20 | 8 |
 | delivery | 20 | 0 | 82.7 | 54.0 | 46 | 0 | 5 |
-| design | 20 | 0 | 81.2 | 51.0 | 47 | 0 | 1 |
+| design | 20 | 20 | 82.9 | 73.7 | 71 | 20 | 1 |
 | education | 20 | 0 | 82.8 | 53.8 | 40 | 0 | 4 |
 | finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 6.98 |
-| Execução prática | 11 | 15 | 7.6 |
-| Compatibilidade entre IAs | 10 | 15 | 6.25 |
-| Testes e evidências | 10 | 15 | 4.33 |
-| Segurança e privacidade | 8 | 10 | 6.57 |
-| Seleção e colaboração | 10 | 10 | 9.73 |
+| Precisão técnica | 10 | 15 | 7.18 |
+| Execução prática | 11 | 15 | 7.65 |
+| Compatibilidade entre IAs | 10 | 15 | 6.5 |
+| Testes e evidências | 10 | 15 | 4.75 |
+| Segurança e privacidade | 8 | 10 | 6.66 |
+| Seleção e colaboração | 10 | 10 | 9.77 |
 | Eficiência de contexto | 5 | 5 | 4.99 |
-| Tratamento de erros | 5 | 5 | 4.17 |
-| Documentação e fontes | 5 | 5 | 4.75 |
+| Tratamento de erros | 5 | 5 | 4.21 |
+| Documentação e fontes | 5 | 5 | 4.77 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -89,19 +89,11 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `marketing-consent` | marketing | 83 | 46 | pending | — |
 | `meeting-facilitation` | delivery | 83 | 46 | pending | — |
 | `self-verification` | quality | 80 | 46 | pending | — |
-| `accessibility-engineering` | design | 80 | 47 | pending | — |
-| `advanced-ui-ux` | design | 76 | 47 | pending | — |
 | `ai-in-education` | education | 83 | 47 | pending | — |
-| `information-architecture` | design | 80 | 47 | pending | — |
 | `android-engineer` | mobile | 78 | 48 | pending | — |
 | `authentication-security` | security | 78 | 48 | pending | — |
-| `chat-design` | design | 81 | 48 | pending | — |
 | `cost-optimization` | cloud | 76 | 48 | pending | — |
-| `image-brief` | design | 79 | 48 | pending | — |
-| `liquid-glass-design` | design | 81 | 48 | pending | — |
 | `security-auditor` | security | 78 | 48 | pending | — |
-| `ui-ux-designer` | design | 81 | 48 | pending | — |
-| `visual-benchmarking` | design | 79 | 48 | pending | — |
 | `cinematic-scroll` | graphics | 81 | 49 | pending | — |
 | `competitive-research` | data | 80 | 49 | pending | — |
 | `dependency-intelligence` | security | 76 | 49 | pending | — |
@@ -109,5 +101,13 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `pdf-ocr` | automation | 81 | 49 | pending | — |
 | `regression-tester` | quality | 81 | 49 | pending | — |
 | `stakeholder-communication` | delivery | 80 | 49 | pending | — |
+| `vulnerability-disclosure` | security | 80 | 49 | pending | — |
+| `abuse-rate-limiting` | security | 80 | 50 | pending | — |
+| `blog-editor` | marketing | 83 | 50 | pending | — |
+| `secrets-management` | security | 78 | 50 | pending | — |
+| `security-logging-detection` | security | 80 | 50 | pending | — |
+| `supply-chain-security` | security | 80 | 50 | pending | — |
+| `visual-regression` | quality | 80 | 50 | pending | — |
+| `cloudflare-engineer` | cloud | 81 | 51 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).
