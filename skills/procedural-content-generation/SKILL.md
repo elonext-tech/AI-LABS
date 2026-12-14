@@ -3,7 +3,7 @@ name: procedural-content-generation
 description: "Use para gerar fases, mapas e itens por algoritmo: semente (seed) para reproduzir, determinístico entre plataformas, masmorra por BSP ou salas e corredores, wave function collapse com regras de vizinhança, ruído para terreno, validação de jogabilidade (caminho até a saída, dificuldade) e mistura com conteúdo feito à mão. Não use para shaders e texturas procedurais (procedural-graphics) nem para regras de design (game-design-fundamentals)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · geração procedural"
   department: "games"
   reviewed: "2026-12-14"
@@ -82,9 +82,18 @@ function gerarFase(semente, versao = 3) {
 - Falha esperada: fase sem caminho é descartada e regenerada.
 - Limites: validação automática não mede diversão.
 
+## Capacidades e verificação
+
+- **Com terminal:** gere com a mesma semente em duas plataformas.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o gerador e as regras.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a fase gerada não tiver validação de caminho.
+
 ## Referências
 
-- [Godot Docs: Random number generation](https://docs.godotengine.org/en/latest/tutorials/math/random_number_generation.html) (consultado em 2026-12-14)
+- [Godot Docs: Random number generation](https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html) (consultado em 2026-12-14)
 - [Godot Docs: RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html)
 - [MDN: Anatomy of a video game](https://developer.mozilla.org/en-US/docs/Games/Anatomy)
 - Origem: conteúdo original EloNext, MIT.

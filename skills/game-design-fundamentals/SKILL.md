@@ -3,7 +3,7 @@ name: game-design-fundamentals
 description: "Use para dar forma a um jogo antes e durante a produção: loop principal (core loop) em segundos, minutos e sessões, mecânicas e regras, objetivo e recompensa claros, pilares de experiência, documento de design curto e vivo, protótipo jogável cedo, escopo cortado ao que a equipe entrega, e decisões validadas com playtest. Não use para regras de interface (game-ui-hud) nem para números de economia (game-balancing-economy)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · design de jogos"
   department: "games"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Fora do escopo da v1: multiplayer, editor de fases
 - Sucesso: pessoas entendem o objetivo e querem jogar de novo.
 - Falha esperada: mecânica que contraria os pilares é cortada.
 - Limites: diversão só se confirma com playtest.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste o protótipo cinza com jogadores.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o loop e o escopo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o escopo passar da equipe.
 
 ## Referências
 

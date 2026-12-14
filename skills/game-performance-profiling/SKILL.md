@@ -3,7 +3,7 @@ name: game-performance-profiling
 description: "Use para manter o jogo fluido: orçamento de quadro (16,6 ms a 60 fps), medir com profiler no aparelho mínimo (min spec), separar CPU e GPU, reduzir draw call com batching e atlas, LOD e culling, pool de objetos contra picos de coleta de lixo (garbage collection), carregamento assíncrono e metas por plataforma. Não use para desempenho de páginas web (performance-engineering) nem para animações de interface (motion-performance)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · desempenho de jogos"
   department: "games"
   reviewed: "2026-12-14"
@@ -79,9 +79,18 @@ public class PoolDeProjeteis {
 - Falha esperada: pico de coleta de lixo aparece no profiler sem pool.
 - Limites: térmica do celular muda resultados ao longo do tempo.
 
+## Capacidades e verificação
+
+- **Com terminal:** meça com profiler no aparelho mínimo.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem aparelho mínimo, declare o perfil usado.
+- **Contexto limitado:** o quadro e o gargalo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a otimização vier sem medição.
+
 ## Referências
 
 - [Unity Manual: Garbage collector overview](https://docs.unity3d.com/Manual/performance-garbage-collector.html) (consultado em 2026-12-14)
-- [Unity Manual: Garbage collection best practices](https://docs.unity3d.com/2019.4/Documentation/Manual/performance-garbage-collection-best-practices.html)
+- [Unity Manual: Garbage collection best practices](https://docs.unity3d.com/Manual/performance-garbage-collection-best-practices.html)
 - [PixiJS: Performance Tips](https://pixijs.com/8.x/guides/concepts/performance-tips)
 - Origem: conteúdo original EloNext, MIT.

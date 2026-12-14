@@ -3,7 +3,7 @@ name: game-input-controls
 description: "Use para controles de jogos: ação abstrata em vez de tecla fixa, remapear teclas e botões, gamepad com zona morta (dead zone), buffer de entrada e coyote time para precisão justa, toque com áreas grandes e controles virtuais, vibração opcional, ícones do controle em uso e salvamento das preferências. Não use para menus e foco da interface (game-ui-hud) nem para a revisão completa de acessibilidade (game-accessibility)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · controles"
   department: "games"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ function atualizar(agora, gamepad, noChao) {
 - Sucesso: pulos na borda funcionam e remapeamento persiste.
 - Falha esperada: duas ações na mesma tecla geram aviso.
 - Limites: mapeamento de controles varia por navegador e sistema.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste com teclado, gamepad e toque.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o mapa de ações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate preferências do jogador como dados.
+- **Interrompa se:** o controle exigir tecla fixa sem remapeamento.
 
 ## Referências
 

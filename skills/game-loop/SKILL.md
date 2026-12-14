@@ -3,10 +3,10 @@ name: game-loop
 description: "Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Jogos · loop e simulação"
   department: "games"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Loop de jogo e simulação
 
@@ -77,6 +77,15 @@ requestAnimationFrame(quadro);
 - Sucesso: posições finais iguais dentro da tolerância.
 - Falha esperada: multiplicar o movimento por quadro faz a posição a 144 FPS ser mais que o dobro da de 60 FPS.
 - Limites: ponto flutuante pode divergir entre plataformas; lockstep entre aparelhos diferentes exige aritmética controlada.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode em monitores de 60 e 144 Hz e compare a velocidade.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o loop e o passo fixo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o movimento depender da taxa de quadros.
 
 ## Referências
 

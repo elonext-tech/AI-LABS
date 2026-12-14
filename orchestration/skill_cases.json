@@ -194,8 +194,9 @@
       "scenarios": [{"type": "success", "situation": "fatia vertical com banco e tela", "expect": [["fatia vertical"], ["expandir e depois contrair"]]}, {"type": "failure", "situation": "tela e banco divergem", "expect": [["correlação"]]}, {"type": "invalid", "situation": "autorização só no cliente", "expect": [["autorização sobre o recurso"]]}, {"type": "ambiguous", "situation": "funcionalidade incompleta", "expect": [["feature flag"]]}, {"type": "adverse", "situation": "serviço indisponível", "expect": [["dublê"]]}]
     },
     "game-loop": {
-      "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]]],
-      "concepts": [["requestAnimationFrame"], ["passo fixo", "fixed step", "fixed timestep"], ["acumulador", "accumulator"], ["interpola"], ["espiral", "spiral"], ["visibilitychange", "aba oculta", "background tab"], ["determin"]]
+      "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]], ["o jogo acelera quando a aba volta a ficar visível", ["game-loop"]]],
+      "concepts": [["requestAnimationFrame"], ["passo fixo", "fixed step", "fixed timestep"], ["acumulador", "accumulator"], ["interpola"], ["espiral", "spiral"], ["visibilitychange", "aba oculta", "background tab"], ["determin"]],
+      "scenarios": [{"type": "success", "situation": "passo fixo com interpolação", "expect": [["passo fixo"]]}, {"type": "failure", "situation": "velocidade diferente por monitor", "expect": [["por tempo"]]}, {"type": "invalid", "situation": "atravessa paredes", "expect": [["detecção contínua"]]}, {"type": "ambiguous", "situation": "aba oculta", "expect": [["visibility", "visibilidade"]]}, {"type": "adverse", "situation": "replays divergem", "expect": [["semente"]]}]
     },
     "github-maintainer": {
       "queries": [["arrumar o repositório no GitHub antes de deixar público", ["github-maintainer"]], ["review workflow permissions and branch protection", ["github-maintainer"]]],
@@ -1167,79 +1168,98 @@
     },
     "game-design-fundamentals": {
       "queries": [["o jogo não tem graça depois de dez minutos", ["game-design-fundamentals"]], ["define the core loop and mechanics in a game design document", ["game-design-fundamentals"]], ["ideia de jogo e não sei por onde começar o projeto", ["game-design-fundamentals"]]],
-      "concepts": [["loop principal", "core loop"], ["mecânica", "mechanic"], ["documento de design", "design document"], ["protótipo", "prototype"], ["objetivo", "goal"], ["recompensa", "reward"], ["escopo", "scope"], ["pilares", "pillars"]]
+      "concepts": [["loop principal", "core loop"], ["mecânica", "mechanic"], ["documento de design", "design document"], ["protótipo", "prototype"], ["objetivo", "goal"], ["recompensa", "reward"], ["escopo", "scope"], ["pilares", "pillars"]],
+      "scenarios": [{"type": "success", "situation": "core loop", "expect": [["core loop"]]}, {"type": "failure", "situation": "sem graça depois de 10 minutos", "expect": [["progressão"]]}, {"type": "invalid", "situation": "documento de 80 páginas", "expect": [["páginas curtas"]]}, {"type": "ambiguous", "situation": "cortar escopo", "expect": [["corte"]]}, {"type": "adverse", "situation": "arte antes da mecânica", "expect": [["protótipo cinza"]]}]
     },
     "unity-engineering": {
       "queries": [["projeto Unity lento e cheio de scripts no Update", ["unity-engineering"]], ["Unity ScriptableObjects, prefabs and assembly definitions", ["unity-engineering"]], ["organizar cenas e prefabs no Unity", ["unity-engineering"]]],
-      "concepts": [["monobehaviour"], ["prefab"], ["scriptableobject"], ["update"], ["addressables"], ["assembly definition"], ["profiler"], ["cena", "scene"]]
+      "concepts": [["monobehaviour"], ["prefab"], ["scriptableobject"], ["update"], ["addressables"], ["assembly definition"], ["profiler"], ["cena", "scene"]],
+      "scenarios": [{"type": "success", "situation": "ScriptableObject para dados", "expect": [["scriptableobject"]]}, {"type": "failure", "situation": "compilação lenta", "expect": [["assembly"]]}, {"type": "invalid", "situation": "FindObjectOfType no Update", "expect": [["findobjectoftype"]]}, {"type": "ambiguous", "situation": "Addressables", "expect": [["addressables"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["liberados"]]}]
     },
     "godot-engineering": {
       "queries": [["jogo 2D no Godot com GDScript", ["godot-engineering"]], ["Godot scenes, nodes and signals architecture", ["godot-engineering"]], ["exportar o jogo do Godot para web e celular", ["godot-engineering"]]],
-      "concepts": [["gdscript"], ["nó", "node"], ["cena", "scene"], ["sinal", "signal"], ["autoload"], ["_physics_process"], ["exportar", "export"], ["recurso", "resource"]]
+      "concepts": [["gdscript"], ["nó", "node"], ["cena", "scene"], ["sinal", "signal"], ["autoload"], ["_physics_process"], ["exportar", "export"], ["recurso", "resource"]],
+      "scenarios": [{"type": "success", "situation": "sinais entre cenas", "expect": [["sinal"]]}, {"type": "failure", "situation": "cena quebra quando movida", "expect": [["caminho absoluto"]]}, {"type": "invalid", "situation": "autoload gigante", "expect": [["autoload"]]}, {"type": "ambiguous", "situation": "_process ou _physics_process", "expect": [["_process"]]}, {"type": "adverse", "situation": "web sem som", "expect": [["interação"]]}]
     },
     "unreal-engineering": {
       "queries": [["Blueprint do Unreal virou um espaguete", ["unreal-engineering"]], ["Unreal Engine C++ gameplay framework and Blueprints", ["unreal-engineering"]], ["empacotar o projeto Unreal para PC", ["unreal-engineering"]]],
-      "concepts": [["blueprint"], ["c++"], ["actor"], ["gameplay framework"], ["gamemode"], ["uproperty"], ["empacotar", "packag"], ["unreal insights"]]
+      "concepts": [["blueprint"], ["c++"], ["actor"], ["gameplay framework"], ["gamemode"], ["uproperty"], ["empacotar", "packag"], ["unreal insights"]],
+      "scenarios": [{"type": "success", "situation": "divisão Blueprint e C++", "expect": [["c++"]]}, {"type": "failure", "situation": "queda de FPS", "expect": [["tick"]]}, {"type": "invalid", "situation": "blueprint espaguete", "expect": [["espaguete"]]}, {"type": "ambiguous", "situation": "bloqueio de arquivo", "expect": [["bloqueio de arquivo"]]}, {"type": "adverse", "situation": "quebra no empacotamento", "expect": [["empacotamento"]]}]
     },
     "web-game-engines": {
       "queries": [["fazer um jogo 2D que roda no navegador com Phaser", ["web-game-engines"]], ["choose between Phaser, PixiJS and a custom canvas engine", ["web-game-engines"]], ["jogo de navegador trava no celular", ["web-game-engines"]]],
-      "concepts": [["phaser"], ["pixijs"], ["sprite"], ["atlas"], ["webgl"], ["canvas"], ["carregamento", "loading"], ["toque", "touch"]]
+      "concepts": [["phaser"], ["pixijs"], ["sprite"], ["atlas"], ["webgl"], ["canvas"], ["carregamento", "loading"], ["toque", "touch"]],
+      "scenarios": [{"type": "success", "situation": "atlas de texturas", "expect": [["atlas"]]}, {"type": "failure", "situation": "trava no celular", "expect": [["texturas soltas"]]}, {"type": "invalid", "situation": "tela preta", "expect": [["progresso"]]}, {"type": "ambiguous", "situation": "Phaser ou PixiJS", "expect": [["pixijs"]]}, {"type": "adverse", "situation": "sem som no iPhone", "expect": [["interação"]]}]
     },
     "ecs-architecture": {
       "queries": [["herança de classes do jogo ficou impossível de manter", ["ecs-architecture"]], ["entity component system with systems and queries", ["ecs-architecture"]], ["milhares de unidades na tela ao mesmo tempo", ["ecs-architecture"]]],
-      "concepts": [["entidade", "entity"], ["componente", "component"], ["sistema", "system"], ["consulta", "query"], ["composição", "composition"], ["dados contíguos", "cache"], ["arquétipo", "archetype"], ["ordem", "order"]]
+      "concepts": [["entidade", "entity"], ["componente", "component"], ["sistema", "system"], ["consulta", "query"], ["composição", "composition"], ["dados contíguos", "cache"], ["arquétipo", "archetype"], ["ordem", "order"]],
+      "scenarios": [{"type": "success", "situation": "composição de componentes", "expect": [["composição"]]}, {"type": "failure", "situation": "bugs de ordem", "expect": [["ordem definida"]]}, {"type": "invalid", "situation": "remover durante iteração", "expect": [["em lote"]]}, {"type": "ambiguous", "situation": "ECS em jogo pequeno", "expect": [["sem ganho"]]}, {"type": "adverse", "situation": "herança profunda", "expect": [["herança"]]}]
     },
     "game-physics-collision": {
       "queries": [["personagem atravessa a parede quando corre rápido", ["game-physics-collision"]], ["collision detection broadphase and continuous collision", ["game-physics-collision"]], ["física do jogo instável e objetos tremendo", ["game-physics-collision"]]],
-      "concepts": [["colisão", "collision"], ["broadphase"], ["aabb"], ["passo fixo", "fixed timestep"], ["tunelamento", "tunneling"], ["camada", "layer"], ["corpo rígido", "rigidbody"], ["trigger"]]
+      "concepts": [["colisão", "collision"], ["broadphase"], ["aabb"], ["passo fixo", "fixed timestep"], ["tunelamento", "tunneling"], ["camada", "layer"], ["corpo rígido", "rigidbody"], ["trigger"]],
+      "scenarios": [{"type": "success", "situation": "passo fixo", "expect": [["passo fixo"]]}, {"type": "failure", "situation": "atravessa paredes", "expect": [["colisão contínua"]]}, {"type": "invalid", "situation": "tudo colide", "expect": [["máscara"]]}, {"type": "ambiguous", "situation": "forma de colisão", "expect": [["aabb"]]}, {"type": "adverse", "situation": "escala desproporcional", "expect": [["desproporciona"]]}]
     },
     "multiplayer-netcode": {
       "queries": [["jogo online com lag e personagem teleportando", ["multiplayer-netcode"]], ["client-side prediction and server reconciliation", ["multiplayer-netcode"]], ["jogadores trapaceando no multiplayer", ["multiplayer-netcode"]]],
-      "concepts": [["servidor autoritativo", "authoritative server"], ["predição", "prediction"], ["reconciliação", "reconciliation"], ["interpolação", "interpolation"], ["compensação de lag", "lag compensation"], ["tick"], ["rollback"], ["trapaça", "cheat"]]
+      "concepts": [["servidor autoritativo", "authoritative server"], ["predição", "prediction"], ["reconciliação", "reconciliation"], ["interpolação", "interpolation"], ["compensação de lag", "lag compensation"], ["tick"], ["rollback"], ["trapaça", "cheat"]],
+      "scenarios": [{"type": "success", "situation": "servidor autoritativo", "expect": [["autoritativo"]]}, {"type": "failure", "situation": "teleporta", "expect": [["reconciliação"]]}, {"type": "invalid", "situation": "trapaça de velocidade", "expect": [["cliente decide"]]}, {"type": "ambiguous", "situation": "interpolação", "expect": [["interpolação"]]}, {"type": "adverse", "situation": "banda alta", "expect": [["diferenças"]]}]
     },
     "game-input-controls": {
       "queries": [["suporte a controle de videogame no jogo", ["game-input-controls"]], ["key remapping, gamepad support and input buffering", ["game-input-controls"]], ["controles por toque ruins no celular", ["game-input-controls"]]],
-      "concepts": [["gamepad"], ["remapear", "remap"], ["buffer de entrada", "input buffer"], ["zona morta", "dead zone"], ["ação", "action"], ["toque", "touch"], ["coyote time"], ["vibração", "vibration"]]
+      "concepts": [["gamepad"], ["remapear", "remap"], ["buffer de entrada", "input buffer"], ["zona morta", "dead zone"], ["ação", "action"], ["toque", "touch"], ["coyote time"], ["vibração", "vibration"]],
+      "scenarios": [{"type": "success", "situation": "ação abstrata", "expect": [["ação abstrata"]]}, {"type": "failure", "situation": "personagem anda sozinho", "expect": [["zona morta"]]}, {"type": "invalid", "situation": "sem remapear", "expect": [["remapear"]]}, {"type": "ambiguous", "situation": "coyote time", "expect": [["coyote time"]]}, {"type": "adverse", "situation": "polegar cobre o inimigo", "expect": [["botões virtuais"]]}]
     },
     "game-ai-behavior": {
       "queries": [["inimigos do jogo burros ou travando nas paredes", ["game-ai-behavior"]], ["behavior trees, state machines and A* pathfinding", ["game-ai-behavior"]], ["npc precisa patrulhar e perseguir o jogador", ["game-ai-behavior"]]],
-      "concepts": [["máquina de estados", "state machine"], ["árvore de comportamento", "behavior tree"], ["a*"], ["navmesh"], ["percepção", "perception"], ["patrulha", "patrol"], ["utilidade", "utility"], ["depuração", "debug"]]
+      "concepts": [["máquina de estados", "state machine"], ["árvore de comportamento", "behavior tree"], ["a*"], ["navmesh"], ["percepção", "perception"], ["patrulha", "patrol"], ["utilidade", "utility"], ["depuração", "debug"]],
+      "scenarios": [{"type": "success", "situation": "árvore de comportamento", "expect": [["árvore de comportamento"]]}, {"type": "failure", "situation": "NPC preso", "expect": [["navmesh"]]}, {"type": "invalid", "situation": "onisciente", "expect": [["percepção limitada"]]}, {"type": "ambiguous", "situation": "estados ou árvore", "expect": [["máquina de estados"]]}, {"type": "adverse", "situation": "FPS cai", "expect": [["todo quadro"]]}]
     },
     "procedural-content-generation": {
       "queries": [["gerar mapas e fases aleatórias diferentes a cada partida", ["procedural-content-generation"]], ["procedural dungeon generation with seeds and wave function collapse", ["procedural-content-generation"]], ["fase gerada fica impossível de terminar", ["procedural-content-generation"]]],
-      "concepts": [["semente", "seed"], ["masmorra", "dungeon"], ["wave function collapse"], ["bsp"], ["validação", "validation"], ["ruído", "noise"], ["determinístico", "deterministic"], ["jogabilidade", "playab"]]
+      "concepts": [["semente", "seed"], ["masmorra", "dungeon"], ["wave function collapse"], ["bsp"], ["validação", "validation"], ["ruído", "noise"], ["determinístico", "deterministic"], ["jogabilidade", "playab"]],
+      "scenarios": [{"type": "success", "situation": "semente reproduzível", "expect": [["semente"]]}, {"type": "failure", "situation": "fase sem saída", "expect": [["validação de caminho"]]}, {"type": "invalid", "situation": "aleatório global", "expect": [["aleatório global"]]}, {"type": "ambiguous", "situation": "variação", "expect": [["peças"]]}, {"type": "adverse", "situation": "geração lenta", "expect": [["descarte cedo"]]}]
     },
     "game-balancing-economy": {
       "queries": [["jogo fácil demais no começo e impossível depois", ["game-balancing-economy"]], ["balance the in-game economy with sinks and sources", ["game-balancing-economy"]], ["moedas do jogo inflacionaram", ["game-balancing-economy"]]],
-      "concepts": [["curva de dificuldade", "difficulty curve"], ["economia", "economy"], ["fonte", "source"], ["dreno", "sink"], ["planilha", "spreadsheet"], ["simulação", "simulation"], ["telemetria", "telemetry"], ["progressão", "progression"]]
+      "concepts": [["curva de dificuldade", "difficulty curve"], ["economia", "economy"], ["fonte", "source"], ["dreno", "sink"], ["planilha", "spreadsheet"], ["simulação", "simulation"], ["telemetria", "telemetry"], ["progressão", "progression"]],
+      "scenarios": [{"type": "success", "situation": "fontes e drenos", "expect": [["drenos"]]}, {"type": "failure", "situation": "moedas inflacionadas", "expect": [["inflacionad"]]}, {"type": "invalid", "situation": "parâmetros no código", "expect": [["parâmetros no código"]]}, {"type": "ambiguous", "situation": "curva", "expect": [["curva"]]}, {"type": "adverse", "situation": "chances escondidas", "expect": [["probabilidades"]]}]
     },
     "game-save-systems": {
       "queries": [["jogadores perderam o progresso depois da atualização", ["game-save-systems"]], ["versioned save files with migration and cloud saves", ["game-save-systems"]], ["arquivo de save corrompido", ["game-save-systems"]]],
-      "concepts": [["versão", "version"], ["migração", "migration"], ["escrita atômica", "atomic"], ["checksum"], ["nuvem", "cloud"], ["conflito", "conflict"], ["autosave"], ["backup"]]
+      "concepts": [["versão", "version"], ["migração", "migration"], ["escrita atômica", "atomic"], ["checksum"], ["nuvem", "cloud"], ["conflito", "conflict"], ["autosave"], ["backup"]],
+      "scenarios": [{"type": "success", "situation": "escrita atômica", "expect": [["atômica"]]}, {"type": "failure", "situation": "progresso perdido", "expect": [["migração"]]}, {"type": "invalid", "situation": "configuração misturada", "expect": [["configuração"]]}, {"type": "ambiguous", "situation": "conflito na nuvem", "expect": [["regra de conflito"]]}, {"type": "adverse", "situation": "save corrompido", "expect": [["corrompido"]]}]
     },
     "game-audio-design": {
       "queries": [["som do jogo estourando e música repetitiva", ["game-audio-design"]], ["adaptive music and audio mixing with buses in a game", ["game-audio-design"]], ["áudio 3D posicional no jogo de navegador", ["game-audio-design"]]],
-      "concepts": [["mixagem", "mix"], ["barramento", "bus"], ["música adaptativa", "adaptive music"], ["espacial", "spatial"], ["web audio"], ["variação", "variation"], ["volume"], ["compressão", "compression"]]
+      "concepts": [["mixagem", "mix"], ["barramento", "bus"], ["música adaptativa", "adaptive music"], ["espacial", "spatial"], ["web audio"], ["variação", "variation"], ["volume"], ["compressão", "compression"]],
+      "scenarios": [{"type": "success", "situation": "barramentos com volume separado", "expect": [["barramento"]]}, {"type": "failure", "situation": "som estourando", "expect": [["compressor"]]}, {"type": "invalid", "situation": "amostra repetida", "expect": [["repetida"]]}, {"type": "ambiguous", "situation": "música em camadas", "expect": [["camadas"]]}, {"type": "adverse", "situation": "sem som no navegador", "expect": [["interação"]]}]
     },
     "game-ui-hud": {
       "queries": [["HUD do jogo poluído e difícil de ler", ["game-ui-hud"]], ["navigate game menus with a gamepad", ["game-ui-hud"]], ["menu de pausa e configurações do jogo", ["game-ui-hud"]]],
-      "concepts": [["hud"], ["menu"], ["foco", "focus"], ["gamepad"], ["área segura", "safe area"], ["escala", "scale"], ["legível", "readab"], ["feedback"]]
+      "concepts": [["hud"], ["menu"], ["foco", "focus"], ["gamepad"], ["área segura", "safe area"], ["escala", "scale"], ["legível", "readab"], ["feedback"]],
+      "scenarios": [{"type": "success", "situation": "HUD mínimo", "expect": [["hud"]]}, {"type": "failure", "situation": "texto cortado na TV", "expect": [["área segura"]]}, {"type": "invalid", "situation": "menu preso", "expect": [["vizinhos"]]}, {"type": "ambiguous", "situation": "contorno ou fundo", "expect": [["contorno"]]}, {"type": "adverse", "situation": "HUD poluído", "expect": [["poluído"]]}]
     },
     "game-performance-profiling": {
       "queries": [["jogo caindo de 60 para 30 fps", ["game-performance-profiling"]], ["frame budget, draw calls and garbage collection spikes", ["game-performance-profiling"]], ["engasgos quando muitos inimigos aparecem", ["game-performance-profiling"]]],
-      "concepts": [["orçamento de quadro", "frame budget"], ["profiler"], ["draw call"], ["coleta de lixo", "garbage collection"], ["pool"], ["batching"], ["lod"], ["aparelho mínimo", "min spec"]]
+      "concepts": [["orçamento de quadro", "frame budget"], ["profiler"], ["draw call"], ["coleta de lixo", "garbage collection"], ["pool"], ["batching"], ["lod"], ["aparelho mínimo", "min spec"]],
+      "scenarios": [{"type": "success", "situation": "orçamento de quadro", "expect": [["16,6 ms"]]}, {"type": "failure", "situation": "engasgos periódicos", "expect": [["pool"]]}, {"type": "invalid", "situation": "otimizou o processador errado", "expect": [["outro processador"]]}, {"type": "ambiguous", "situation": "CPU ou GPU", "expect": [["draw calls"]]}, {"type": "adverse", "situation": "bom no PC", "expect": [["aparelho mínimo"]]}]
     },
     "game-accessibility": {
       "queries": [["jogo inacessível para quem é daltônico", ["game-accessibility"]], ["game accessibility options like remapping, subtitles and difficulty", ["game-accessibility"]], ["legendas e opções de acessibilidade no jogo", ["game-accessibility"]]],
-      "concepts": [["daltonismo", "color"], ["legenda", "subtitle"], ["remapear", "remap"], ["dificuldade", "difficulty"], ["tamanho do texto", "text size"], ["movimento", "motion"], ["áudio", "audio"], ["diretrizes", "guidelines"]]
+      "concepts": [["daltonismo", "color"], ["legenda", "subtitle"], ["remapear", "remap"], ["dificuldade", "difficulty"], ["tamanho do texto", "text size"], ["movimento", "motion"], ["áudio", "audio"], ["diretrizes", "guidelines"]],
+      "scenarios": [{"type": "success", "situation": "remapear controles", "expect": [["remapear"]]}, {"type": "failure", "situation": "legenda minúscula", "expect": [["tamanho ajustável"]]}, {"type": "invalid", "situation": "só cor", "expect": [["só de cor"]]}, {"type": "ambiguous", "situation": "tremor de câmera", "expect": [["tremor"]]}, {"type": "adverse", "situation": "segurar botão", "expect": [["alternar"]]}]
     },
     "playtesting-analytics": {
       "queries": [["fazer teste de jogo com jogadores reais", ["playtesting-analytics"]], ["playtest sessions and gameplay telemetry funnels", ["playtesting-analytics"]], ["onde os jogadores desistem da primeira fase", ["playtesting-analytics"]]],
-      "concepts": [["playtest"], ["observação", "observ"], ["funil", "funnel"], ["retenção", "retention"], ["mapa de calor", "heatmap"], ["evento", "event"], ["consentimento", "consent"], ["hipótese", "hypothesis"]]
+      "concepts": [["playtest"], ["observação", "observ"], ["funil", "funnel"], ["retenção", "retention"], ["mapa de calor", "heatmap"], ["evento", "event"], ["consentimento", "consent"], ["hipótese", "hypothesis"]],
+      "scenarios": [{"type": "success", "situation": "hipótese antes da sessão", "expect": [["hipótese"]]}, {"type": "failure", "situation": "saem na fase 2", "expect": [["funil"]]}, {"type": "invalid", "situation": "equipe ajudando", "expect": [["enviesado"]]}, {"type": "ambiguous", "situation": "nome dos eventos", "expect": [["nomes de eventos"]]}, {"type": "adverse", "situation": "dados pessoais", "expect": [["anonimização"]]}]
     },
     "game-release-ratings": {
       "queries": [["publicar o jogo na Steam", ["game-release-ratings"]], ["age rating with IARC, ESRB and PEGI before release", ["game-release-ratings"]], ["classificação indicativa do jogo", ["game-release-ratings"]]],
-      "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]]
+      "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]],
+      "scenarios": [{"type": "success", "situation": "IARC respondido", "expect": [["iarc"]]}, {"type": "failure", "situation": "lançamento atrasado", "expect": [["revisão da loja"]]}, {"type": "invalid", "situation": "questionário sem conhecer conteúdo", "expect": [["questionário"]]}, {"type": "ambiguous", "situation": "classificação indicativa", "expect": [["classificação indicativa"]]}, {"type": "adverse", "situation": "patch quebra saves", "expect": [["compatibilidade"]]}]
     },
     "n8n-workflows": {
       "queries": [["automatizar tarefas no n8n sem programar tudo", ["n8n-workflows"]], ["n8n workflow with credentials, error workflow and execution data", ["n8n-workflows"]], ["fluxo do n8n parou e ninguém percebeu", ["n8n-workflows"]]],

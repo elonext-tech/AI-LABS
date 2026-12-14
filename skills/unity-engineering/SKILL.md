@@ -3,7 +3,7 @@ name: unity-engineering
 description: "Use para projetos Unity organizados e rápidos: MonoBehaviour pequenos com responsabilidade única, menos lógica em Update, prefab e variantes, ScriptableObject para dados e configuração, assembly definition para compilar rápido e separar camadas, Addressables para carregar sob demanda, cena por contexto, Profiler antes de otimizar e versão do editor fixada. Não use para arquitetura ECS pura (ecs-architecture) nem para medição detalhada de desempenho (game-performance-profiling)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · Unity"
   department: "games"
   reviewed: "2026-12-14"
@@ -84,9 +84,18 @@ public class Inimigo : MonoBehaviour {
 - Falha esperada: script que depende de objeto inexistente falha no teste de cena.
 - Limites: comportamento muda entre versões do editor.
 
+## Capacidades e verificação
+
+- **Com terminal:** compile e meça o tempo de recompilação após dividir assemblies.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** scripts e assemblies.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a mudança exigir lógica pesada no Update.
+
 ## Referências
 
 - [Unity Manual: ScriptableObject](https://docs.unity3d.com/Manual/class-ScriptableObject.html) (consultado em 2026-12-14)
-- [Unity Manual: Assembly definitions](https://docs.unity3d.com/2020.1/Documentation/Manual/ScriptCompilationAssemblyDefinitionFiles.html)
+- [Unity Manual: Assembly definitions](https://docs.unity3d.com/Manual/assembly-definitions-intro.html)
 - [Unity Manual: Garbage collector overview](https://docs.unity3d.com/Manual/performance-garbage-collector.html)
 - Origem: conteúdo original EloNext, MIT.

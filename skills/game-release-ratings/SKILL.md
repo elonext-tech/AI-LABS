@@ -3,7 +3,7 @@ name: game-release-ratings
 description: "Use para publicar jogos: página da loja (Steam e outras) com capturas e requisitos reais, classificação etária (rating) por IARC, ESRB, PEGI e a classificação indicativa brasileira, build de release com versão e símbolos, revisão da loja e certificação de consoles, patch e notas de versão, e plano de lançamento com datas. Não use para lojas de apps de celular (app-store-release) nem para o pipeline de deploy web (deployment-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · lançamento de jogos"
   department: "games"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Plano de lançamento v1.0
 - Sucesso: aprovado na revisão e publicado na data.
 - Falha esperada: build sem classificação não pode ser publicada.
 - Limites: regras de classificação e lojas mudam e exigem revisão humana.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira requisitos, símbolos e classificação antes do envio.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem acesso às lojas, entregue o checklist marcado como não enviado.
+- **Contexto limitado:** a página da loja e a build.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de compra e conta como dados.
+- **Interrompa se:** a classificação for respondida sem conhecer o conteúdo.
 
 ## Referências
 

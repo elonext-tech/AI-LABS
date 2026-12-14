@@ -3,7 +3,7 @@ name: web-game-engines
 description: "Use para jogos 2D que rodam no navegador: escolha entre Phaser (motor completo), PixiJS (renderização) ou canvas próprio, sprite em atlas de textura, WebGL com fallback para canvas, tela de carregamento com progresso, escala para várias telas e densidades, controles de toque, áudio liberado após interação, pausa em aba oculta e tamanho do pacote controlado. Não use para o loop de atualização em si (game-loop) nem para desenho 2D sem jogo (canvas-2d-graphics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · jogos web"
   department: "games"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ new Phaser.Game({ type: Phaser.AUTO, width: 640, height: 360,
 - Sucesso: carregamento e FPS dentro da meta no celular-alvo.
 - Falha esperada: asset ausente aparece no carregamento, não no meio da fase.
 - Limites: desempenho varia muito entre aparelhos.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode no celular e meça memória de texturas.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o motor e os assets.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o jogo carregar tudo no início sem progresso.
 
 ## Referências
 

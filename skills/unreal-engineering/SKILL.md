@@ -3,7 +3,7 @@ name: unreal-engineering
 description: "Use para projetos Unreal Engine: gameplay framework (GameMode, PlayerController, Pawn, Actor, componentes), divisão entre C++ para sistemas e Blueprint para conteúdo, UPROPERTY e UFUNCTION expostos com cuidado, Blueprints pequenos e sem lógica pesada no Tick, Unreal Insights para medir, e empacotar (packaging) por plataforma com configuração versionada. Não use para comportamento de NPC (game-ai-behavior) nem para orçamento de quadro geral (game-performance-profiling)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · Unreal"
   department: "games"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ public:
 - Sucesso: build roda nas plataformas-alvo dentro da meta.
 - Falha esperada: valor fora do ClampMin é recusado no editor.
 - Limites: APIs mudam entre versões do Unreal.
+
+## Capacidades e verificação
+
+- **Com terminal:** empacote a build e rode fora do editor.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** classes do gameplay framework.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a lógica de sistema ficar em Blueprint espaguete.
 
 ## Referências
 

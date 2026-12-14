@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 220 |
-| Com achados corrigidos | 220 |
-| Com os 5 tipos de cenário | 220 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 156 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 244 |
+| Auditadas individualmente (leitura) | 240 |
+| Com achados corrigidos | 240 |
+| Com os 5 tipos de cenário | 240 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 170 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 230 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 517 |
+| Achados corrigidos | 561 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -35,7 +35,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | education | 20 | 0 | 82.8 | 53.8 | 40 | 0 | 4 |
 | finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
-| games | 20 | 0 | 83.0 | 56.5 | 54 | 0 | 11 |
+| games | 20 | 20 | 83.0 | 76.6 | 74 | 20 | 11 |
 | graphics | 20 | 20 | 83.0 | 77.0 | 72 | 20 | 16 |
 | marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
 | mobile | 20 | 20 | 83.0 | 75.1 | 74 | 20 | 3 |
@@ -47,14 +47,14 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 8.19 |
-| Execução prática | 11 | 15 | 7.9 |
-| Compatibilidade entre IAs | 10 | 15 | 7.75 |
-| Testes e evidências | 10 | 15 | 6.72 |
-| Segurança e privacidade | 8 | 10 | 7.13 |
+| Precisão técnica | 10 | 15 | 8.38 |
+| Execução prática | 11 | 15 | 7.95 |
+| Compatibilidade entre IAs | 10 | 15 | 8.0 |
+| Testes e evidências | 10 | 15 | 7.08 |
+| Segurança e privacidade | 8 | 10 | 7.22 |
 | Seleção e colaboração | 10 | 10 | 9.88 |
 | Eficiência de contexto | 5 | 5 | 4.99 |
-| Tratamento de erros | 5 | 5 | 4.46 |
+| Tratamento de erros | 5 | 5 | 4.51 |
 | Documentação e fontes | 5 | 5 | 4.82 |
 | Manutenção | 5 | 5 | 5.0 |
 

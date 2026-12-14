@@ -3,7 +3,7 @@ name: game-save-systems
 description: "Use para salvar o progresso dos jogadores: formato com número de versão e migração entre versões, escrita atômica (arquivo temporário e troca), checksum contra corrupção, backup do save anterior, autosave em momentos seguros, save na nuvem com resolução de conflito, e separação entre progresso e configurações. Não use para dados do navegador em geral (client-side-storage) nem para backup de banco de servidor (backup-and-recovery)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · saves"
   department: "games"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ function carregar(bruto) {
 - Sucesso: migração sem perda e corrupção recuperada pelo backup.
 - Falha esperada: save com checksum errado é recusado.
 - Limites: cada loja tem regras próprias de nuvem.
+
+## Capacidades e verificação
+
+- **Com terminal:** salve, feche à força e carregue de novo.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o formato e a migração.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de jogadores como dados.
+- **Interrompa se:** a mudança de formato não tiver migração.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: game-physics-collision
 description: "Use para física e colisão de jogos: passo fixo (fixed timestep) para estabilidade, broadphase e formas simples (AABB, círculo, cápsula), colisão contínua contra tunelamento (tunneling) de objetos rápidos, camada e máscara de colisão, trigger para áreas, corpo rígido (rigidbody) cinemático ou dinâmico, e física de personagem separada da física de objetos. Não use para o loop de tempo em si (game-loop) nem para a rede de jogos online (multiplayer-netcode)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · física e colisão"
   department: "games"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ function atualizarFisica(acumulado, mundo) {
 - Sucesso: nenhum atravessamento e pilha de caixas estável.
 - Falha esperada: sem colisão contínua o teste do projétil falha.
 - Limites: solvers diferem entre motores.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a cena com objeto rápido e passo fixo.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** corpos, camadas e passo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a física depender de passo variável.
 
 ## Referências
 
