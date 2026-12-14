@@ -75,7 +75,10 @@ class Runtime(unittest.TestCase):
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'], split)
         floors = {  # split: (in-department top3, in-department MRR, routed)
             'dev': (24, 0.95, 24), 'holdout': (28, 0.92, 26), 'holdout2': (39, 0.95, 38),
-            'holdout3': (38, 0.87, 36), 'holdout4': (31, 0.70, 31), 'holdout5': (32, 0.68, 30),
+            'holdout3': (38, 0.86, 36), 'holdout4': (31, 0.70, 31), 'holdout5': (32, 0.68, 30),
+            # holdout3 MRR 0.87 -> 0.86 (maintainer's decision, 2026-12-14, batch 18): IDF
+            # drift with the larger catalog moved webhook-delivery from 1st to 2nd (by 0.03)
+            # on 'notificar parceiros quando um pedido muda de status'; measured 0.863.
             # holdout3 MRR 0.88 -> 0.87 and holdout5 routed 31 -> 30 (maintainer's decision,
             # 2026-12-14, batch 14): generic English words in the new quality skills
             # ('score', 'thousands') won two vague queries; seven routing variants checked
