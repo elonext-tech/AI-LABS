@@ -2505,6 +2505,87 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "android-engineer|inventory-control": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical: \"giro\" do celular (rotação de tela) e giro de estoque; ciclo de vida Android e controle de estoque não compartilham procedimento.",
+   "signals": {
+    "selection": "o app perde o estado quando giro o celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "business_auditor|business_operations": {
+   "decision": "distinct",
+   "reason": "Papéis diferentes no mesmo departamento: o executor aplica 12 skills operacionais e o auditor, somente leitura, revisa as 20 do departamento sem aprovar trabalho do qual participou; a sobreposição de skills autorizadas é o objeto da auditoria.",
+   "signals": {
+    "skills": 0.6
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloud-iam-least-privilege|cloud-migration-planning": {
+   "decision": "distinct",
+   "reason": "Variação de pontuação com o catálogo maior: a consulta trata de permissão excessiva (IAM); migração para a nuvem é outro procedimento.",
+   "signals": {
+    "selection": "usuário da aplicação tem permissão de administrador na nuvem"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "customer-satisfaction-nps|training-evaluation": {
+   "decision": "boundary",
+   "reason": "Fronteira: ambas usam pesquisa de satisfação, mas customer-satisfaction-nps mede lealdade de clientes e training-evaluation avalia treinamentos nos níveis de Kirkpatrick; descrições citam o público de cada uma.",
+   "signals": {
+    "selection": "pesquisa de satisfação depois da entrega"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "formative-feedback|performance-review": {
+   "decision": "boundary",
+   "reason": "Fronteira: feedback a estudantes durante a aprendizagem (formative-feedback) e avaliação de desempenho de funcionários (performance-review); cada descrição exclui a outra.",
+   "signals": {
+    "selection": "como dar feedback ao funcionário com nota baixa"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-engineering|mobile-deep-links": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em estado na URL; links profundos de apps móveis e estado de filtros em SPA são procedimentos diferentes.",
+   "signals": {
+    "selection": "sync the filter state with the URL in a single-page app"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-observability|load-testing": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em erros em produção; monitorar erros de JavaScript e testar carga são procedimentos diferentes.",
+   "signals": {
+    "selection": "saber quais erros de JavaScript os usuários estão tendo em produção"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "lgpd-governance|personal-data-retention": {
+   "decision": "boundary",
+   "reason": "Fronteira: lgpd-governance organiza o programa (inventário, base legal, encarregado, pedidos de titulares, incidentes) e personal-data-retention implementa retenção e exclusão no banco; as descrições se excluem mutuamente.",
+   "signals": {
+    "selection": "titular pediu cópia dos dados pessoais"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "process-discovery|table-partitioning": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta sobre automação de tarefas; particionamento de tabelas é banco de dados e não descoberta de processos.",
+   "signals": {
+    "selection": "quais tarefas da empresa vale a pena automatizar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

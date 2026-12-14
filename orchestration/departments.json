@@ -238,7 +238,11 @@
    "en": "Business administration",
    "references": "Sebrae, processos empresariais",
    "regulated": true,
-   "agents": {}
+   "agents": {
+    "business_planner": "planner",
+    "business_operations": "executor",
+    "business_auditor": "auditor"
+   }
   },
   {
    "id": "data",
@@ -278,6 +282,7 @@
   "quality",
   "delivery",
   "education",
-  "marketing"
+  "marketing",
+  "business"
  ]
 }
