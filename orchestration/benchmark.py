@@ -13,7 +13,7 @@ from .policies import skills
 from .retrieval import _catalog, _entries, rank
 
 SUITE = json.loads((Path(__file__).with_name('benchmark_cases.json')).read_text(encoding='utf-8'))
-SPLITS = ('dev', 'holdout', 'holdout2', 'holdout3', 'holdout4', 'holdout5', 'holdout6', 'holdout7', 'holdout8', 'holdout9', 'holdout10', 'holdout11')
+SPLITS = ('dev', 'holdout', 'holdout2', 'holdout3', 'holdout4', 'holdout5', 'holdout6', 'holdout7', 'holdout8', 'holdout9', 'holdout10', 'holdout11', 'holdout12')
 CASES = [(query, targets) for split in SPLITS for query, targets in SUITE[split]]
 METHODS = ('literal', 'concepts', 'bm25')
 

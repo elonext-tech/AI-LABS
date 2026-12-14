@@ -1,19 +1,20 @@
 {
- "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. Global BM25 MRR measured on main before the batch under review; per-batch drop budget. holdout9, holdout10 e holdout11 medidos no commit da linha de base com as consultas novas (escritas nos lotes 13, 14 e 17).",
- "commit": "c82954c",
+ "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. Global BM25 MRR measured on main before the batch under review; per-batch drop budget. holdout9, holdout10 e holdout11 medidos no commit da linha de base com as consultas novas (escritas nos lotes 13, 14 e 17). holdout12 (escrito no lote 19, alvos de finanças entram no lote 20) medido no lote 20 com as skills novas, porque no main os alvos ainda não existiam.",
+ "commit": "3dfaed7",
  "budget": 0.05,
  "mrr": {
   "dev": 0.897,
-  "holdout": 0.72,
+  "holdout": 0.726,
   "holdout2": 0.871,
-  "holdout3": 0.681,
-  "holdout4": 0.391,
-  "holdout5": 0.426,
-  "holdout6": 0.576,
-  "holdout7": 0.735,
-  "holdout8": 0.732,
-  "holdout9": 0.542,
-  "holdout10": 0.718,
-  "holdout11": 0.638
+  "holdout3": 0.683,
+  "holdout4": 0.38,
+  "holdout5": 0.424,
+  "holdout6": 0.578,
+  "holdout7": 0.734,
+  "holdout8": 0.718,
+  "holdout9": 0.517,
+  "holdout10": 0.703,
+  "holdout11": 0.625,
+  "holdout12": 0.581
  }
 }

@@ -2658,6 +2658,78 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "accounts-payable|internal-financial-controls": {
+   "decision": "complementary",
+   "reason": "Complementares: contas a pagar executa a rotina de lançar, aprovar e pagar; controles internos desenha a segregação e as alçadas de todo o financeiro e testa os controles. A consulta sobre quem cadastra e paga é de controles; contas a pagar aplica a regra.",
+   "signals": {
+    "selection": "a mesma pessoa cadastra o fornecedor e faz o pagamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "accounts-receivable|stakeholder-communication": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (cliente, atraso): cobrança de títulos vencidos e comunicação de atraso de projeto a interessados não compartilham procedimento.",
+   "signals": {
+    "selection": "como comunicar atraso para o cliente"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "balance-sheet-analysis|business-plan": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (banco, empréstimo): o plano de negócios é escrito para o banco; a análise de balanço lê as demonstrações de uma empresa existente.",
+   "signals": {
+    "selection": "escrever o plano de negócios para pedir empréstimo no banco"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cost-accounting|product-pricing-markup": {
+   "decision": "complementary",
+   "reason": "Complementares com fronteira declarada: custeio calcula margem de contribuição e ponto de equilíbrio; formação de preço usa esses custos para o markup. Cada uma aponta a outra em Não use e Colaboração.",
+   "signals": {
+    "selection": "calcular a margem de contribuição de cada produto"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "dependency-intelligence|investment-appraisal": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (vale a pena): avaliação de bibliotecas de software e análise de investimento por VPL e TIR não compartilham procedimento.",
+   "signals": {
+    "selection": "vale a pena adicionar essa biblioteca ao projeto?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "gitops-deployments|release-check": {
+   "decision": "distinct",
+   "reason": "Par sem skill nova: a seleção mudou por variação de IDF com o catálogo maior. GitOps sincroniza ambientes pelo Git; release-check confere segredos e itens antes do commit.",
+   "signals": {
+    "selection": "conferir se não tem segredo nos arquivos antes do commit"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "investment-appraisal|process-discovery": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (vale a pena): descoberta de processos para automação e análise financeira de investimentos têm entradas e saídas diferentes.",
+   "signals": {
+    "selection": "quais tarefas da empresa vale a pena automatizar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "treasury-cash-investments|working-capital-cycle": {
+   "decision": "distinct",
+   "reason": "Ativação parecida (caixa, prazos), escopos distintos: tesouraria aplica a sobra de caixa com política e FGC; capital de giro mede ciclo financeiro e necessidade de recursos.",
+   "signals": {
+    "activation": 0.581
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

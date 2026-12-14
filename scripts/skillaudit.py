@@ -78,7 +78,7 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'udlguidelines\.cast\.org|cast\.org|docs\.moodle\.org|github\.com/adlnet|github\.com/AICC|adlnet\.gov|'
                       r'1edtech\.org|imsglobal\.org|solaresearch\.org|studentprivacy\.ed\.gov|pblworks\.org|'
                       r'academicintegrity\.org|unesco\.org|opm\.gov|kirkpatrickpartners\.com|'
-                      r'ftc\.gov|conar\.org\.br|facebook\.com/business|styleguide\.mailchimp\.com|sebrae\.com\.br|iso\.org|strategyzer\.com|balancedscorecard\.org|asq\.org|bain\.com|netpromotersystem\.com|pandas\.pydata\.org|docs\.scipy\.org|statsmodels\.org|aapor\.org|jupyter\.org|jupyterlab\.readthedocs\.io)\S*')
+                      r'ftc\.gov|conar\.org\.br|facebook\.com/business|styleguide\.mailchimp\.com|sebrae\.com\.br|iso\.org|strategyzer\.com|balancedscorecard\.org|asq\.org|bain\.com|netpromotersystem\.com|pandas\.pydata\.org|docs\.scipy\.org|statsmodels\.org|aapor\.org|jupyter\.org|jupyterlab\.readthedocs\.io|cfc\.org\.br|cpc\.org\.br|ifrs\.org|fgc\.org\.br|febraban\.org\.br)\S*')
 PROVIDER_SPECIFIC = re.compile(r'\b(?:TodoWrite|apply_patch|Bash tool|Read tool|Edit tool|'
                                r'\$ARGUMENTS|allowed-tools)\b')
 TOKEN = re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|'

@@ -548,3 +548,34 @@ Consulted 2026-12-14. Official library documentation, statistical agencies and s
 | `qualitative-market-research` | AAPOR, *Standards and Ethics*; Sebrae, *Guia prático*, *Pesquisa de mercado* (2026-12-14) | grupo focal e codificação por temas | citações anonimizadas e conclusões como hipóteses |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 20: Gestão financeira
+
+Consultado em 2026-12-14. Fontes: Banco Central, CVM, Receita Federal, Portal da NF-e e da NFS-e, CFC, CPC, IFRS Foundation, FGC, Febraban, CGU, Sebrae e Planalto, localizadas por busca e citadas por título e endereço, sem cópia de texto. Departamento regulado: as skills não inventam normas, alíquotas ou taxas; regime tributário, demonstrações oficiais, crédito, aplicações e suspeitas de fraude exigem revisão humana do contador, dos sócios ou do jurídico.
+
+Consulted 2026-12-14. Brazilian regulators, accounting standard setters and banking sources cited by title and URL; no text copied. Regulated department: human review required for sensitive decisions.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `cash-flow-management` | Sebrae, *Planilha de fluxo de caixa*, *E-book Fluxo de Caixa*; CPC 03; IFRS, *IAS 7* (2026-12-14) | projeção de 13 semanas e saldo mínimo | caixa da empresa separado dos sócios |
+| `accounts-receivable` | Sebrae, *E-book Fluxo de Caixa*; Planalto, *CDC*, *Código Civil* (2026-12-14) | aging e régua de cobrança | cobrança sem constrangimento e encargos só os contratados |
+| `accounts-payable` | Sebrae, *E-book Fluxo de Caixa*; Febraban, *Golpe do falso boleto* (2026-12-14) | agenda por vencimento e alçada | quem lança não aprova |
+| `bank-reconciliation` | Sebrae, *Planilha de fluxo de caixa*; CFC, *Contabilidade para PMEs* (2026-12-14) | conciliação linha a linha | pendências com responsável |
+| `business-budgeting` | Sebrae, *E-book Fluxo de Caixa*, *Plano de Negócio* (2026-12-14) | orçado e realizado mensal | previsão revisada sem apagar o original |
+| `income-statement-dre` | CFC, *Normas para PMEs*, *Contabilidade para PMEs*; CPC (2026-12-14) | DRE por competência | DRE gerencial conciliada com a contábil |
+| `balance-sheet-analysis` | CFC, *Normas para PMEs*, *NBC TG completas* (2026-12-14) | leitura de ativo, passivo e PL | balanço oficial é do contador |
+| `financial-ratios` | CFC, *Contabilidade para PMEs*; Sebrae (2026-12-14) | índices com fórmula escrita | mesma base entre períodos |
+| `working-capital-cycle` | Sebrae, *E-book Fluxo de Caixa*; CFC (2026-12-14) | ciclo financeiro em dias | alavancas de prazo e estoque |
+| `product-pricing-markup` | Sebrae, *Política de preços*; Receita Federal, *Reforma Tributária do Consumo* (2026-12-14) | markup divisor | impostos informados pelo contador |
+| `cost-accounting` | CFC, *Contabilidade para PMEs*, *Normas para PMEs*; Sebrae (2026-12-14) | margem de contribuição e ponto de equilíbrio | rateio com critério declarado |
+| `investment-appraisal` | Sebrae, *Plano de Negócio*; IFRS, *IAS 7* (2026-12-14) | VPL, TIR e payback descontado | só fluxos incrementais e sensibilidade |
+| `tax-regime-planning` | Receita Federal, *Simples Nacional*, *Perguntas e Respostas*, *LC 123/2006*, *Reforma Tributária do Consumo* (2026-12-14) | comparação de regimes com premissas | decisão e parecer do contador |
+| `electronic-invoicing` | Portal da NF-e; Portal da NFS-e, *Documentação técnica*; gov.br, *Emitir NFS-e* (2026-12-14) | homologação antes de produção e guarda do XML | códigos fiscais do contador |
+| `business-credit-financing` | Banco Central, *Guia de excelência*, *Resolução 3.517 (CET)* (2026-12-14) | comparação pelo CET | parcela no cenário pessimista |
+| `internal-financial-controls` | CGU, *Programa de Integridade Privada*; ISO 9001; Febraban (2026-12-14) | segregação de funções e alçadas | controles proporcionais ao porte |
+| `monthly-financial-close` | CFC, *Contabilidade para PMEs*; CPC 03; Sebrae (2026-12-14) | calendário e checklist de fechamento | mês travado com registro de ajustes |
+| `financial-statements-sme` | CFC, *Normas para PMEs*, *NBC TG 26 (R5)*; CPC 03 (2026-12-14) | conferências cruzadas entre demonstrações | assinatura do contador e aprovação dos sócios |
+| `treasury-cash-investments` | FGC, *Sobre a garantia*; CVM, *Caderno Fundos de Investimento*; Sebrae (2026-12-14) | camadas de caixa e reserva | política aprovada pelos sócios, sem recomendação individual |
+| `payment-fraud-prevention` | Banco Central, *Guia do MED*, *FAQ Pix*; Febraban, *Golpe do falso boleto*, *Dicas para pagar boletos* (2026-12-14) | confirmação por canal conhecido | MED acionado rápido e registro de ocorrência |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.
