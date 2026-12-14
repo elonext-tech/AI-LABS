@@ -616,3 +616,13 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de frontend criadas antes da e
 | `interactive-portfolio` | W3C WAI, *Page structure*; MDN, *History API*; Three.js, *Picking* (2026-12-14) | índice HTML navegável e cena como melhoria progressiva | resultados nunca inventados e direito de uso das imagens |
 | `professional-web-builder` | Google Search Central, *SEO starter guide* e *LocalBusiness*; MDN, *Structuring documents* (2026-12-14) | mapa do site raso e SEO técnico por página | pilha pelo menor custo de manutenção |
 | `responsive-design` | MDN, *Container queries*; W3C, *WCAG 2.2 Reflow* e *Target Size (Minimum)*; web.dev, *Responsive images* (2026-12-14) | consultas ao contêiner e refluxo a 400% | verificação automática de rolagem lateral por largura |
+
+## Fase 7.0 · Backend: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de backend criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `api-engineering` | OpenAPI 3.1; RFC 9457; RFC 9110; OWASP API Security Top 10 (2026-12-14) | contrato primeiro e erro problem+json | testes de contrato com consumidores |
+| `backend-engineering` | microservices.io, *Transactional outbox*; AWS Builders' Library, *Timeouts, retries and backoff with jitter*; CloudEvents (2026-12-14) | outbox e retries com jitter | idempotência gravada na mesma transação |
+| `saas-development` | PostgreSQL, *Row Security Policies*; OWASP, *Authorization Cheat Sheet*; Stripe, *Webhooks* (2026-12-14) | isolamento por tenant e cobrança por webhook | tenant só da sessão verificada no servidor |

@@ -193,7 +193,7 @@
       "pt": "Use para projetar, consumir ou evoluir contratos de API (REST/HTTP, eventos, RPC): OpenAPI, recursos e métodos, códigos de status, formato de erro problem+json, paginação por cursor, filtros, idempotência, limites de taxa (429), versionamento, mudanças incompatíveis (breaking changes), descontinuação e testes de contrato com consumidores. Não use só para o contrato de um Worker Cloudflare (cloudflare-engineer).",
       "en": "Design, consume or evolve API contracts: OpenAPI, status codes, problem+json errors, cursor pagination, idempotency, rate limits, versioning, breaking changes, deprecation and contract tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -204,7 +204,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/api-engineering/SKILL.md",
-    "sha256": "a324fd5389848ae32660d95bf9cfe6e36f2212163b5990f195079b56671c76eb",
+    "sha256": "b6c8b229118f03236958fc3440f6236754a7ad89723895018abb0c4f0c40d014",
     "department": "backend"
   },
   {
@@ -260,9 +260,9 @@
     "title": "Serviços, filas e consistência",
     "description": {
       "pt": "Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture).",
-      "en": "Domain services, queues and async jobs: invariants, short transactions, idempotency keys, transactional outbox, retries with backoff and jitter, timeouts, dead-letter queues and tracing."
+      "en": "Domain services, queues and async jobs, including retry-safe webhook and message handlers: invariants, short transactions, idempotency keys, transactional outbox, retries with backoff and jitter, timeouts, dead-letter queues, at-least-once delivery and concurrency."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -273,7 +273,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-engineering/SKILL.md",
-    "sha256": "1145737a5373e5f150d9a29b6fb8ccbf6a970227ead3538ab6c5a0f96d503ef2",
+    "sha256": "06b730418e152c22bef1f86391090f103d5e89b94d86493e7fa320305fb9a9c7",
     "department": "backend"
   },
   {
@@ -4215,10 +4215,10 @@
     "area": "Backend e APIs",
     "title": "SaaS multi-inquilino",
     "description": {
-      "pt": "Use para sistemas SaaS multi-inquilino (B2B): organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security).",
+      "pt": "Use para sistemas SaaS multi-inquilino ou multiempresa (B2B), em que cada empresa cliente vê só os próprios dados: organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security).",
       "en": "Multi-tenant SaaS: tenant isolation (tenant_id, row-level security), roles, single-use invitations, organization switching, atomic quotas, plans and billing, audit and export."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4229,7 +4229,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/saas-development/SKILL.md",
-    "sha256": "0c6d4c3c771f9ff225b9811bb3979b633fb3809d0f883122654e84f6f0696de5",
+    "sha256": "ac29db1b06d960b75d6833f0bcdd2b7d52456d8f66c6a50b9eb045d03b49e6be",
     "department": "backend"
   },
   {
@@ -9730,7 +9730,7 @@
       "pt": "Use para projetar, proteger ou evoluir uma API GraphQL: schema orientado ao domínio, nulabilidade pensada, paginação por conexões com cursor, mutations com entrada e resultado próprios, resolvers sem N+1 (DataLoader por requisição), autorização por campo e objeto, limites de profundidade, custo e lote, tempo limite, introspecção desligada em API interna, consultas persistidas e evolução sem versão com @deprecated e uso medido. Não use para APIs REST ou de eventos (api-engineering) nem para gRPC entre serviços (grpc-services).",
       "en": "Design, protect and evolve GraphQL APIs: domain schema, connections pagination, mutation results with user errors, DataLoader against N+1, field and object authorization, depth and cost limits, persisted queries and deprecation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9741,7 +9741,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/graphql-api-design/SKILL.md",
-    "sha256": "7b91abae5e0a70bddd4be0410e483f5ac1acaf583d792d80d3320869ff85aa11",
+    "sha256": "b89d19ced642837535e364d34bf4adfb0ae17a3cf59afd2e69918ef5b4a2ac56",
     "department": "backend"
   },
   {
@@ -9753,7 +9753,7 @@
       "pt": "Use para criar ou evoluir serviços gRPC com Protocol Buffers: contrato .proto versionado por pacote, números de campo nunca reutilizados e reservados ao remover, mudanças compatíveis e incompatíveis, verificação automática com buf breaking no CI, deadline em toda chamada e propagação, códigos de status corretos, streaming com controle de fluxo, metadados, TLS ou mTLS, health checking e gRPC-Web ou gateway quando o navegador precisa chamar. Não use para APIs REST públicas (api-engineering) nem para autenticação entre serviços em geral (service-authentication).",
       "en": "Build and evolve gRPC services with Protocol Buffers: versioned packages, reserved field numbers, buf breaking in CI, deadlines and propagation, correct status codes, TLS or mTLS and health checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9764,7 +9764,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/grpc-services/SKILL.md",
-    "sha256": "5cf0bc6cd1f1490985d47cdb5c18d11e97ae05c017872ebcb75bb51b9c8631b6",
+    "sha256": "5a1b259e19487cc0848c90eb11af82d2f914a5b8fd3883fb766e3e894182ca7a",
     "department": "backend"
   },
   {
@@ -9776,7 +9776,7 @@
       "pt": "Use para enviar ou receber webhooks com segurança: assinatura HMAC sobre o corpo bruto e o timestamp, tolerância de tempo contra replay, comparação em tempo constante, id do evento para descartar duplicatas, resposta 2xx rápida com processamento em fila, ordem não garantida, novas tentativas com espera exponencial por dias, desativação de endpoints que falham, rotação de segredo com dois válidos, proteção contra SSRF nas URLs cadastradas e painel de reenvio. Não use para filas internas entre serviços (backend-engineering) nem para pagamentos de ponta a ponta (payment-integration).",
       "en": "Send or receive webhooks safely: HMAC signatures over the raw body with timestamp tolerance, duplicate handling by event id, fast 2xx with queued processing, retries, endpoint disabling, secret rotation and SSRF protection."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9787,7 +9787,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webhook-delivery/SKILL.md",
-    "sha256": "dcbe81a6659a464249c7db89a2d964fde6681698eb654890eebc8b2f80f836de",
+    "sha256": "178dda4900a7b27c224d7e697a5fc69d20189e60c266a88ac80d0c7471db7d5a",
     "department": "backend"
   },
   {
@@ -9799,7 +9799,7 @@
       "pt": "Use para projetar ou operar fluxos de eventos em log distribuído (Kafka, Redpanda, Kinesis, Pub/Sub, Redis Streams): tópicos e partições, chave de partição para ordem por entidade, grupos de consumidores e offsets confirmados depois do processamento, entrega pelo menos uma vez com consumidor idempotente, esquema versionado e compatível (registro de esquemas), retenção e compactação, monitoramento de lag, tópico de erro (DLQ) e reprocessamento controlado. Não use para filas de tarefas e jobs com outbox (backend-engineering) nem para webhooks para terceiros (webhook-delivery).",
       "en": "Design event streams on distributed logs: partition keys for per-entity ordering, consumer groups committing after processing, idempotent consumers, schema compatibility, retention, lag alerts, error topics and replay."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9810,7 +9810,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/event-streaming/SKILL.md",
-    "sha256": "e6ca6f9f14714470088e8128cb4e1ad5dbf0c3a3e65187977fee9315e439a4fd",
+    "sha256": "9c3e01a007892304f4a454c097f7f63201ef9e981940a9c282ad7be7be82397b",
     "department": "backend"
   },
   {
@@ -9822,7 +9822,7 @@
       "pt": "Use para colocar cache no servidor sem servir dados errados: o que vale cachear, cache-aside ou write-through, chaves com versão, tenant e parâmetros, TTL com jitter, invalidação no evento de escrita, proteção contra stampede (coalescência de requisições, renovação antecipada, stale-while-revalidate), cache negativo, limites de memória e política de remoção, taxa de acerto e fallback quando o Redis cai. Não use para cache HTTP de navegador e CDN de páginas (rendering-strategies) nem para custo da infraestrutura (cost-optimization).",
       "en": "Add server-side caching safely: cache-aside or write-through, explicit keys with tenant and version, TTL with jitter, invalidation after commit, stampede protection, negative caching and fallback when the cache is down."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9833,7 +9833,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/server-caching/SKILL.md",
-    "sha256": "fde00c02012a533362897d8dc91b6d0405263d50868695f75a72140f6203e2c4",
+    "sha256": "d4f6ec3b9d9b264c6f7e63fb6ce0544ed8c00f22f9926953d257df7eccf8e003",
     "department": "backend"
   },
   {
@@ -9843,9 +9843,9 @@
     "title": "Autorização em APIs",
     "description": {
       "pt": "Use para implementar ou corrigir autorização no backend: checagem em toda requisição no nível de objeto (contra BOLA, trocar o id na URL), de função e de campo, negar por padrão, política centralizada (RBAC para papéis, ABAC ou ReBAC para regras por atributo e relação), consultas filtradas pelo dono, menor privilégio, ids não previsíveis como defesa extra, matriz de permissões testada automaticamente e registro de negações. Não use para login, sessão e senhas (authentication-security) nem para isolamento entre organizações de um SaaS (saas-development).",
-      "en": "Implement backend authorization: object-level checks against BOLA, deny by default, centralized RBAC or ABAC policy, field rules, least privilege, a tested permission matrix and logged denials."
+      "en": "Implement or fix API authorization: role and attribute based access control (RBAC, ABAC, ReBAC) in a central policy, object-level checks against BOLA, function and field rules, deny by default, owner-filtered queries and a tested permission matrix."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9856,7 +9856,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/api-authorization/SKILL.md",
-    "sha256": "7774ffaba923f3b43144c218d002bab843674b868ad91477761131425ebfc51a",
+    "sha256": "95eabd650ff466de773d7e1404f86ea2dc0b2650575718f5ceb83e597ff7cf7d",
     "department": "backend"
   },
   {
@@ -9866,9 +9866,9 @@
     "title": "Validação de entrada no servidor",
     "description": {
       "pt": "Use para validar toda entrada no servidor antes de usá-la: esquema por rota (JSON Schema, Pydantic, Zod) com tipos, formatos, tamanhos e campos desconhecidos recusados, lista de permitidos em vez de lista de bloqueio, objetos de entrada (DTO) contra atribuição em massa, decodificação e normalização Unicode antes de validar, regras semânticas do negócio, limites de corpo, arrays e arquivos, consultas parametrizadas e mensagens de erro úteis sem detalhes internos. Não use para autorização de quem pode agir (api-authorization) nem para validação visual de formulários (advanced-ui-ux).",
-      "en": "Validate all server input: strict per-route schemas, unknown fields rejected, DTOs against mass assignment, normalization before validation, semantic rules, size limits, parameterized queries and useful errors."
+      "en": "Validate all server input before use: per-route schemas that reject unknown fields (no mass assignment of isAdmin or role), allow lists, DTOs, Unicode normalization, semantic rules, size limits, parameterized queries and useful errors."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9879,7 +9879,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/input-validation/SKILL.md",
-    "sha256": "07cb42334631449f85ab47891f2a9d726f52c0c7738f307e7c5d4ecf5ef8b849",
+    "sha256": "81c2e1aa7c75d5538fc2b5575aba62c262c1def47ab1a4c56f7db3669a9c6c3d",
     "department": "backend"
   },
   {
@@ -9888,10 +9888,10 @@
     "area": "Backend e APIs",
     "title": "Integração de pagamentos",
     "description": {
-      "pt": "Use para integrar pagamentos online (cartão, Pix, boleto, assinaturas) com um provedor ou PSP: valores em centavos, máquina de estados do pagamento, chave de idempotência em toda criação, confirmação por webhook verificado e não pelo retorno do navegador, eventos fora de ordem, estornos e reembolsos, chargebacks, conciliação diária com o extrato do provedor, ambiente de teste e escopo PCI reduzido com campos hospedados pelo provedor. Não use para regras contábeis e fiscais (departamento de finanças) nem para receber webhooks em geral (webhook-delivery).",
+      "pt": "Use para integrar pagamentos online (cartão, Pix, boleto, assinaturas) com um provedor: valores em centavos, máquina de estados, idempotência na criação, confirmação por webhook verificado e não pelo retorno do navegador, eventos fora de ordem, estornos e reembolsos, chargebacks, conciliação diária e escopo PCI reduzido. Não use para regras contábeis e fiscais (departamento de finanças) nem para receber webhooks em geral (webhook-delivery).",
       "en": "Integrate online payments with a provider: integer minor units, payment state machine, idempotency keys, confirmation by verified webhook, out-of-order events, refunds, daily reconciliation and reduced PCI scope."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9902,7 +9902,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/payment-integration/SKILL.md",
-    "sha256": "6161af0a54386af64eeeffc36106326f6bc899d73856872571bfab415206f1cb",
+    "sha256": "c167a7d71c160b91f937d11b4d665767ba126d1e44d3b05da4bc347becc4f5c7",
     "department": "backend"
   },
   {
@@ -9914,7 +9914,7 @@
       "pt": "Use para enviar notificações transacionais por e-mail, SMS e push a partir do backend: fila com idempotência, preferências e consentimento por canal e tipo, descadastro em um clique (List-Unsubscribe e RFC 8058) respeitado de imediato, autenticação do domínio (SPF, DKIM, DMARC alinhado), bounces e reclamações suprimindo endereços, modelos versionados com tradução, limites de frequência, horários silenciosos e métricas de entrega. Não use para o texto de campanhas de marketing (departamento de marketing) nem para o pedido de permissão de push no app (mobile-app-engineering).",
       "en": "Send transactional email, SMS and push from the backend: queued idempotent sends, per-channel preferences, one-click unsubscribe, SPF DKIM and DMARC, bounce suppression, versioned templates, delivery metrics and inbox placement checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9925,7 +9925,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/notification-delivery/SKILL.md",
-    "sha256": "418ab6d0afc4ae0b54738fb2cef5f5aca8ddccb9284e13534230e160e252a2dd",
+    "sha256": "a1fb00a5c6dd24283f1a79b6ae9545db95235895d08e2e01ed0c3a29e2e33de4",
     "department": "backend"
   },
   {
@@ -9934,10 +9934,10 @@
     "area": "Backend e APIs",
     "title": "Armazenamento de objetos",
     "description": {
-      "pt": "Use para guardar e servir arquivos em armazenamento de objetos (S3, Google Cloud Storage, Cloudflare R2, Azure Blob): buckets privados com bloqueio de acesso público, URLs pré-assinadas curtas para enviar e baixar, chaves de objeto geradas pelo sistema, metadados e Content-Type e Content-Disposition corretos, multipart para arquivos grandes, criptografia, versionamento, regras de ciclo de vida para expirar e mudar de classe, limpeza de envios incompletos, CDN na frente e exclusão ligada ao dado de origem. Não use para a interface de envio no navegador (file-upload-ui) nem para regras do Firebase Storage (firebase-engineering).",
+      "pt": "Use para guardar e servir arquivos em armazenamento de objetos (S3, Google Cloud Storage, R2, Azure Blob): buckets privados com bloqueio público, URLs pré-assinadas curtas, chaves geradas pelo sistema, Content-Type e Content-Disposition, multipart, criptografia, versionamento, ciclo de vida, CDN e exclusão ligada ao dado de origem. Não use para a interface de envio (file-upload-ui) nem para regras do Firebase Storage (firebase-engineering).",
       "en": "Store and serve files in object storage: private buckets with public access blocked, short presigned URLs, system-generated keys, multipart, encryption, versioning, lifecycle rules and deletion tied to source data."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9948,7 +9948,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/object-storage/SKILL.md",
-    "sha256": "082325e5acf45fab617edf9e465229faf8319864253ffbe7cc3c39dcc4fc6559",
+    "sha256": "16b89a08dd75f93dc037035643057d16e1aeaf289912b4f963d694683e8bf1f9",
     "department": "backend"
   },
   {
@@ -9958,9 +9958,9 @@
     "title": "Observabilidade do backend",
     "description": {
       "pt": "Use para instrumentar serviços de backend em produção: logs estruturados em JSON com nível, mensagem e ids de correlação, traces distribuídos com OpenTelemetry e propagação W3C Trace Context entre serviços e filas, métricas RED (taxa, erros, duração) e de saturação com cardinalidade controlada, amostragem que guarda erros e lentidão, painéis por serviço, alertas por sintoma ligados ao SLO e remoção de dados pessoais e segredos antes de registrar. Não use para erros no navegador (frontend-observability) nem para definir SLOs e orçamento de erro (reliability-engineering).",
-      "en": "Instrument backend services: structured JSON logs with trace ids, OpenTelemetry traces with W3C Trace Context across HTTP and queues, RED metrics with bounded cardinality, sampling, symptom alerts and PII removal."
+      "en": "Instrument backend services: structured JSON logs, distributed tracing to follow a request across services and queues (OpenTelemetry, W3C Trace Context), RED metrics with bounded cardinality, tail sampling, symptom alerts and data scrubbing."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9971,7 +9971,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-observability/SKILL.md",
-    "sha256": "572791326c2a25ba48bf2fd0d486c734b8e446efc1c0a571614bc5978305c239",
+    "sha256": "7f4a86cc0ce0b6db5a1b38e1d6bbefb8c5ec38ff08106fdef0c21a20ca038a74",
     "department": "backend"
   },
   {
@@ -9981,9 +9981,9 @@
     "title": "Desempenho do backend",
     "description": {
       "pt": "Use para medir e otimizar a latência e a capacidade de serviços de backend: linha de base em p50, p95 e p99 com carga realista, perfilador em produção ou réplica e flame graphs, consultas N+1 e lentas, tamanho do pool de conexões, I/O bloqueante e concorrência, serialização, chamadas externas em paralelo, teste de carga com limites aprovados (k6, Locust) e verificação de regressão no CI. Não use para velocidade de páginas no navegador (performance-engineering) nem para cache em si (server-caching).",
-      "en": "Measure and improve backend latency and capacity: percentile baselines, profiling and flame graphs, N+1 and slow queries, connection pool sizing, non-blocking I/O, authorized load tests and CI regression checks."
+      "en": "Measure and optimize backend latency and capacity: profile slow endpoints to find the bottleneck, p50/p95/p99 baselines, flame graphs, N+1 and slow queries, pool sizing, blocking I/O, approved load tests and CI regression checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -9994,7 +9994,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-performance/SKILL.md",
-    "sha256": "5494ab4e91c6f7e3603dc9f34cb7a51df1dfee2a1dc697e49544ac082f98863c",
+    "sha256": "0940591a0986de131bdf80caa8b4c0467343bc2865ec168dcefcc2780dc85cd8",
     "department": "backend"
   },
   {
@@ -10003,10 +10003,10 @@
     "area": "Backend e APIs",
     "title": "Importação e exportação de dados",
     "description": {
-      "pt": "Use para importar e exportar dados em massa pelo backend (CSV, Excel, JSON): detecção de codificação e separador, validação por linha com relatório de erros baixável, prévia antes de gravar, processamento assíncrono em lotes com progresso, chave natural para não duplicar ao repetir, retomada após falha, exportação em streaming ou arquivo gerado em segundo plano, proteção contra injeção de fórmulas no CSV, limites de tamanho e registro de quem importou o quê. Não use para relatórios e planilhas com fórmulas para pessoas (spreadsheet-report) nem para migração de esquema do banco (database-architecture).",
+      "pt": "Use para importar e exportar dados em massa pelo backend (CSV, Excel, JSON): codificação e separador, validação por linha com relatório de erros, prévia antes de gravar, lotes assíncronos com progresso e retomada, chave natural para não duplicar, exportação em streaming ou em segundo plano, proteção contra injeção de fórmulas e registro de quem importou. Não use para relatórios com fórmulas (spreadsheet-report) nem para migração de esquema (database-architecture).",
       "en": "Bulk import and export through the backend: encoding and delimiter detection, row-level validation reports, preview, async batches with resume, natural-key upserts, streamed exports and CSV formula injection protection."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10017,7 +10017,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/data-import-export/SKILL.md",
-    "sha256": "9157dec919739a3bb0eafce35080c7f4e1226ad611cfb05e2be87d89415ac844",
+    "sha256": "71ee72be023680e6d751b44813e33c6d4636fe26c168318f09a93339e6f4864a",
     "department": "backend"
   },
   {
@@ -10027,9 +10027,9 @@
     "title": "Ciclo de vida do serviço",
     "description": {
       "pt": "Use para que um serviço de backend inicie, rode e pare sem derrubar requisições: configuração por variáveis de ambiente validada na inicialização, segredos fora do código, sondas de liveness (o processo está vivo), readiness (pode receber tráfego) e startup separadas, readiness sem dependências opcionais, desligamento gracioso ao receber SIGTERM (parar de aceitar, terminar o que está em andamento, fechar conexões dentro do prazo), tempo limite em tudo e arranque rápido. Não use para o pipeline de deploy (deployment-engineering) nem para o servidor de eventos em tempo real (realtime-backend).",
-      "en": "Make services start, run and stop safely: validated environment configuration, separate liveness, readiness and startup probes, graceful SIGTERM shutdown within the platform deadline and timeouts everywhere."
+      "en": "Make a backend service start, run and stop without dropping requests during deploys: validated env config, separate liveness, readiness and startup probes, graceful SIGTERM shutdown that drains in-flight work, timeouts and fast startup."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10040,7 +10040,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/service-lifecycle/SKILL.md",
-    "sha256": "e60ca874d50e92acd768370fa98295f29df4976e513ce1ee97d43f76b1dd8714",
+    "sha256": "d02dec31c5ef0b7927d732217ca031c7cd921c240222953ad711e6c59f9f862b",
     "department": "backend"
   },
   {
@@ -10049,10 +10049,10 @@
     "area": "Backend e APIs",
     "title": "Backend de tempo real",
     "description": {
-      "pt": "Use para o lado servidor de conexões em tempo real (WebSocket e Server-Sent Events): autenticação no handshake ou na primeira mensagem, checagem do Origin, autorização por canal, difusão entre várias instâncias com pub/sub (Redis, NATS) como backplane, retomada pelo último id com histórico curto, heartbeat e tempo limite de conexões ociosas, fila e limite por conexão (backpressure), limites de mensagens e de conexões, balanceador com afinidade ou sem estado e encerramento gracioso com reconexão distribuída. Não use para a interface que consome as atualizações (realtime-web-ui) nem para áudio e vídeo (webrtc-engineer).",
+      "pt": "Use para o lado servidor de conexões em tempo real (WebSocket e Server-Sent Events): autenticação no handshake, checagem do Origin, autorização por canal, difusão entre instâncias com pub/sub (Redis, NATS), retomada pelo último id, heartbeat, backpressure por conexão, limites e encerramento gracioso com reconexão espalhada. Não use para a interface que consome as atualizações (realtime-web-ui) nem para áudio e vídeo (webrtc-engineer).",
       "en": "Server side of WebSocket and SSE: Origin checks and authentication at handshake, per-channel authorization, pub/sub backplane across instances, resume from last id, heartbeats, per-connection backpressure and limits."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10063,7 +10063,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/realtime-backend/SKILL.md",
-    "sha256": "61997382401df53256478a3c644e38a5f3b933c55b58bb26d5f0b4cf06b0c698",
+    "sha256": "b1dbb07545340f1f2cf11c4bc1d8d43eb04b5d48f7ea48ab46c0e5e0de73d4a5",
     "department": "backend"
   },
   {
@@ -10072,10 +10072,10 @@
     "area": "Backend e APIs",
     "title": "Backend para frontend (BFF)",
     "description": {
-      "pt": "Use para decidir e construir um backend dedicado a uma interface (BFF): quando vale a pena (cada cliente precisa de dados e formatos diferentes, telas que fazem muitas chamadas) e quando não (um só cliente ou necessidades iguais), agregação de serviços em paralelo com tempo limite e resposta parcial, formato de resposta pela tela, sessão em cookie com tokens OAuth guardados no servidor, sem regra de negócio duplicada, cache, dono da equipe do frontend e observabilidade. Não use para o contrato público das APIs de domínio (api-engineering) nem para APIs GraphQL em si (graphql-api-design).",
-      "en": "Decide on and build a backend for frontend: when it pays off, parallel aggregation with timeouts and partial responses, screen-shaped responses, server-side OAuth tokens with cookie sessions, and no business rules."
+      "pt": "Use para decidir e construir um backend dedicado a uma interface (BFF), que agrega várias APIs internas numa resposta para a tela: quando vale a pena (cada cliente precisa de dados e formatos diferentes, telas que fazem muitas chamadas) e quando não (um só cliente ou necessidades iguais), agregação de serviços em paralelo com tempo limite e resposta parcial, formato de resposta pela tela, sessão em cookie com tokens OAuth guardados no servidor, sem regra de negócio duplicada, cache, dono da equipe do frontend e observabilidade. Não use para o contrato público das APIs de domínio (api-engineering) nem para APIs GraphQL em si (graphql-api-design).",
+      "en": "Decide on and build a backend for frontend when a screen calls many endpoints: when it pays off, parallel aggregation with timeouts and partial responses, screen-shaped responses, server-side OAuth tokens with cookie sessions, and no business rules."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10086,7 +10086,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-for-frontend/SKILL.md",
-    "sha256": "7daf3363f1bfd6e5c18318ce6e6fe48198f2443a028fac0fd39ce2b2cfea6149",
+    "sha256": "5f480583b3030c7ad86ffbe75d916b8b2d525a355e7b01fe7dca47ddaa9927a7",
     "department": "backend"
   },
   {
@@ -10095,10 +10095,10 @@
     "area": "Backend e APIs",
     "title": "Autenticação entre serviços",
     "description": {
-      "pt": "Use para autenticar chamadas entre serviços e jobs sem chaves fixas no código: identidade de carga de trabalho da plataforma (workload identity, SPIFFE), OAuth client credentials com tokens de curta duração, público (aud) e escopo por serviço chamado, tokens vinculados ao remetente por mTLS ou DPoP, mTLS com certificados de curta validade e rotação automática, validação completa do JWT no serviço chamado, segredos em cofre e inventário de credenciais de máquina. Não use para login de pessoas (authentication-security) nem para as regras do que cada serviço pode fazer (api-authorization).",
+      "pt": "Use para autenticar chamadas entre serviços e jobs sem chaves fixas no código: identidade de carga de trabalho (workload identity, SPIFFE), OAuth client credentials com tokens curtos, público (aud) e escopo por serviço, tokens vinculados por mTLS ou DPoP, certificados curtos com rotação automática, validação completa do JWT e inventário de credenciais de máquina. Não use para login de pessoas (authentication-security) nem para o que cada serviço pode fazer (api-authorization).",
       "en": "Authenticate service-to-service calls without static keys: workload identity, OAuth client credentials with short-lived audience-bound tokens, full JWT validation, mTLS with rotating certificates and a machine credential inventory."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10109,7 +10109,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/service-authentication/SKILL.md",
-    "sha256": "dd5211145c1ca7dc6a27523878c6c6c62e45792b41279f5989e45c8f5fcfb8a9",
+    "sha256": "6a8f1a65725dad5effa98c9ca19d2855c4a0a3d1c1ae31230c49ab59b35a0908",
     "department": "backend"
   },
   {

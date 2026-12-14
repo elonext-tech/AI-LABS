@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 60 |
-| Com achados corrigidos | 60 |
-| Com os 5 tipos de cenário | 60 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 48 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 352 |
+| Auditadas individualmente (leitura) | 80 |
+| Com achados corrigidos | 80 |
+| Com os 5 tipos de cenário | 80 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 65 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 335 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 127 |
+| Achados corrigidos | 165 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/0/0 |
 
 ## Por departamento · By department
@@ -24,7 +24,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 |---|---:|---:|---:|---:|---:|---:|---:|
 | ai | 20 | 20 | 83.0 | 76.8 | 71 | 20 | 15 |
 | automation | 20 | 0 | 82.9 | 57.0 | 49 | 0 | 18 |
-| backend | 20 | 0 | 81.7 | 54.1 | 47 | 0 | 14 |
+| backend | 20 | 20 | 83.0 | 76.5 | 73 | 20 | 14 |
 | business | 20 | 0 | 83.0 | 55.5 | 54 | 0 | 6 |
 | cloud | 20 | 0 | 82.2 | 54.9 | 48 | 0 | 9 |
 | communication | 20 | 0 | 82.9 | 56.8 | 51 | 0 | 15 |
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 6.58 |
-| Execução prática | 11 | 15 | 7.5 |
-| Compatibilidade entre IAs | 10 | 15 | 5.75 |
-| Testes e evidências | 10 | 15 | 3.56 |
-| Segurança e privacidade | 8 | 10 | 6.38 |
-| Seleção e colaboração | 10 | 10 | 9.68 |
-| Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 4.07 |
-| Documentação e fontes | 5 | 5 | 4.74 |
+| Precisão técnica | 10 | 15 | 6.78 |
+| Execução prática | 11 | 15 | 7.55 |
+| Compatibilidade entre IAs | 10 | 15 | 6.0 |
+| Testes e evidências | 10 | 15 | 3.97 |
+| Segurança e privacidade | 8 | 10 | 6.47 |
+| Seleção e colaboração | 10 | 10 | 9.73 |
+| Eficiência de contexto | 5 | 5 | 4.99 |
+| Tratamento de erros | 5 | 5 | 4.12 |
+| Documentação e fontes | 5 | 5 | 4.75 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -91,11 +91,9 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `accessibility-engineering` | design | 80 | 47 | pending | — |
 | `advanced-ui-ux` | design | 76 | 47 | pending | — |
 | `ai-in-education` | education | 83 | 47 | pending | — |
-| `backend-engineering` | backend | 78 | 47 | pending | — |
 | `information-architecture` | design | 80 | 47 | pending | — |
 | `android-engineer` | mobile | 78 | 48 | pending | — |
 | `authentication-security` | security | 78 | 48 | pending | — |
-| `backend-performance` | backend | 80 | 48 | pending | — |
 | `chat-design` | design | 81 | 48 | pending | — |
 | `cost-optimization` | cloud | 76 | 48 | pending | — |
 | `image-brief` | design | 79 | 48 | pending | — |
@@ -104,10 +102,12 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `self-verification` | quality | 80 | 48 | pending | — |
 | `ui-ux-designer` | design | 81 | 48 | pending | — |
 | `visual-benchmarking` | design | 79 | 48 | pending | — |
-| `backend-for-frontend` | backend | 80 | 49 | pending | — |
 | `cinematic-scroll` | graphics | 81 | 49 | pending | — |
 | `competitive-research` | data | 80 | 49 | pending | — |
 | `dependency-intelligence` | security | 76 | 49 | pending | — |
 | `motion-design` | graphics | 80 | 49 | pending | — |
+| `pdf-ocr` | automation | 81 | 49 | pending | — |
+| `regression-tester` | quality | 81 | 49 | pending | — |
+| `stakeholder-communication` | delivery | 80 | 49 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

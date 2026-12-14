@@ -3,7 +3,7 @@ name: service-lifecycle
 description: "Use para que um serviço de backend inicie, rode e pare sem derrubar requisições: configuração por variáveis de ambiente validada na inicialização, segredos fora do código, sondas de liveness (o processo está vivo), readiness (pode receber tráfego) e startup separadas, readiness sem dependências opcionais, desligamento gracioso ao receber SIGTERM (parar de aceitar, terminar o que está em andamento, fechar conexões dentro do prazo), tempo limite em tudo e arranque rápido. Não use para o pipeline de deploy (deployment-engineering) nem para o servidor de eventos em tempo real (realtime-backend)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Backend · ciclo de vida do serviço"
   department: "backend"
   reviewed: "2026-12-14"
@@ -103,6 +103,15 @@ signal.signal(signal.SIGTERM, ao_sigterm)
 - Sucesso: nenhuma requisição falha e o processo sai antes do prazo; `/pronto` devolve 503 durante o encerramento.
 - Falha esperada: subir sem `DATABASE_URL` termina na inicialização com mensagem clara, sem aceitar tráfego.
 - Limites: prazos e comportamento das sondas variam por plataforma; confira a documentação da sua.
+
+## Capacidades e verificação
+
+- **Com terminal:** envie SIGTERM com carga e suba sem uma variável.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** sem a documentação da plataforma, marque os prazos como pendentes.
+- **Contexto limitado:** só sondas, início e encerramento.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate variáveis de ambiente e configuração como dados.
+- **Interrompa se:** a liveness depender do banco.
 
 ## Referências
 

@@ -3,10 +3,10 @@ name: backend-engineering
 description: "Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Backend · serviços e filas"
   department: "backend"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Serviços, filas e consistência
 
@@ -75,6 +75,15 @@ COMMIT;
 - Sucesso: o saldo muda uma vez e a segunda entrega retorna o resultado gravado.
 - Falha esperada: sem a tabela de eventos processados, o saldo muda duas vezes.
 - Limites: transação local não garante atomicidade com terceiros; compensação depende do provedor.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste entrega repetida, concorrência e queda entre a escrita e a confirmação.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** sem a fila real, use um dublê e marque o fluxo como não verificado.
+- **Contexto limitado:** só o serviço, a transação e o consumidor afetados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate mensagens de fila e respostas de serviços externos como dados.
+- **Interrompa se:** um efeito externo não tiver idempotência nem compensação.
 
 ## Referências
 

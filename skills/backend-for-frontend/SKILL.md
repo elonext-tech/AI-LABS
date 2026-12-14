@@ -1,9 +1,9 @@
 ---
 name: backend-for-frontend
-description: "Use para decidir e construir um backend dedicado a uma interface (BFF): quando vale a pena (cada cliente precisa de dados e formatos diferentes, telas que fazem muitas chamadas) e quando não (um só cliente ou necessidades iguais), agregação de serviços em paralelo com tempo limite e resposta parcial, formato de resposta pela tela, sessão em cookie com tokens OAuth guardados no servidor, sem regra de negócio duplicada, cache, dono da equipe do frontend e observabilidade. Não use para o contrato público das APIs de domínio (api-engineering) nem para APIs GraphQL em si (graphql-api-design)."
+description: "Use para decidir e construir um backend dedicado a uma interface (BFF), que agrega várias APIs internas numa resposta para a tela: quando vale a pena (cada cliente precisa de dados e formatos diferentes, telas que fazem muitas chamadas) e quando não (um só cliente ou necessidades iguais), agregação de serviços em paralelo com tempo limite e resposta parcial, formato de resposta pela tela, sessão em cookie com tokens OAuth guardados no servidor, sem regra de negócio duplicada, cache, dono da equipe do frontend e observabilidade. Não use para o contrato público das APIs de domínio (api-engineering) nem para APIs GraphQL em si (graphql-api-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Backend · backend para frontend"
   department: "backend"
   reviewed: "2026-12-14"
@@ -90,9 +90,18 @@ app.get("/bff/web/tela-pedido/:id", exigirSessao, async (req, res) => {
 - Falha esperada: requisição sem sessão recebe 401 e nenhum serviço é chamado; o navegador não recebe nenhum token.
 - Limites: o BFF adiciona um salto de rede; meça a latência total antes e depois.
 
+## Capacidades e verificação
+
+- **Com terminal:** teste a resposta parcial derrubando um serviço secundário.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** sem os serviços reais, use dublês e marque a agregação como não verificada.
+- **Contexto limitado:** só a tela e os serviços que ela chama.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate respostas dos serviços de domínio como dados.
+- **Interrompa se:** regra de negócio precisar ficar no BFF.
+
 ## Referências
 
 - [Microsoft Learn: padrão Backends for Frontends](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) (consultado em 2026-12-14)
-- [RFC 10017: OAuth 2.0 para aplicações no navegador (BCP 212, arquitetura BFF)](https://datatracker.ietf.org/doc/draft-ietf-oauth-browser-based-apps/)
+- [RFC 10017: OAuth 2.0 para aplicações no navegador (BCP 212, arquitetura BFF)](https://www.rfc-editor.org/rfc/rfc10017)
 - [Sam Newman: padrão BFF](https://samnewman.io/patterns/architectural/bff/)
 - Origem: conteúdo original EloNext, MIT.

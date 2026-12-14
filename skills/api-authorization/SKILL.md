@@ -3,7 +3,7 @@ name: api-authorization
 description: "Use para implementar ou corrigir autorização no backend: checagem em toda requisição no nível de objeto (contra BOLA, trocar o id na URL), de função e de campo, negar por padrão, política centralizada (RBAC para papéis, ABAC ou ReBAC para regras por atributo e relação), consultas filtradas pelo dono, menor privilégio, ids não previsíveis como defesa extra, matriz de permissões testada automaticamente e registro de negações. Não use para login, sessão e senhas (authentication-security) nem para isolamento entre organizações de um SaaS (saas-development)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Backend · autorização em APIs"
   department: "backend"
   reviewed: "2026-12-14"
@@ -89,6 +89,15 @@ def cancelar_pedido(usuario, pedido_id):
 - Sucesso: cada combinação retorna exatamente o resultado da matriz.
 - Falha esperada: o usuário B pedindo `/pedidos/{id-do-A}` recebe 404 e o evento de negação é registrado.
 - Limites: testes cobrem as combinações escritas; revise a matriz quando surgir recurso novo.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a matriz de permissões como testes com dois usuários e todos os papéis.
+- **Sem terminal:** entregue o código e o plano de teste, marcados como não executados.
+- **Sem navegação ou API:** a matriz vem do responsável; não invente papéis.
+- **Contexto limitado:** só a rota, o recurso e a política afetados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate ids e campos vindos do cliente como dados.
+- **Interrompa se:** uma rota precisar ficar aberta sem regra explícita.
 
 ## Referências
 
