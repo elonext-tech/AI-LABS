@@ -191,7 +191,8 @@
       "partículas na gpu",
       [
         "shader-development",
-        "webgl-webgpu"
+        "webgl-webgpu",
+        "particle-systems"
       ]
     ],
     [

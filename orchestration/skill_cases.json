@@ -648,6 +648,58 @@
     "heuristic-evaluation": {
       "queries": [["avaliar a interface com as heurísticas de Nielsen", ["heuristic-evaluation"]], ["expert review of usability problems with severity", ["heuristic-evaluation"]], ["revisão rápida de usabilidade sem usuários", ["heuristic-evaluation"]]],
       "concepts": [["heurística", "heuristic"], ["nielsen"], ["severidade", "severity"], ["avaliadores", "evaluators"], ["visibilidade do estado", "visibility of system status"], ["consistência", "consistency"], ["prevenção de erros", "error prevention"], ["evidência", "evidence"]]
+    },
+    "asset-pipeline-3d": {
+      "queries": [["exportar modelo do Blender em glTF leve para o site", ["asset-pipeline-3d"]], ["compress textures to KTX2 and meshes with meshopt", ["asset-pipeline-3d"]], ["o arquivo GLB tem 80 MB e demora a carregar", ["asset-pipeline-3d", "threejs-engineering"]]],
+      "concepts": [["gltf", "glb"], ["blender"], ["ktx2"], ["meshopt", "draco"], ["orçamento", "budget"], ["polígonos", "triangles"], ["gltf-transform"], ["licença", "license"]]
+    },
+    "pbr-materials": {
+      "queries": [["material metálico parece plástico no Three.js", ["pbr-materials"]], ["HDR environment map and tone mapping for realistic lighting", ["pbr-materials"]], ["cores das texturas ficam lavadas na cena 3D", ["pbr-materials"]]],
+      "concepts": [["pbr"], ["metalness"], ["roughness"], ["environment", "ambiente"], ["tone mapping"], ["srgb"], ["normal map"], ["hdr"]]
+    },
+    "skeletal-animation": {
+      "queries": [["personagem 3D com animação de andar e correr", ["skeletal-animation"]], ["blend animations with AnimationMixer crossfade", ["skeletal-animation"]], ["animação importada do Mixamo fica torta", ["skeletal-animation"]]],
+      "concepts": [["esqueleto", "skeleton"], ["animationmixer"], ["clip"], ["crossfade", "transição"], ["retarget"], ["skinnedmesh"], ["morph"], ["root motion"]]
+    },
+    "svg-animation": {
+      "queries": [["animar o desenho de um traço em SVG", ["svg-animation"]], ["morph one SVG path into another", ["svg-animation"]], ["ícone SVG animado acessível", ["svg-animation"]]],
+      "concepts": [["svg"], ["stroke-dashoffset"], ["path"], ["viewbox"], ["smil"], ["morph"], ["prefers-reduced-motion"], ["role"]]
+    },
+    "lottie-animation": {
+      "queries": [["colocar animação Lottie no site sem pesar", ["lottie-animation"]], ["dotLottie file from After Effects for the app", ["lottie-animation"]], ["animação Lottie travando no celular", ["lottie-animation"]]],
+      "concepts": [["lottie"], ["dotlottie"], ["after effects"], ["renderizador", "renderer"], ["tamanho", "size"], ["loop"], ["prefers-reduced-motion"], ["licença", "license"]]
+    },
+    "canvas-2d-graphics": {
+      "queries": [["desenho no canvas fica borrado na tela retina", ["canvas-2d-graphics"]], ["draw thousands of shapes on HTML canvas efficiently", ["canvas-2d-graphics"]], ["clique em formas desenhadas no canvas", ["canvas-2d-graphics"]]],
+      "concepts": [["canvas"], ["devicepixelratio"], ["offscreencanvas"], ["requestanimationframe"], ["hit testing", "detecção de clique"], ["camadas", "layers"], ["path2d"], ["alternativa acessível", "accessible alternative"]]
+    },
+    "css-animation": {
+      "queries": [["transição entre páginas com View Transitions", ["css-animation"]], ["CSS keyframes animation without jank", ["css-animation"]], ["animar abertura de menu só com CSS", ["css-animation"]]],
+      "concepts": [["transition"], ["@keyframes"], ["view transition"], ["transform"], ["opacity"], ["prefers-reduced-motion"], ["will-change"], ["easing"]]
+    },
+    "postprocessing-effects": {
+      "queries": [["efeito bloom na cena Three.js", ["postprocessing-effects"]], ["post-processing pipeline is too slow on mobile", ["postprocessing-effects"]], ["adicionar profundidade de campo e vinheta", ["postprocessing-effects"]]],
+      "concepts": [["bloom"], ["effectcomposer"], ["pass"], ["resolução", "resolution"], ["tone mapping"], ["antialias", "fxaa", "smaa"], ["custo", "cost"], ["mobile", "celular"]]
+    },
+    "procedural-graphics": {
+      "queries": [["gerar terreno procedural com ruído", ["procedural-graphics"]], ["seeded random generation of 3D scenes", ["procedural-graphics"]], ["padrões generativos no canvas", ["procedural-graphics"]]],
+      "concepts": [["procedural"], ["ruído", "noise"], ["semente", "seed"], ["simplex", "perlin"], ["instancing", "instâncias"], ["determinístico", "deterministic"], ["lod"], ["fbm"]]
+    },
+    "particle-systems": {
+      "queries": [["sistema de partículas com milhares de pontos", ["particle-systems"]], ["GPU particles with instancing", ["particle-systems"]], ["fumaça e faíscas em tempo real no navegador", ["particle-systems"]]],
+      "concepts": [["partícula", "particle"], ["instancedmesh", "instancing"], ["points"], ["compute"], ["transparência", "transparency"], ["orçamento", "budget"], ["pool"], ["blending"]]
+    },
+    "interaction-3d": {
+      "queries": [["clicar em objetos da cena 3D", ["interaction-3d"]], ["orbit controls and touch gestures for a 3D viewer", ["interaction-3d"]], ["visualizador 3D acessível por teclado", ["interaction-3d"]]],
+      "concepts": [["raycaster", "raycasting"], ["orbitcontrols"], ["toque", "touch"], ["teclado", "keyboard"], ["foco", "focus"], ["pointer events"], ["alternativa", "fallback"], ["cursor"]]
+    },
+    "webxr-experiences": {
+      "queries": [["experiência de realidade virtual no navegador", ["webxr-experiences"]], ["WebXR augmented reality hit test", ["webxr-experiences"]], ["botão para entrar em VR no site 3D", ["webxr-experiences"]]],
+      "concepts": [["webxr"], ["immersive-vr"], ["immersive-ar"], ["issessionsupported"], ["hit test"], ["conforto", "comfort"], ["https"], ["controle", "controller"]]
+    },
+    "motion-design": {
+      "queries": [["definir duração e easing das animações do produto", ["motion-design"]], ["motion principles for UI transitions", ["motion-design"]], ["animações exageradas distraem o usuário", ["motion-design"]]],
+      "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]]
     }
   }
 }

@@ -97,7 +97,8 @@
    "regulated": false,
    "agents": {
     "udp_motion": "planner",
-    "udp_graphics": "executor"
+    "udp_graphics": "executor",
+    "graphics_auditor": "auditor"
    }
   },
   {
@@ -237,6 +238,7 @@
   "frontend",
   "backend",
   "database",
-  "design"
+  "design",
+  "graphics"
  ]
 }

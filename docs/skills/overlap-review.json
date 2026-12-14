@@ -1074,6 +1074,114 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "advanced-ui-ux|usability-testing": {
+   "decision": "distinct",
+   "reason": "seleção acidental: envio duplicado de formulário é problema de interface e prevenção de erro (advanced-ui-ux, form-design); usability-testing trata de sessões com pessoas. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "people keep submitting the signup form twice"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "canvas-2d-graphics|threejs-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: muitas formas em canvas é Canvas 2D (canvas-2d-graphics) até precisar de GPU e cena 3D (threejs-engineering); a skill de Canvas 2D aponta para a outra quando o volume exige WebGL.",
+   "signals": {
+    "selection": "draw thousands of shapes on HTML canvas efficiently"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "change-data-capture|frontend-build-tooling": {
+   "decision": "distinct",
+   "reason": "seleção acidental por termos genéricos; chave exposta no JavaScript publicado é segredo no build (frontend-build-tooling, secret-management), sem relação com captura de mudanças do banco. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "a chave da API apareceu no JavaScript publicado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "css-animation|motion-design": {
+   "decision": "boundary",
+   "reason": "fronteira: motion-design define propósito, tokens e critérios do movimento antes de implementar; css-animation implementa em CSS. css-animation colabora com motion-design.",
+   "signals": {
+    "selection": "motion principles for UI transitions"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "css-animation|motion-performance": {
+   "decision": "boundary",
+   "reason": "fronteira: css-animation escreve a animação; motion-performance mede e corrige travamentos. O caso 'engasga no celular' espera motion-performance; falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "a animação engasga no celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "css-animation|svg-animation": {
+   "decision": "boundary",
+   "reason": "fronteira: animação de elementos HTML com CSS (css-animation) e de desenhos SVG (svg-animation), que pode usar CSS; o caso de menu espera css-animation.",
+   "signals": {
+    "selection": "animar abertura de menu só com CSS"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "form-design|input-validation": {
+   "decision": "boundary",
+   "reason": "fronteira: form-design decide quando e como mostrar erros ao usuário; input-validation garante a validação no servidor e no contrato. form-design aponta para input-validation.",
+   "signals": {
+    "selection": "when to validate form fields inline"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "iconography|svg-animation": {
+   "decision": "boundary",
+   "reason": "fronteira: iconography define desenho, nome acessível e uso do ícone; svg-animation anima o SVG. Ícone animado usa as duas, na ordem iconography e depois svg-animation.",
+   "signals": {
+    "selection": "ícone SVG animado acessível"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "interactive-portfolio|webxr-experiences": {
+   "decision": "boundary",
+   "reason": "fronteira: interactive-portfolio monta o site autoral; webxr-experiences cuida da sessão VR ou AR, conforto e alternativa sem XR. O botão de entrar em VR pertence a webxr-experiences.",
+   "signals": {
+    "selection": "botão para entrar em VR no site 3D"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "lottie-animation|responsive-design": {
+   "decision": "distinct",
+   "reason": "seleção acidental: 'quebra no celular' é layout responsivo; lottie-animation só cita tamanho por dispositivo. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o site quebra no celular pequeno"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "model-routing|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'versions'; fim de suporte de frameworks é technology-update-audit, escolha de modelo de IA é model-routing. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "check which framework versions are end of life"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "postprocessing-effects|sql-query-tuning": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'slow'; lentidão de pós-processamento 3D é postprocessing-effects e motion-performance, sem relação com consultas SQL.",
+   "signals": {
+    "selection": "post-processing pipeline is too slow on mobile"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
