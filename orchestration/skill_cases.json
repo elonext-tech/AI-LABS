@@ -464,6 +464,74 @@
     "realtime-web-ui": {
       "queries": [["mostrar atualizações em tempo real na tela sem recarregar", ["realtime-web-ui"]], ["the WebSocket reconnects in a loop and duplicates messages", ["realtime-web-ui"]], ["SSE ou WebSocket para notificações do painel?", ["realtime-web-ui"]]],
       "concepts": [["websocket"], ["server-sent events", "sse", "eventsource"], ["reconexão", "reconnect"], ["backoff", "jitter"], ["ordem", "sequência"], ["duplicad", "idempot"], ["visibilidade", "visibilitychange"], ["atualização otimista", "optimistic"]]
+    },
+    "graphql-api-design": {
+      "queries": [["criar uma API GraphQL sem consultas que derrubam o servidor", ["graphql-api-design"]], ["the GraphQL resolvers make one database query per item (N+1)", ["graphql-api-design"]], ["como evoluir o schema GraphQL sem quebrar o app", ["graphql-api-design"]]],
+      "concepts": [["schema"], ["resolver"], ["dataloader", "n+1"], ["profundidade", "depth", "complexidade"], ["@deprecated", "descontinua"], ["persisted queries", "consultas persistidas"], ["introspecção", "introspection"], ["paginação", "connection", "cursor"]]
+    },
+    "grpc-services": {
+      "queries": [["comunicação entre microsserviços com gRPC e protobuf", ["grpc-services"]], ["changing a protobuf field broke the old clients", ["grpc-services"]], ["definir deadline e tratamento de status no gRPC", ["grpc-services"]]],
+      "concepts": [["protobuf", "proto"], ["número do campo", "field number"], ["reserved"], ["deadline"], ["status code", "código de status"], ["streaming"], ["buf", "breaking"], ["mtls", "tls"]]
+    },
+    "webhook-delivery": {
+      "queries": [["enviar webhooks para clientes com assinatura e novas tentativas", ["webhook-delivery"]], ["how do I verify a webhook signature and stop replay attacks", ["webhook-delivery"]], ["o cliente recebe o mesmo webhook duas vezes", ["webhook-delivery", "backend-engineering"]]],
+      "concepts": [["assinatura", "signature", "hmac"], ["timestamp", "replay"], ["novas tentativas", "retry"], ["id do evento", "event id"], ["idempot"], ["ssrf"], ["desativ", "disable"], ["rotação", "rotation"]]
+    },
+    "event-streaming": {
+      "queries": [["usar Kafka para eventos entre serviços sem perder ordem", ["event-streaming"]], ["consumer group lag keeps growing", ["event-streaming"]], ["reprocessar eventos antigos depois de corrigir um bug", ["event-streaming"]]],
+      "concepts": [["partição", "partition"], ["chave", "key"], ["consumer group", "grupo de consumidores"], ["offset"], ["lag"], ["schema registry", "esquema"], ["retenção", "retention"], ["replay", "reprocess"]]
+    },
+    "server-caching": {
+      "queries": [["colocar cache Redis na frente do banco sem servir dado velho", ["server-caching"]], ["cache stampede when a popular key expires", ["server-caching"]], ["como invalidar o cache quando o produto muda", ["server-caching"]]],
+      "concepts": [["cache-aside"], ["ttl"], ["invalidação", "invalidation"], ["stampede", "avalanche", "dogpile"], ["jitter"], ["chave", "key"], ["hit", "taxa de acerto"], ["redis"]]
+    },
+    "api-authorization": {
+      "queries": [["usuário consegue ver o pedido de outro trocando o id na URL", ["api-authorization"]], ["implement role and attribute based access control in the API", ["api-authorization", "saas-development"]], ["centralizar as regras de permissão do backend", ["api-authorization"]]],
+      "concepts": [["bola", "nível de objeto", "object level"], ["negar por padrão", "deny by default"], ["rbac"], ["abac"], ["política", "policy"], ["teste", "matriz de permissões"], ["menor privilégio", "least privilege"], ["log", "auditoria"]]
+    },
+    "input-validation": {
+      "queries": [["validar o corpo das requisições da API com schema", ["input-validation"]], ["user can set isAdmin by adding it to the JSON body", ["input-validation"]], ["limitar tamanho de upload e de campos de texto no servidor", ["input-validation"]]],
+      "concepts": [["schema", "esquema"], ["lista de permitidos", "allowlist"], ["mass assignment", "atribuição em massa"], ["tamanho", "limite"], ["normaliza", "canonical"], ["mensagem de erro", "422", "400"], ["consulta parametrizada", "parameterized"], ["servidor", "server-side"]]
+    },
+    "payment-integration": {
+      "queries": [["integrar pagamento com cartão e Pix sem cobrar duas vezes", ["payment-integration"]], ["Stripe webhook arrives before the redirect, order stays unpaid", ["payment-integration"]], ["conciliar pagamentos recebidos com os pedidos", ["payment-integration"]]],
+      "concepts": [["idempot"], ["webhook"], ["conciliação", "reconciliation"], ["estorno", "refund", "reembolso"], ["pci"], ["valor em centavos", "inteiro", "minor units"], ["estado do pagamento", "status"], ["ambiente de teste", "sandbox", "test mode"]]
+    },
+    "notification-delivery": {
+      "queries": [["enviar e-mails transacionais sem cair no spam", ["notification-delivery"]], ["users keep getting notifications after unsubscribing", ["notification-delivery"]], ["enviar SMS e push quando o pedido sai para entrega", ["notification-delivery"]]],
+      "concepts": [["spf"], ["dkim"], ["dmarc"], ["bounce", "devolução"], ["descadastr", "unsubscribe", "opt-out"], ["preferências", "preferences"], ["template", "modelo"], ["fila", "queue"]]
+    },
+    "object-storage": {
+      "queries": [["guardar arquivos dos usuários no S3 com links temporários", ["object-storage"]], ["our bucket was public and files leaked", ["object-storage"]], ["apagar automaticamente arquivos antigos do bucket", ["object-storage"]]],
+      "concepts": [["bucket"], ["presigned", "pré-assinada"], ["privado", "block public access"], ["ciclo de vida", "lifecycle"], ["versionamento", "versioning"], ["multipart"], ["criptografia", "encryption"], ["content-type", "content-disposition"]]
+    },
+    "backend-observability": {
+      "queries": [["adicionar logs estruturados, métricas e tracing ao serviço", ["backend-observability"]], ["we cannot follow a request across three services", ["backend-observability"]], ["os logs estão vazando dados pessoais", ["backend-observability"]]],
+      "concepts": [["log estruturado", "structured log", "json"], ["trace", "span"], ["opentelemetry"], ["correlação", "correlation", "trace id"], ["red", "taxa, erros e duração"], ["cardinalidade", "cardinality"], ["amostragem", "sampling"], ["dados pessoais", "pii", "mascar"]]
+    },
+    "backend-performance": {
+      "queries": [["a API ficou lenta com mais usuários", ["backend-performance"]], ["profile the slow endpoint and find the bottleneck", ["backend-performance"]], ["o pool de conexões do banco esgota no pico", ["backend-performance"]]],
+      "concepts": [["profil", "perfilador"], ["p95", "p99", "percentil"], ["n+1"], ["pool de conexões", "connection pool"], ["teste de carga", "load test"], ["i/o", "assíncron"], ["linha de base", "baseline"], ["flame graph"]]
+    },
+    "data-import-export": {
+      "queries": [["importar planilha CSV com milhares de clientes e mostrar os erros por linha", ["data-import-export"]], ["export a large report without timing out the request", ["data-import-export"]], ["a importação parou no meio e duplicou registros", ["data-import-export"]]],
+      "concepts": [["csv"], ["validação por linha", "row-level", "relatório de erros"], ["encoding", "utf-8", "codificação"], ["assíncron", "background", "job"], ["idempot", "chave natural"], ["lote", "batch"], ["streaming"], ["injeção de fórmula", "formula injection", "csv injection"]]
+    },
+    "service-lifecycle": {
+      "queries": [["configurar health check e readiness do serviço", ["service-lifecycle"]], ["requests fail during every deploy because the server stops abruptly", ["service-lifecycle"]], ["onde colocar configuração e segredos do serviço por ambiente", ["service-lifecycle"]]],
+      "concepts": [["liveness"], ["readiness"], ["sigterm"], ["graceful shutdown", "desligamento gracioso", "encerramento"], ["variáveis de ambiente", "environment variables"], ["startup", "inicialização"], ["dependências", "dependency"], ["timeout"]]
+    },
+    "realtime-backend": {
+      "queries": [["servidor WebSocket para milhares de conexões simultâneas", ["realtime-backend"]], ["broadcast messages to clients connected to different server instances", ["realtime-backend"]], ["autenticar conexões WebSocket no servidor", ["realtime-backend"]]],
+      "concepts": [["fan-out", "broadcast", "difusão"], ["pub/sub", "backplane"], ["sticky", "afinidade"], ["heartbeat", "ping"], ["autentica"], ["backpressure", "fila por conexão"], ["last-event-id", "último id", "retomada"], ["limite de conexões", "connection limit"]]
+    },
+    "backend-for-frontend": {
+      "queries": [["o app faz 12 chamadas para montar uma tela", ["backend-for-frontend"]], ["should we build a BFF for the mobile app", ["backend-for-frontend"]], ["agregar várias APIs internas numa resposta para o site", ["backend-for-frontend"]]],
+      "concepts": [["bff", "backend for frontend"], ["agrega", "aggregation"], ["sessão", "cookie"], ["token"], ["paralel"], ["falha parcial", "partial"], ["cache"], ["dono", "owner", "equipe"]]
+    },
+    "service-authentication": {
+      "queries": [["autenticar chamadas entre serviços sem chave fixa no código", ["service-authentication"]], ["use OAuth client credentials between our backend services", ["service-authentication"]], ["configurar mTLS entre os microsserviços", ["service-authentication"]]],
+      "concepts": [["client credentials"], ["mtls"], ["workload identity", "identidade de carga"], ["jwt"], ["audience", "aud"], ["rotação", "rotation"], ["escopo", "scope"], ["curta duração", "short-lived"]]
     }
   }
 }

@@ -57,7 +57,9 @@
    "references": "Python, Node.js, OpenAPI, gRPC, OpenTelemetry",
    "regulated": false,
    "agents": {
-    "udp_backend": "executor"
+    "backend_architect": "planner",
+    "udp_backend": "executor",
+    "backend_auditor": "auditor"
    }
   },
   {
@@ -229,6 +231,7 @@
  "standard_6": [
   "ai",
   "software",
-  "frontend"
+  "frontend",
+  "backend"
  ]
 }

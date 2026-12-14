@@ -52,7 +52,11 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'no-color\.org|typescriptlang\.org|mypy\.readthedocs\.io|import-linter\.readthedocs\.io|archunit\.org|'
                       r'docs\.semgrep\.dev|eslint\.org|docs\.astral\.sh|api-extractor\.com|go\.dev|clang\.llvm\.org|'
                       r'google\.aip\.dev|iso\.org|cucumber\.io|github\.com/sverweij|'
-                      r'vite\.dev|stylelint\.io|tus\.io|github\.com/GoogleChrome|github\.com/browserslist)\S*')
+                      r'vite\.dev|stylelint\.io|tus\.io|github\.com/GoogleChrome|github\.com/browserslist|'
+                      r'kubernetes\.io|12factor\.net|protobuf\.dev|grpc\.io|buf\.build|graphql\.org|github\.com/graphql|'
+                      r'standardwebhooks\.com|kafka\.apache\.org|redis\.io|aws\.amazon\.com|docs\.aws\.amazon\.com|'
+                      r'pcisecuritystandards\.org|brendangregg\.com|github\.com/brettwooldridge|grafana\.com/docs|'
+                      r'spiffe\.io|samnewman\.io)\S*')
 PROVIDER_SPECIFIC = re.compile(r'\b(?:TodoWrite|apply_patch|Bash tool|Read tool|Edit tool|'
                                r'\$ARGUMENTS|allowed-tools)\b')
 TOKEN = re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|'

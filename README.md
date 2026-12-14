@@ -12,19 +12,19 @@ Comece pela tarefa. Uma *skill* é um arquivo de instruções que você pode ler
 
 ## Componentes e capacidades
 
-O [catálogo](catalog.json) contém **265 entradas**. Cada entrada identifica um arquivo no repositório. A contagem não indica instalações ou execuções.
+O [catálogo](catalog.json) contém **284 entradas**. Cada entrada identifica um arquivo no repositório. A contagem não indica instalações ou execuções.
 
-- **147 entradas da EloNext** incluem 116 skills, 22 perfis TOML, 4 ferramentas, 3 fluxos de trabalho, 1 verificador de segurança e 1 manifesto de plugin.
+- **166 entradas da EloNext** incluem 133 skills, 24 perfis TOML, 4 ferramentas, 3 fluxos de trabalho, 1 verificador de segurança e 1 manifesto de plugin.
 - **118 entradas de terceiros** incluem 73 skills, 37 comandos e 8 fichas de plugins. A [edição incorporada](upstream/README.md) preserva a autoria e registra adaptações.
 - **8.682 referências externas** ficam em um [índice separado](discovery/references.json). São 6.718 registros de skills e 1.964 de plugins de 11 repositórios. O índice aponta para revisões específicas.
 
 ## Departamentos (AI-LABS 6.0)
 
-A biblioteca está sendo organizada em 20 departamentos, com meta de 20 skills próprias e 3 agentes (planejador, executor e auditor) em cada um. Progresso real: **116 de 400 skills** e **3 de 20 departamentos completos** (inteligência artificial e orquestração; engenharia de software; frontend e desenvolvimento web). A [matriz de responsabilidades](docs/departments.md) mostra o que existe e o que falta. A meta não está concluída.
+A biblioteca está sendo organizada em 20 departamentos, com meta de 20 skills próprias e 3 agentes (planejador, executor e auditor) em cada um. Progresso real: **133 de 400 skills** e **4 de 20 departamentos completos** (inteligência artificial e orquestração; engenharia de software; frontend e desenvolvimento web; backend e APIs). A [matriz de responsabilidades](docs/departments.md) mostra o que existe e o que falta. A meta não está concluída.
 
 ## Plataformas
 
-- **Codex** — o [manifesto](plugins/elonext/plugin.json) do `elonext-labs` 4.0.0 declara skills. O empacotador inclui as 116 skills próprias. Os [22 perfis de agentes](agents/) exigem revisão e configuração separadas.
+- **Codex** — o [manifesto](plugins/elonext/plugin.json) do `elonext-labs` 4.0.0 declara skills. O empacotador inclui as 133 skills próprias. Os [24 perfis de agentes](agents/) exigem revisão e configuração separadas.
 - **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode e Codex CLI** — o controlador tem adaptadores experimentais testados com respostas simuladas. Confira a versão do cliente antes de autorizar uma execução.
 - **Cursor e outros assistentes** — transfira o contexto manualmente. Para usar uma skill no Claude Code, consulte o texto em português e adapte as instruções ao ambiente. Os perfis TOML do Codex são específicos dessa plataforma.
 
