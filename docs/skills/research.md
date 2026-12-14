@@ -191,3 +191,27 @@ Consulted 2026-12-14. NN/g and W3C pages were located by search and cited by tit
 | `heuristic-evaluation` | NN/g, *10 Usability Heuristics*, *How to Conduct a Heuristic Evaluation*, *Severity Ratings* (2026-12-14) | 10 heurísticas, avaliadores independentes, severidade 0 a 4 | achados marcados para confirmação com usuários |
 
 Licenças: documentação e artigos consultados como referência, sem reprodução de texto ou imagens.
+
+## Lote 6.0 · 7: Gráficos 3D e animações
+
+Consultado em 2026-12-14. Especificações da Khronos, W3C e WHATWG e documentação do three.js, MDN e web.dev, citadas por título e endereço, sem cópia de texto ou código. Problemas reais priorizados: modelos pesados demais para celular, cores e materiais errados, personagens com transições bruscas, animações que travam a rolagem, efeitos caros sem medição, canvas borrado, interação 3D sem teclado e experiências imersivas que causam desconforto.
+
+Consulted 2026-12-14. Khronos, W3C and WHATWG specifications plus three.js, MDN and web.dev documentation, cited by title and URL; no text or code copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `asset-pipeline-3d` | Khronos, *glTF 2.0 Specification*, *KTX*, *glTF-Validator*; glTF Transform, *CLI* (2026-12-14) | glTF ou GLB validado, texturas KTX2, compressão de malha | orçamento por perfil de dispositivo e licença registrada por asset |
+| `pbr-materials` | Khronos, *glTF 2.0, Materials*; three.js, *Color management* e *MeshStandardMaterial* (2026-12-14) | metal e rugosidade, espaço de cor por mapa, tone mapping | comparação com referência sob a mesma iluminação e custo por material |
+| `skeletal-animation` | three.js, *AnimationMixer* e *AnimationAction*; Khronos, *glTF 2.0, Skins* (2026-12-14) | clips, ações, crossfade e pesos | máquina de estados explícita e limite de ossos por dispositivo |
+| `svg-animation` | W3C, *SVG 2*; MDN, *stroke-dashoffset* e *Web Animations API* (2026-12-14) | desenho de traço, Web Animations API | escolha da técnica pelo caso e nome acessível para o desenho |
+| `lottie-animation` | Lottie Animation Community, *Lottie Specification*; dotLottie; W3C, WCAG 2.2.2 *Pause, Stop, Hide* (2026-12-14) | formato aberto e versão compactada, controle de pausa | decisão entre Lottie, vídeo e CSS com orçamento de tamanho |
+| `canvas-2d-graphics` | WHATWG, *HTML Standard, canvas*; MDN, *Optimizing canvas* e *OffscreenCanvas* (2026-12-14) | devicePixelRatio, camadas, OffscreenCanvas | desenho só quando algo muda e alternativa acessível obrigatória |
+| `css-animation` | W3C, *CSS View Transitions Level 1*; MDN, *@starting-style*; web.dev, *Animations guide* (2026-12-14) | transform e opacity, View Transitions, animação de entrada | duração e easing por tokens e versão com movimento reduzido |
+| `postprocessing-effects` | three.js, *Post-processing* e *EffectComposer*; pmndrs, *postprocessing* (2026-12-14) | ordem de passes, bloom seletivo, saída em sRGB | custo por efeito medido e desligamento por perfil |
+| `procedural-graphics` | three.js, *InstancedMesh*; MDN, *Web Workers API*; W3C, *WebGPU* (2026-12-14) | instâncias, geração fora da thread principal | semente registrada para reproduzir cada resultado |
+| `particle-systems` | three.js, *Points* e *InstancedMesh*; W3C, *WebGPU* (2026-12-14) | Points, instâncias, atualização na GPU | orçamento de partículas por dispositivo e pool sem alocação por quadro |
+| `interaction-3d` | three.js, *Raycaster* e *OrbitControls*; W3C, *Pointer Events Level 3*; WCAG 2.1.1 *Keyboard* (2026-12-14) | seleção por raio, controles de câmera, eventos de ponteiro | equivalente por teclado e lista fora do canvas |
+| `webxr-experiences` | W3C, *WebXR Device API* e *WebXR Hit Test*; three.js, *WebXRManager*; MDN, *WebXR Device API* (2026-12-14) | detecção de suporte, sessão por gesto, hit test | regras de conforto e versão 2D completa |
+| `motion-design` | Material Design 3, *Motion*; W3C, WCAG 2.3.3 *Animation from Interactions*; NN/g, *The Role of Animation and Motion in UX* (2026-12-14) | propósito do movimento, tokens de duração e easing | critérios de aceite comuns a design e engenharia |
+
+Licenças: especificações e documentação consultadas como referência, sem reprodução de texto, imagens ou código.

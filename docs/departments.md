@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **162 de 400 skills próprias**, **27 de 60 agentes** associados a um papel, **6 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **175 de 400 skills próprias**, **28 de 60 agentes** associados a um papel, **7 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 162/400 first-party skills, 27/60 agents with a role, 6/20 complete departments.
+Real progress: 175/400 first-party skills, 28/60 agents with a role, 7/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -20,7 +20,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 4 | Backend e APIs | 20 | 20 | `backend_architect` | `udp_backend` | `backend_auditor` | `api-authorization`, `api-engineering`, `backend-engineering`, `backend-for-frontend`, `backend-observability`, `backend-performance`, `data-import-export`, `event-streaming`, `graphql-api-design`, `grpc-services`, `input-validation`, `notification-delivery`, `object-storage`, `payment-integration`, `realtime-backend`, `saas-development`, `server-caching`, `service-authentication`, `service-lifecycle`, `webhook-delivery` |
 | 5 | Banco de dados | 20 | 20 | `database_architect` | `udp_database` | `database_auditor` | `backup-and-recovery`, `change-data-capture`, `database-architecture`, `database-security`, `database-sharding`, `database-testing`, `database-upgrade`, `document-database-modeling`, `embedded-sqlite`, `full-text-search`, `locking-and-deadlocks`, `orm-data-access`, `personal-data-retention`, `postgres-maintenance`, `redis-data-structures`, `replication-failover`, `sql-query-tuning`, `table-partitioning`, `time-series-data`, `vector-search` |
 | 6 | Design e experiência do usuário | 20 | 20 | `udp_ux` | `product_designer` | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `data-visualization-design`, `design-handoff`, `design-system`, `form-design`, `heuristic-evaluation`, `iconography`, `image-brief`, `information-architecture`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `usability-testing`, `user-interviews`, `ux-writing`, `visual-benchmarking`, `wireframing-prototyping` |
-| 7 | Gráficos 3D e animações | 7 | 20 | `udp_motion` | `udp_graphics` | — | `cinematic-scroll`, `gsap-motion`, `motion-performance`, `parallax-engineering`, `shader-development`, `threejs-engineering`, `webgl-webgpu` |
+| 7 | Gráficos 3D e animações | 20 | 20 | `udp_motion` | `udp_graphics` | `graphics_auditor` | `asset-pipeline-3d`, `canvas-2d-graphics`, `cinematic-scroll`, `css-animation`, `gsap-motion`, `interaction-3d`, `lottie-animation`, `motion-design`, `motion-performance`, `parallax-engineering`, `particle-systems`, `pbr-materials`, `postprocessing-effects`, `procedural-graphics`, `shader-development`, `skeletal-animation`, `svg-animation`, `threejs-engineering`, `webgl-webgpu`, `webxr-experiences` |
 | 8 | Desenvolvimento mobile | 5 | 20 | — | — | — | `android-engineer`, `android-signing`, `android-updater`, `mobile-app-engineering`, `udp-android-oauth-check` |
 | 9 | Cibersegurança defensiva | 4 | 20 | — | — | `udp_security` | `authentication-security`, `dependency-intelligence`, `security-audit`, `security-auditor` |
 | 10 | Cloud e infraestrutura | 6 | 20 | — | — | `udp_infrastructure` | `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `firebase-engineering`, `firebase-zero-cost` |
@@ -85,7 +85,8 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Frontend e desenvolvimento web → Cibersegurança defensiva | 3 |
 | Frontend e desenvolvimento web → Engenharia de software | 2 |
 | Jogos e experiências interativas → Gráficos 3D e animações | 1 |
-| Gráficos 3D e animações → Design e experiência do usuário | 1 |
+| Gráficos 3D e animações → Design e experiência do usuário | 6 |
+| Gráficos 3D e animações → Testes, qualidade e desempenho | 1 |
 | Desenvolvimento mobile → Comunicação e transmissão digital | 1 |
 | Desenvolvimento mobile → Gestão de projetos e publicação | 1 |
 | Desenvolvimento mobile → Design e experiência do usuário | 1 |

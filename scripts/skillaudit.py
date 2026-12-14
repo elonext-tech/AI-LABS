@@ -37,6 +37,7 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'docs\.sqlalchemy\.org|opensearch\.org|docs\.citusdata\.com|vitess\.io|patroni\.readthedocs\.io|'
                       r'docs\.timescale\.com|docs\.tigerdata\.com|microservices\.io|dev\.mysql\.com|'
                       r'gov\.uk|m3\.material\.io|help\.figma\.com|designtokens\.org|html\.spec\.whatwg\.org|'
+                      r'lottie\.github\.io|dotlottie\.io|gltf-transform\.dev|'
                       r'reactnative\.dev|developer\.apple\.com|schema\.org|ogp\.me|'
                       r'modelcontextprotocol\.io|agentskills\.io|docs\.anthropic\.com|'
                       r'platform\.openai\.com|developers\.openai\.com|ai\.google\.dev|'
