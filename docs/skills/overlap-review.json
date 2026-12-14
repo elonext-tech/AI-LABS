@@ -1308,6 +1308,150 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "abuse-rate-limiting|advanced-ui-ux": {
+   "decision": "boundary",
+   "reason": "fronteira: envio duplicado por clique repetido é interface e idempotência (advanced-ui-ux); abuse-rate-limiting trata de automação maliciosa. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "people keep submitting the signup form twice"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "abuse-rate-limiting|cost-optimization": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'limitar'; limite de requisições por usuário e IP é abuse-rate-limiting; cost-optimization trata de gasto com nuvem e modelos. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "limitar requisições por usuário e por IP"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-security-headers|type-system-adoption": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'strict' (CSP strict versus modo strict do TypeScript); assuntos sem sobreposição. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "ativar o modo strict sem quebrar o build de uma vez"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-build-tooling|xss-prevention": {
+   "decision": "distinct",
+   "reason": "seleção acidental; chave de API no JavaScript publicado é segredo no build (frontend-build-tooling, secrets-management), não XSS. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "a chave da API apareceu no JavaScript publicado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "incident-response|motion-performance": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'causes'; travamento de animação é motion-performance. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "find what causes jank during the hero animation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-secure-storage|secrets-management": {
+   "decision": "boundary",
+   "reason": "fronteira: segredos no aparelho (Keychain, Keystore) são mobile-secure-storage; segredos de servidor e CI ficam em secrets-management. secrets-management aponta mobile-secure-storage no 'Não use'. O caso de chaves de API do servidor espera secrets-management; Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "onde guardar chaves de API do servidor com segurança"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "object-storage|secure-file-upload": {
+   "decision": "boundary",
+   "reason": "fronteira: object-storage cuida de bucket, URLs assinadas e ciclo de vida; secure-file-upload decide o que aceitar (tipo pelo conteúdo, tamanho, varredura) e colabora com object-storage.",
+   "signals": {
+    "selection": "validate uploaded file type by content not extension"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "payment-integration|ssrf-prevention": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'webhook' e 'redirect'; ordem de eventos do pagamento é payment-integration. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "Stripe webhook arrives before the redirect, order stays unpaid"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "secrets-management|service-lifecycle": {
+   "decision": "distinct",
+   "reason": "seleção acidental; senha no código do repositório é secrets-management; service-lifecycle trata de inicialização e desligamento do serviço. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "senha do banco está no código do repositório"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "security-testing-pipeline|server-caching": {
+   "decision": "distinct",
+   "reason": "seleção acidental; testes de segurança no CI são security-testing-pipeline, sem relação com cache. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "colocar testes de segurança automáticos no CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "security-testing-pipeline|vulnerability-management": {
+   "decision": "boundary",
+   "reason": "fronteira: security-testing-pipeline bloqueia achados novos no PR; vulnerability-management prioriza e acompanha o estoque com prazos. O pipeline envia achados existentes à gestão de vulnerabilidades.",
+   "signals": {
+    "selection": "bloquear merge quando aparece vulnerabilidade nova"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "service-lifecycle|ssrf-prevention": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'requests'; falhas no deploy por parada abrupta são service-lifecycle. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "requests fail during every deploy because the server stops abruptly"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "ssrf-prevention|webhook-delivery": {
+   "decision": "boundary",
+   "reason": "fronteira: webhook-delivery cuida de assinatura, reenvio e entrega; ssrf-prevention impede que o destino configurado alcance a rede interna e colabora com webhook-delivery.",
+   "signals": {
+    "selection": "block SSRF to cloud metadata endpoint"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "ssrf-prevention|xss-prevention": {
+   "decision": "distinct",
+   "reason": "nomes parecidos (prevenção de SSRF e de XSS), ataques e defesas diferentes: requisições do servidor para destinos internos versus scripts executados no navegador.",
+   "signals": {
+    "name": 0.897
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "supply-chain-security|webhook-delivery": {
+   "decision": "distinct",
+   "reason": "seleção acidental; provar que o pacote veio do CI é supply-chain-security. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "garantir que o pacote publicado veio do nosso CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "user-interviews|vulnerability-disclosure": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'pesquisadores'; relatos de pesquisadores de segurança são vulnerability-disclosure, não pesquisa com usuários. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "como pesquisadores devem nos reportar falhas de segurança"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
