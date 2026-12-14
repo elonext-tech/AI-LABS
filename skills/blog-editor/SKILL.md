@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Conteúdo · artigos técnicos"
+  department: "marketing"
   reviewed: "2026-12-13"
 ---
 # Edição de blog com fontes

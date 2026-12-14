@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Jogos · loop e simulação"
+  department: "games"
   reviewed: "2026-12-13"
 ---
 # Loop de jogo e simulação

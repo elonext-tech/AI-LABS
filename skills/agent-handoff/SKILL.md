@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "IA · continuidade entre agentes"
+  department: "ai"
   reviewed: "2026-12-13"
 ---
 # Transferência de tarefa

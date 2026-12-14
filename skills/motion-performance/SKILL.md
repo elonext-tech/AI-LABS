@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Animação · desempenho"
+  department: "graphics"
   reviewed: "2026-12-13"
 ---
 # Desempenho de animações

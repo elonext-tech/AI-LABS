@@ -47,6 +47,13 @@ class Missions(unittest.TestCase):
     def create(self):
         self.c.create(self.repo, self.spec, self.cfg)
 
+    def test_records_departments(self):
+        self.spec['objective'] = 'criar um assistente com RAG que responde clientes no app Android'
+        state = self.create() or self.c.status()
+        ids = [d['id'] for d in state['departments']['departments']]
+        self.assertIn('ai', ids)
+        self.assertTrue(state['departments']['multi'])
+
     def test_codex_unavailable(self):
         self.create()
         self.available.side_effect = lambda n: n != 'codex'

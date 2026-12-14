@@ -41,14 +41,15 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-check/SKILL.md",
-    "area": "Entrega",
+    "area": "Gestão de projetos e publicação",
     "title": "Release Check · Revisão do índice Git",
-    "sha256": "89a7c7c4341332f59bd0d82e25fe8f3e40f4404c7046cce1166677a389439923"
+    "sha256": "78bc68e16f02247ed21b03e006626b2e3ec989e65c07e752af98446e6f07fdfb",
+    "department": "delivery"
   },
   {
     "name": "accessibility-engineering",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Acessibilidade aplicada",
     "description": {
       "pt": "Use para auditar e corrigir barreiras de acessibilidade em interfaces web segundo a WCAG 2.2 AA: semântica, nome acessível, teclado e foco, diálogos e menus (ARIA APG), contraste, alvos de toque, refluxo, mensagens de erro, movimento reduzido e leitores de tela. Não use para layout responsivo em geral (responsive-design) nem para redesenho visual (premium-web-design).",
@@ -65,12 +66,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accessibility-engineering/SKILL.md",
-    "sha256": "d9fb41a576b5c2c26b578fb14f3000ce49968079dbe714d9ebf5cadc75168710"
+    "sha256": "333fe1ba1ff4c12d0f5fcd59049c3dd61bd1cca039fe1af9c4dfb0c6f0ab66e3",
+    "department": "design"
   },
   {
     "name": "advanced-ui-ux",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Fluxos e interação",
     "description": {
       "pt": "Use para melhorar fluxos e interações em que usuários desistem, erram ou repetem ações: mapa de tarefa e funil, estados (vazio, carregando, erro, sucesso), mensagens de erro úteis, prevenção de envio duplicado, desfazer, confirmação de ações destrutivas, foco, textos de interface e teste de usabilidade. Não use para identidade visual (premium-web-design) nem para controles de chamada (ui-ux-designer).",
@@ -87,12 +89,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/advanced-ui-ux/SKILL.md",
-    "sha256": "36c6238aadf5cc438a18a324654f35102939ecfd13586239f7b02cfdc2577dfd"
+    "sha256": "6df2c56587dcbadd2c5577202227c1711e0e52e25fa0758685ae73f745bab2be",
+    "department": "design"
   },
   {
     "name": "agent-handoff",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Transferência de tarefa",
     "description": {
       "pt": "Use para passar uma tarefa para outra IA, sessão ou pessoa sem perder o rumo: objetivo e critérios, revisão e branch, decisões aprovadas e por quê, testes rodados com resultado, pendências, riscos e o próximo passo exato, num registro curto sem segredos nem histórico privado. Não use para retomar depois de uma interrupção (checkpoint-recovery).",
@@ -109,12 +112,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/agent-handoff/SKILL.md",
-    "sha256": "acc48a38c1bf556e8e484f30369d75bf550200d8cfdd86219f23087cae72cdab"
+    "sha256": "d8b4b097eb2dd2c942b226b82b247863d4c5f5c1d36a0e1a0b28e5880cbbaf5d",
+    "department": "ai"
   },
   {
     "name": "android-engineer",
     "category": "skills",
-    "area": "Mobile",
+    "area": "Desenvolvimento mobile",
     "title": "Ciclo de vida Android",
     "description": {
       "pt": "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).",
@@ -131,12 +135,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-engineer/SKILL.md",
-    "sha256": "515f8ad9c7916a54448485c40053b603e9d2e154c452c080c98876f807e6d85d"
+    "sha256": "dfdb126883a971f4e4dea2160d586deaa1e06db9fd70b1e240a0860beb0fc5c4",
+    "department": "mobile"
   },
   {
     "name": "android-signing",
     "category": "skills",
-    "area": "Mobile",
+    "area": "Desenvolvimento mobile",
     "title": "Assinatura Android",
     "description": {
       "pt": "Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check).",
@@ -153,12 +158,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-signing/SKILL.md",
-    "sha256": "82b631fb141a82c47600c246a0d2cd8dfae7fb9a2a817e48bb3f5c5aa82cbea3"
+    "sha256": "60c848ca9fc16e4fe7b5b3e1230efce607198db1d2298afb46d7e1441c5a9f26",
+    "department": "mobile"
   },
   {
     "name": "android-updater",
     "category": "skills",
-    "area": "Mobile",
+    "area": "Desenvolvimento mobile",
     "title": "Atualizações de apps Android",
     "description": {
       "pt": "Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager).",
@@ -175,12 +181,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-updater/SKILL.md",
-    "sha256": "8e279c3954bcd4fdb3a5e6f7748e20549c26f6f20310a7288dea64f1cea38fe3"
+    "sha256": "944d14824508e9aa30786e2d50a67cbe9acf45cea2427aa65cedd22fc23d13e9",
+    "department": "mobile"
   },
   {
     "name": "api-engineering",
     "category": "skills",
-    "area": "Backend",
+    "area": "Backend e APIs",
     "title": "Contratos de API",
     "description": {
       "pt": "Use para projetar, consumir ou evoluir contratos de API (REST/HTTP, eventos, RPC): OpenAPI, recursos e métodos, códigos de status, formato de erro problem+json, paginação por cursor, filtros, idempotência, limites de taxa (429), versionamento, mudanças incompatíveis (breaking changes), descontinuação e testes de contrato com consumidores. Não use só para o contrato de um Worker Cloudflare (cloudflare-engineer).",
@@ -197,12 +204,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/api-engineering/SKILL.md",
-    "sha256": "db2f073465f3ec874380a2bcc1ba9cb762a7e428c47193bc53d5d1ddbcfdee78"
+    "sha256": "a324fd5389848ae32660d95bf9cfe6e36f2212163b5990f195079b56671c76eb",
+    "department": "backend"
   },
   {
     "name": "authentication-security",
     "category": "skills",
-    "area": "Segurança",
+    "area": "Cibersegurança defensiva",
     "title": "Autenticação e sessão",
     "description": {
       "pt": "Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit).",
@@ -219,12 +227,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/authentication-security/SKILL.md",
-    "sha256": "0b445efc3885d52a411f02faf0229a037ed4cd4ecc9964caea5b8b42945d47c5"
+    "sha256": "f3a7202578adb0a81d7107f829bc1798db3c1e1b580ba3ce1857d71dd38214af",
+    "department": "security"
   },
   {
     "name": "automated-testing",
     "category": "skills",
-    "area": "Testes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Testes automatizados",
     "description": {
       "pt": "Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing).",
@@ -241,12 +250,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/automated-testing/SKILL.md",
-    "sha256": "dcb5cd61b74694b095f85c786325153c2ba18d66a4b5b170a5ea5f78bd0d9845"
+    "sha256": "6ee57f5773a4cf5b0e20ebee60fe24ef8a9a211e5af154db674d5cbe6a7db4df",
+    "department": "quality"
   },
   {
     "name": "backend-engineering",
     "category": "skills",
-    "area": "Backend",
+    "area": "Backend e APIs",
     "title": "Serviços, filas e consistência",
     "description": {
       "pt": "Use para serviços de domínio, filas e jobs assíncronos: invariantes, transações curtas, idempotência por chave, outbox transacional, retries com backoff exponencial e jitter, timeouts, dead-letter queue, entrega pelo menos uma vez, concorrência e observabilidade por id de operação. Não use para desenhar o contrato público da API (api-engineering) nem para modelagem de banco (database-architecture).",
@@ -263,12 +273,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backend-engineering/SKILL.md",
-    "sha256": "14d5753fa2341b1353b99c6e6bc53a14e16607ffee621dea3653489653887aca"
+    "sha256": "1145737a5373e5f150d9a29b6fb8ccbf6a970227ead3538ab6c5a0f96d503ef2",
+    "department": "backend"
   },
   {
     "name": "blog-editor",
     "category": "skills",
-    "area": "Conteúdo",
+    "area": "Marketing e produção de conteúdo",
     "title": "Edição de blog com fontes",
     "description": {
       "pt": "Use para escrever ou editar artigos e posts técnicos: leitor e pergunta definidos, fontes primárias citadas com data, título e resumo claros, estrutura com subtítulos, exemplos verificados, opinião separada de evidência, direitos de imagens e trechos, metadados para SEO e revisão de leitura no celular antes de publicar. Não use para planos de aula (lesson-design).",
@@ -285,12 +296,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/blog-editor/SKILL.md",
-    "sha256": "e0924bfd1c9b5e77176e4a8084926c1b005bf31648523a65a04ce801b140fed4"
+    "sha256": "c7d5004157622745c8f324718bc59bb1a3cfc0889db8a6d19001ce343a9300fb",
+    "department": "marketing"
   },
   {
     "name": "chat-design",
     "category": "skills",
-    "area": "Conteúdo",
+    "area": "Design e experiência do usuário",
     "title": "Design de conversas",
     "description": {
       "pt": "Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering).",
@@ -307,12 +319,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-design/SKILL.md",
-    "sha256": "334109e6c2a202ce63009c7a53c32303683aa9b09f7ddd8a2057f163c57cb661"
+    "sha256": "f4cba65cce1b09fe65156346b3e80a6dadebfaa39f9897c4424be81245afd8d7",
+    "department": "design"
   },
   {
     "name": "checkpoint-recovery",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Recuperação de checkpoint",
     "description": {
       "pt": "Use para retomar com segurança uma tarefa interrompida (limite de uso, queda, troca de máquina): conferir missão, branch, revisão HEAD e alterações locais não commitadas, preservar o que existe, repetir só a etapa interrompida se for idempotente e evitar efeitos externos duplicados. Não use para escrever a passagem de tarefa (agent-handoff).",
@@ -329,12 +342,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/checkpoint-recovery/SKILL.md",
-    "sha256": "701058b15bc691b176d1d2f54b850b5c3b437f3f4662c1464e6707be5c19c869"
+    "sha256": "5205e79eaf27a3201dd06fdd2527da8d7df9eb2151df6f49201da560a490ef4d",
+    "department": "ai"
   },
   {
     "name": "cinematic-scroll",
     "category": "skills",
-    "area": "Animação",
+    "area": "Gráficos 3D e animações",
     "title": "Narrativa guiada pela rolagem",
     "description": {
       "pt": "Use para narrativas guiadas pela rolagem: capítulos, cenas fixadas (pin), movimentos de câmera 3D ou revelações sincronizadas ao scroll com CSS scroll-driven animations (animation-timeline) ou GSAP ScrollTrigger, sem sequestrar a rolagem, com âncoras, teclado, CLS controlado e movimento reduzido. Não use para paralaxe decorativa simples (parallax-engineering).",
@@ -351,12 +365,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cinematic-scroll/SKILL.md",
-    "sha256": "ada0ea706a8a1687609cb700bd75e4bb1bdbd36741c91565cd6055acf2bc9682"
+    "sha256": "7dac546ae10164e205e66d42ea1d65ba7c02844f901ca86013d9630df516b64c",
+    "department": "graphics"
   },
   {
     "name": "cloudflare-engineer",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Contrato entre Worker e clientes",
     "description": {
       "pt": "Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).",
@@ -373,12 +388,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineer/SKILL.md",
-    "sha256": "fb5cffb89525b81ead338ff1c844e9e6af4e9096690b63afc6f2d50bc038a72e"
+    "sha256": "dec73242751048e98ba251762581d444dc5cc393f2fe8e29696964aa6d1d6c5c",
+    "department": "cloud"
   },
   {
     "name": "cloudflare-engineering",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Cloudflare Workers e Pages",
     "description": {
       "pt": "Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).",
@@ -395,12 +411,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineering/SKILL.md",
-    "sha256": "aa3d0b18f933b95ff941d7bf7a84761641ac3fc53c698d719f564fb7da785f11"
+    "sha256": "d67ceed2f53b704431cbe46192a92bb5c1936a32ba1dd233af3e4da8528000a3",
+    "department": "cloud"
   },
   {
     "name": "code-preservation",
     "category": "skills",
-    "area": "Engenharia",
+    "area": "Engenharia de software",
     "title": "Preservação de código",
     "description": {
       "pt": "Use ao editar código existente sem perder trabalho: registrar git status, diff e revisão antes, preservar mudanças do usuário e de outros agentes, testes de caracterização, edição mínima no escopo, contratos públicos mantidos, git diff --check e diff final explicável linha a linha com rollback só da sua mudança. Não use para dados, migrações e versões do app em produção (project-preservation).",
@@ -417,12 +434,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/code-preservation/SKILL.md",
-    "sha256": "32085d591486d007675496012dd7f402b42c20933a9c99c87c060b2d8b068516"
+    "sha256": "3e3410215d5a64b671f32936d203a5f46848c9d7a541b5211a4fab77c9be110d",
+    "department": "software"
   },
   {
     "name": "competitive-benchmarking",
     "category": "skills",
-    "area": "Pesquisa",
+    "area": "Comunicação e transmissão digital",
     "title": "Benchmark de apps de comunicação",
     "description": {
       "pt": "Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).",
@@ -439,12 +457,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-benchmarking/SKILL.md",
-    "sha256": "f9add180677b204412b9f97c11bdef8d3e4b4daa38d15e05445404a31d05345d"
+    "sha256": "0a17c852321c84972d606f76117d849f742cd70f53f386c538dc65aff768464a",
+    "department": "communication"
   },
   {
     "name": "competitive-research",
     "category": "skills",
-    "area": "Pesquisa",
+    "area": "Análise de dados e pesquisa de mercado",
     "title": "Pesquisa competitiva",
     "description": {
       "pt": "Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking).",
@@ -461,12 +480,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-research/SKILL.md",
-    "sha256": "fcf2fb9fe04969f6164b4733ab034da7582893752f7cd63a88c2a323cfcf400f"
+    "sha256": "f16c3c0e4972d63c31f089cd53d3e72490849f9bc50746ddd6a8b2f3d8646e5b",
+    "department": "data"
   },
   {
     "name": "context-engineering",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Engenharia de contexto",
     "description": {
       "pt": "Use para decidir o que entra no contexto de um agente: instruções autorizadas separadas de dados externos não confiáveis (páginas, arquivos, issues), defesa contra prompt injection, trechos delimitados com fonte e versão, resumos fiéis, ordem e limite do contexto e verificação de que o contrato da tarefa prevalece. Não use só para medir e reduzir tokens (token-optimization).",
@@ -483,12 +503,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/context-engineering/SKILL.md",
-    "sha256": "6057084300bc0439bf2706b221e2691ac9f90413141a8c916a253bb204dcc6ff"
+    "sha256": "20e4fb225513966f5f1adbd467b66e81153b7319f29718b2b4d4d393bd53cea8",
+    "department": "ai"
   },
   {
     "name": "cost-optimization",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Otimização de custos",
     "description": {
       "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
@@ -505,12 +526,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-optimization/SKILL.md",
-    "sha256": "74727dd9184f197170c5f14405700eba0096ee79545288787b282707098c67c2"
+    "sha256": "1a9fe845be16e85747f36e7f94cb820e1fb5fc3c94bba882bb17dc5ec65ca65b",
+    "department": "cloud"
   },
   {
     "name": "cross-agent-review",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Revisão cruzada",
     "description": {
       "pt": "Use para pedir ou fazer a revisão independente do trabalho de outra IA ou pessoa: revisor recebe só contrato e diff autorizados, critérios definidos antes, cada objeção com evidência, reprodução e severidade, falsos positivos descartados e decisão final com o responsável. Não use como verificação final do próprio trabalho (self-verification).",
@@ -527,12 +549,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cross-agent-review/SKILL.md",
-    "sha256": "1d1a4593303946dbce16c773e6fb237b2e87757a6dab7ceb0b547135067d86c1"
+    "sha256": "73780f5e963a1b4561fdfd189b3bcf6be3f6beff138291fc2bfa63f1d9576dba",
+    "department": "ai"
   },
   {
     "name": "database-architecture",
     "category": "skills",
-    "area": "Dados",
+    "area": "Banco de dados",
     "title": "Modelagem e migrações de banco",
     "description": {
       "pt": "Use para modelar dados e mudar esquemas com segurança em bancos relacionais (PostgreSQL, MySQL, SQLite) e documentais: entidades, chaves, restrições, índices compostos e EXPLAIN, transações e isolamento, migrações expand/contract sem bloquear tabelas (CREATE INDEX CONCURRENTLY), backfill em lotes, backup e restauração testados. Não use para regras e índices do Firestore (firebase-engineering).",
@@ -549,12 +572,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-architecture/SKILL.md",
-    "sha256": "c06ec52b0358da830eb43141c01048e559a60b3597d296365846a0920b7d885f"
+    "sha256": "baf31e7fafcaffa347af58ac07c63c117a88614d87580afa28816c28bfab824a",
+    "department": "database"
   },
   {
     "name": "dependency-intelligence",
     "category": "skills",
-    "area": "Pesquisa",
+    "area": "Cibersegurança defensiva",
     "title": "Avaliação de dependências",
     "description": {
       "pt": "Use para decidir adicionar, atualizar ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
@@ -571,12 +595,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dependency-intelligence/SKILL.md",
-    "sha256": "b0baaa12956306202f09155eb8c1a5cdab98ac2a929473958c1318e7a42bc730"
+    "sha256": "ab956a3872cb4708fecdaa5ce18e1e6cc104f8c57746f05b5c8845eba94cddbb",
+    "department": "security"
   },
   {
     "name": "deployment-engineering",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Implantação e rollback",
     "description": {
       "pt": "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering).",
@@ -593,12 +618,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "e515f0c6374279ea2843e9f719f9ad707da88d06ab5dedb4fc35d58f35d2a8e1"
+    "sha256": "02898ecfd4c3d42c07fcfff1b33613178a45ad2ee5e69761b6c8901493f8df62",
+    "department": "cloud"
   },
   {
     "name": "design-system",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Sistema de design",
     "description": {
       "pt": "Use para criar ou consolidar um sistema de design: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes e estados, documentação e migração gradual dos consumidores. Não use para criar a direção visual do zero (premium-web-design).",
@@ -615,12 +641,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-system/SKILL.md",
-    "sha256": "3db6431760a0f9cc303d9e5e5392d3c982e3f407ee1d986366dd6d9e019eaa0e"
+    "sha256": "2c50b46ec6226e82caeabc45661f0d4defc49f819db3138af7ad0003300cffb8",
+    "department": "design"
   },
   {
     "name": "firebase-engineering",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Firebase em ambiente isolado",
     "description": {
       "pt": "Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost).",
@@ -637,12 +664,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-engineering/SKILL.md",
-    "sha256": "b36e756dd6099a4c01c5862161fd90945cdd5069abab126f09208baa86d87ff5"
+    "sha256": "0dbefacad09d32f6654a927eb5bbab6b0176d705217f57c95dff1d44fc469789",
+    "department": "cloud"
   },
   {
     "name": "firebase-zero-cost",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Cloud e infraestrutura",
     "title": "Firebase dentro da cota",
     "description": {
       "pt": "Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering).",
@@ -659,12 +687,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-zero-cost/SKILL.md",
-    "sha256": "b45d6dbdfc058679f9390a28122f3047ddf85bbdadb06366c1eb286adbbe9476"
+    "sha256": "dc437260373414be47208216aef913bdb65810436a863804958402b0314dec24",
+    "department": "cloud"
   },
   {
     "name": "frontend-engineering",
     "category": "skills",
-    "area": "Web",
+    "area": "Frontend e desenvolvimento web",
     "title": "Engenharia de interfaces",
     "description": {
       "pt": "Use para implementar ou corrigir componentes interativos e estado no cliente (React, Vue, Svelte ou HTML/JS): fonte de verdade, estado na URL, carregamento, erro e vazio, corrida entre respostas, cancelamento, hidratação, foco e tamanho do bundle. Não use para visual e identidade (premium-web-design) nem para uma funcionalidade inteira com API e banco (fullstack-development).",
@@ -681,12 +710,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/frontend-engineering/SKILL.md",
-    "sha256": "93f23fd9097691ef36a50784b944bf52c14f3ccd33d0ad22f9194a5f16d4defb"
+    "sha256": "900dcc071313bfeb0fdf23760dbcce07da4247aa36a4ae2f61e1a0d3ee49cfd9",
+    "department": "frontend"
   },
   {
     "name": "fullstack-development",
     "category": "skills",
-    "area": "Web",
+    "area": "Frontend e desenvolvimento web",
     "title": "Desenvolvimento ponta a ponta",
     "description": {
       "pt": "Use para entregar uma funcionalidade de ponta a ponta (tela, API, regra de negócio e banco) em fatias verticais: contrato, migração compatível, validação e autorização no servidor, testes por camada e por fluxo, feature flag e implantação em etapas. Não use quando a mudança fica só no cliente (frontend-engineering) ou só no serviço (backend-engineering).",
@@ -703,12 +733,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/fullstack-development/SKILL.md",
-    "sha256": "5d79e588b2b844cfcebe1e11d56cc9c023d90633e391c202782d329dd7d792ab"
+    "sha256": "ef2f08d095eced9669dcdd7ac4431eb77d55c106f6115d12b31e9c8d96499688",
+    "department": "frontend"
   },
   {
     "name": "game-loop",
     "category": "skills",
-    "area": "Jogos",
+    "area": "Jogos e experiências interativas",
     "title": "Loop de jogo e simulação",
     "description": {
       "pt": "Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion).",
@@ -725,12 +756,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-loop/SKILL.md",
-    "sha256": "d9929d240173599244c820e68a1f59a94d16af03f339486217115ba4690539f4"
+    "sha256": "c3eb371c61c86ce092aebf217e169e726e38c90dfd48d1243cc410954cb07fa1",
+    "department": "games"
   },
   {
     "name": "github-maintainer",
     "category": "skills",
-    "area": "Cloud",
+    "area": "Gestão de projetos e publicação",
     "title": "Manutenção de repositórios GitHub",
     "description": {
       "pt": "Use para manter um repositório GitHub saudável e seguro: arquivos versionados (git ls-files), README, LICENSE, SECURITY.md e CODEOWNERS, proteção de branch e rulesets, permissões de workflows, Dependabot e secret scanning, revisão antes de tornar público, issues, PRs e releases. Não use para auditar um PR específico (security-auditor).",
@@ -747,12 +779,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/github-maintainer/SKILL.md",
-    "sha256": "2782e2e74a6f5a2e35979f9899305ba1c1ea2646a51e6bf46bc8f61084175f3a"
+    "sha256": "f65e549ca79ad07bff4b18a67d388c3898d4e4f9f74bc8696d94b7823a6de8b5",
+    "department": "delivery"
   },
   {
     "name": "gsap-motion",
     "category": "skills",
-    "area": "Animação",
+    "area": "Gráficos 3D e animações",
     "title": "Sequências com GSAP",
     "description": {
       "pt": "Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll).",
@@ -769,12 +802,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gsap-motion/SKILL.md",
-    "sha256": "9f8fe518b77b68291a46de44cda9d197ed4543f46565b553cd118fb97aca30e3"
+    "sha256": "736bd1e89a9aeb5465fb8b0a486d89580066552783b93670b2ee91fcc6f8b7ad",
+    "department": "graphics"
   },
   {
     "name": "image-brief",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Briefing de imagem",
     "description": {
       "pt": "Use para preparar o briefing de uma imagem (foto, ilustração ou geração por IA): objetivo, onde aparece, proporções e recortes, assunto, luz, composição, espaço para texto, estilo de marca, referências, direitos e licença, texto alternativo, formatos e tamanhos de exportação. Não use para editar ou otimizar arquivos já prontos (performance-engineering).",
@@ -791,12 +825,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/image-brief/SKILL.md",
-    "sha256": "19f19f636edd54e4a0139d5e31f5b82a5e1c2fee90cc553b4ef597e6705b4e8e"
+    "sha256": "866adb9678396d60ec54d9ad24d424884201de2a26b1288f464c01d4b70e5aa8",
+    "department": "design"
   },
   {
     "name": "interactive-portfolio",
     "category": "skills",
-    "area": "Web",
+    "area": "Frontend e desenvolvimento web",
     "title": "Portfólio interativo",
     "description": {
       "pt": "Use para criar um portfólio com projetos interativos ou cena 3D: estudos de caso (papel, problema, processo, resultado), índice HTML navegável sem canvas, links profundos e histórico, carregamento progressivo da cena, alternativa estática, movimento reduzido, SEO e direitos de uso das imagens. Não use para sites institucionais (professional-web-builder).",
@@ -813,12 +848,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/interactive-portfolio/SKILL.md",
-    "sha256": "844aa293eb3347918723df315927acdf6b6251c16db13b3314330e5eaa92b306"
+    "sha256": "3ae8f2fcdea8c3f9275b32aae4dbc588e3633c37d9b775779b1bc9f27e249045",
+    "department": "frontend"
   },
   {
     "name": "landing-page-builder",
     "category": "skills",
-    "area": "Web",
+    "area": "Frontend e desenvolvimento web",
     "title": "Páginas de conversão",
     "description": {
       "pt": "Use para criar ou melhorar uma landing page de campanha, produto ou serviço com uma conversão principal: proposta clara, CTA único, prova autorizada, objeções, formulário curto com estados, LCP rápido, metadados de busca e compartilhamento, consentimento e medição sem dados pessoais. Não use para sites com várias seções institucionais (professional-web-builder).",
@@ -835,7 +871,8 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/landing-page-builder/SKILL.md",
-    "sha256": "c5777941bb2ccae8f200b44e07fd758767f721a114d2622ad96e4502b75a8525"
+    "sha256": "a70974d01a6071334296c27874310d833c4f4c7d6c5bfc56af444c7c97bfc48d",
+    "department": "frontend"
   },
   {
     "name": "lesson-design",
@@ -857,12 +894,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lesson-design/SKILL.md",
-    "sha256": "bcbc9424d3b0cbb4916000b842cdf985de8d82c3dfa36b88067a85e0c8114164"
+    "sha256": "0cdf6a70ff7b27d659cc108f4b22bf110a479a9345232f6f2014c66f985b46d9",
+    "department": "education"
   },
   {
     "name": "liquid-glass-design",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Vidro e superfícies translúcidas",
     "description": {
       "pt": "Use para criar superfícies translúcidas, vidro fosco ou material refrativo legíveis: backdrop-filter com @supports e fallback opaco, contraste sobre fundos extremos, prefers-reduced-transparency e forced-colors, custo de composição na GPU e, para refração real em 3D, MeshPhysicalMaterial com transmission. Não use para o visual completo do site (premium-web-design).",
@@ -879,12 +917,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/liquid-glass-design/SKILL.md",
-    "sha256": "0874a381f8a4f010a269d10da05dddcc63d7b690b9f800c06c8d9a1786626efd"
+    "sha256": "be9a0227d102556afd2e469f954352de9d91a5f1e1d7080404b992a59e498148",
+    "department": "design"
   },
   {
     "name": "mobile-app-engineering",
     "category": "skills",
-    "area": "Mobile",
+    "area": "Desenvolvimento mobile",
     "title": "Aplicativos móveis",
     "description": {
       "pt": "Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer).",
@@ -901,12 +940,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-app-engineering/SKILL.md",
-    "sha256": "75131f512306fb641fea5057b00cb0a02f1b695ace6b957e50f5bd2bf8a90a5a"
+    "sha256": "ab2b881b04c09446517a0fd4433a54116338ee01bcb38eab1cb08402ffc7948e",
+    "department": "mobile"
   },
   {
     "name": "motion-performance",
     "category": "skills",
-    "area": "Animação",
+    "area": "Gráficos 3D e animações",
     "title": "Desempenho de animações",
     "description": {
       "pt": "Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).",
@@ -923,12 +963,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-performance/SKILL.md",
-    "sha256": "7089d44c86436a560c38696a24f0c4126b0f95f9f8198d29bc891feaf3e53414"
+    "sha256": "7e193e2336fe899623d217463c8c4480d9185f2c930d2af64440c69db7480b32",
+    "department": "graphics"
   },
   {
     "name": "multi-ai-orchestration",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Orquestração de várias IAs",
     "description": {
       "pt": "Use para dividir uma missão entre várias IAs ou agentes (Codex, Claude Code, Gemini CLI, Copilot, Cursor): entregas independentes com dependências explícitas, um único dono por arquivo, branch ou worktree por agente, contrato e critérios fixos, orçamento e limites, revisão isolada e integração controlada. Não use para a passagem de uma tarefa a um sucessor (agent-handoff).",
@@ -945,12 +986,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-ai-orchestration/SKILL.md",
-    "sha256": "877d51463f35a42c6553d5d1c336c1f4154bc89f6e24496972a730a961586ff6"
+    "sha256": "fe1155f5b6586d8711b833d12efeec71bbb2929441294ae3a03d106c12d7b695",
+    "department": "ai"
   },
   {
     "name": "multi-stream-rendering",
     "category": "skills",
-    "area": "Vídeo",
+    "area": "Comunicação e transmissão digital",
     "title": "Grade de transmissões",
     "description": {
       "pt": "Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).",
@@ -967,12 +1009,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-stream-rendering/SKILL.md",
-    "sha256": "1f8762fa3d2dc984938d1b9ee6386b841ee83beee1b454f7f51ae1e251068f65"
+    "sha256": "e84be922a717f16201207a803659ce3daffb4cc46b4ebad7b004d1da3dafa99d",
+    "department": "communication"
   },
   {
     "name": "parallax-engineering",
     "category": "skills",
-    "area": "Animação",
+    "area": "Gráficos 3D e animações",
     "title": "Paralaxe com movimento limitado",
     "description": {
       "pt": "Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll).",
@@ -989,12 +1032,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/parallax-engineering/SKILL.md",
-    "sha256": "d634a72cde69085961bd4466c38cf7c419695c1713b5d466e247e908e900b4a0"
+    "sha256": "81f80d43dd9854a9e18cd0cf381985f1e4f4507a2d8ffaebc9621de3a3d79316",
+    "department": "graphics"
   },
   {
     "name": "pdf-ocr",
     "category": "skills",
-    "area": "Dados",
+    "area": "Automação e produtividade",
     "title": "Leitura de PDFs e OCR",
     "description": {
       "pt": "Use para extrair texto, tabelas e campos de PDFs e documentos digitalizados: camada de texto primeiro (pdftotext, pypdf, pdfplumber), OCR só em páginas sem texto (Tesseract com idioma por), ordem de leitura e colunas, tabelas, conferência de acentos, números e valores monetários, marcação de campos incertos e proteção de dados pessoais. Não use para montar o relatório final em planilha (spreadsheet-report).",
@@ -1011,12 +1055,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/pdf-ocr/SKILL.md",
-    "sha256": "171ccd05e22ef38efba4c8ac91e5d9f011bac5ae37efc531e751ac286352b062"
+    "sha256": "527f0bb89ab84242b8f8ca3dd27a2aaae96411dc5597870ff6fdc1102a269e4c",
+    "department": "automation"
   },
   {
     "name": "performance-engineer",
     "category": "skills",
-    "area": "Vídeo",
+    "area": "Comunicação e transmissão digital",
     "title": "Desempenho de mídia em tempo real",
     "description": {
       "pt": "Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).",
@@ -1033,12 +1078,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineer/SKILL.md",
-    "sha256": "81b7d7af67b86ee714789e2783380270654ac8765fff721c10a3182062e7e1a7"
+    "sha256": "53eda1bad2bf9c7cce2434d6a3ed1743c696fc4addba144d351a97623f0ee0af",
+    "department": "communication"
   },
   {
     "name": "performance-engineering",
     "category": "skills",
-    "area": "Engenharia",
+    "area": "Testes, qualidade e desempenho",
     "title": "Medição e otimização de desempenho",
     "description": {
       "pt": "Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).",
@@ -1055,12 +1101,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineering/SKILL.md",
-    "sha256": "1e030c79e01cc5ea775028da3aca65c622307b5cb89f78f9f609a24edb609007"
+    "sha256": "8f19c4d3eafa2a45b6a63ea70c2efe5e1251e7086b4c0484015a6cb00755a06a",
+    "department": "quality"
   },
   {
     "name": "premium-web-design",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Direção visual para web",
     "description": {
       "pt": "Use para definir ou refazer a direção visual de um site ou app com identidade própria e acabamento profissional: briefing, plano de tokens (cor, tipo, grade, espaço), hierarquia, composição, imagens, movimento contido e crítica por capturas, evitando a aparência genérica de página gerada. Não use para implementar componentes (frontend-engineering) nem para consolidar tokens existentes (design-system).",
@@ -1077,12 +1124,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/premium-web-design/SKILL.md",
-    "sha256": "8ae9487e7a4a4fb255f799916ab6220b3468b1d9f0447c945b4355cceb200828"
+    "sha256": "7bbdcac5e9f0688e2fdda6a0cb0a0ce1a6e3b95a2bcf4b136312747a8081f6c9",
+    "department": "design"
   },
   {
     "name": "professional-web-builder",
     "category": "skills",
-    "area": "Web",
+    "area": "Frontend e desenvolvimento web",
     "title": "Construção de sites profissionais",
     "description": {
       "pt": "Use para criar ou ampliar um site institucional ou profissional com várias páginas: objetivos, arquitetura de informação e mapa do site, escolha de pilha (HTML estático, gerador ou framework), conteúdo, SEO técnico, formulários, desempenho, acessibilidade, analytics com consentimento e publicação. Não use para uma única página de conversão (landing-page-builder) nem só para a direção visual (premium-web-design).",
@@ -1099,12 +1147,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/professional-web-builder/SKILL.md",
-    "sha256": "c29fe1690ff20ababe98a7314fa69b6ad266973e0db99959cb672a0fddd6e299"
+    "sha256": "d680181e230761e69b62457c4c5d5a27477f87b20924fbdf2724bd801c33bb47",
+    "department": "frontend"
   },
   {
     "name": "project-preservation",
     "category": "skills",
-    "area": "Engenharia",
+    "area": "Engenharia de software",
     "title": "Preservação de aplicativos",
     "description": {
       "pt": "Use ao mudar um app que já tem usuários e dados: inventário do que precisa sobreviver (dados, contas, login, URLs, formatos, versões antigas do app), invariantes, backup e restauração testados, migrações reversíveis, compatibilidade com clientes instalados e plano de rollback sem perda de dados. Não use para a edição de código em si (code-preservation).",
@@ -1121,12 +1170,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/project-preservation/SKILL.md",
-    "sha256": "b7aab80738969d4e09f913c47cc313a104a9e79daf8b83e0f184c6d8ac3ff5ba"
+    "sha256": "ba02360d74f6762d6fb6268c0384a5d903dfe1c68669a1f7c2e6461cd698723a",
+    "department": "software"
   },
   {
     "name": "regression-tester",
     "category": "skills",
-    "area": "Testes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Regressão entre dispositivos e redes",
     "description": {
       "pt": "Use para testar regressão de fluxos com dois lados (chamada, chat, envio de arquivo, pareamento) numa matriz de aparelhos, sistemas, versões do app e redes (Wi-Fi, 4G, perda), com evidência por combinação. Não use para regressão de código após uma correção (regression-testing).",
@@ -1143,12 +1193,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-tester/SKILL.md",
-    "sha256": "d3be841f837f976eb5b7023698b868c080b08cfa587e42f091a20170974d4d16"
+    "sha256": "2d6f30859e52795b0815bf92404e3331900e3fbd5fd90a1385c7b75709e486f4",
+    "department": "quality"
   },
   {
     "name": "regression-testing",
     "category": "skills",
-    "area": "Testes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Testes de regressão",
     "description": {
       "pt": "Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression).",
@@ -1165,12 +1216,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-testing/SKILL.md",
-    "sha256": "6384dd44ca9917c013cdb915785ab2e2feb12cfaf5bfb24d0382f41e7650a198"
+    "sha256": "b4c9cc9408a15a750c63f59ba029c4b1d1e6f368896e09122c5f784edb82683c",
+    "department": "quality"
   },
   {
     "name": "release-engineering",
     "category": "skills",
-    "area": "Entrega",
+    "area": "Gestão de projetos e publicação",
     "title": "Build, versão e empacotamento",
     "description": {
       "pt": "Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check).",
@@ -1187,12 +1239,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-engineering/SKILL.md",
-    "sha256": "b4435ea9d8f8f9f21534148d5059f373d83992c66e080b30995645af6092dc15"
+    "sha256": "ac775dbaf4e446c392a2f7bf409a34e0bef677f18211c403b45174c5c4082b19",
+    "department": "delivery"
   },
   {
     "name": "release-manager",
     "category": "skills",
-    "area": "Entrega",
+    "area": "Gestão de projetos e publicação",
     "title": "Promoção de artefatos e rollout",
     "description": {
       "pt": "Use para promover a produção exatamente o artefato aprovado: vincular commit, execução de CI, hash e assinatura, conferir aprovações, publicar de forma gradual (canal de teste, porcentagem), monitorar, escrever notas de versão e executar rollback. Não use para compilar o pacote (release-engineering) nem para checar o índice Git (release-check).",
@@ -1209,12 +1262,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/release-manager/SKILL.md",
-    "sha256": "219e8cc963db772f186d0e453d2782354a793021a8c7548290962ffee7318871"
+    "sha256": "c90ce753e8bdd337e5244c2f658eb4a3c6682ec592332427355eeff97e77cc0b",
+    "department": "delivery"
   },
   {
     "name": "responsive-design",
     "category": "skills",
-    "area": "Design",
+    "area": "Frontend e desenvolvimento web",
     "title": "Design responsivo",
     "description": {
       "pt": "Use para implementar ou corrigir layout responsivo de 320 a 1920 px: rolagem horizontal, Grid e Flexbox, consultas ao contêiner, clamp(), imagens com srcset e sizes, navegação móvel, áreas seguras, teclado virtual, orientação, zoom e refluxo. Não use para acessibilidade completa (accessibility-engineering) nem para direção visual (premium-web-design).",
@@ -1231,12 +1285,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/responsive-design/SKILL.md",
-    "sha256": "4dd6e70eb9bd5f4444be7b66b0030590be4dea62fdf916f3f97b094bd1bdafca"
+    "sha256": "6159ce01d40cfb99a8fe4b464d0e5d810c4dc2fe84538abad1b7d7fc613335e9",
+    "department": "frontend"
   },
   {
     "name": "root-cause-analysis",
     "category": "skills",
-    "area": "Engenharia",
+    "area": "Engenharia de software",
     "title": "Análise de causa raiz",
     "description": {
       "pt": "Use quando algo falha e a causa não é óbvia: reproduzir com entrada mínima, linha do tempo, separar sintoma de causa, primeira divergência entre fronteiras, hipóteses refutáveis testadas uma variável por vez, logs correlacionados, git bisect, causa raiz demonstrada e teste de regressão que falha pelo motivo original. Não use para escrever a suíte de testes (automated-testing).",
@@ -1253,12 +1308,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/root-cause-analysis/SKILL.md",
-    "sha256": "d13862f5ded8c3a6ca75045a25c68d8201786d6816e471d3eab284e5e2c7415d"
+    "sha256": "daad28f0ab3341efec66d1d7def5b3a8e3e125a2a6a211f04e8dee685099b912",
+    "department": "software"
   },
   {
     "name": "saas-development",
     "category": "skills",
-    "area": "Backend",
+    "area": "Backend e APIs",
     "title": "SaaS multi-inquilino",
     "description": {
       "pt": "Use para sistemas SaaS multi-inquilino (B2B): organizações e isolamento por tenant (coluna tenant_id, row-level security ou esquema), papéis e permissões, convites com validade e uso único, troca de organização, limites de uso e cotas atômicas, cobrança e planos, auditoria e exportação. Não use para login e sessão em si (authentication-security).",
@@ -1275,12 +1331,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/saas-development/SKILL.md",
-    "sha256": "ddf8f965036caf067f521f991a90ae76807e845c4c4deaf766d3f6fb1a6b175c"
+    "sha256": "0c6d4c3c771f9ff225b9811bb3979b633fb3809d0f883122654e84f6f0696de5",
+    "department": "backend"
   },
   {
     "name": "security-audit",
     "category": "skills",
-    "area": "Segurança",
+    "area": "Cibersegurança defensiva",
     "title": "Revisão defensiva de segurança",
     "description": {
       "pt": "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).",
@@ -1297,12 +1354,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-audit/SKILL.md",
-    "sha256": "02ef592dd6f446b33641388037343dfb0e1b1077b185f34c3eab5f0c2a48cefb"
+    "sha256": "d6c8120c1008226bc399cc718af55ce2575ac549c9ad341dda153dca7d29d38b",
+    "department": "security"
   },
   {
     "name": "security-auditor",
     "category": "skills",
-    "area": "Segurança",
+    "area": "Cibersegurança defensiva",
     "title": "Auditoria de segurança de uma entrega",
     "description": {
       "pt": "Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
@@ -1319,12 +1377,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "489232c817b682a6a31aae88a881760c4578932c6cb1a84b9208f99dbe9115c0"
+    "sha256": "2e9e6e72b904a22931cda97371a1184e442ef5c22f70d92498e232867dc7110f",
+    "department": "security"
   },
   {
     "name": "self-verification",
     "category": "skills",
-    "area": "Testes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Verificação final por evidência",
     "description": {
       "pt": "Use antes de declarar uma tarefa concluída: matriz requisito → evidência, comandos reexecutados na revisão atual, saída real conferida (código de saída, contagem de testes), status APROVADO, REPROVADO, PENDENTE ou NÃO APLICÁVEL, nada não verificado apresentado como feito e relatório fiel com limites. Não use para escrever os testes (automated-testing).",
@@ -1341,12 +1400,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/self-verification/SKILL.md",
-    "sha256": "d8dbae1d47586d57819baa2118ce58458b974a0edc16e88c65cd902af6dd6ab3"
+    "sha256": "55981e89a3df1ecd868a23b0f192e89f0f9ce588f464ceb5c2a3950ab2b2e082",
+    "department": "quality"
   },
   {
     "name": "shader-development",
     "category": "skills",
-    "area": "3D",
+    "area": "Gráficos 3D e animações",
     "title": "Shaders em GLSL ES e WGSL",
     "description": {
       "pt": "Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).",
@@ -1363,12 +1423,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/shader-development/SKILL.md",
-    "sha256": "54c9d854a196d2bca87b19c8413025a0890c738f07c5ad560586e94c823fae6c"
+    "sha256": "5ead3517ebdf496f3caaf9943e7ebf0f6282700185e51d66503f6e65c8aeee68",
+    "department": "graphics"
   },
   {
     "name": "spreadsheet-report",
     "category": "skills",
-    "area": "Dados",
+    "area": "Análise de dados e pesquisa de mercado",
     "title": "Relatórios em planilhas",
     "description": {
       "pt": "Use para montar relatórios em planilhas e CSV a partir de dados brutos: unidade, período e fuso, chave exclusiva e duplicados, política de nulos, tipos e formato brasileiro, agregações conferidas por cálculo independente, fórmulas em vez de valores colados, trilha de transformação e gráficos legíveis. Não use para extrair dados de PDFs (pdf-ocr).",
@@ -1385,12 +1446,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/spreadsheet-report/SKILL.md",
-    "sha256": "102bf82e85468881fda3fa9e2914562729cddab4d3f9632fb4f17b0f23df73e7"
+    "sha256": "1e697a2084857c72606f39baa4e53d9e87baf8755ce5001f481273a6f09d6ced",
+    "department": "data"
   },
   {
     "name": "technology-update-audit",
     "category": "skills",
-    "area": "Pesquisa",
+    "area": "Engenharia de software",
     "title": "Auditoria de atualização tecnológica",
     "description": {
       "pt": "Use para auditar se o stack está atual e suportado: inventário de versões (runtime, frameworks, SDKs, APIs de plataforma), fim de vida (EOL) e LTS, notas de versão e breaking changes, exigências de lojas e plataformas, fontes oficiais com data de consulta, plano de migração priorizado com teste e rollback. Não use para decidir um pacote específico (dependency-intelligence).",
@@ -1407,12 +1469,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/technology-update-audit/SKILL.md",
-    "sha256": "209f55b450912e425a07f71cdc1a62fd81e75736301174d8559a90c5c2d099f2"
+    "sha256": "0c3483192e1d4aa92f0090d1b548da39d42cd4a6456f562c136f27f8e3fbb031",
+    "department": "software"
   },
   {
     "name": "threejs-engineering",
     "category": "skills",
-    "area": "3D",
+    "area": "Gráficos 3D e animações",
     "title": "Cenas e ativos Three.js",
     "description": {
       "pt": "Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).",
@@ -1429,12 +1492,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threejs-engineering/SKILL.md",
-    "sha256": "083eaecd25aa9d417b5fd4591656c995af5fabede172382632d85d9df42d24d3"
+    "sha256": "c40a93ef0c984b19aa968ed62b8b194ee9c81b57b094ae92dc5dd059cf89ab5a",
+    "department": "graphics"
   },
   {
     "name": "token-optimization",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Economia de tokens",
     "description": {
       "pt": "Use para gastar menos contexto e tokens em tarefas de agentes: medir antes e depois, carregamento progressivo de skills (descrição primeiro, procedimento sob demanda), busca BM25 no catálogo, trechos em vez de arquivos inteiros, resumos por revisão com invalidação, cache de prompt e saídas curtas. Não use para separar instruções de dados não confiáveis (context-engineering).",
@@ -1451,12 +1515,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/token-optimization/SKILL.md",
-    "sha256": "51ec994bd89f903844345d13e3b5401cbc631da8146a9c8307bdf7174ce9ab51"
+    "sha256": "01dbaa8fe6ff5511e001a3dba638488910fade935a354ce5085f81bca084216d",
+    "department": "ai"
   },
   {
     "name": "typography-engineering",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Tipografia e leitura",
     "description": {
       "pt": "Use para escolher, carregar e ajustar fontes web e a leitura: escala tipográfica fluida com clamp(), medida e entrelinha, WOFF2, subset com acentos, preload, font-display, fonte de reserva com size-adjust para evitar CLS, fontes variáveis, licença e espaçamento WCAG. Não use para a direção visual completa (premium-web-design).",
@@ -1473,12 +1538,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/typography-engineering/SKILL.md",
-    "sha256": "88715c6916ee044b126d476b476e17566d04b260ea85d2e87b59baf36be565fe"
+    "sha256": "041b3aca2f9723421b1164d43970a73ec263bb26ad36b3c309e9508a2190515b",
+    "department": "design"
   },
   {
     "name": "udp-android-oauth-check",
     "category": "skills",
-    "area": "Mobile",
+    "area": "Desenvolvimento mobile",
     "title": "Login com Google no Android",
     "description": {
       "pt": "Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing).",
@@ -1495,12 +1561,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-android-oauth-check/SKILL.md",
-    "sha256": "49e281e34efde502e03f962c7a046bebfc4fb99c63fda83fcf2f00728dc42c2f"
+    "sha256": "a423750ef13479f555f8620b134bb454f1f3c24bed08fcf8d34c1e7a8787777a",
+    "department": "mobile"
   },
   {
     "name": "udp-learn",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Registrar uma técnica reutilizável",
     "description": {
       "pt": "Use para transformar uma técnica descoberta numa contribuição reutilizável da biblioteca: buscar no catálogo para evitar duplicata, confirmar a lacuna, reproduzir num projeto fictício, isolar um exemplo mínimo genérico, registrar licença, autoria, limites e testes, e propor um PR revisado sem material privado. Não use para avaliar uma dependência externa (dependency-intelligence).",
@@ -1517,12 +1584,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-learn/SKILL.md",
-    "sha256": "0542b572d548daa7184613245bac010d954ad11cce820f11194356640a0d67de"
+    "sha256": "42c19488faf4c933375ae51f0f244c7e018c4ac322069a561c4d76ffe8644b5e",
+    "department": "ai"
   },
   {
     "name": "udp-universal-v6",
     "category": "skills",
-    "area": "IA",
+    "area": "Inteligência artificial e orquestração",
     "title": "Planejamento por especialidade",
     "description": {
       "pt": "Use no início de uma tarefa para planejar e escolher especialistas: transformar o pedido em critérios observáveis, definir escopo e arquivos permitidos, selecionar o menor conjunto de skills pelo catálogo, resolver conflitos entre skills, atribuir um dono por arquivo, orçamento e evidências exigidas na entrega. Não use para dividir entre várias IAs (multi-ai-orchestration).",
@@ -1539,12 +1607,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-universal-v6/SKILL.md",
-    "sha256": "0d535689fc716815f7580d30a8b1186b837240ec5085a6076eb50d7f00376516"
+    "sha256": "16cc8bc7fbb19341d5702bd9ca094e97157488d3dc9b2125405fe9d46ce06828",
+    "department": "ai"
   },
   {
     "name": "ui-ux-designer",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Interface de chamadas",
     "description": {
       "pt": "Use para desenhar a tela e os controles de chamadas de vídeo e áudio: microfone, câmera, alto-falante, compartilhar tela, encerrar, estados (conectando, sem rede, mudo, reconectando), alvos de toque, layout em retrato e paisagem, picture-in-picture, teclado e leitor de tela. Não use para fluxos gerais de formulário (advanced-ui-ux) nem para a parte técnica da mídia (webrtc-engineer).",
@@ -1561,12 +1630,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ui-ux-designer/SKILL.md",
-    "sha256": "25ae9dd5d228868e3bd3a6c3cad8b4836e9eae4cf4d5acf8374808f04809e7d2"
+    "sha256": "640ea2eebf56d6b07966f3b4805d7a635b116be562ef96cef211843dddc0501b",
+    "department": "design"
   },
   {
     "name": "visual-benchmarking",
     "category": "skills",
-    "area": "Design",
+    "area": "Design e experiência do usuário",
     "title": "Comparação visual de referências",
     "description": {
       "pt": "Use para estudar referências visuais e de interface antes de decidir uma direção: escolha de referências pertinentes, capturas no mesmo estado e viewport, matriz de critérios (hierarquia, tipografia, navegação, feedback, acessibilidade, movimento), padrões observados e tradução em decisões autorais, respeitando direitos. Não use para pesquisa de mercado ou preços (competitive-research).",
@@ -1583,12 +1653,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "58fdd1e96876115908c02063c9cef61b946687b9a7933f0fab7533d927066dcb"
+    "sha256": "830e9397496acd2e3a6af110642c9ff3ac95a74a6e59ede8bb9085d3d2c0ae72",
+    "department": "design"
   },
   {
     "name": "visual-regression",
     "category": "skills",
-    "area": "Testes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Regressão visual",
     "description": {
       "pt": "Use para detectar mudanças visuais não intencionais comparando capturas antes e depois (Playwright toHaveScreenshot ou equivalente): ambiente fixo, fontes e dados estáveis, animações desligadas, máscaras, limiares, larguras e estados (foco, erro, modal), revisão das diferenças e atualização justificada das referências. Não use para testes funcionais de regressão (regression-testing).",
@@ -1605,12 +1676,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-regression/SKILL.md",
-    "sha256": "d6bad93cca22a86a088046b318181448b886eacf5f6c25c753d7ba5ed66195ed"
+    "sha256": "7270918a3dc4a5b95c61561cb751df251dff9de1d5e47700bca48ca3e7553f98",
+    "department": "quality"
   },
   {
     "name": "webgl-webgpu",
     "category": "skills",
-    "area": "3D",
+    "area": "Gráficos 3D e animações",
     "title": "Seleção e robustez do caminho de renderização",
     "description": {
       "pt": "Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).",
@@ -1627,12 +1699,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webgl-webgpu/SKILL.md",
-    "sha256": "c316afe6909516997c59953529a8b534653bad10c5a2ac7cbc82637342924002"
+    "sha256": "903e4387076930227e991889e1bcf419fb2f508323b9a7ddf04ffe1989460651",
+    "department": "graphics"
   },
   {
     "name": "webrtc-engineer",
     "category": "skills",
-    "area": "Vídeo",
+    "area": "Comunicação e transmissão digital",
     "title": "WebRTC: sinalização e conectividade",
     "description": {
       "pt": "Use para diagnosticar e construir chamadas de vídeo e voz WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
@@ -1649,12 +1722,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webrtc-engineer/SKILL.md",
-    "sha256": "c47d4ddb418a3c7b684bd1b48a0145bcc8cff82807cdfc0a630f5367ae6ab30a"
+    "sha256": "61bb89ac0acba5120f45a0fd4cadaca741e34de556c74fef2a42b273ea0298e3",
+    "department": "communication"
   },
   {
     "name": "udp_accessibility",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Design e experiência do usuário",
     "title": "Accessibility",
     "description": {
       "pt": "Especialista em acessibilidade. Percorra o fluxo por teclado, verifique foco, nomes, contraste, zoom e redução de movimento.",
@@ -1671,12 +1745,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_accessibility.toml",
-    "sha256": "10b4bfd1b6279c30ddac582984e7818996bdd5bde4e8c19dfdfeca290d61c874"
+    "sha256": "10b4bfd1b6279c30ddac582984e7818996bdd5bde4e8c19dfdfeca290d61c874",
+    "department": "design"
   },
   {
     "name": "udp_architecture",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Engenharia de software",
     "title": "Architecture",
     "description": {
       "pt": "Arquiteto de software. Compare uma opção mínima e uma alternativa com fronteiras, contratos, dependências e reversão.",
@@ -1693,12 +1768,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_architecture.toml",
-    "sha256": "f60f10973fe71bed3216466e55020198846a7c5921cc0f82eb96e9af8bb9ad17"
+    "sha256": "f60f10973fe71bed3216466e55020198846a7c5921cc0f82eb96e9af8bb9ad17",
+    "department": "software"
   },
   {
     "name": "udp_backend",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Backend e APIs",
     "title": "Backend",
     "description": {
       "pt": "Engenheiro back-end. Defina validação e autorização no servidor.",
@@ -1715,12 +1791,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_backend.toml",
-    "sha256": "50042dcfcd0779f3470ae03bdad6f62b733166082c969a73d3673d0df0288b00"
+    "sha256": "50042dcfcd0779f3470ae03bdad6f62b733166082c969a73d3673d0df0288b00",
+    "department": "backend"
   },
   {
     "name": "udp_database",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Banco de dados",
     "title": "Database",
     "description": {
       "pt": "Especialista em banco de dados. Revise invariantes, índices e concorrência.",
@@ -1737,12 +1814,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_database.toml",
-    "sha256": "9ad945ccbe9561ae2fb731b8b5010a3b2f9518b3184a82e9fec26a29059815b4"
+    "sha256": "9ad945ccbe9561ae2fb731b8b5010a3b2f9518b3184a82e9fec26a29059815b4",
+    "department": "database"
   },
   {
     "name": "udp_frontend",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Frontend e desenvolvimento web",
     "title": "Frontend",
     "description": {
       "pt": "Engenheiro front-end. Implemente estados e componentes conforme o contrato visual.",
@@ -1759,12 +1837,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_frontend.toml",
-    "sha256": "a9f9ca9eb75003de49b3404fab96d7807f3d40cf69536ded1988fb60e66c8dc8"
+    "sha256": "a9f9ca9eb75003de49b3404fab96d7807f3d40cf69536ded1988fb60e66c8dc8",
+    "department": "frontend"
   },
   {
     "name": "udp_graphics",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Gráficos 3D e animações",
     "title": "Graphics",
     "description": {
       "pt": "Especialista WebGL, WebGPU e 3D. Compare custo de GPU, memória e desenho por frame.",
@@ -1781,12 +1860,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_graphics.toml",
-    "sha256": "a0d7975f9288f8c32af2939245f45c95a798f980300387133ab97b62b6d168c7"
+    "sha256": "a0d7975f9288f8c32af2939245f45c95a798f980300387133ab97b62b6d168c7",
+    "department": "graphics"
   },
   {
     "name": "udp_infrastructure",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Cloud e infraestrutura",
     "title": "Infrastructure",
     "description": {
       "pt": "Engenheiro de infraestrutura. Revise CI, permissões mínimas, variáveis por nome, custos e rollback.",
@@ -1803,12 +1883,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_infrastructure.toml",
-    "sha256": "ee39421929e0f9d6de51b134ff4d0c8d4b4012c4545f91d82207293e8836b18a"
+    "sha256": "ee39421929e0f9d6de51b134ff4d0c8d4b4012c4545f91d82207293e8836b18a",
+    "department": "cloud"
   },
   {
     "name": "udp_motion",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Gráficos 3D e animações",
     "title": "Motion",
     "description": {
       "pt": "Especialista em animações. Defina gatilhos, tempo, cancelamento, redução de movimento e custo de atualização.",
@@ -1825,12 +1906,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_motion.toml",
-    "sha256": "428892b864e50ba865a599164f80f9b3297bb177e3a472703883ed3d794e1d4f"
+    "sha256": "428892b864e50ba865a599164f80f9b3297bb177e3a472703883ed3d794e1d4f",
+    "department": "graphics"
   },
   {
     "name": "udp_performance",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Performance",
     "description": {
       "pt": "Especialista em desempenho. Defina cenário e medição repetível.",
@@ -1847,12 +1929,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_performance.toml",
-    "sha256": "63af64e78bd76d8cfca7ed061df4cdecba2839a9bdeaead41766faa1f04183a2"
+    "sha256": "63af64e78bd76d8cfca7ed061df4cdecba2839a9bdeaead41766faa1f04183a2",
+    "department": "quality"
   },
   {
     "name": "udp_release",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Gestão de projetos e publicação",
     "title": "Release",
     "description": {
       "pt": "Responsável pela entrega final. Confira origem da revisão, integridade, instruções e resultados dos critérios aplicáveis.",
@@ -1869,12 +1952,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_release.toml",
-    "sha256": "79f81f020ad17275a25a7c5d2fabbbb12b2db5d0d65a8a501c20b9fb1fd8a5b9"
+    "sha256": "79f81f020ad17275a25a7c5d2fabbbb12b2db5d0d65a8a501c20b9fb1fd8a5b9",
+    "department": "delivery"
   },
   {
     "name": "udp_research",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Análise de dados e pesquisa de mercado",
     "title": "Research",
     "description": {
       "pt": "Pesquisador de tecnologias. Consulte fontes primárias, versões, datas, suporte, licença, compatibilidade e preço.",
@@ -1891,12 +1975,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_research.toml",
-    "sha256": "7838155d80953c4c87a4e83d01d4d9a5f8f9116495686121deb9683b9f0d2d7a"
+    "sha256": "7838155d80953c4c87a4e83d01d4d9a5f8f9116495686121deb9683b9f0d2d7a",
+    "department": "data"
   },
   {
     "name": "udp_review",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Engenharia de software",
     "title": "Review",
     "description": {
       "pt": "Revisor independente. Leia a especificação e o diff sem alterá-los.",
@@ -1913,12 +1998,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_review.toml",
-    "sha256": "0c1427f03c7caead8a28ff9fd85c372d2f55ae84b2af77a823c798495dc5e92c"
+    "sha256": "0c1427f03c7caead8a28ff9fd85c372d2f55ae84b2af77a823c798495dc5e92c",
+    "department": "software"
   },
   {
     "name": "udp_security",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Cibersegurança defensiva",
     "title": "Security",
     "description": {
       "pt": "Especialista em segurança. Revise o diff defensivamente, autorização, sessões, validação e proteção de segredos.",
@@ -1935,12 +2021,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_security.toml",
-    "sha256": "730e3f72a7d741856780f87845c37a8bc8d6d41bebfaa5c644a6c20b74dff8a4"
+    "sha256": "730e3f72a7d741856780f87845c37a8bc8d6d41bebfaa5c644a6c20b74dff8a4",
+    "department": "security"
   },
   {
     "name": "udp_seo",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Marketing e produção de conteúdo",
     "title": "Seo",
     "description": {
       "pt": "Especialista em SEO. Confira título, descrição, indexação, canonical, status HTTP, conteúdo sem scripts e dados estruturados.",
@@ -1957,12 +2044,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_seo.toml",
-    "sha256": "0ca9256df2751300e8c553463397dd2ff3ba1224181e378dc5c9453be01ad3ca"
+    "sha256": "0ca9256df2751300e8c553463397dd2ff3ba1224181e378dc5c9453be01ad3ca",
+    "department": "marketing"
   },
   {
     "name": "udp_testing",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Testes, qualidade e desempenho",
     "title": "Testing",
     "description": {
       "pt": "Engenheiro de testes. Reproduza o comportamento em ambiente isolado.",
@@ -1979,12 +2067,13 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_testing.toml",
-    "sha256": "52ca11a69647d8207a0aeed56353bb61eb495ddb7ab14a6bb0b9db832db8f04c"
+    "sha256": "52ca11a69647d8207a0aeed56353bb61eb495ddb7ab14a6bb0b9db832db8f04c",
+    "department": "quality"
   },
   {
     "name": "udp_ux",
     "category": "agents",
-    "area": "Agentes",
+    "area": "Design e experiência do usuário",
     "title": "Ux",
     "description": {
       "pt": "Designer UI/UX. Mapeie a tarefa principal, hierarquia, estados e fricção.",
@@ -2001,7 +2090,77 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_ux.toml",
-    "sha256": "2a31d9c8c09a2d13a0fd6dbcaacd705812e05c35600744ccdb50c22ac41e5fc3"
+    "sha256": "2a31d9c8c09a2d13a0fd6dbcaacd705812e05c35600744ccdb50c22ac41e5fc3",
+    "department": "design"
+  },
+  {
+    "name": "ai_solution_architect",
+    "category": "agents",
+    "area": "Inteligência artificial e orquestração",
+    "title": "AI Solution Architect",
+    "description": {
+      "pt": "Planejador de IA e orquestração. Diagnostica o problema, escolhe entre chamada única, fluxo fixo, RAG ou agente, define modelos, orçamento e critérios de sucesso mensuráveis antes de qualquer implementação.",
+      "en": "AI planning agent: diagnoses the task, picks single call, workflow, RAG or agent, models, budget and measurable success criteria before implementation."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Codex CLI",
+    "compatibility": "Codex CLI",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install ai_solution_architect",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "agents/ai_solution_architect.toml",
+    "sha256": "a9b6c361bd1e907c88dc1032a6cfa75d61fd6e05b2fb5e174550b291d8d3b707",
+    "department": "ai"
+  },
+  {
+    "name": "ai_systems_engineer",
+    "category": "agents",
+    "area": "Inteligência artificial e orquestração",
+    "title": "AI Systems Engineer",
+    "description": {
+      "pt": "Executor de IA e orquestração. Implementa RAG, prompts, saídas estruturadas, ferramentas MCP, memória, ajuste fino, pipelines de modelos e instrumentação conforme o plano aprovado, com testes e evidências.",
+      "en": "AI execution agent: implements RAG, prompts, structured outputs, MCP tools, memory, fine-tuning, ML pipelines and tracing within the approved plan, with tests and evidence."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Codex CLI",
+    "compatibility": "Codex CLI",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install ai_systems_engineer",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "agents/ai_systems_engineer.toml",
+    "sha256": "5368ec910d051431128de57ac49778312e4bb4c8bdc7dd5d7e5364cc39392577",
+    "department": "ai"
+  },
+  {
+    "name": "ai_evaluation_auditor",
+    "category": "agents",
+    "area": "Inteligência artificial e orquestração",
+    "title": "AI Evaluation Auditor",
+    "description": {
+      "pt": "Auditor independente de IA e orquestração. Revisa planos e entregas com LLM: avaliação estatística, juiz calibrado, segurança contra injeção, privacidade, custo e regressões, sem editar o trabalho revisado.",
+      "en": "Independent AI auditor: reviews plans and deliveries with statistical evaluation, calibrated judges, injection and privacy checks, cost and regressions, without editing the work."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Codex CLI",
+    "compatibility": "Codex CLI",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install ai_evaluation_auditor",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "agents/ai_evaluation_auditor.toml",
+    "sha256": "e68507733e9f70243bda6f59b0ac003f695a5f130cf1f25964c16214f7c8b532",
+    "department": "ai"
   },
   {
     "name": "elonext-labs",
@@ -2045,7 +2204,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "scripts/labs.py",
-    "sha256": "9a6fa868c7656313e9a9335fcd67065c8ac8e0a29b003c6de0d885c808dcc4fe"
+    "sha256": "26b70124f1301fe81c4aee82f6facca9861d28daa69d6835e4d310251313473b"
   },
   {
     "name": "mission",
@@ -2178,6 +2337,282 @@
     "history": "CHANGELOG.md",
     "path": ".github/workflows/discovery.yml",
     "sha256": "fcc7d3a60e28cdb02265fa324210ac45bd157fdc628d2a0f11287ab4dc4eca40"
+  },
+  {
+    "name": "rag-engineering",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Engenharia de RAG",
+    "description": {
+      "pt": "Use para construir ou corrigir geração aumentada por recuperação (RAG): ingestão com metadados e permissões, divisão em trechos (chunks) pela estrutura do documento, busca híbrida (BM25 + embeddings), reranking, citação obrigatória da fonte, reindexação quando a fonte muda e medição separada da recuperação (recall@k) e da resposta (fidelidade). Não use para medir respostas de LLM em geral (llm-evaluation) nem para modelar o banco vetorial em si.",
+      "en": "Build or fix retrieval-augmented generation: structure-aware chunking with metadata and permissions, hybrid BM25 and embedding search, reranking, mandatory citations, reindexing and separate retrieval and answer metrics."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install rag-engineering",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/rag-engineering/SKILL.md",
+    "sha256": "588b0eeb2799c580175855b38c7549a92e39366c24f2fee3888ebfa7a63cd909",
+    "department": "ai"
+  },
+  {
+    "name": "llm-evaluation",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Avaliação de LLM",
+    "description": {
+      "pt": "Use para medir a qualidade de respostas de LLM antes de trocar prompt, modelo ou recuperação: critérios de sucesso mensuráveis, conjunto de avaliação com casos reais e difíceis, verificação por código quando possível, LLM como juiz calibrado com rótulos humanos (concordância), repetições para variância, intervalo de confiança e porta de regressão no CI. Não use para escrever o prompt em si (prompt-engineering) nem para monitorar produção (llm-observability).",
+      "en": "Measure LLM answer quality before changing prompts or models: measurable criteria, frozen eval sets, code checks first, calibrated LLM judges, repetitions, confidence intervals and CI regression gates."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install llm-evaluation",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/llm-evaluation/SKILL.md",
+    "sha256": "e0b4ea7a678017709a5ab3fd762625b0e08da5659ebad54e427c204bf7de6058",
+    "department": "ai"
+  },
+  {
+    "name": "prompt-engineering",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Engenharia de prompts",
+    "description": {
+      "pt": "Use para escrever, revisar e versionar prompts de sistema e de tarefa: objetivo e público explícitos, papel, regras com o motivo, exemplos few-shot variados, dados delimitados por tags, formato de saída descrito, espaço para raciocínio quando a tarefa exige, tratamento de pedidos ambíguos e comparação de variantes com casos de teste. Não use para decidir o que entra no contexto e defender contra injeção (context-engineering) nem para montar a avaliação estatística (llm-evaluation).",
+      "en": "Write, review and version system and task prompts: explicit goal and audience, rules with reasons, varied few-shot examples, tagged data, output format and variant comparison on test cases."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install prompt-engineering",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/prompt-engineering/SKILL.md",
+    "sha256": "8669fed2d03abf6af8d21c534ef669a44e1fd18525be893809244cfdee7c9bb3",
+    "department": "ai"
+  },
+  {
+    "name": "model-routing",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Roteamento de modelos",
+    "description": {
+      "pt": "Use para escolher qual modelo atende cada pedido: matriz de capacidade, custo e latência por tarefa, roteador por regras ou classificador, cascata (modelo barato primeiro, verificação e escalonamento), fallback entre provedores com timeout e limite de tentativas, limiar calibrado em conjunto rotulado e registro da decisão. Não use para orquestrar vários agentes numa tarefa (multi-ai-orchestration) nem para controlar a fatura (llm-cost-control).",
+      "en": "Choose which model serves each request: capability, cost and latency matrix, rule or classifier routers, cheap-first cascades with verification, provider fallback and calibrated thresholds."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install model-routing",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/model-routing/SKILL.md",
+    "sha256": "e1891706d50c34ade7b0e22eb9a48c17d30a750c850a89dbf0d0e952af629f5a",
+    "department": "ai"
+  },
+  {
+    "name": "agent-memory",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Memória de agentes",
+    "description": {
+      "pt": "Use para projetar a memória persistente de um agente ou assistente entre sessões: o que lembrar e o que não guardar, escopo (usuário, projeto, organização), memória de curto e de longo prazo, proveniência de cada fato, expiração e retenção, consentimento e direito de apagar, correção de fatos errados ou em conflito e recuperação só do que a tarefa precisa. Não use para retomar uma tarefa interrompida (checkpoint-recovery) nem para passar trabalho a outro agente (agent-handoff).",
+      "en": "Design persistent agent memory: what to keep, user and project scopes, provenance, expiry, consent, conflict correction, deletion and retrieval of only what the task needs."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install agent-memory",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/agent-memory/SKILL.md",
+    "sha256": "11c84bdbd29f21d1db90f259ce49216902f26ee315f0287378ba31db03da5a55",
+    "department": "ai"
+  },
+  {
+    "name": "agent-tool-design",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Ferramentas para agentes",
+    "description": {
+      "pt": "Use para projetar ferramentas que agentes de IA chamam (funções, APIs ou servidor MCP): poucas ferramentas com propósito claro, nome e descrição escritos para o modelo, inputSchema estrito, respostas curtas com paginação e truncamento, erros que dizem como corrigir, idempotência, separação entre leitura e escrita, confirmação humana para ações com efeito e avaliação com tarefas reais. Não use para desenhar uma API REST para clientes humanos (api-engineering).",
+      "en": "Design tools and MCP servers for AI agents: task-shaped tools, model-facing names and descriptions, strict schemas, paginated responses, actionable errors, idempotency and human confirmation."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install agent-tool-design",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/agent-tool-design/SKILL.md",
+    "sha256": "692c5cd1e1cae2633b3950e5b5f2b803553617b863f38431250cae2e9d371eae",
+    "department": "ai"
+  },
+  {
+    "name": "llm-cost-control",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Controle de custo de LLM",
+    "description": {
+      "pt": "Use para entender e controlar a fatura de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
+      "en": "Understand and cap LLM API spend: per-feature metering reconciled with invoices, dated pricing, budgets with alerts and degradation, prompt caching, batch processing and quality checks."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install llm-cost-control",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/llm-cost-control/SKILL.md",
+    "sha256": "97c64cb6aa2d167670b326a3968d4b7cc85acf64ae4728f4ddf9baf3d5d1e94f",
+    "department": "ai"
+  },
+  {
+    "name": "mlops-lifecycle",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "MLOps e ciclo de vida de modelos",
+    "description": {
+      "pt": "Use para levar modelos de machine learning do notebook à produção com controle: treino reproduzível (código, versão dos dados, ambiente e semente), pipeline automatizado, registro de modelos com métricas e linhagem, porta de promoção contra a linha de base, implantação em sombra ou canário, monitoramento de drift de dados e de desempenho, retreino com gatilho e rollback para a versão anterior. Não use para ajustar um LLM com dados próprios (model-fine-tuning) nem para avaliar respostas de LLM (llm-evaluation).",
+      "en": "Take ML models to production under control: reproducible training, automated pipelines, model registry with lineage, promotion gates, shadow or canary rollout, drift monitoring and rollback."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install mlops-lifecycle",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/mlops-lifecycle/SKILL.md",
+    "sha256": "3fc5e7a07838cf89a99b6f78a57210b694a045234a935a36bec5fe1c33d26d25",
+    "department": "ai"
+  },
+  {
+    "name": "structured-output",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Saída estruturada de LLM",
+    "description": {
+      "pt": "Use quando a saída de um LLM alimenta código: JSON Schema com campos obrigatórios, enum e nulos explícitos, modo estrito ou decodificação restrita do provedor quando existir, validação no servidor antes de usar, tratamento de recusa e de resposta truncada, uma nova tentativa com o erro de validação e fila de revisão humana em vez de gravar dado inválido. Não use para escrever o prompt de tarefa (prompt-engineering) nem para projetar ferramentas de agente (agent-tool-design).",
+      "en": "Make LLM output safe for code: strict JSON Schema with explicit nulls and enums, provider strict mode, server-side validation, refusal and truncation handling, one retry and human review."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install structured-output",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/structured-output/SKILL.md",
+    "sha256": "2a9d0d89062ce23a32ac290b4425b191910252f7f474584be7618702f8cd53f0",
+    "department": "ai"
+  },
+  {
+    "name": "model-fine-tuning",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Ajuste fino de modelos",
+    "description": {
+      "pt": "Use para decidir e executar o ajuste fino (fine-tuning) de um modelo de linguagem: comparação com prompt e RAG antes de treinar, licença do modelo base e direitos dos dados, preparação e limpeza do dataset sem dados pessoais, divisão de treino, validação e teste, LoRA/PEFT ou serviço do provedor, hiperparâmetros com linha de base, detecção de overfitting e de esquecimento e avaliação contra o modelo original. Não use para o ciclo de modelos clássicos de ML em produção (mlops-lifecycle).",
+      "en": "Decide on and run LLM fine-tuning: compare with prompting and RAG first, licenses and data rights, clean leak-free splits, LoRA/PEFT, overfitting and forgetting checks against the base model."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install model-fine-tuning",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/model-fine-tuning/SKILL.md",
+    "sha256": "5cd11a38f2287cea96676809cd634427718d2378a7bdae44319101ee0f1eb786",
+    "department": "ai"
+  },
+  {
+    "name": "llm-observability",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Observabilidade de LLM",
+    "description": {
+      "pt": "Use para enxergar o que aplicações e agentes com LLM fazem em produção: rastreamento com OpenTelemetry (spans de chamadas ao modelo, ferramentas e etapas do agente, convenções gen_ai), latência até o primeiro token e total, tokens e custo por span, taxonomia de falhas, conteúdo de prompts desligado por padrão ou com redação de dados pessoais, amostragem, painéis e alertas. Não use para montar conjuntos de avaliação offline (llm-evaluation).",
+      "en": "Observe LLM apps and agents in production: OpenTelemetry GenAI spans for model, tool and agent steps, latency, tokens and cost, failure taxonomy, opt-in redacted content, sampling and alerts."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install llm-observability",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/llm-observability/SKILL.md",
+    "sha256": "5e75419a8a86be898ac49f37746c239d8ddb5c3e33299ead7ed4059222fb49be",
+    "department": "ai"
+  },
+  {
+    "name": "agent-workflow-design",
+    "category": "skills",
+    "area": "Inteligência artificial e orquestração",
+    "title": "Desenho de fluxos e agentes",
+    "description": {
+      "pt": "Use para desenhar como um sistema com LLM executa uma tarefa: escolher entre chamada única, fluxo fixo (workflow) e agente autônomo, padrões de encadeamento, roteamento, paralelização, orquestrador com executores e avaliador com otimizador, condição de parada e limite de passos, pontos de aprovação humana, recuperação de erro e medição do fluxo inteiro. Não use para coordenar vários provedores de IA num projeto (multi-ai-orchestration) nem para planejar um pedido do usuário com as skills da biblioteca (udp-universal-v6).",
+      "en": "Design how an LLM system runs a task: single call, fixed workflow or autonomous agent, chaining, routing, parallelization, orchestrator-workers, evaluator loops, stop conditions and human approval."
+    },
+    "version": "6.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Markdown",
+    "compatibility": "Texto manual / manual text",
+    "dependencies": [],
+    "install": "python3 scripts/labs.py install agent-workflow-design",
+    "docs": "docs/library.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "skills/agent-workflow-design/SKILL.md",
+    "sha256": "b849ad8eb9e8638fa3279d5ac54c328cf07bacc466822db3d8fb90f779d9c8e7",
+    "department": "ai"
   },
   {
     "name": "pm-plugin-data-analytics",

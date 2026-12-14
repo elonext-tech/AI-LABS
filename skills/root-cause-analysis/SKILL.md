@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Qualidade · diagnóstico"
+  department: "software"
   reviewed: "2026-12-13"
 ---
 # Análise de causa raiz

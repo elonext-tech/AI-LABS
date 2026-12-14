@@ -53,7 +53,9 @@ def main():
         # The full payload is for private local review only.
         print(json.dumps({k:state[k] for k in
               ('task_id','status','checkpoint','branch','commit','work_branch',
-               'active','available','switches','reservations','cost','tokens','errors')},
+               'active','available','switches','reservations','cost','tokens','errors')
+              if k in state} | {'departments': [d['id'] for d in
+                                state.get('departments', {}).get('departments', [])]},
               ensure_ascii=True, indent=2))
         if action in ('run','review','stage','accept') and state['status'] in (
                 'waiting', 'failed-tests','paused','stopped'):

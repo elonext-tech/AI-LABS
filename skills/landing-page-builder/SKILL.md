@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Web · página de conversão"
+  department: "frontend"
   reviewed: "2026-12-13"
 ---
 # Páginas de conversão

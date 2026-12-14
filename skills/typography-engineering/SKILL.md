@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Design · tipografia web"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Tipografia e leitura

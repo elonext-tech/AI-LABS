@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Web · site profissional"
+  department: "frontend"
   reviewed: "2026-12-13"
 ---
 # Construção de sites profissionais

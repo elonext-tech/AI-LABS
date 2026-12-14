@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Design · direção de imagem"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Briefing de imagem

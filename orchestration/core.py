@@ -4,6 +4,7 @@ import math
 import os
 import time
 import uuid
+from .departments import route
 from .retrieval import advise, rank, recall, score, vector
 from contextlib import ExitStack, contextmanager
 from concurrent.futures import ThreadPoolExecutor
@@ -59,6 +60,8 @@ class Controller:
                 git(root, 'ls-files', '--error-unmatch', '--', path)
         head = git(root, 'rev-parse', 'HEAD')
         branch = git(root, 'branch', '--show-current')
+        # Public routing metadata only: departments, skill names and agent roles.
+        routing = route(spec['objective'][:512])
         self.log.init(spec)
         self.log.save(dict(mission=spec, task_id=self.log.task_id,
                            project=str(root), objective=spec['objective'], config=settings,
@@ -68,7 +71,8 @@ class Controller:
                            pending=list(spec['plan']), switches=[], errors=[], tests=[],
                            modified=[], active=None, proposal=None, review=None,
                            reservations=0, tokens=None, cost=None, budget=settings['budget'],
-                           usage=[], status='ready', next_action=spec['plan'][0]), 'created')
+                           usage=[], status='ready', next_action=spec['plan'][0],
+                           departments=routing), 'created')
         return self.status()
 
     def status(self):

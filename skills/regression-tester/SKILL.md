@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Testes · matriz entre dispositivos"
+  department: "quality"
   reviewed: "2026-12-13"
 ---
 # Regressão entre dispositivos e redes

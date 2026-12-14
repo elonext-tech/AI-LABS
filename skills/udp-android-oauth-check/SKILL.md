@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Mobile · login Google no Android"
+  department: "mobile"
   reviewed: "2026-12-13"
 ---
 # Login com Google no Android

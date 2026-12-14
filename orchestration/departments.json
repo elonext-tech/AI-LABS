@@ -1,0 +1,229 @@
+{
+ "about": "Os 20 departamentos da biblioteca EloNext (AI-LABS 6.0). A participação de cada skill própria vem do campo metadata.department do SKILL.md; cada skill conta em um só departamento. 'agents' associa perfis próprios a um papel: planner (especialista e planejador), executor (especialista executor) e auditor (revisão independente). 'regulated' exige revisão humana e fontes oficiais do país aplicável. Meta: 20 skills e 3 agentes por departamento; a meta só conta como cumprida com skills e agentes reais, validados. 'standard_6' lista os departamentos cujos agentes já seguem o contrato de 11 seções do padrão 6.0; os demais perfis udp_* continuam válidos e serão revisados no lote do seu departamento.",
+ "target": {
+  "skills_per_department": 20,
+  "agents_per_department": 3
+ },
+ "roles": {
+  "planner": "Especialista e planejador",
+  "executor": "Especialista executor",
+  "auditor": "Especialista auditor"
+ },
+ "departments": [
+  {
+   "id": "ai",
+   "order": 1,
+   "pt": "Inteligência artificial e orquestração",
+   "en": "AI and orchestration",
+   "references": "OpenAI, Anthropic, Google, Hugging Face, Agent Skills, MCP",
+   "regulated": false,
+   "agents": {
+    "ai_solution_architect": "planner",
+    "ai_systems_engineer": "executor",
+    "ai_evaluation_auditor": "auditor"
+   }
+  },
+  {
+   "id": "software",
+   "order": 2,
+   "pt": "Engenharia de software",
+   "en": "Software engineering",
+   "references": "Microsoft, GitHub, Martin Fowler, padrões arquiteturais",
+   "regulated": false,
+   "agents": {
+    "udp_architecture": "planner",
+    "udp_review": "auditor"
+   }
+  },
+  {
+   "id": "frontend",
+   "order": 3,
+   "pt": "Frontend e desenvolvimento web",
+   "en": "Frontend and web development",
+   "references": "MDN, WHATWG, W3C, React, Vercel, web.dev",
+   "regulated": false,
+   "agents": {
+    "udp_frontend": "executor"
+   }
+  },
+  {
+   "id": "backend",
+   "order": 4,
+   "pt": "Backend e APIs",
+   "en": "Backend and APIs",
+   "references": "Python, Node.js, OpenAPI, gRPC, OpenTelemetry",
+   "regulated": false,
+   "agents": {
+    "udp_backend": "executor"
+   }
+  },
+  {
+   "id": "database",
+   "order": 5,
+   "pt": "Banco de dados",
+   "en": "Databases",
+   "references": "PostgreSQL, MySQL, MongoDB, Redis, SQLite",
+   "regulated": false,
+   "agents": {
+    "udp_database": "executor"
+   }
+  },
+  {
+   "id": "design",
+   "order": 6,
+   "pt": "Design e experiência do usuário",
+   "en": "Design and user experience",
+   "references": "Figma, Material Design, Apple HIG, Nielsen Norman Group",
+   "regulated": false,
+   "agents": {
+    "udp_ux": "planner",
+    "udp_accessibility": "auditor"
+   }
+  },
+  {
+   "id": "graphics",
+   "order": 7,
+   "pt": "Gráficos 3D e animações",
+   "en": "3D graphics and animation",
+   "references": "Three.js, Khronos, WebGPU, Blender, GSAP",
+   "regulated": false,
+   "agents": {
+    "udp_motion": "planner",
+    "udp_graphics": "executor"
+   }
+  },
+  {
+   "id": "mobile",
+   "order": 8,
+   "pt": "Desenvolvimento mobile",
+   "en": "Mobile development",
+   "references": "Android Developers, Apple Developer, Flutter, React Native",
+   "regulated": false,
+   "agents": {}
+  },
+  {
+   "id": "security",
+   "order": 9,
+   "pt": "Cibersegurança defensiva",
+   "en": "Defensive cybersecurity",
+   "references": "OWASP, NIST, OpenSSF, Trail of Bits",
+   "regulated": false,
+   "agents": {
+    "udp_security": "auditor"
+   }
+  },
+  {
+   "id": "cloud",
+   "order": 10,
+   "pt": "Cloud e infraestrutura",
+   "en": "Cloud and infrastructure",
+   "references": "AWS, Azure, Google Cloud, Cloudflare, Docker, Kubernetes",
+   "regulated": false,
+   "agents": {
+    "udp_infrastructure": "auditor"
+   }
+  },
+  {
+   "id": "communication",
+   "order": 11,
+   "pt": "Comunicação e transmissão digital",
+   "en": "Real-time communication and streaming",
+   "references": "WebRTC, IETF, LiveKit, coturn",
+   "regulated": false,
+   "agents": {}
+  },
+  {
+   "id": "games",
+   "order": 12,
+   "pt": "Jogos e experiências interativas",
+   "en": "Games and interactive experiences",
+   "references": "Unity, Unreal Engine, Godot",
+   "regulated": false,
+   "agents": {}
+  },
+  {
+   "id": "automation",
+   "order": 13,
+   "pt": "Automação e produtividade",
+   "en": "Automation and productivity",
+   "references": "n8n, Apache Airflow, Temporal, GitHub Actions, MCP",
+   "regulated": false,
+   "agents": {}
+  },
+  {
+   "id": "quality",
+   "order": 14,
+   "pt": "Testes, qualidade e desempenho",
+   "en": "Testing, quality and performance",
+   "references": "Playwright, pytest, Vitest, Selenium, OpenTelemetry",
+   "regulated": false,
+   "agents": {
+    "udp_performance": "planner",
+    "udp_testing": "executor"
+   }
+  },
+  {
+   "id": "delivery",
+   "order": 15,
+   "pt": "Gestão de projetos e publicação",
+   "en": "Project management and release",
+   "references": "PMI, Scrum Guide, Kanban",
+   "regulated": false,
+   "agents": {
+    "udp_release": "auditor"
+   }
+  },
+  {
+   "id": "education",
+   "order": 16,
+   "pt": "Educação",
+   "en": "Education",
+   "references": "UNESCO, Moodle, referências pedagógicas",
+   "regulated": true,
+   "agents": {}
+  },
+  {
+   "id": "marketing",
+   "order": 17,
+   "pt": "Marketing e produção de conteúdo",
+   "en": "Marketing and content",
+   "references": "Google Search Central, Google Analytics, Meta, HubSpot",
+   "regulated": false,
+   "agents": {
+    "udp_seo": "auditor"
+   }
+  },
+  {
+   "id": "business",
+   "order": 18,
+   "pt": "Administração empresarial",
+   "en": "Business administration",
+   "references": "Sebrae, processos empresariais",
+   "regulated": true,
+   "agents": {}
+  },
+  {
+   "id": "data",
+   "order": 19,
+   "pt": "Análise de dados e pesquisa de mercado",
+   "en": "Data analysis and market research",
+   "references": "pandas, NumPy, scikit-learn, IBGE",
+   "regulated": false,
+   "agents": {
+    "udp_research": "planner"
+   }
+  },
+  {
+   "id": "finance",
+   "order": 20,
+   "pt": "Gestão financeira",
+   "en": "Financial management",
+   "references": "Banco Central, CVM, CFC, IFRS",
+   "regulated": true,
+   "agents": {}
+  }
+ ],
+ "standard_6": [
+  "ai"
+ ]
+}

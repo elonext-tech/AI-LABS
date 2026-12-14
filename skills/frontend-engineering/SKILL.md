@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Web · engenharia de interface"
+  department: "frontend"
   reviewed: "2026-12-13"
 ---
 # Engenharia de interfaces

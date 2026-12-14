@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Vídeo · desempenho de mídia em tempo real"
+  department: "communication"
   reviewed: "2026-12-13"
 ---
 # Desempenho de mídia em tempo real

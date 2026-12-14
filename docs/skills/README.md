@@ -1,8 +1,8 @@
 # Padrão das skills próprias · First-party skill standard
 
-Este guia define o formato das 74 skills em `skills/`, a forma de avaliá-las e o ciclo de evolução. As skills seguem a [especificação Agent Skills](https://agentskills.io/specification): um diretório com `SKILL.md`, frontmatter YAML e corpo em Markdown.
+Este guia define o formato das skills próprias em `skills/` (86 em 2026-12-14), a forma de avaliá-las e o ciclo de evolução. As skills seguem a [especificação Agent Skills](https://agentskills.io/specification): um diretório com `SKILL.md`, frontmatter YAML e corpo em Markdown.
 
-This guide defines the format of the 74 skills in `skills/`, how they are scored and how they evolve. Skills follow the [Agent Skills specification](https://agentskills.io/specification).
+This guide defines the format of the first-party skills in `skills/` (86 on 2026-12-14), how they are scored and how they evolve. Skills follow the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Formato · Format
 
@@ -14,6 +14,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Área"
+  department: "ai"             # id de orchestration/departments.json; um só por skill
   reviewed: "AAAA-MM-DD"
 ---
 # Título
@@ -37,6 +38,12 @@ Regras · Rules
 - Tamanho alvo: até 6.500 caracteres por `SKILL.md`. O núcleo (Ativação, Procedimento, Segurança e Aprovação) cabe em 3.500. O MCP `skill_procedure` entrega só o núcleo por padrão e as demais seções sob demanda.
 - Colaboração é uma sugestão condicional, não uma dependência. O grafo de colaboração não pode ter ciclos; `scripts/skillaudit.py --strict` falha se houver.
 - Sem credenciais, dados de clientes, instruções privadas ou comandos de instalação automática no texto. O filtro de `scripts/trust.py` continua obrigatório.
+
+## Departamentos e agentes 6.0 · Departments and 6.0 agents
+
+- Cada skill pertence a um departamento (`metadata.department`); o catálogo repete o campo e usa o nome do departamento como área. Uma skill pode colaborar com outros departamentos, mas conta só no seu.
+- Cada departamento tem até três agentes, um por papel: planejador (somente leitura), executor e auditor (somente leitura, nunca aprova trabalho do qual participou). Agentes 6.0 têm em `developer_instructions` as seções Missão, Competências, Limites, Skills autorizadas, Ferramentas, Ativação, Contrato de entrada, Contrato de saída, Colaboração, Permissões mínimas e Critérios de aprovação. `tests/test_departments.py` confere as seções, as permissões e se as skills autorizadas cobrem o departamento.
+- Antes de criar uma skill: escreva os casos em `skill_cases.json`, rode `python3 scripts/overlap.py` e registre a decisão de cada par candidato em `overlap-review.json`. Similaridade nunca apaga nem funde nada sozinha. Depois, `python3 scripts/overlap.py --write-matrix` atualiza [departments.md](../departments.md).
 
 ## Avaliação · Scoring
 

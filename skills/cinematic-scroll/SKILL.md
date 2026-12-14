@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Animação · narrativa por rolagem"
+  department: "graphics"
   reviewed: "2026-12-13"
 ---
 # Narrativa guiada pela rolagem

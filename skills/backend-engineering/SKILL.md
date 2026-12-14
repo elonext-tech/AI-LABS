@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Backend · serviços e filas"
+  department: "backend"
   reviewed: "2026-12-13"
 ---
 # Serviços, filas e consistência

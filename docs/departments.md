@@ -1,0 +1,87 @@
+# Departamentos e responsabilidades · Departments and responsibilities
+
+Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
+
+Progresso real da expansão 6.0: **86 de 400 skills próprias**, **19 de 60 agentes** associados a um papel, **1 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+
+Real progress: 86/400 first-party skills, 19/60 agents with a role, 1/20 complete departments.
+
+Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
+
+Agentes no contrato 6.0 (11 seções): departamentos `ai`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+
+## Matriz · Matrix
+
+| # | Departamento | Skills | Meta | Planejador | Executor | Auditor | Skills próprias |
+|---:|---|---:|---:|---|---|---|---|
+| 1 | Inteligência artificial e orquestração | 20 | 20 | `ai_solution_architect` | `ai_systems_engineer` | `ai_evaluation_auditor` | `agent-handoff`, `agent-memory`, `agent-tool-design`, `agent-workflow-design`, `checkpoint-recovery`, `context-engineering`, `cross-agent-review`, `llm-cost-control`, `llm-evaluation`, `llm-observability`, `mlops-lifecycle`, `model-fine-tuning`, `model-routing`, `multi-ai-orchestration`, `prompt-engineering`, `rag-engineering`, `structured-output`, `token-optimization`, `udp-learn`, `udp-universal-v6` |
+| 2 | Engenharia de software | 4 | 20 | `udp_architecture` | — | `udp_review` | `code-preservation`, `project-preservation`, `root-cause-analysis`, `technology-update-audit` |
+| 3 | Frontend e desenvolvimento web | 6 | 20 | — | `udp_frontend` | — | `frontend-engineering`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `professional-web-builder`, `responsive-design` |
+| 4 | Backend e APIs | 3 | 20 | — | `udp_backend` | — | `api-engineering`, `backend-engineering`, `saas-development` |
+| 5 | Banco de dados | 1 | 20 | — | `udp_database` | — | `database-architecture` |
+| 6 | Design e experiência do usuário | 10 | 20 | `udp_ux` | — | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `design-system`, `image-brief`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `visual-benchmarking` |
+| 7 | Gráficos 3D e animações | 7 | 20 | `udp_motion` | `udp_graphics` | — | `cinematic-scroll`, `gsap-motion`, `motion-performance`, `parallax-engineering`, `shader-development`, `threejs-engineering`, `webgl-webgpu` |
+| 8 | Desenvolvimento mobile | 5 | 20 | — | — | — | `android-engineer`, `android-signing`, `android-updater`, `mobile-app-engineering`, `udp-android-oauth-check` |
+| 9 | Cibersegurança defensiva | 4 | 20 | — | — | `udp_security` | `authentication-security`, `dependency-intelligence`, `security-audit`, `security-auditor` |
+| 10 | Cloud e infraestrutura | 6 | 20 | — | — | `udp_infrastructure` | `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `firebase-engineering`, `firebase-zero-cost` |
+| 11 | Comunicação e transmissão digital | 4 | 20 | — | — | — | `competitive-benchmarking`, `multi-stream-rendering`, `performance-engineer`, `webrtc-engineer` |
+| 12 | Jogos e experiências interativas | 1 | 20 | — | — | — | `game-loop` |
+| 13 | Automação e produtividade | 1 | 20 | — | — | — | `pdf-ocr` |
+| 14 | Testes, qualidade e desempenho | 6 | 20 | `udp_performance` | `udp_testing` | — | `automated-testing`, `performance-engineering`, `regression-tester`, `regression-testing`, `self-verification`, `visual-regression` |
+| 15 | Gestão de projetos e publicação | 4 | 20 | — | — | `udp_release` | `github-maintainer`, `release-check`, `release-engineering`, `release-manager` |
+| 16 | Educação | 1 | 20 | — | — | — | `lesson-design` |
+| 17 | Marketing e produção de conteúdo | 1 | 20 | — | — | `udp_seo` | `blog-editor` |
+| 18 | Administração empresarial | 0 | 20 | — | — | — | — |
+| 19 | Análise de dados e pesquisa de mercado | 2 | 20 | `udp_research` | — | — | `competitive-research`, `spreadsheet-report` |
+| 20 | Gestão financeira | 0 | 20 | — | — | — | — |
+
+## Colaboração entre departamentos · Cross-department collaboration
+
+Arestas da seção Colaboração das skills que apontam para outro departamento. O grafo não tem ciclos.
+
+| De → para | Colaborações |
+|---|---:|
+| Inteligência artificial e orquestração → Automação e produtividade | 2 |
+| Inteligência artificial e orquestração → Backend e APIs | 1 |
+| Inteligência artificial e orquestração → Cloud e infraestrutura | 1 |
+| Inteligência artificial e orquestração → Análise de dados e pesquisa de mercado | 1 |
+| Inteligência artificial e orquestração → Testes, qualidade e desempenho | 2 |
+| Inteligência artificial e orquestração → Cibersegurança defensiva | 1 |
+| Inteligência artificial e orquestração → Engenharia de software | 1 |
+| Automação e produtividade → Análise de dados e pesquisa de mercado | 1 |
+| Backend e APIs → Banco de dados | 2 |
+| Backend e APIs → Cibersegurança defensiva | 2 |
+| Backend e APIs → Engenharia de software | 1 |
+| Cloud e infraestrutura → Backend e APIs | 1 |
+| Cloud e infraestrutura → Gestão de projetos e publicação | 2 |
+| Cloud e infraestrutura → Cibersegurança defensiva | 2 |
+| Análise de dados e pesquisa de mercado → Comunicação e transmissão digital | 1 |
+| Gestão de projetos e publicação → Desenvolvimento mobile | 1 |
+| Gestão de projetos e publicação → Testes, qualidade e desempenho | 1 |
+| Gestão de projetos e publicação → Cibersegurança defensiva | 1 |
+| Design e experiência do usuário → Inteligência artificial e orquestração | 1 |
+| Design e experiência do usuário → Comunicação e transmissão digital | 1 |
+| Design e experiência do usuário → Frontend e desenvolvimento web | 2 |
+| Design e experiência do usuário → Gráficos 3D e animações | 2 |
+| Design e experiência do usuário → Testes, qualidade e desempenho | 2 |
+| Design e experiência do usuário → Cibersegurança defensiva | 1 |
+| Frontend e desenvolvimento web → Backend e APIs | 1 |
+| Frontend e desenvolvimento web → Cloud e infraestrutura | 1 |
+| Frontend e desenvolvimento web → Banco de dados | 1 |
+| Frontend e desenvolvimento web → Design e experiência do usuário | 6 |
+| Frontend e desenvolvimento web → Gráficos 3D e animações | 1 |
+| Frontend e desenvolvimento web → Testes, qualidade e desempenho | 5 |
+| Jogos e experiências interativas → Gráficos 3D e animações | 1 |
+| Gráficos 3D e animações → Design e experiência do usuário | 1 |
+| Desenvolvimento mobile → Comunicação e transmissão digital | 1 |
+| Desenvolvimento mobile → Gestão de projetos e publicação | 1 |
+| Desenvolvimento mobile → Design e experiência do usuário | 1 |
+| Desenvolvimento mobile → Cibersegurança defensiva | 1 |
+| Testes, qualidade e desempenho → Comunicação e transmissão digital | 3 |
+| Testes, qualidade e desempenho → Design e experiência do usuário | 2 |
+| Testes, qualidade e desempenho → Gráficos 3D e animações | 1 |
+| Testes, qualidade e desempenho → Engenharia de software | 2 |
+| Cibersegurança defensiva → Cloud e infraestrutura | 1 |
+| Cibersegurança defensiva → Gestão de projetos e publicação | 1 |
+| Cibersegurança defensiva → Engenharia de software | 1 |
+| Engenharia de software → Banco de dados | 1 |

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Conteúdo · design instrucional"
+  department: "education"
   reviewed: "2026-12-13"
 ---
 # Plano de aula

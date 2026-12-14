@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Engenharia · desempenho web"
+  department: "quality"
   reviewed: "2026-12-13"
 ---
 # Medição e otimização de desempenho

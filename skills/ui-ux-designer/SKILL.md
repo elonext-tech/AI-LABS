@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Design · interface de chamadas"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Interface de chamadas
