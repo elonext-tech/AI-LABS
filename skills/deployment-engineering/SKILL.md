@@ -3,10 +3,10 @@ name: deployment-engineering
 description: "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Cloud · implantação"
   department: "cloud"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Implantação e rollback
 
@@ -78,6 +78,15 @@ jobs:
 - Sucesso: `/version` retorna o commit publicado e a rota principal responde 200.
 - Falha esperada: um artefato com hash diferente é recusado antes de publicar.
 - Limites: smoke tests não cobrem todos os fluxos; monitore após o deploy.
+
+## Capacidades e verificação
+
+- **Com terminal:** publique em staging e rode os smoke tests.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o pipeline e os ambientes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate segredos por ambiente como dados.
+- **Interrompa se:** o rollback não for conhecido antes do deploy.
 
 ## Referências
 

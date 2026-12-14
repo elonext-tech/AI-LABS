@@ -2829,6 +2829,51 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "cost-optimization|market-sizing": {
+   "decision": "distinct",
+   "reason": "distintas: market-sizing estima mercado e receita; cost-optimization estima custo de infraestrutura. cost-optimization fica no top-3.",
+   "signals": {
+    "selection": "estimar quanto vai custar o servidor com mil usuários"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "firebase-engineering|firebase-zero-cost": {
+   "decision": "distinct",
+   "reason": "complementares: firebase-engineering trata regras e modelo; firebase-zero-cost trata leituras e cota. firebase-zero-cost fica no top-3, sem fusão.",
+   "signals": {
+    "selection": "o Firestore está cobrando leituras demais"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "multi-stream-rendering|webxr-experiences": {
+   "decision": "distinct",
+   "reason": "distintas: multi-stream-rendering renderiza grades de vídeo de reunião; webxr-experiences trata VR e AR. Coincidência lexical em \"navegador\"; multi-stream-rendering fica no top-3.",
+   "signals": {
+    "selection": "reunião com muitas câmeras deixa o navegador lento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-engineering|event-streaming": {
+   "decision": "distinct",
+   "reason": "distintas: variação de IDF da fase 7.0; backend-engineering continua no top-3 e event-streaming trata logs de eventos. Sem fusão.",
+   "signals": {
+    "selection": "o consumidor da fila processa a mesma mensagem duas vezes"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-for-frontend|distributed-systems-design": {
+   "decision": "distinct",
+   "reason": "distintas: variação de IDF da fase 7.0; distributed-systems-design continua no top-3 e backend-for-frontend agrega chamadas para uma tela. Sem fusão.",
+   "signals": {
+    "selection": "dois serviços ficam com dados diferentes depois de uma falha de rede"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

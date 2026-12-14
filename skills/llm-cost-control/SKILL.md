@@ -1,6 +1,6 @@
 ---
 name: llm-cost-control
-description: "Use para entender e controlar a fatura de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization)."
+description: "Use para entender e controlar a fatura (a conta) de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization)."
 license: MIT
 metadata:
   version: "7.0.0"

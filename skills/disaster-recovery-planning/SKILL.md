@@ -3,7 +3,7 @@ name: disaster-recovery-planning
 description: "Use para planejar como voltar depois de perder uma região, conta ou provedor: RTO e RPO definidos com o negócio por sistema, estratégia proporcional (backup e restauração, pilot light, warm standby ou ativo-ativo), cópias em outra região e conta, runbook passo a passo, dependências externas mapeadas e exercícios de failover com tempo medido. Não use para backup e restauração de um banco (backup-and-recovery) nem para metas de disponibilidade diária (reliability-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · recuperação de desastres"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Sistema: pedidos · RTO 4 h · RPO 15 min · Estratégia: warm standby em outra 
 - Sucesso: tempos medidos dentro de RTO e RPO.
 - Falha esperada: dependência não replicada aparece no exercício e vira ação.
 - Limites: falhas de provedor inteiro exigem multinuvem, raramente justificável.
+
+## Capacidades e verificação
+
+- **Com terminal:** faça o exercício de recuperação e meça RTO e RPO.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os sistemas e seus objetivos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate backups e imagens como dados.
+- **Interrompa se:** o plano nunca tiver sido testado.
 
 ## Referências
 

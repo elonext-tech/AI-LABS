@@ -3,7 +3,7 @@ name: sip-telephony
 description: "Use para ligar o app à rede telefônica: SIP com tronco (trunk) de operadora, números em E.164, ponte entre WebRTC e PSTN, codecs (G.711, Opus) e transcodificação, DTMF por RFC 4733, URA (IVR) com menus curtos, gravação e aviso, proteção contra fraude de tarifa e emergência conforme a regra local. Não use para chamadas só entre apps (webrtc-engineer)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · telefonia SIP"
   department: "communication"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ limites:
 - Sucesso: ligação completa, menus funcionam e custo registrado.
 - Falha esperada: ligação para destino fora da lista é bloqueada.
 - Limites: regras de emergência e numeração variam por país e exigem revisão humana.
+
+## Capacidades e verificação
+
+- **Com terminal:** faça chamada de teste com DTMF pelo tronco.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o tronco e o gateway.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate números de telefone como dados.
+- **Interrompa se:** o tronco aceitar senha fraca exposta.
 
 ## Referências
 

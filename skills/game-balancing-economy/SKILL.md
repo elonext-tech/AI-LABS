@@ -3,7 +3,7 @@ name: game-balancing-economy
 description: "Use para balancear dificuldade e economia de jogos: curva de dificuldade e de progressão, economia com fonte e dreno de moedas, planilha de parâmetros, simulação antes de lançar, telemetria por fase, ajustes por configuração remota, e cuidado com compras e caixas de recompensa conforme a lei. Não use para compras dentro do app em si (in-app-purchases) nem para testes com jogadores (playtesting-analytics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · balanceamento"
   department: "games"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ for nome, minutos in perfis.items():
 - Sucesso: tempo por fase e saldo dentro das metas.
 - Falha esperada: parâmetro que cria inflação aparece na simulação.
 - Limites: simulação não substitui comportamento real.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule a economia por sessões e compare fontes e drenos.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** a curva e as tabelas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de progressão como dados.
+- **Interrompa se:** as probabilidades não puderem ser divulgadas.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: video-player-engineering
 description: "Use para construir ou corrigir o player de vídeo na web: HLS nativo no Safari e hls.js com Media Source Extensions (MSE) nos demais, tempo de início (startup) medido, buffer e troca de qualidade, autoplay só sem som, legendas e controles acessíveis, tratamento de erro com nova tentativa, métricas de travamento e pré-carregamento consciente de dados. Não use para gerar o fluxo (adaptive-bitrate-streaming) nem para vídeo de chamada (multi-stream-rendering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · player de vídeo"
   department: "communication"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ if (video.canPlayType('application/vnd.apple.mpegurl')) {
 - Sucesso: início e travamentos dentro da meta nos navegadores-alvo.
 - Falha esperada: queda de rede gera nova tentativa e não tela preta.
 - Limites: comportamento varia por aparelho e sistema.
+
+## Capacidades e verificação
+
+- **Com terminal:** toque nos navegadores com e sem MSE.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o player e o manifesto.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate vídeos do cliente como dados.
+- **Interrompa se:** o autoplay exigir som.
 
 ## Referências
 

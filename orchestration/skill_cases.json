@@ -95,12 +95,14 @@
       "scenarios": [{"type": "success", "situation": "subcomando com saída --json", "expect": [["--json"], ["stdout"]]}, {"type": "failure", "situation": "script trava no CI", "expect": [["sem tty"]]}, {"type": "invalid", "situation": "segredo passado por flag", "expect": [["nunca por flag"]]}, {"type": "ambiguous", "situation": "flag, variável ou arquivo de configuração", "expect": [["precedência"]]}, {"type": "adverse", "situation": "comando destrutivo chamado em script", "expect": [["--dry-run"]]}]
     },
     "cloudflare-engineer": {
-      "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]]],
-      "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]]
+      "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]], ["o app recebe 401 do Worker mas o site funciona", ["cloudflare-engineer"]]],
+      "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]],
+      "scenarios": [{"type": "success", "situation": "tabela de contrato executada", "expect": [["tabela de contrato"]]}, {"type": "failure", "situation": "CORS falha só no navegador", "expect": [["preflight"]]}, {"type": "invalid", "situation": "renomear campo", "expect": [["adicione campos"]]}, {"type": "ambiguous", "situation": "idempotência", "expect": [["idempotente"]]}, {"type": "adverse", "situation": "cliente sem código", "expect": [["não verificado"]]}]
     },
     "cloudflare-engineering": {
-      "queries": [["configurar bindings KV e D1 no wrangler", ["cloudflare-engineering"]], ["deploy a Cloudflare Worker with a staging environment", ["cloudflare-engineering"]]],
-      "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]]
+      "queries": [["configurar bindings KV e D1 no wrangler", ["cloudflare-engineering"]], ["deploy a Cloudflare Worker with a staging environment", ["cloudflare-engineering"]], ["Worker da Cloudflare com KV e D1 no wrangler.jsonc", ["cloudflare-engineering"]]],
+      "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]],
+      "scenarios": [{"type": "success", "situation": "tipos gerados e testes locais", "expect": [["wrangler types"]]}, {"type": "failure", "situation": "env.X indefinido", "expect": [["binding ausente"]]}, {"type": "invalid", "situation": "segredo em vars", "expect": [["wrangler secret put"]]}, {"type": "ambiguous", "situation": "KV ou D1", "expect": [["durable objects"]]}, {"type": "adverse", "situation": "CPU excedida", "expect": [["queues"]]}]
     },
     "code-preservation": {
       "queries": [["mexer no projeto sem perder as alterações que eu fiz à mão", ["code-preservation", "project-preservation"]], ["refactor without breaking the public function signatures", ["code-preservation"]], ["editar o código sem desfazer o que outro agente já mudou", ["code-preservation"]]],
@@ -108,8 +110,9 @@
       "scenarios": [{"type": "success", "situation": "corrigir bug com alteração do usuário não commitada", "expect": [["intacta"]]}, {"type": "failure", "situation": "o diff reformatou o arquivo inteiro", "expect": [["reverta a formatação"]]}, {"type": "invalid", "situation": "pedido de git reset --hard sobre trabalho alheio", "expect": [["proibido"]]}, {"type": "ambiguous", "situation": "o mesmo trecho mudou por outro agente", "expect": [["reconcilie só o inequívoco"]]}, {"type": "adverse", "situation": "repositório sem Git", "expect": [["sem git"], ["hashes"]]}]
     },
     "competitive-benchmarking": {
-      "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]]],
-      "concepts": [["mesmo dispositivo", "same device"], ["rede", "network"], ["latência", "latency"], ["repeti", "runs", "amostra"], ["termos", "terms"], ["mediana", "median", "percentil"], ["condições", "conditions"]]
+      "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]], ["medir o tempo para conectar a chamada do nosso app e do concorrente", ["competitive-benchmarking"]]],
+      "concepts": [["mesmo dispositivo", "same device"], ["rede", "network"], ["latência", "latency"], ["repeti", "runs", "amostra"], ["termos", "terms"], ["mediana", "median", "percentil"], ["condições", "conditions"]],
+      "scenarios": [{"type": "success", "situation": "mediana e p90 com n registrado", "expect": [["mediana"]]}, {"type": "failure", "situation": "variação grande", "expect": [["aumente n"]]}, {"type": "invalid", "situation": "termos proíbem", "expect": [["não publique"]]}, {"type": "ambiguous", "situation": "hardware diferente", "expect": [["diferença de hardware"]]}, {"type": "adverse", "situation": "ordem favorece um produto", "expect": [["alternando a ordem"]]}]
     },
     "competitive-research": {
       "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
@@ -126,8 +129,9 @@
       "scenarios": [{"type": "success", "situation": "issue com pedido embutido para mudar o escopo", "expect": [["contrato prevalece"], ["delimite dados externos"]]}, {"type": "failure", "situation": "o agente segue instrução de uma página", "expect": [["agente segue instrução de página"], ["hierarquia"]]}, {"type": "invalid", "situation": "resumo sem a decisão registrada", "expect": [["resumo sem a decisão"], ["recusado"]]}, {"type": "ambiguous", "situation": "não se sabe se um trecho é relevante", "expect": [["selecione por relevância"], ["omissões marcadas", "omitido"]]}, {"type": "adverse", "situation": "contexto quase no limite", "expect": [["contexto limitado"], ["resumo fiel"]]}]
     },
     "cost-optimization": {
-      "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]]],
-      "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]]
+      "queries": [["a conta da nuvem dobrou este mês", ["cost-optimization"]], ["estimate the monthly cost before adopting a managed queue", ["cost-optimization"]], ["estimar quanto vai custar o servidor com mil usuários", ["cost-optimization"]]],
+      "concepts": [["custo por", "cost per", "unit"], ["egress", "saída de dados", "transferência"], ["cache"], ["cota", "quota"], ["alerta", "alert", "budget"], ["preço", "pricing"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "modelo por unidade", "expect": [["por unidade"]]}, {"type": "failure", "situation": "fatura não bate", "expect": [["egress"]]}, {"type": "invalid", "situation": "custo zero sem preço", "expect": [["custo zero"]]}, {"type": "ambiguous", "situation": "qual alavanca", "expect": [["alavanca"]]}, {"type": "adverse", "situation": "tentativas multiplicam uso", "expect": [["tentativas repetidas"]]}]
     },
     "cross-agent-review": {
       "queries": [["pedir para outro agente revisar meu PR", ["cross-agent-review"]], ["independent model review of a diff before merge", ["cross-agent-review"]], ["segunda opinião de outra IA antes de integrar a mudança", ["cross-agent-review"]]],
@@ -145,8 +149,9 @@
       "scenarios": [{"type": "success", "situation": "decisão registrada com rollback", "expect": [["rollback"]]}, {"type": "failure", "situation": "hash diverge", "expect": [["não force"]]}, {"type": "invalid", "situation": "nome parecido", "expect": [["typosquatting"]]}, {"type": "ambiguous", "situation": "versão maior do Dependabot", "expect": [["versão maior"]]}, {"type": "adverse", "situation": "aviso sem correção", "expect": [["alcançável"]]}]
     },
     "deployment-engineering": {
-      "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]]],
-      "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]]
+      "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]], ["voltar o site para a versão anterior depois de um deploy ruim", ["deployment-engineering"]]],
+      "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]],
+      "scenarios": [{"type": "success", "situation": "mesmo artefato nos ambientes", "expect": [["mesmo artefato"]]}, {"type": "failure", "situation": "staging diferente de produção", "expect": [["compare a configuração"]]}, {"type": "invalid", "situation": "build por ambiente", "expect": [["um build"]]}, {"type": "ambiguous", "situation": "migração", "expect": [["expandir"]]}, {"type": "adverse", "situation": "versão antiga em cache", "expect": [["service worker"]]}]
     },
     "design-system": {
       "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]], ["padronizar os componentes do app com tema claro e escuro", ["design-system"]]],
@@ -169,12 +174,14 @@
       "scenarios": [{"type": "success", "situation": "taxonomia para uma API", "expect": [["taxonomia"], ["id de correlação"]]}, {"type": "failure", "situation": "log com \"Erro: None\"", "expect": [["causa perdida"]]}, {"type": "invalid", "situation": "except: pass", "expect": [["nunca engula erro"]]}, {"type": "ambiguous", "situation": "exceção ou Result", "expect": [["result"]]}, {"type": "adverse", "situation": "mensagem técnica na tela", "expect": [["mensagem técnica na tela"]]}]
     },
     "firebase-engineering": {
-      "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]]],
-      "concepts": [["emulator", "emulador"], ["request.auth"], ["@firebase/rules-unit-testing", "rules-unit-testing"], ["Admin SDK"], ["índice", "index"], ["App Check"], ["Cloud Functions", "funç"], ["custom claim"]]
+      "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]], ["regras do Firestore deixam qualquer usuário ler tudo", ["firebase-engineering"]]],
+      "concepts": [["emulator", "emulador"], ["request.auth"], ["@firebase/rules-unit-testing", "rules-unit-testing"], ["Admin SDK"], ["índice", "index"], ["App Check"], ["Cloud Functions", "funç"], ["custom claim"]],
+      "scenarios": [{"type": "success", "situation": "tabela de acesso testada", "expect": [["tabela de acesso"]]}, {"type": "failure", "situation": "permission-denied", "expect": [["regra exige"]]}, {"type": "invalid", "situation": "Admin SDK no cliente", "expect": [["admin sdk"]]}, {"type": "ambiguous", "situation": "custom claims", "expect": [["custom claims"]]}, {"type": "adverse", "situation": "teste em produção", "expect": [["connectfirestoreemulator"]]}]
     },
     "firebase-zero-cost": {
-      "queries": [["o Firestore está estourando a cota grátis de leituras", ["firebase-zero-cost"]], ["reduce Firestore reads from realtime listeners", ["firebase-zero-cost"]]],
-      "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]]
+      "queries": [["o Firestore está estourando a cota grátis de leituras", ["firebase-zero-cost"]], ["reduce Firestore reads from realtime listeners", ["firebase-zero-cost"]], ["o Firestore está cobrando leituras demais", ["firebase-zero-cost"]]],
+      "concepts": [["Spark"], ["leitura", "read"], ["listener", "onSnapshot"], ["cache"], ["paginação", "pagination", "limit("], ["count()", "agrega", "aggregat"], ["orçamento", "budget"], ["Blaze"]],
+      "scenarios": [{"type": "success", "situation": "modelo de leituras por sessão", "expect": [["leituras por sessão"]]}, {"type": "failure", "situation": "leituras explodem", "expect": [["listener recriado"]]}, {"type": "invalid", "situation": "sem limit", "expect": [["limit()"]]}, {"type": "ambiguous", "situation": "agregação", "expect": [["count()"]]}, {"type": "adverse", "situation": "pico estoura cota", "expect": [["reconexões"]]}]
     },
     "frontend-engineering": {
       "queries": [["componente React renderiza várias vezes e perde o estado", ["frontend-engineering"]], ["sync the filter state with the URL in a single-page app", ["frontend-engineering"]], ["o botão de salvar envia duas vezes e o estado fica errado", ["frontend-engineering"]]],
@@ -187,8 +194,9 @@
       "scenarios": [{"type": "success", "situation": "fatia vertical com banco e tela", "expect": [["fatia vertical"], ["expandir e depois contrair"]]}, {"type": "failure", "situation": "tela e banco divergem", "expect": [["correlação"]]}, {"type": "invalid", "situation": "autorização só no cliente", "expect": [["autorização sobre o recurso"]]}, {"type": "ambiguous", "situation": "funcionalidade incompleta", "expect": [["feature flag"]]}, {"type": "adverse", "situation": "serviço indisponível", "expect": [["dublê"]]}]
     },
     "game-loop": {
-      "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]]],
-      "concepts": [["requestAnimationFrame"], ["passo fixo", "fixed step", "fixed timestep"], ["acumulador", "accumulator"], ["interpola"], ["espiral", "spiral"], ["visibilitychange", "aba oculta", "background tab"], ["determin"]]
+      "queries": [["o jogo roda mais rápido em monitor de 144 Hz", ["game-loop"]], ["implement a fixed timestep game loop with interpolation", ["game-loop"]], ["o jogo acelera quando a aba volta a ficar visível", ["game-loop"]]],
+      "concepts": [["requestAnimationFrame"], ["passo fixo", "fixed step", "fixed timestep"], ["acumulador", "accumulator"], ["interpola"], ["espiral", "spiral"], ["visibilitychange", "aba oculta", "background tab"], ["determin"]],
+      "scenarios": [{"type": "success", "situation": "passo fixo com interpolação", "expect": [["passo fixo"]]}, {"type": "failure", "situation": "velocidade diferente por monitor", "expect": [["por tempo"]]}, {"type": "invalid", "situation": "atravessa paredes", "expect": [["detecção contínua"]]}, {"type": "ambiguous", "situation": "aba oculta", "expect": [["visibility", "visibilidade"]]}, {"type": "adverse", "situation": "replays divergem", "expect": [["semente"]]}]
     },
     "github-maintainer": {
       "queries": [["arrumar o repositório no GitHub antes de deixar público", ["github-maintainer"]], ["review workflow permissions and branch protection", ["github-maintainer"]]],
@@ -284,8 +292,9 @@
       "scenarios": [{"type": "success", "situation": "duas entregas independentes integradas", "expect": [["ordem topológica"], ["testes de cada entrega"]]}, {"type": "failure", "situation": "dois agentes editaram o mesmo arquivo", "expect": [["regra de dono"], ["integre manualmente"]]}, {"type": "invalid", "situation": "edição fora dos arquivos do contrato", "expect": [["fora dos arquivos do contrato"], ["recusada"]]}, {"type": "ambiguous", "situation": "partes sem interface definida", "expect": [["contrato de interface"], ["pause e defina"]]}, {"type": "adverse", "situation": "custo estourou", "expect": [["custo estourou"], ["limites"]]}]
     },
     "multi-stream-rendering": {
-      "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]]],
-      "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]]
+      "queries": [["grade com vários vídeos da reunião piscando", ["multi-stream-rendering"]], ["render a grid of 16 remote video streams efficiently", ["multi-stream-rendering"]], ["reunião com muitas câmeras deixa o navegador lento", ["multi-stream-rendering"]]],
+      "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]],
+      "scenarios": [{"type": "success", "situation": "chave estável por fonte", "expect": [["chave estável"]]}, {"type": "failure", "situation": "vídeos piscam", "expect": [["chave por índice"]]}, {"type": "invalid", "situation": "resolução maior que o tile", "expect": [["camadas menores"]]}, {"type": "ambiguous", "situation": "tiles fora da tela", "expect": [["intersectionobserver"]]}, {"type": "adverse", "situation": "vídeo preto no iOS", "expect": [["playsinline"]]}]
     },
     "parallax-engineering": {
       "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]], ["camadas do fundo se movem com o mouse", ["parallax-engineering"]]],
@@ -297,8 +306,9 @@
       "concepts": [["camada de texto", "text layer"], ["OCR"], ["Tesseract", "OCRmyPDF"], ["DPI", "resolução"], ["idioma", "language"], ["tabela", "table"], ["confiança", "confidence"], ["pdftotext", "pdfplumber", "pypdf"]]
     },
     "performance-engineer": {
-      "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]]],
-      "concepts": [["getStats"], ["framesDropped"], ["framesDecoded"], ["jitter"], ["qualityLimitationReason"], ["CPU"], ["delta"], ["inbound-rtp", "outbound-rtp"]]
+      "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]], ["medir quadros congelados e jitter durante a chamada", ["performance-engineer"]]],
+      "concepts": [["getStats"], ["framesDropped"], ["framesDecoded"], ["jitter"], ["qualityLimitationReason"], ["CPU"], ["delta"], ["inbound-rtp", "outbound-rtp"]],
+      "scenarios": [{"type": "success", "situation": "quadros perdidos por intervalo", "expect": [["quadros perdidos"]]}, {"type": "failure", "situation": "campo undefined", "expect": [["não implementa"]]}, {"type": "invalid", "situation": "valores negativos", "expect": [["ssrc"]]}, {"type": "ambiguous", "situation": "limitar codificação", "expect": [["setparameters"]]}, {"type": "adverse", "situation": "sem acesso ao outro lado", "expect": [["declare a limitação"]]}]
     },
     "performance-engineering": {
       "queries": [["o site ficou lento depois da última versão", ["performance-engineering"]], ["improve LCP and INP on the product page", ["performance-engineering"]]],
@@ -482,8 +492,9 @@
       "scenarios": [{"type": "success", "situation": "adaptador e dispositivo checados", "expect": [["requestadapter"]]}, {"type": "failure", "situation": "requestDevice rejeita", "expect": [["peça menos"]]}, {"type": "invalid", "situation": "navigator.gpu basta", "expect": [["não basta"]]}, {"type": "ambiguous", "situation": "qual alternativa", "expect": [["webgl 2"]]}, {"type": "adverse", "situation": "contexto perdido", "expect": [["webglcontextlost"]]}]
     },
     "webrtc-engineer": {
-      "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
-      "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]]
+      "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]], ["a chamada não reconecta depois que a rede troca", ["webrtc-engineer"]]],
+      "concepts": [["ICE"], ["STUN"], ["TURN"], ["getStats"], ["candidate", "candidato"], ["codec"], ["restartIce", "ICE restart"], ["chrome://webrtc-internals", "webrtc-internals"], ["jitter"]],
+      "scenarios": [{"type": "success", "situation": "perfect negotiation", "expect": [["perfect negotiation", "negociação"]]}, {"type": "failure", "situation": "falha no 4G", "expect": [["turn"]]}, {"type": "invalid", "situation": "conecta sem áudio", "expect": [["recvonly"]]}, {"type": "ambiguous", "situation": "relay ausente", "expect": [["relay"]]}, {"type": "adverse", "situation": "credencial expirada", "expect": [["hora do servidor"]]}]
     },
     "client-routing": {
       "queries": [["o botão voltar do navegador não funciona na minha SPA", ["client-routing"]], ["links profundos para uma tela do app dão 404 ao recarregar", ["client-routing"]], ["restore scroll position when the user navigates back", ["client-routing"]]],
@@ -1007,199 +1018,248 @@
     },
     "docker-containers": {
       "queries": [["imagem Docker do app tem 2 GB", ["docker-containers"]], ["Dockerfile multi-stage build running as non-root", ["docker-containers"]], ["contêiner roda como root em produção", ["docker-containers"]]],
-      "concepts": [["dockerfile"], ["multi-stage"], ["não root", "non-root"], ["imagem base", "base image"], [".dockerignore"], ["healthcheck"], ["camada", "layer"], ["digest"]]
+      "concepts": [["dockerfile"], ["multi-stage"], ["não root", "non-root"], ["imagem base", "base image"], [".dockerignore"], ["healthcheck"], ["camada", "layer"], ["digest"]],
+      "scenarios": [{"type": "success", "situation": "multi-stage", "expect": [["multi-stage"]]}, {"type": "failure", "situation": "build lento", "expect": [["cache"]]}, {"type": "invalid", "situation": "segredo na imagem", "expect": [[".dockerignore"]]}, {"type": "ambiguous", "situation": "imagem base", "expect": [["hardened", "base"]]}, {"type": "adverse", "situation": "contêiner não para", "expect": [["sinais"]]}]
     },
     "kubernetes-workloads": {
       "queries": [["pods reiniciando sem parar no Kubernetes", ["kubernetes-workloads"]], ["readiness and liveness probes plus resource requests", ["kubernetes-workloads"]], ["deploy no cluster derruba o serviço por alguns segundos", ["kubernetes-workloads"]]],
-      "concepts": [["deployment"], ["readiness"], ["liveness"], ["requests"], ["limits"], ["poddisruptionbudget"], ["rolling"], ["namespace"]]
+      "concepts": [["deployment"], ["readiness"], ["liveness"], ["requests"], ["limits"], ["poddisruptionbudget"], ["rolling"], ["namespace"]],
+      "scenarios": [{"type": "success", "situation": "probes corretas", "expect": [["readiness"]]}, {"type": "failure", "situation": "reinício em cascata", "expect": [["liveness depende"]]}, {"type": "invalid", "situation": "OOMKilled", "expect": [["oomkilled"]]}, {"type": "ambiguous", "situation": "limite de CPU", "expect": [["estrangulando"]]}, {"type": "adverse", "situation": "erros a cada deploy", "expect": [["encerramento gracioso"]]}]
     },
     "infrastructure-as-code": {
       "queries": [["criar a infraestrutura da nuvem por código em vez do console", ["infrastructure-as-code"]], ["Terraform remote state locking and plan review", ["infrastructure-as-code"]], ["alguém mudou a configuração no console e o Terraform quer desfazer", ["infrastructure-as-code"]]],
-      "concepts": [["terraform"], ["opentofu"], ["estado", "state"], ["plan"], ["módulo", "module"], ["drift"], ["bloqueio", "lock"], ["revisão", "review"]]
+      "concepts": [["terraform"], ["opentofu"], ["estado", "state"], ["plan"], ["módulo", "module"], ["drift"], ["bloqueio", "lock"], ["revisão", "review"]],
+      "scenarios": [{"type": "success", "situation": "estado remoto com bloqueio", "expect": [["bloqueio"]]}, {"type": "failure", "situation": "recurso recriado", "expect": [["substituição"]]}, {"type": "invalid", "situation": "apply sem revisão", "expect": [["apply local"]]}, {"type": "ambiguous", "situation": "Terraform ou OpenTofu", "expect": [["opentofu"]]}, {"type": "adverse", "situation": "segredo no estado", "expect": [["estado com acesso amplo"]]}]
     },
     "cloud-iam-least-privilege": {
       "queries": [["usuário da aplicação tem permissão de administrador na nuvem", ["cloud-iam-least-privilege"]], ["least privilege IAM roles for services", ["cloud-iam-least-privilege"]], ["revisar quem tem acesso à conta da AWS", ["cloud-iam-least-privilege"]]],
-      "concepts": [["iam"], ["menor privilégio", "least privilege"], ["papel", "role"], ["política", "policy"], ["chave de acesso", "access key"], ["mfa"], ["revisão de acesso", "access review"], ["conta raiz", "root account"]]
+      "concepts": [["iam"], ["menor privilégio", "least privilege"], ["papel", "role"], ["política", "policy"], ["chave de acesso", "access key"], ["mfa"], ["revisão de acesso", "access review"], ["conta raiz", "root account"]],
+      "scenarios": [{"type": "success", "situation": "papel mínimo por serviço", "expect": [["menor privilégio", "least"]]}, {"type": "failure", "situation": "vazamento vira desastre", "expect": [["administrador"]]}, {"type": "invalid", "situation": "conta raiz no dia a dia", "expect": [["conta raiz"]]}, {"type": "ambiguous", "situation": "chave ou credencial curta", "expect": [["longa duração"]]}, {"type": "adverse", "situation": "permissão acumulada", "expect": [["ninguém revisa"]]}]
     },
     "cloud-networking": {
       "queries": [["banco de dados está acessível pela internet", ["cloud-networking"]], ["VPC private subnets and security groups", ["cloud-networking"]], ["serviço interno não consegue falar com o banco na nuvem", ["cloud-networking"]]],
-      "concepts": [["vpc"], ["sub-rede privada", "private subnet"], ["grupo de segurança", "security group"], ["firewall"], ["nat"], ["endpoint privado", "private endpoint"], ["cidr"], ["saída", "egress"]]
+      "concepts": [["vpc"], ["sub-rede privada", "private subnet"], ["grupo de segurança", "security group"], ["firewall"], ["nat"], ["endpoint privado", "private endpoint"], ["cidr"], ["saída", "egress"]],
+      "scenarios": [{"type": "success", "situation": "sub-rede privada", "expect": [["privad"]]}, {"type": "failure", "situation": "conexão recusada", "expect": [["rota faltando"]]}, {"type": "invalid", "situation": "banco exposto", "expect": [["ip público"]]}, {"type": "ambiguous", "situation": "faixas CIDR", "expect": [["cidr"]]}, {"type": "adverse", "situation": "custo de saída", "expect": [["nat"]]}]
     },
     "serverless-functions": {
       "queries": [["função Lambda demora na primeira chamada", ["serverless-functions"]], ["Cloud Run cold start, timeout and concurrency", ["serverless-functions"]], ["função serverless processa o mesmo evento duas vezes", ["serverless-functions"]]],
-      "concepts": [["serverless"], ["lambda"], ["cold start", "partida a frio"], ["timeout"], ["concorrência", "concurrency"], ["idempot"], ["fila de mensagens mortas", "dead-letter"], ["cloud run"]]
+      "concepts": [["serverless"], ["lambda"], ["cold start", "partida a frio"], ["timeout"], ["concorrência", "concurrency"], ["idempot"], ["fila de mensagens mortas", "dead-letter"], ["cloud run"]],
+      "scenarios": [{"type": "success", "situation": "handler idempotente", "expect": [["idempotência"]]}, {"type": "failure", "situation": "primeira chamada lenta", "expect": [["inicialização"]]}, {"type": "invalid", "situation": "concorrência sem limite", "expect": [["concorrência"]]}, {"type": "ambiguous", "situation": "fila de mortas", "expect": [["mensagens mortas"]]}, {"type": "adverse", "situation": "evento duplicado", "expect": [["duas vezes"]]}]
     },
     "disaster-recovery-planning": {
       "queries": [["plano para se a região inteira da nuvem cair", ["disaster-recovery-planning"]], ["define RTO and RPO and test failover to another region", ["disaster-recovery-planning"]], ["quanto tempo ficamos fora do ar se perdermos o datacenter", ["disaster-recovery-planning"]]],
-      "concepts": [["rto"], ["rpo"], ["região", "region"], ["failover"], ["exercício", "drill"], ["piloto", "pilot light"], ["runbook"], ["backup"]]
+      "concepts": [["rto"], ["rpo"], ["região", "region"], ["failover"], ["exercício", "drill"], ["piloto", "pilot light"], ["runbook"], ["backup"]],
+      "scenarios": [{"type": "success", "situation": "RTO e RPO definidos", "expect": [["rto"], ["rpo"]]}, {"type": "failure", "situation": "plano nunca testado", "expect": [["exercícios"]]}, {"type": "invalid", "situation": "backup na mesma conta", "expect": [["outra conta"]]}, {"type": "ambiguous", "situation": "estratégia", "expect": [["warm standby"]]}, {"type": "adverse", "situation": "TTL alto", "expect": [["ttl"]]}]
     },
     "dns-tls-certificates": {
       "queries": [["certificado HTTPS do site expirou", ["dns-tls-certificates"]], ["DNS records TTL and Let's Encrypt renewal", ["dns-tls-certificates"]], ["trocar o domínio de provedor sem deixar o site fora do ar", ["dns-tls-certificates"]]],
-      "concepts": [["dns"], ["ttl"], ["certificado", "certificate"], ["acme"], ["renovação", "renewal"], ["caa"], ["cname"], ["registro a", "a record"]]
+      "concepts": [["dns"], ["ttl"], ["certificado", "certificate"], ["acme"], ["renovação", "renewal"], ["caa"], ["cname"], ["registro a", "a record"]],
+      "scenarios": [{"type": "success", "situation": "renovação automática", "expect": [["renovação"]]}, {"type": "failure", "situation": "certificado expirou", "expect": [["sem alerta"]]}, {"type": "invalid", "situation": "CNAME para recurso apagado", "expect": [["subdomínio"]]}, {"type": "ambiguous", "situation": "CAA", "expect": [["caa"]]}, {"type": "adverse", "situation": "e-mail parou", "expect": [["mx"]]}]
     },
     "autoscaling-capacity": {
       "queries": [["o servidor não aguenta o pico da Black Friday", ["autoscaling-capacity"]], ["horizontal autoscaling policy based on metrics", ["autoscaling-capacity"]], ["planejar capacidade para o crescimento do próximo ano", ["autoscaling-capacity"]]],
-      "concepts": [["autoscaling", "escalonamento automático"], ["capacidade", "capacity"], ["pico", "peak"], ["teste de carga", "load test"], ["métrica", "metric"], ["mínimo", "minimum"], ["cota", "quota"], ["horizontal"]]
+      "concepts": [["autoscaling", "escalonamento automático"], ["capacidade", "capacity"], ["pico", "peak"], ["teste de carga", "load test"], ["métrica", "metric"], ["mínimo", "minimum"], ["cota", "quota"], ["horizontal"]],
+      "scenarios": [{"type": "success", "situation": "escala por métrica certa", "expect": [["métrica"]]}, {"type": "failure", "situation": "escala tarde", "expect": [["e/s"]]}, {"type": "invalid", "situation": "máximo sem considerar conexões", "expect": [["conexões"]]}, {"type": "ambiguous", "situation": "janela de estabilização", "expect": [["estabilização"]]}, {"type": "adverse", "situation": "pico bate na cota", "expect": [["cota"]]}]
     },
     "environment-management": {
       "queries": [["staging é diferente de produção e os bugs só aparecem depois", ["environment-management"]], ["ephemeral preview environments per pull request", ["environment-management"]], ["separar contas da nuvem por ambiente", ["environment-management"]]],
-      "concepts": [["ambiente", "environment"], ["staging"], ["produção", "production"], ["paridade", "parity"], ["efêmero", "ephemeral"], ["preview"], ["configuração", "configuration"], ["dados fictícios", "synthetic data"]]
+      "concepts": [["ambiente", "environment"], ["staging"], ["produção", "production"], ["paridade", "parity"], ["efêmero", "ephemeral"], ["preview"], ["configuração", "configuration"], ["dados fictícios", "synthetic data"]],
+      "scenarios": [{"type": "success", "situation": "paridade entre ambientes", "expect": [["parity", "paridade"]]}, {"type": "failure", "situation": "bug só em produção", "expect": [["versões ou serviços diferentes"]]}, {"type": "invalid", "situation": "dado real em teste", "expect": [["anonimizar"]]}, {"type": "ambiguous", "situation": "previews", "expect": [["previews"]]}, {"type": "adverse", "situation": "ação em produção por engano", "expect": [["indistinguíveis"]]}]
     },
     "linux-server-operations": {
       "queries": [["manter um servidor Linux atualizado e seguro", ["linux-server-operations"]], ["SSH key only login and automatic security updates", ["linux-server-operations"]], ["disco do servidor encheu e o serviço parou", ["linux-server-operations"]]],
-      "concepts": [["ssh"], ["atualizações de segurança", "security updates"], ["unattended-upgrades"], ["systemd"], ["firewall"], ["disco", "disk"], ["logrotate"], ["sudo"]]
+      "concepts": [["ssh"], ["atualizações de segurança", "security updates"], ["unattended-upgrades"], ["systemd"], ["firewall"], ["disco", "disk"], ["logrotate"], ["sudo"]],
+      "scenarios": [{"type": "success", "situation": "SSH por chave", "expect": [["ssh"]]}, {"type": "failure", "situation": "disco cheio", "expect": [["rotação"]]}, {"type": "invalid", "situation": "senha aberta", "expect": [["ssh com senha"]]}, {"type": "ambiguous", "situation": "atualizações", "expect": [["atualizações de segurança"]]}, {"type": "adverse", "situation": "servidor impossível de recriar", "expect": [["configuração manual"]]}]
     },
     "gitops-deployments": {
       "queries": [["deploy no Kubernetes direto do repositório Git", ["gitops-deployments"]], ["Argo CD sync and drift detection", ["gitops-deployments"]], ["ninguém sabe qual versão está rodando no cluster", ["gitops-deployments"]]],
-      "concepts": [["gitops"], ["argo cd"], ["sincroniza", "sync"], ["drift"], ["declarativo", "declarative"], ["pull request"], ["reverter", "revert"], ["flux"]]
+      "concepts": [["gitops"], ["argo cd"], ["sincroniza", "sync"], ["drift"], ["declarativo", "declarative"], ["pull request"], ["reverter", "revert"], ["flux"]],
+      "scenarios": [{"type": "success", "situation": "Git como fonte da verdade", "expect": [["fonte da verdade"]]}, {"type": "failure", "situation": "versão desconhecida", "expect": [["deploys manuais"]]}, {"type": "invalid", "situation": "segredo em texto puro", "expect": [["texto puro"]]}, {"type": "ambiguous", "situation": "Argo CD ou Flux", "expect": [["flux"]]}, {"type": "adverse", "situation": "mudança manual some", "expect": [["selfheal"]]}]
     },
     "load-balancing": {
       "queries": [["distribuir tráfego entre vários servidores", ["load-balancing"]], ["load balancer health checks and connection draining", ["load-balancing"]], ["usuários perdem a sessão quando o balanceador troca de servidor", ["load-balancing"]]],
-      "concepts": [["balanceador", "load balancer"], ["health check", "verificação de saúde"], ["draining", "drenagem"], ["sessão", "session"], ["tls"], ["camada 7", "layer 7"], ["round robin"], ["timeout"]]
+      "concepts": [["balanceador", "load balancer"], ["health check", "verificação de saúde"], ["draining", "drenagem"], ["sessão", "session"], ["tls"], ["camada 7", "layer 7"], ["round robin"], ["timeout"]],
+      "scenarios": [{"type": "success", "situation": "health check e drenagem", "expect": [["drenagem"]]}, {"type": "failure", "situation": "502 aleatórios", "expect": [["keep-alive"]]}, {"type": "invalid", "situation": "sessão na memória", "expect": [["estado na memória"]]}, {"type": "ambiguous", "situation": "health check do banco", "expect": [["oscilou"]]}, {"type": "adverse", "situation": "todas as instâncias fora", "expect": [["todas as instâncias"]]}]
     },
     "cloud-migration-planning": {
       "queries": [["migrar o sistema do servidor da empresa para a nuvem", ["cloud-migration-planning"]], ["rehost versus replatform versus refactor", ["cloud-migration-planning"]], ["inventário de aplicações antes de ir para a nuvem", ["cloud-migration-planning"]]],
-      "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]]
+      "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]],
+      "scenarios": [{"type": "success", "situation": "inventário e ondas", "expect": [["inventário"]]}, {"type": "failure", "situation": "corte falha", "expect": [["nunca ensaiado"]]}, {"type": "invalid", "situation": "dependência esquecida", "expect": [["dependência esquecida"]]}, {"type": "ambiguous", "situation": "estratégia", "expect": [["estratégia"]]}, {"type": "adverse", "situation": "custo maior", "expect": [["transferência de dados"]]}]
     },
     "sfu-media-servers": {
       "queries": [["chamada em grupo com 30 pessoas trava com mesh", ["sfu-media-servers"]], ["choose and scale an SFU media server like LiveKit or mediasoup", ["sfu-media-servers"]], ["servidor de mídia para reunião com muitas câmeras", ["sfu-media-servers"]]],
-      "concepts": [["sfu"], ["mesh"], ["mcu"], ["livekit"], ["mediasoup"], ["encaminha", "forward"], ["sala", "room"], ["cascata", "cascad"]]
+      "concepts": [["sfu"], ["mesh"], ["mcu"], ["livekit"], ["mediasoup"], ["encaminha", "forward"], ["sala", "room"], ["cascata", "cascad"]],
+      "scenarios": [{"type": "success", "situation": "SFU no lugar de mesh", "expect": [["sfu"]]}, {"type": "failure", "situation": "nó saturado", "expect": [["limite salas por nó"]]}, {"type": "invalid", "situation": "sem TURN 443", "expect": [["443"]]}, {"type": "ambiguous", "situation": "mesh ou SFU", "expect": [["mesh"]]}, {"type": "adverse", "situation": "nó cai", "expect": [["reconexão"]]}]
     },
     "turn-server-operations": {
       "queries": [["subir servidor TURN próprio com coturn", ["turn-server-operations"]], ["TURN credentials with time-limited REST API and capacity planning", ["turn-server-operations"]], ["custo e banda do servidor de relay das chamadas", ["turn-server-operations"]]],
-      "concepts": [["coturn"], ["turn"], ["credencial temporária", "ephemeral credential"], ["443"], ["relay"], ["banda", "bandwidth"], ["região", "region"], ["realm"]]
+      "concepts": [["coturn"], ["turn"], ["credencial temporária", "ephemeral credential"], ["443"], ["relay"], ["banda", "bandwidth"], ["região", "region"], ["realm"]],
+      "scenarios": [{"type": "success", "situation": "credencial temporária", "expect": [["temporárias"]]}, {"type": "failure", "situation": "corporativo sem mídia", "expect": [["tls na 443"]]}, {"type": "invalid", "situation": "credencial fixa no app", "expect": [["credencial fixa"]]}, {"type": "ambiguous", "situation": "banda alta", "expect": [["stun falha"]]}, {"type": "adverse", "situation": "acesso à rede interna", "expect": [["denied-peer-ip"]]}]
     },
     "adaptive-bitrate-streaming": {
       "queries": [["transmissão ao vivo para milhares de pessoas com HLS", ["adaptive-bitrate-streaming"]], ["package video as HLS and DASH with multiple renditions", ["adaptive-bitrate-streaming"]], ["reduzir o atraso da live para poucos segundos", ["adaptive-bitrate-streaming"]]],
-      "concepts": [["hls"], ["dash"], ["segmento", "segment"], ["manifesto", "playlist"], ["low-latency", "baixa latência"], ["cdn"], ["rendition"], ["cmaf"]]
+      "concepts": [["hls"], ["dash"], ["segmento", "segment"], ["manifesto", "playlist"], ["low-latency", "baixa latência"], ["cdn"], ["rendition"], ["cmaf"]],
+      "scenarios": [{"type": "success", "situation": "renditions com keyframes alinhados", "expect": [["keyframes"]]}, {"type": "failure", "situation": "live atrasada", "expect": [["baixa latência"]]}, {"type": "invalid", "situation": "playlist em cache longo", "expect": [["playlist velha"]]}, {"type": "ambiguous", "situation": "HLS ou DASH", "expect": [["dash"]]}, {"type": "adverse", "situation": "não toca no iPhone", "expect": [["codecs"]]}]
     },
     "video-transcoding": {
       "queries": [["converter vídeos enviados em várias resoluções com ffmpeg", ["video-transcoding"]], ["encoding ladder with H.264 and AV1 bitrates", ["video-transcoding"]], ["fila de processamento de vídeo demora horas", ["video-transcoding"]]],
-      "concepts": [["ffmpeg"], ["codec"], ["h.264"], ["av1"], ["escada", "ladder"], ["taxa de bits", "bitrate"], ["keyframe", "quadro-chave"], ["fila", "queue"]]
+      "concepts": [["ffmpeg"], ["codec"], ["h.264"], ["av1"], ["escada", "ladder"], ["taxa de bits", "bitrate"], ["keyframe", "quadro-chave"], ["fila", "queue"]],
+      "scenarios": [{"type": "success", "situation": "escada com GOP alinhado", "expect": [["gop"]]}, {"type": "failure", "situation": "fila trava", "expect": [["tempo limite"]]}, {"type": "invalid", "situation": "ffmpeg com privilégios", "expect": [["privilégios"]]}, {"type": "ambiguous", "situation": "H.264 ou AV1", "expect": [["av1"]]}, {"type": "adverse", "situation": "cenas rápidas", "expect": [["bitrate fixo"]]}]
     },
     "live-ingest-protocols": {
       "queries": [["receber a transmissão do OBS no nosso servidor", ["live-ingest-protocols"]], ["choose between RTMP, SRT and WHIP for contribution", ["live-ingest-protocols"]], ["a live cai quando a internet do streamer oscila", ["live-ingest-protocols"]]],
-      "concepts": [["rtmp"], ["srt"], ["whip"], ["obs"], ["chave de transmissão", "stream key"], ["ingest"], ["latência", "latency"], ["reconex", "reconnect"]]
+      "concepts": [["rtmp"], ["srt"], ["whip"], ["obs"], ["chave de transmissão", "stream key"], ["ingest"], ["latência", "latency"], ["reconex", "reconnect"]],
+      "scenarios": [{"type": "success", "situation": "SRT em rede instável", "expect": [["srt"]]}, {"type": "failure", "situation": "live cai com Wi-Fi", "expect": [["sem recuperação"]]}, {"type": "invalid", "situation": "chave vazada", "expect": [["revogue"]]}, {"type": "ambiguous", "situation": "RTMP, SRT ou WHIP", "expect": [["whip"]]}, {"type": "adverse", "situation": "servidor caiu", "expect": [["entrada reserva"]]}]
     },
     "video-player-engineering": {
       "queries": [["player de vídeo demora a começar e fica carregando", ["video-player-engineering"]], ["build a web video player with hls.js and Media Source Extensions", ["video-player-engineering"]], ["vídeo trava no meio e a qualidade não ajusta", ["video-player-engineering"]]],
-      "concepts": [["hls.js"], ["media source extensions", "mse"], ["buffer"], ["tempo de início", "startup"], ["legendas", "captions"], ["autoplay"], ["qualidade", "quality"], ["erro", "error"]]
+      "concepts": [["hls.js"], ["media source extensions", "mse"], ["buffer"], ["tempo de início", "startup"], ["legendas", "captions"], ["autoplay"], ["qualidade", "quality"], ["erro", "error"]],
+      "scenarios": [{"type": "success", "situation": "hls.js com MSE", "expect": [["hls.js"]]}, {"type": "failure", "situation": "não toca no Chrome", "expect": [["sem mse"]]}, {"type": "invalid", "situation": "autoplay com som", "expect": [["comece mudo"]]}, {"type": "ambiguous", "situation": "limite de qualidade", "expect": [["tamanho"]]}, {"type": "adverse", "situation": "tela preta", "expect": [["erro fatal"]]}]
     },
     "voice-audio-processing": {
       "queries": [["eco e ruído de fundo na chamada de voz", ["voice-audio-processing"]], ["echo cancellation, noise suppression and automatic gain control", ["voice-audio-processing"]], ["voz robotizada e cortando no áudio", ["voice-audio-processing"]]],
-      "concepts": [["cancelamento de eco", "echo cancellation"], ["supressão de ruído", "noise suppression"], ["ganho", "gain"], ["opus"], ["fec"], ["dtx"], ["fone", "headset"], ["taxa de amostragem", "sample rate"]]
+      "concepts": [["cancelamento de eco", "echo cancellation"], ["supressão de ruído", "noise suppression"], ["ganho", "gain"], ["opus"], ["fec"], ["dtx"], ["fone", "headset"], ["taxa de amostragem", "sample rate"]],
+      "scenarios": [{"type": "success", "situation": "cancelamento de eco", "expect": [["eco"]]}, {"type": "failure", "situation": "voz robotizada", "expect": [["fec"]]}, {"type": "invalid", "situation": "ganho duplicado", "expect": [["ganho automático duplicado"]]}, {"type": "ambiguous", "situation": "modo música", "expect": [["modo música"]]}, {"type": "adverse", "situation": "eco só de um lado", "expect": [["caixa de som"]]}]
     },
     "simulcast-bandwidth": {
       "queries": [["vídeo de quem tem internet ruim derruba a qualidade de todos", ["simulcast-bandwidth"]], ["configure simulcast and SVC layers for WebRTC", ["simulcast-bandwidth"]], ["limitar a banda de envio da câmera", ["simulcast-bandwidth"]]],
-      "concepts": [["simulcast"], ["svc"], ["camada", "layer"], ["maxbitrate"], ["congestionamento", "congestion"], ["estimativa de banda", "bandwidth estimation"], ["scalabilitymode"], ["degradationpreference"]]
+      "concepts": [["simulcast"], ["svc"], ["camada", "layer"], ["maxbitrate"], ["congestionamento", "congestion"], ["estimativa de banda", "bandwidth estimation"], ["scalabilitymode"], ["degradationpreference"]],
+      "scenarios": [{"type": "success", "situation": "simulcast em camadas", "expect": [["simulcast"]]}, {"type": "failure", "situation": "todos ruins por um", "expect": [["uma camada"]]}, {"type": "invalid", "situation": "texto borrado", "expect": [["resolução para tela"]]}, {"type": "ambiguous", "situation": "SVC", "expect": [["scalabilitymode"]]}, {"type": "adverse", "situation": "CPU no máximo", "expect": [["reduza camadas"]]}]
     },
     "call-quality-telemetry": {
       "queries": [["painel com a qualidade de todas as chamadas em produção", ["call-quality-telemetry"]], ["collect WebRTC stats from every call and alert on regressions", ["call-quality-telemetry"]], ["saber quantas chamadas tiveram áudio ruim ontem", ["call-quality-telemetry"]]],
-      "concepts": [["getstats"], ["mos"], ["jitter"], ["perda de pacotes", "packet loss"], ["percentil", "percentile"], ["alerta", "alert"], ["amostra", "sample"], ["consentimento", "consent"]]
+      "concepts": [["getstats"], ["mos"], ["jitter"], ["perda de pacotes", "packet loss"], ["percentil", "percentile"], ["alerta", "alert"], ["amostra", "sample"], ["consentimento", "consent"]],
+      "scenarios": [{"type": "success", "situation": "métricas em deltas", "expect": [["deltas"]]}, {"type": "failure", "situation": "média boa e reclamações", "expect": [["percentis"]]}, {"type": "invalid", "situation": "painel identifica pessoas", "expect": [["remova"]]}, {"type": "ambiguous", "situation": "limite de alerta", "expect": [["calibração"]]}, {"type": "adverse", "situation": "números cumulativos", "expect": [["cumulativos"]]}]
     },
     "screen-sharing": {
       "queries": [["compartilhar a tela na reunião pelo navegador", ["screen-sharing"]], ["getDisplayMedia screen share with audio and content hint", ["screen-sharing"]], ["texto da tela compartilhada fica borrado", ["screen-sharing"]]],
-      "concepts": [["getdisplaymedia"], ["contenthint"], ["texto", "text"], ["resolução", "resolution"], ["áudio da aba", "tab audio"], ["permissão", "permission"], ["dados sensíveis", "sensitive"], ["parar", "stop"]]
+      "concepts": [["getdisplaymedia"], ["contenthint"], ["texto", "text"], ["resolução", "resolution"], ["áudio da aba", "tab audio"], ["permissão", "permission"], ["dados sensíveis", "sensitive"], ["parar", "stop"]],
+      "scenarios": [{"type": "success", "situation": "contentHint de texto", "expect": [["contenthint"]]}, {"type": "failure", "situation": "botão não faz nada", "expect": [["gesto"]]}, {"type": "invalid", "situation": "interface presa", "expect": [["ended"]]}, {"type": "ambiguous", "situation": "tela ou janela", "expect": [["janela"]]}, {"type": "adverse", "situation": "senha apareceu", "expect": [["notificações"]]}]
     },
     "call-recording": {
       "queries": [["gravar as reuniões e guardar os arquivos", ["call-recording"]], ["server-side recording of WebRTC calls with consent", ["call-recording"]], ["aviso de que a chamada está sendo gravada", ["call-recording"]]],
-      "concepts": [["gravação", "recording"], ["consentimento", "consent"], ["composição", "composite"], ["faixa separada", "track"], ["armazenamento", "storage"], ["retenção", "retention"], ["aviso", "notice"], ["criptografia", "encryption"]]
+      "concepts": [["gravação", "recording"], ["consentimento", "consent"], ["composição", "composite"], ["faixa separada", "track"], ["armazenamento", "storage"], ["retenção", "retention"], ["aviso", "notice"], ["criptografia", "encryption"]],
+      "scenarios": [{"type": "success", "situation": "gravação no servidor com consentimento", "expect": [["servidor"]]}, {"type": "failure", "situation": "gravação perdida", "expect": [["navegador de quem saiu"]]}, {"type": "invalid", "situation": "link público", "expect": [["links temporários"]]}, {"type": "ambiguous", "situation": "composição ou faixa separada", "expect": [["faixa separada"]]}, {"type": "adverse", "situation": "gravações eternas", "expect": [["retenção"]]}]
     },
     "chat-messaging-systems": {
       "queries": [["mensagens do chat chegam fora de ordem ou duplicadas", ["chat-messaging-systems"]], ["delivery and read receipts, typing indicators and presence", ["chat-messaging-systems"]], ["histórico de conversas e mensagens não lidas", ["chat-messaging-systems"]]],
-      "concepts": [["ordem", "order"], ["recibo", "receipt"], ["lida", "read"], ["presença", "presence"], ["digitando", "typing"], ["histórico", "history"], ["id da mensagem", "message id"], ["moderação", "moderation"]]
+      "concepts": [["ordem", "order"], ["recibo", "receipt"], ["lida", "read"], ["presença", "presence"], ["digitando", "typing"], ["histórico", "history"], ["id da mensagem", "message id"], ["moderação", "moderation"]],
+      "scenarios": [{"type": "success", "situation": "id gerado no cliente", "expect": [["id da mensagem"]]}, {"type": "failure", "situation": "mensagem duplicada", "expect": [["reenvio"]]}, {"type": "invalid", "situation": "ordem pelo relógio do aparelho", "expect": [["relógio do aparelho"]]}, {"type": "ambiguous", "situation": "não lidas em vários aparelhos", "expect": [["última lida"]]}, {"type": "adverse", "situation": "digitando no histórico", "expect": [["efêmero"]]}]
     },
     "live-captions-transcription": {
       "queries": [["legenda automática ao vivo na reunião", ["live-captions-transcription"]], ["real-time speech to text captions for calls", ["live-captions-transcription"]], ["transcrever as chamadas para gerar ata", ["live-captions-transcription"]]],
-      "concepts": [["legenda", "caption"], ["transcrição", "transcription"], ["reconhecimento de fala", "speech recognition"], ["latência", "latency"], ["idioma", "language"], ["webvtt"], ["consentimento", "consent"], ["precisão", "accuracy"]]
+      "concepts": [["legenda", "caption"], ["transcrição", "transcription"], ["reconhecimento de fala", "speech recognition"], ["latência", "latency"], ["idioma", "language"], ["webvtt"], ["consentimento", "consent"], ["precisão", "accuracy"]],
+      "scenarios": [{"type": "success", "situation": "legenda ao vivo com baixa latência", "expect": [["latência"]]}, {"type": "failure", "situation": "legenda atrasada", "expect": [["lote"]]}, {"type": "invalid", "situation": "nomes errados", "expect": [["vocabulário"]]}, {"type": "ambiguous", "situation": "servidor ou aparelho", "expect": [["aparelho"]]}, {"type": "adverse", "situation": "ata com erros", "expect": [["revisão humana"]]}]
     },
     "sip-telephony": {
       "queries": [["ligar para telefone fixo a partir do app", ["sip-telephony"]], ["connect a SIP trunk to the PSTN and handle DTMF", ["sip-telephony"]], ["ura com menu de teclas para atendimento", ["sip-telephony"]]],
-      "concepts": [["sip"], ["pstn"], ["tronco", "trunk"], ["dtmf"], ["ura", "ivr"], ["codec"], ["fraude", "fraud"], ["e.164"]]
+      "concepts": [["sip"], ["pstn"], ["tronco", "trunk"], ["dtmf"], ["ura", "ivr"], ["codec"], ["fraude", "fraud"], ["e.164"]],
+      "scenarios": [{"type": "success", "situation": "números em E.164", "expect": [["e.164"]]}, {"type": "failure", "situation": "teclas da URA", "expect": [["dtmf"]]}, {"type": "invalid", "situation": "senha fraca", "expect": [["fraude"]]}, {"type": "ambiguous", "situation": "NAT", "expect": [["nat"]]}, {"type": "adverse", "situation": "conta alta", "expect": [["tarifa"]]}]
     },
     "media-encryption-e2ee": {
       "queries": [["criptografia de ponta a ponta nas chamadas de vídeo", ["media-encryption-e2ee"]], ["end-to-end encryption with SFrame and insertable streams through an SFU", ["media-encryption-e2ee"]], ["o servidor de mídia não pode ver o vídeo das reuniões", ["media-encryption-e2ee"]]],
-      "concepts": [["dtls"], ["srtp"], ["ponta a ponta", "end-to-end"], ["sframe"], ["insertable streams", "encoded transform"], ["chave", "key"], ["rotação", "rotation"], ["verificação", "verification"]]
+      "concepts": [["dtls"], ["srtp"], ["ponta a ponta", "end-to-end"], ["sframe"], ["insertable streams", "encoded transform"], ["chave", "key"], ["rotação", "rotation"], ["verificação", "verification"]],
+      "scenarios": [{"type": "success", "situation": "SFrame com chave fora do SFU", "expect": [["sframe"]]}, {"type": "failure", "situation": "quem saiu continua lendo", "expect": [["rotação de chave"]]}, {"type": "invalid", "situation": "SFU tem a chave", "expect": [["distribuída pelo servidor"]]}, {"type": "ambiguous", "situation": "gravação com E2EE", "expect": [["gravação"]]}, {"type": "adverse", "situation": "vídeo congela após troca", "expect": [["quadro-chave"]]}]
     },
     "media-device-management": {
       "queries": [["usuário não consegue escolher o microfone certo", ["media-device-management"]], ["handle camera and microphone permissions and device changes with getUserMedia", ["media-device-management"]], ["fone bluetooth conectado no meio da chamada não é usado", ["media-device-management"]]],
-      "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]]
+      "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]],
+      "scenarios": [{"type": "success", "situation": "permissão no momento certo", "expect": [["getusermedia"]]}, {"type": "failure", "situation": "lista sem nomes", "expect": [["antes da permissão"]]}, {"type": "invalid", "situation": "luz acesa com câmera desligada", "expect": [["faixa não parada"]]}, {"type": "ambiguous", "situation": "troca de dispositivo", "expect": [["devicechange"]]}, {"type": "adverse", "situation": "pedido ao abrir o site", "expect": [["falta de contexto"]]}]
     },
     "game-design-fundamentals": {
       "queries": [["o jogo não tem graça depois de dez minutos", ["game-design-fundamentals"]], ["define the core loop and mechanics in a game design document", ["game-design-fundamentals"]], ["ideia de jogo e não sei por onde começar o projeto", ["game-design-fundamentals"]]],
-      "concepts": [["loop principal", "core loop"], ["mecânica", "mechanic"], ["documento de design", "design document"], ["protótipo", "prototype"], ["objetivo", "goal"], ["recompensa", "reward"], ["escopo", "scope"], ["pilares", "pillars"]]
+      "concepts": [["loop principal", "core loop"], ["mecânica", "mechanic"], ["documento de design", "design document"], ["protótipo", "prototype"], ["objetivo", "goal"], ["recompensa", "reward"], ["escopo", "scope"], ["pilares", "pillars"]],
+      "scenarios": [{"type": "success", "situation": "core loop", "expect": [["core loop"]]}, {"type": "failure", "situation": "sem graça depois de 10 minutos", "expect": [["progressão"]]}, {"type": "invalid", "situation": "documento de 80 páginas", "expect": [["páginas curtas"]]}, {"type": "ambiguous", "situation": "cortar escopo", "expect": [["corte"]]}, {"type": "adverse", "situation": "arte antes da mecânica", "expect": [["protótipo cinza"]]}]
     },
     "unity-engineering": {
       "queries": [["projeto Unity lento e cheio de scripts no Update", ["unity-engineering"]], ["Unity ScriptableObjects, prefabs and assembly definitions", ["unity-engineering"]], ["organizar cenas e prefabs no Unity", ["unity-engineering"]]],
-      "concepts": [["monobehaviour"], ["prefab"], ["scriptableobject"], ["update"], ["addressables"], ["assembly definition"], ["profiler"], ["cena", "scene"]]
+      "concepts": [["monobehaviour"], ["prefab"], ["scriptableobject"], ["update"], ["addressables"], ["assembly definition"], ["profiler"], ["cena", "scene"]],
+      "scenarios": [{"type": "success", "situation": "ScriptableObject para dados", "expect": [["scriptableobject"]]}, {"type": "failure", "situation": "compilação lenta", "expect": [["assembly"]]}, {"type": "invalid", "situation": "FindObjectOfType no Update", "expect": [["findobjectoftype"]]}, {"type": "ambiguous", "situation": "Addressables", "expect": [["addressables"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["liberados"]]}]
     },
     "godot-engineering": {
       "queries": [["jogo 2D no Godot com GDScript", ["godot-engineering"]], ["Godot scenes, nodes and signals architecture", ["godot-engineering"]], ["exportar o jogo do Godot para web e celular", ["godot-engineering"]]],
-      "concepts": [["gdscript"], ["nó", "node"], ["cena", "scene"], ["sinal", "signal"], ["autoload"], ["_physics_process"], ["exportar", "export"], ["recurso", "resource"]]
+      "concepts": [["gdscript"], ["nó", "node"], ["cena", "scene"], ["sinal", "signal"], ["autoload"], ["_physics_process"], ["exportar", "export"], ["recurso", "resource"]],
+      "scenarios": [{"type": "success", "situation": "sinais entre cenas", "expect": [["sinal"]]}, {"type": "failure", "situation": "cena quebra quando movida", "expect": [["caminho absoluto"]]}, {"type": "invalid", "situation": "autoload gigante", "expect": [["autoload"]]}, {"type": "ambiguous", "situation": "_process ou _physics_process", "expect": [["_process"]]}, {"type": "adverse", "situation": "web sem som", "expect": [["interação"]]}]
     },
     "unreal-engineering": {
       "queries": [["Blueprint do Unreal virou um espaguete", ["unreal-engineering"]], ["Unreal Engine C++ gameplay framework and Blueprints", ["unreal-engineering"]], ["empacotar o projeto Unreal para PC", ["unreal-engineering"]]],
-      "concepts": [["blueprint"], ["c++"], ["actor"], ["gameplay framework"], ["gamemode"], ["uproperty"], ["empacotar", "packag"], ["unreal insights"]]
+      "concepts": [["blueprint"], ["c++"], ["actor"], ["gameplay framework"], ["gamemode"], ["uproperty"], ["empacotar", "packag"], ["unreal insights"]],
+      "scenarios": [{"type": "success", "situation": "divisão Blueprint e C++", "expect": [["c++"]]}, {"type": "failure", "situation": "queda de FPS", "expect": [["tick"]]}, {"type": "invalid", "situation": "blueprint espaguete", "expect": [["espaguete"]]}, {"type": "ambiguous", "situation": "bloqueio de arquivo", "expect": [["bloqueio de arquivo"]]}, {"type": "adverse", "situation": "quebra no empacotamento", "expect": [["empacotamento"]]}]
     },
     "web-game-engines": {
       "queries": [["fazer um jogo 2D que roda no navegador com Phaser", ["web-game-engines"]], ["choose between Phaser, PixiJS and a custom canvas engine", ["web-game-engines"]], ["jogo de navegador trava no celular", ["web-game-engines"]]],
-      "concepts": [["phaser"], ["pixijs"], ["sprite"], ["atlas"], ["webgl"], ["canvas"], ["carregamento", "loading"], ["toque", "touch"]]
+      "concepts": [["phaser"], ["pixijs"], ["sprite"], ["atlas"], ["webgl"], ["canvas"], ["carregamento", "loading"], ["toque", "touch"]],
+      "scenarios": [{"type": "success", "situation": "atlas de texturas", "expect": [["atlas"]]}, {"type": "failure", "situation": "trava no celular", "expect": [["texturas soltas"]]}, {"type": "invalid", "situation": "tela preta", "expect": [["progresso"]]}, {"type": "ambiguous", "situation": "Phaser ou PixiJS", "expect": [["pixijs"]]}, {"type": "adverse", "situation": "sem som no iPhone", "expect": [["interação"]]}]
     },
     "ecs-architecture": {
       "queries": [["herança de classes do jogo ficou impossível de manter", ["ecs-architecture"]], ["entity component system with systems and queries", ["ecs-architecture"]], ["milhares de unidades na tela ao mesmo tempo", ["ecs-architecture"]]],
-      "concepts": [["entidade", "entity"], ["componente", "component"], ["sistema", "system"], ["consulta", "query"], ["composição", "composition"], ["dados contíguos", "cache"], ["arquétipo", "archetype"], ["ordem", "order"]]
+      "concepts": [["entidade", "entity"], ["componente", "component"], ["sistema", "system"], ["consulta", "query"], ["composição", "composition"], ["dados contíguos", "cache"], ["arquétipo", "archetype"], ["ordem", "order"]],
+      "scenarios": [{"type": "success", "situation": "composição de componentes", "expect": [["composição"]]}, {"type": "failure", "situation": "bugs de ordem", "expect": [["ordem definida"]]}, {"type": "invalid", "situation": "remover durante iteração", "expect": [["em lote"]]}, {"type": "ambiguous", "situation": "ECS em jogo pequeno", "expect": [["sem ganho"]]}, {"type": "adverse", "situation": "herança profunda", "expect": [["herança"]]}]
     },
     "game-physics-collision": {
       "queries": [["personagem atravessa a parede quando corre rápido", ["game-physics-collision"]], ["collision detection broadphase and continuous collision", ["game-physics-collision"]], ["física do jogo instável e objetos tremendo", ["game-physics-collision"]]],
-      "concepts": [["colisão", "collision"], ["broadphase"], ["aabb"], ["passo fixo", "fixed timestep"], ["tunelamento", "tunneling"], ["camada", "layer"], ["corpo rígido", "rigidbody"], ["trigger"]]
+      "concepts": [["colisão", "collision"], ["broadphase"], ["aabb"], ["passo fixo", "fixed timestep"], ["tunelamento", "tunneling"], ["camada", "layer"], ["corpo rígido", "rigidbody"], ["trigger"]],
+      "scenarios": [{"type": "success", "situation": "passo fixo", "expect": [["passo fixo"]]}, {"type": "failure", "situation": "atravessa paredes", "expect": [["colisão contínua"]]}, {"type": "invalid", "situation": "tudo colide", "expect": [["máscara"]]}, {"type": "ambiguous", "situation": "forma de colisão", "expect": [["aabb"]]}, {"type": "adverse", "situation": "escala desproporcional", "expect": [["desproporciona"]]}]
     },
     "multiplayer-netcode": {
       "queries": [["jogo online com lag e personagem teleportando", ["multiplayer-netcode"]], ["client-side prediction and server reconciliation", ["multiplayer-netcode"]], ["jogadores trapaceando no multiplayer", ["multiplayer-netcode"]]],
-      "concepts": [["servidor autoritativo", "authoritative server"], ["predição", "prediction"], ["reconciliação", "reconciliation"], ["interpolação", "interpolation"], ["compensação de lag", "lag compensation"], ["tick"], ["rollback"], ["trapaça", "cheat"]]
+      "concepts": [["servidor autoritativo", "authoritative server"], ["predição", "prediction"], ["reconciliação", "reconciliation"], ["interpolação", "interpolation"], ["compensação de lag", "lag compensation"], ["tick"], ["rollback"], ["trapaça", "cheat"]],
+      "scenarios": [{"type": "success", "situation": "servidor autoritativo", "expect": [["autoritativo"]]}, {"type": "failure", "situation": "teleporta", "expect": [["reconciliação"]]}, {"type": "invalid", "situation": "trapaça de velocidade", "expect": [["cliente decide"]]}, {"type": "ambiguous", "situation": "interpolação", "expect": [["interpolação"]]}, {"type": "adverse", "situation": "banda alta", "expect": [["diferenças"]]}]
     },
     "game-input-controls": {
       "queries": [["suporte a controle de videogame no jogo", ["game-input-controls"]], ["key remapping, gamepad support and input buffering", ["game-input-controls"]], ["controles por toque ruins no celular", ["game-input-controls"]]],
-      "concepts": [["gamepad"], ["remapear", "remap"], ["buffer de entrada", "input buffer"], ["zona morta", "dead zone"], ["ação", "action"], ["toque", "touch"], ["coyote time"], ["vibração", "vibration"]]
+      "concepts": [["gamepad"], ["remapear", "remap"], ["buffer de entrada", "input buffer"], ["zona morta", "dead zone"], ["ação", "action"], ["toque", "touch"], ["coyote time"], ["vibração", "vibration"]],
+      "scenarios": [{"type": "success", "situation": "ação abstrata", "expect": [["ação abstrata"]]}, {"type": "failure", "situation": "personagem anda sozinho", "expect": [["zona morta"]]}, {"type": "invalid", "situation": "sem remapear", "expect": [["remapear"]]}, {"type": "ambiguous", "situation": "coyote time", "expect": [["coyote time"]]}, {"type": "adverse", "situation": "polegar cobre o inimigo", "expect": [["botões virtuais"]]}]
     },
     "game-ai-behavior": {
       "queries": [["inimigos do jogo burros ou travando nas paredes", ["game-ai-behavior"]], ["behavior trees, state machines and A* pathfinding", ["game-ai-behavior"]], ["npc precisa patrulhar e perseguir o jogador", ["game-ai-behavior"]]],
-      "concepts": [["máquina de estados", "state machine"], ["árvore de comportamento", "behavior tree"], ["a*"], ["navmesh"], ["percepção", "perception"], ["patrulha", "patrol"], ["utilidade", "utility"], ["depuração", "debug"]]
+      "concepts": [["máquina de estados", "state machine"], ["árvore de comportamento", "behavior tree"], ["a*"], ["navmesh"], ["percepção", "perception"], ["patrulha", "patrol"], ["utilidade", "utility"], ["depuração", "debug"]],
+      "scenarios": [{"type": "success", "situation": "árvore de comportamento", "expect": [["árvore de comportamento"]]}, {"type": "failure", "situation": "NPC preso", "expect": [["navmesh"]]}, {"type": "invalid", "situation": "onisciente", "expect": [["percepção limitada"]]}, {"type": "ambiguous", "situation": "estados ou árvore", "expect": [["máquina de estados"]]}, {"type": "adverse", "situation": "FPS cai", "expect": [["todo quadro"]]}]
     },
     "procedural-content-generation": {
       "queries": [["gerar mapas e fases aleatórias diferentes a cada partida", ["procedural-content-generation"]], ["procedural dungeon generation with seeds and wave function collapse", ["procedural-content-generation"]], ["fase gerada fica impossível de terminar", ["procedural-content-generation"]]],
-      "concepts": [["semente", "seed"], ["masmorra", "dungeon"], ["wave function collapse"], ["bsp"], ["validação", "validation"], ["ruído", "noise"], ["determinístico", "deterministic"], ["jogabilidade", "playab"]]
+      "concepts": [["semente", "seed"], ["masmorra", "dungeon"], ["wave function collapse"], ["bsp"], ["validação", "validation"], ["ruído", "noise"], ["determinístico", "deterministic"], ["jogabilidade", "playab"]],
+      "scenarios": [{"type": "success", "situation": "semente reproduzível", "expect": [["semente"]]}, {"type": "failure", "situation": "fase sem saída", "expect": [["validação de caminho"]]}, {"type": "invalid", "situation": "aleatório global", "expect": [["aleatório global"]]}, {"type": "ambiguous", "situation": "variação", "expect": [["peças"]]}, {"type": "adverse", "situation": "geração lenta", "expect": [["descarte cedo"]]}]
     },
     "game-balancing-economy": {
       "queries": [["jogo fácil demais no começo e impossível depois", ["game-balancing-economy"]], ["balance the in-game economy with sinks and sources", ["game-balancing-economy"]], ["moedas do jogo inflacionaram", ["game-balancing-economy"]]],
-      "concepts": [["curva de dificuldade", "difficulty curve"], ["economia", "economy"], ["fonte", "source"], ["dreno", "sink"], ["planilha", "spreadsheet"], ["simulação", "simulation"], ["telemetria", "telemetry"], ["progressão", "progression"]]
+      "concepts": [["curva de dificuldade", "difficulty curve"], ["economia", "economy"], ["fonte", "source"], ["dreno", "sink"], ["planilha", "spreadsheet"], ["simulação", "simulation"], ["telemetria", "telemetry"], ["progressão", "progression"]],
+      "scenarios": [{"type": "success", "situation": "fontes e drenos", "expect": [["drenos"]]}, {"type": "failure", "situation": "moedas inflacionadas", "expect": [["inflacionad"]]}, {"type": "invalid", "situation": "parâmetros no código", "expect": [["parâmetros no código"]]}, {"type": "ambiguous", "situation": "curva", "expect": [["curva"]]}, {"type": "adverse", "situation": "chances escondidas", "expect": [["probabilidades"]]}]
     },
     "game-save-systems": {
       "queries": [["jogadores perderam o progresso depois da atualização", ["game-save-systems"]], ["versioned save files with migration and cloud saves", ["game-save-systems"]], ["arquivo de save corrompido", ["game-save-systems"]]],
-      "concepts": [["versão", "version"], ["migração", "migration"], ["escrita atômica", "atomic"], ["checksum"], ["nuvem", "cloud"], ["conflito", "conflict"], ["autosave"], ["backup"]]
+      "concepts": [["versão", "version"], ["migração", "migration"], ["escrita atômica", "atomic"], ["checksum"], ["nuvem", "cloud"], ["conflito", "conflict"], ["autosave"], ["backup"]],
+      "scenarios": [{"type": "success", "situation": "escrita atômica", "expect": [["atômica"]]}, {"type": "failure", "situation": "progresso perdido", "expect": [["migração"]]}, {"type": "invalid", "situation": "configuração misturada", "expect": [["configuração"]]}, {"type": "ambiguous", "situation": "conflito na nuvem", "expect": [["regra de conflito"]]}, {"type": "adverse", "situation": "save corrompido", "expect": [["corrompido"]]}]
     },
     "game-audio-design": {
       "queries": [["som do jogo estourando e música repetitiva", ["game-audio-design"]], ["adaptive music and audio mixing with buses in a game", ["game-audio-design"]], ["áudio 3D posicional no jogo de navegador", ["game-audio-design"]]],
-      "concepts": [["mixagem", "mix"], ["barramento", "bus"], ["música adaptativa", "adaptive music"], ["espacial", "spatial"], ["web audio"], ["variação", "variation"], ["volume"], ["compressão", "compression"]]
+      "concepts": [["mixagem", "mix"], ["barramento", "bus"], ["música adaptativa", "adaptive music"], ["espacial", "spatial"], ["web audio"], ["variação", "variation"], ["volume"], ["compressão", "compression"]],
+      "scenarios": [{"type": "success", "situation": "barramentos com volume separado", "expect": [["barramento"]]}, {"type": "failure", "situation": "som estourando", "expect": [["compressor"]]}, {"type": "invalid", "situation": "amostra repetida", "expect": [["repetida"]]}, {"type": "ambiguous", "situation": "música em camadas", "expect": [["camadas"]]}, {"type": "adverse", "situation": "sem som no navegador", "expect": [["interação"]]}]
     },
     "game-ui-hud": {
       "queries": [["HUD do jogo poluído e difícil de ler", ["game-ui-hud"]], ["navigate game menus with a gamepad", ["game-ui-hud"]], ["menu de pausa e configurações do jogo", ["game-ui-hud"]]],
-      "concepts": [["hud"], ["menu"], ["foco", "focus"], ["gamepad"], ["área segura", "safe area"], ["escala", "scale"], ["legível", "readab"], ["feedback"]]
+      "concepts": [["hud"], ["menu"], ["foco", "focus"], ["gamepad"], ["área segura", "safe area"], ["escala", "scale"], ["legível", "readab"], ["feedback"]],
+      "scenarios": [{"type": "success", "situation": "HUD mínimo", "expect": [["hud"]]}, {"type": "failure", "situation": "texto cortado na TV", "expect": [["área segura"]]}, {"type": "invalid", "situation": "menu preso", "expect": [["vizinhos"]]}, {"type": "ambiguous", "situation": "contorno ou fundo", "expect": [["contorno"]]}, {"type": "adverse", "situation": "HUD poluído", "expect": [["poluído"]]}]
     },
     "game-performance-profiling": {
       "queries": [["jogo caindo de 60 para 30 fps", ["game-performance-profiling"]], ["frame budget, draw calls and garbage collection spikes", ["game-performance-profiling"]], ["engasgos quando muitos inimigos aparecem", ["game-performance-profiling"]]],
-      "concepts": [["orçamento de quadro", "frame budget"], ["profiler"], ["draw call"], ["coleta de lixo", "garbage collection"], ["pool"], ["batching"], ["lod"], ["aparelho mínimo", "min spec"]]
+      "concepts": [["orçamento de quadro", "frame budget"], ["profiler"], ["draw call"], ["coleta de lixo", "garbage collection"], ["pool"], ["batching"], ["lod"], ["aparelho mínimo", "min spec"]],
+      "scenarios": [{"type": "success", "situation": "orçamento de quadro", "expect": [["16,6 ms"]]}, {"type": "failure", "situation": "engasgos periódicos", "expect": [["pool"]]}, {"type": "invalid", "situation": "otimizou o processador errado", "expect": [["outro processador"]]}, {"type": "ambiguous", "situation": "CPU ou GPU", "expect": [["draw calls"]]}, {"type": "adverse", "situation": "bom no PC", "expect": [["aparelho mínimo"]]}]
     },
     "game-accessibility": {
       "queries": [["jogo inacessível para quem é daltônico", ["game-accessibility"]], ["game accessibility options like remapping, subtitles and difficulty", ["game-accessibility"]], ["legendas e opções de acessibilidade no jogo", ["game-accessibility"]]],
-      "concepts": [["daltonismo", "color"], ["legenda", "subtitle"], ["remapear", "remap"], ["dificuldade", "difficulty"], ["tamanho do texto", "text size"], ["movimento", "motion"], ["áudio", "audio"], ["diretrizes", "guidelines"]]
+      "concepts": [["daltonismo", "color"], ["legenda", "subtitle"], ["remapear", "remap"], ["dificuldade", "difficulty"], ["tamanho do texto", "text size"], ["movimento", "motion"], ["áudio", "audio"], ["diretrizes", "guidelines"]],
+      "scenarios": [{"type": "success", "situation": "remapear controles", "expect": [["remapear"]]}, {"type": "failure", "situation": "legenda minúscula", "expect": [["tamanho ajustável"]]}, {"type": "invalid", "situation": "só cor", "expect": [["só de cor"]]}, {"type": "ambiguous", "situation": "tremor de câmera", "expect": [["tremor"]]}, {"type": "adverse", "situation": "segurar botão", "expect": [["alternar"]]}]
     },
     "playtesting-analytics": {
       "queries": [["fazer teste de jogo com jogadores reais", ["playtesting-analytics"]], ["playtest sessions and gameplay telemetry funnels", ["playtesting-analytics"]], ["onde os jogadores desistem da primeira fase", ["playtesting-analytics"]]],
-      "concepts": [["playtest"], ["observação", "observ"], ["funil", "funnel"], ["retenção", "retention"], ["mapa de calor", "heatmap"], ["evento", "event"], ["consentimento", "consent"], ["hipótese", "hypothesis"]]
+      "concepts": [["playtest"], ["observação", "observ"], ["funil", "funnel"], ["retenção", "retention"], ["mapa de calor", "heatmap"], ["evento", "event"], ["consentimento", "consent"], ["hipótese", "hypothesis"]],
+      "scenarios": [{"type": "success", "situation": "hipótese antes da sessão", "expect": [["hipótese"]]}, {"type": "failure", "situation": "saem na fase 2", "expect": [["funil"]]}, {"type": "invalid", "situation": "equipe ajudando", "expect": [["enviesado"]]}, {"type": "ambiguous", "situation": "nome dos eventos", "expect": [["nomes de eventos"]]}, {"type": "adverse", "situation": "dados pessoais", "expect": [["anonimização"]]}]
     },
     "game-release-ratings": {
       "queries": [["publicar o jogo na Steam", ["game-release-ratings"]], ["age rating with IARC, ESRB and PEGI before release", ["game-release-ratings"]], ["classificação indicativa do jogo", ["game-release-ratings"]]],
-      "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]]
+      "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]],
+      "scenarios": [{"type": "success", "situation": "IARC respondido", "expect": [["iarc"]]}, {"type": "failure", "situation": "lançamento atrasado", "expect": [["revisão da loja"]]}, {"type": "invalid", "situation": "questionário sem conhecer conteúdo", "expect": [["questionário"]]}, {"type": "ambiguous", "situation": "classificação indicativa", "expect": [["classificação indicativa"]]}, {"type": "adverse", "situation": "patch quebra saves", "expect": [["compatibilidade"]]}]
     },
     "n8n-workflows": {
       "queries": [["automatizar tarefas no n8n sem programar tudo", ["n8n-workflows"]], ["n8n workflow with credentials, error workflow and execution data", ["n8n-workflows"]], ["fluxo do n8n parou e ninguém percebeu", ["n8n-workflows"]]],

@@ -686,3 +686,15 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de segurança criadas antes da
 | `dependency-intelligence` | npm, *audit* e *explain*; OSV-Scanner v2; GitHub Advisory Database; SPDX (2026-12-14) | instalação isolada pelo lockfile e decisão com rollback | nunca forçar hash divergente nem peer dependencies |
 | `security-audit` | OWASP ASVS, Top 10 e API Security Top 10 (2026-12-14) | casos positivos e negativos por fronteira | achado crítico em produção não é reproduzido além do necessário |
 | `security-auditor` | GitHub Docs, *Secure use reference* e *GITHUB_TOKEN permissions*; OpenSSF Scorecard (2026-12-14) | diff classificado por risco, workflows primeiro | não aprovar partes não lidas |
+
+## Fase 7.0 · Cloud: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de cloud criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `cloudflare-engineer` | MDN, *CORS*; Cloudflare, *CORS header proxy*; RFC 9457 (2026-12-14) | tabela de contrato executada contra o Worker local | consumidor sem código marcado como não verificado |
+| `cost-optimization` | Firebase, *Pricing*; Cloudflare, *Workers pricing*; GitHub, *Actions billing*; Google Cloud, *Budgets* (2026-12-14) | modelo por unidade com cenários de pico e falha | nunca declarar custo zero sem preço atual |
+| `deployment-engineering` | GitHub, *Deployment environments* e *OpenID Connect*; Firebase, *Hosting versions* (2026-12-14) | um build para vários ambientes e smoke tests | rollback conhecido antes do deploy |
+| `firebase-engineering` | Firebase, *Test rules with the emulator*, *Rules are not filters*, *App Check* (2026-12-14) | tabela de acesso testada no emulador | regras e índices publicados só com autorização |
+| `firebase-zero-cost` | Firebase, *Pricing*, *Firestore billing*, *Aggregation queries* (2026-12-14) | modelo de leituras por sessão com reconexões | alertas de orçamento alertam, não bloqueiam |

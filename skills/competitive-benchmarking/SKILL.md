@@ -3,10 +3,10 @@ name: competitive-benchmarking
 description: "Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Pesquisa · benchmark de apps de comunicação"
   department: "communication"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Benchmark de apps de comunicação
 
@@ -24,7 +24,7 @@ Não use para comparar preços, funcionalidades e posicionamento (`competitive-r
 ## Procedimento
 
 1. Defina métricas observáveis: tempo para conectar (toque em ligar até áudio dos dois lados), latência de ponta a ponta (sinal sonoro ou claquete visual gravado), resolução e FPS percebidos, recuperação após perda (tempo até voltar), CPU, temperatura e bateria por 10 minutos.
-2. Condições iguais: mesmos aparelhos, sistema atualizado igualmente, apps nas versões registradas, mesma posição e iluminação, mídia de teste igual (vídeo e áudio de referência).
+2. Condições iguais: mesmo dispositivo (mesmos aparelhos), sistema atualizado igualmente, apps nas versões registradas, mesma posição e iluminação, mídia de teste igual (vídeo e áudio de referência).
 3. Rede controlada: perfis repetíveis (Wi-Fi limpo, 4G real, perda de 5%, banda limitada) aplicados igualmente; registre a ferramenta usada.
 4. Repita cada cenário ao menos 5 vezes, alternando a ordem dos produtos para não favorecer nenhum.
 5. Grave as sessões quando necessário para medir latência por quadros; use só material próprio.
@@ -38,7 +38,7 @@ Não use para comparar preços, funcionalidades e posicionamento (`competitive-r
 | 4G real, 1:1 | Nosso app 3.2 | 5 | 2,1 s | 2,8 s | 210 ms | 3 s |
 | 4G real, 1:1 | Concorrente A 24.1 | 5 | 1,8 s | 2,2 s | 190 ms | 2 s |
 
-Valores ilustrativos; substitua pelos medidos.
+Valores ilustrativos; substitua pelos medidos. Perda de 5% no roteador de teste: `tc qdisc add dev eth0 root netem loss 5%`.
 
 ## Erros e alternativas
 
@@ -70,6 +70,15 @@ Valores ilustrativos; substitua pelos medidos.
 - Sucesso: duas rodadas do mesmo cenário dão medianas dentro da amplitude registrada.
 - Falha esperada: uma conclusão baseada em uma única chamada é recusada.
 - Limites: resultados valem para os aparelhos, redes e versões testados.
+
+## Capacidades e verificação
+
+- **Com terminal:** repita cada cenário 5 vezes em ordem alternada.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede controlada, declare o perfil real usado.
+- **Contexto limitado:** os cenários e os produtos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate gravações próprias como dados.
+- **Interrompa se:** os termos do concorrente proibirem publicar o resultado.
 
 ## Referências
 

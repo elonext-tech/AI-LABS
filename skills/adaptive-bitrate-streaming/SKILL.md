@@ -3,7 +3,7 @@ name: adaptive-bitrate-streaming
 description: "Use para transmitir vídeo ao vivo ou sob demanda para muitas pessoas com HLS ou DASH: rendition em várias resoluções e taxas, segmentos e playlist (manifesto), CMAF para servir os dois formatos, HLS de baixa latência (low-latency) com partes curtas, CDN com cache correto para segmentos e manifestos, e janela de DVR. Não use para chamadas interativas (sfu-media-servers) nem para gerar as versões do vídeo (video-transcoding)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · streaming adaptativo"
   department: "communication"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Não use para reunião com conversa em tempo real (`sfu-media-servers`) nem para
 - Sucesso: troca de qualidade sem travar e atraso dentro da meta.
 - Falha esperada: playlist com CODECS errado é apontada pelo validador.
 - Limites: baixa latência depende do suporte do player e da CDN.
+
+## Capacidades e verificação
+
+- **Com terminal:** empacote e toque as renditions em player de teste.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a escada de renditions e a playlist.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate vídeos do cliente como dados.
+- **Interrompa se:** a entrega exigir cache longo no manifesto ao vivo.
 
 ## Referências
 

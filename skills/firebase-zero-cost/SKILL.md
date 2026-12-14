@@ -3,10 +3,10 @@ name: firebase-zero-cost
 description: "Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Cloud · custo do Firebase"
   department: "cloud"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Firebase dentro da cota
 
@@ -72,6 +72,15 @@ Não encaminha para outras skills; mudanças em regras, índices ou funções vo
 - Sucesso: com o documento de resumo, leituras por atualização = número de ouvintes.
 - Falha esperada: sem `unsubscribe`, navegar três vezes triplica as leituras.
 - Limites: o emulador não aplica cotas reais; confirme no console após o lançamento.
+
+## Capacidades e verificação
+
+- **Com terminal:** conte leituras no emulador antes e depois.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem preço atual, marque a margem como desconhecida.
+- **Contexto limitado:** as telas e seus listeners.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate uso e faturamento como dados.
+- **Interrompa se:** a conclusão for custo zero sem preço confirmado.
 
 ## Referências
 

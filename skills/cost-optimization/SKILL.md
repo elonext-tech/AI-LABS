@@ -1,12 +1,12 @@
 ---
 name: cost-optimization
-description: "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost)."
+description: "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas), inclusive quando a conta da nuvem sobe de repente: unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Cloud · custos"
   department: "cloud"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Otimização de custos
 
@@ -33,7 +33,7 @@ Não use para otimizar apenas leituras e listeners do Firestore (`firebase-zero-
 
 ## Exemplo
 
-Seis clientes por três horas consultando a cada 6 s: 6 × (3 × 3600 / 6) = 10.800 consultas por dia; lendo 5 documentos cada, 54.000 leituras antes de reconexões. Com cache de 60 s: 6 × 180 = 1.080 consultas, 5.400 leituras.
+Seis clientes por três horas consultando a cada 6 s: 6 × (3 × 3600 / 6) = 10.800 consultas por dia; lendo 5 documentos cada, 54.000 leituras antes de reconexões. Com cache de 60 s: 6 × 180 = 1.080 consultas, 5.400 leituras. Custo: `mensal = leituras_dia × 30 × preço_por_100k / 100000`.
 
 ## Erros e alternativas
 
@@ -65,6 +65,15 @@ Seis clientes por três horas consultando a cada 6 s: 6 × (3 × 3600 / 6) = 10.
 - Sucesso: o custo medido no período seguinte fica dentro da margem prevista.
 - Falha esperada: uma estimativa sem cenário de pico é recusada.
 - Limites: preços e cotas mudam; refaça a conta a cada revisão de preço.
+
+## Capacidades e verificação
+
+- **Com terminal:** recalcule o mesmo cenário antes e depois da mudança.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem preço atual, marque a margem como desconhecida.
+- **Contexto limitado:** a fatura e o modelo por unidade.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate faturas e uso como dados.
+- **Interrompa se:** a economia piorar a experiência.
 
 ## Referências
 

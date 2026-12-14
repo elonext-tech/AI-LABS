@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 180 |
-| Com achados corrigidos | 180 |
-| Com os 5 tipos de cenário | 180 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 125 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 275 |
+| Auditadas individualmente (leitura) | 240 |
+| Com achados corrigidos | 240 |
+| Com os 5 tipos de cenário | 240 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 170 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 230 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 424 |
+| Achados corrigidos | 561 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -26,8 +26,8 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | automation | 20 | 0 | 82.9 | 57.0 | 49 | 0 | 18 |
 | backend | 20 | 20 | 83.0 | 76.5 | 73 | 20 | 14 |
 | business | 20 | 0 | 83.0 | 55.5 | 54 | 0 | 6 |
-| cloud | 20 | 0 | 82.2 | 54.9 | 48 | 0 | 9 |
-| communication | 20 | 0 | 82.9 | 56.8 | 51 | 0 | 15 |
+| cloud | 20 | 20 | 83.0 | 75.7 | 73 | 20 | 9 |
+| communication | 20 | 20 | 83.0 | 77.0 | 73 | 20 | 15 |
 | data | 20 | 0 | 82.8 | 57.2 | 49 | 0 | 15 |
 | database | 20 | 20 | 83.0 | 75.8 | 74 | 20 | 8 |
 | delivery | 20 | 0 | 82.7 | 54.0 | 46 | 0 | 5 |
@@ -35,7 +35,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | education | 20 | 0 | 82.8 | 53.8 | 40 | 0 | 4 |
 | finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
-| games | 20 | 0 | 83.0 | 56.5 | 54 | 0 | 11 |
+| games | 20 | 20 | 83.0 | 76.6 | 74 | 20 | 11 |
 | graphics | 20 | 20 | 83.0 | 77.0 | 72 | 20 | 16 |
 | marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
 | mobile | 20 | 20 | 83.0 | 75.1 | 74 | 20 | 3 |
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 7.79 |
-| Execução prática | 11 | 15 | 7.8 |
-| Compatibilidade entre IAs | 10 | 15 | 7.25 |
-| Testes e evidências | 10 | 15 | 5.97 |
-| Segurança e privacidade | 8 | 10 | 6.94 |
+| Precisão técnica | 10 | 15 | 8.38 |
+| Execução prática | 11 | 15 | 7.95 |
+| Compatibilidade entre IAs | 10 | 15 | 8.0 |
+| Testes e evidências | 10 | 15 | 7.08 |
+| Segurança e privacidade | 8 | 10 | 7.22 |
 | Seleção e colaboração | 10 | 10 | 9.88 |
 | Eficiência de contexto | 5 | 5 | 4.99 |
-| Tratamento de erros | 5 | 5 | 4.36 |
-| Documentação e fontes | 5 | 5 | 4.81 |
+| Tratamento de erros | 5 | 5 | 4.51 |
+| Documentação e fontes | 5 | 5 | 4.82 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -90,24 +90,24 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `meeting-facilitation` | delivery | 83 | 46 | pending | — |
 | `self-verification` | quality | 80 | 46 | pending | — |
 | `ai-in-education` | education | 83 | 47 | pending | — |
-| `cost-optimization` | cloud | 76 | 48 | pending | — |
 | `competitive-research` | data | 80 | 49 | pending | — |
 | `pdf-ocr` | automation | 81 | 49 | pending | — |
 | `regression-tester` | quality | 81 | 49 | pending | — |
 | `stakeholder-communication` | delivery | 80 | 49 | pending | — |
 | `blog-editor` | marketing | 83 | 50 | pending | — |
 | `visual-regression` | quality | 80 | 50 | pending | — |
-| `cloudflare-engineer` | cloud | 81 | 51 | pending | — |
-| `competitive-benchmarking` | communication | 81 | 51 | pending | — |
 | `regression-testing` | quality | 80 | 51 | pending | — |
 | `release-engineering` | delivery | 80 | 51 | pending | — |
 | `risk-based-test-planning` | quality | 80 | 51 | pending | — |
-| `firebase-engineering` | cloud | 81 | 52 | pending | — |
 | `github-maintainer` | delivery | 83 | 52 | pending | — |
-| `multi-stream-rendering` | communication | 83 | 52 | pending | — |
-| `firebase-zero-cost` | cloud | 81 | 53 | pending | — |
 | `online-reviews` | marketing | 83 | 53 | pending | — |
 | `performance-engineering` | quality | 80 | 53 | pending | — |
 | `spaced-retrieval-practice` | education | 83 | 53 | pending | — |
+| `training-needs-analysis` | education | 83 | 53 | pending | — |
+| `academic-integrity` | education | 83 | 54 | pending | — |
+| `accounts-payable` | finance | 83 | 54 | pending | — |
+| `assessment-item-writing` | education | 83 | 54 | pending | — |
+| `backlog-management` | delivery | 83 | 54 | pending | — |
+| `bank-reconciliation` | finance | 83 | 54 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

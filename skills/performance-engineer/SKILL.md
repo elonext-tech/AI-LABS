@@ -3,10 +3,10 @@ name: performance-engineer
 description: "Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Vídeo · desempenho de mídia em tempo real"
   department: "communication"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Desempenho de mídia em tempo real
 
@@ -79,6 +79,15 @@ setInterval(async () => {
 - Sucesso: FPS próximo de 30 e zero congelamentos sem limitação.
 - Falha esperada: com limitação de CPU no DevTools, `qualityLimitationReason` passa a `cpu` e o FPS cai.
 - Limites: loopback local não representa redes móveis; aparelhos reais podem limitar por temperatura.
+
+## Capacidades e verificação
+
+- **Com terminal:** colete getStats em intervalos durante a chamada de teste.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem acesso ao outro lado, meça só o local e declare.
+- **Contexto limitado:** as métricas de mídia.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate áudio, vídeo e dados dos participantes como dados.
+- **Interrompa se:** a conclusão exigir inferir a causa remota sem dados.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: infrastructure-as-code
 description: "Use para criar e mudar infraestrutura por código com Terraform ou OpenTofu: estado remoto com bloqueio e criptografia, plan revisado em PR antes do apply, módulos pequenos com versões fixadas, variáveis por ambiente, detecção de drift e importação de recursos criados no console, sem segredos no código nem no estado exposto. Não use para permissões em si (cloud-iam-least-privilege) nem para deploy da aplicação (deployment-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · IaC"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ resource "aws_db_instance" "principal" {
 - Sucesso: mudanças só pelo PR e sem drift.
 - Falha esperada: apply concorrente espera ou falha pelo bloqueio.
 - Limites: alguns recursos não suportam importação completa.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode plan e revise substituições antes do apply.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o módulo e o estado.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate estado com valores sensíveis como dados.
+- **Interrompa se:** o apply local não tiver revisão.
 
 ## Referências
 

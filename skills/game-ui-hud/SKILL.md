@@ -3,7 +3,7 @@ name: game-ui-hud
 description: "Use para a interface de jogos: HUD mínimo e legível sobre a ação, hierarquia do que importa agora, menu de pausa e configurações, navegação por gamepad com foco visível e ordem previsível, área segura em TVs e celulares com entalhe, escala da interface ajustável, feedback imediato de ações e estados, e textos traduzíveis. Não use para controles de jogo (game-input-controls) nem para interfaces de apps comuns (advanced-ui-ux)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · HUD"
   department: "games"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ func _unhandled_input(evento: InputEvent) -> void:
 - Sucesso: nenhum menu sem saída e textos legíveis na TV.
 - Falha esperada: botão sem vizinho de foco aparece no teste.
 - Limites: legibilidade depende do tamanho real da tela.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste na TV, no celular e com gamepad.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o HUD e os menus.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o HUD esconder informação essencial.
 
 ## Referências
 

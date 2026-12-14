@@ -3,7 +3,7 @@ name: game-ai-behavior
 description: "Use para comportamento de inimigos e NPCs: máquina de estados para comportamentos simples, árvore de comportamento (behavior tree) para comportamentos compostos, IA por utilidade para escolhas com vários fatores, busca de caminho A* e navmesh, percepção (visão, audição, memória), patrulha e perseguição, custo por quadro limitado e ferramentas de depuração visual. Não use para modelos de linguagem (prompt-engineering) nem para geração de fases (procedural-content-generation)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · IA de jogos"
   department: "games"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ npc.estado = proximo(npc);
 - Sucesso: NPC chega ao alvo e muda de estado como previsto.
 - Falha esperada: alvo inalcançável gera desistência, não travamento.
 - Limites: diversão depende de playtest.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode com 50 inimigos e meça o tempo de IA.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** os estados e a navegação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a IA precisar de percepção onisciente.
 
 ## Referências
 

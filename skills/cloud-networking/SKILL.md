@@ -3,7 +3,7 @@ name: cloud-networking
 description: "Use para desenhar e corrigir redes na nuvem: VPC com sub-redes públicas e privadas, banco e serviços internos sem IP público, grupos de segurança e firewall por menor privilégio, saída controlada por NAT ou proxy, endpoints privados para serviços gerenciados, faixas CIDR planejadas sem sobreposição e registros de fluxo para diagnóstico. Não use para balanceadores (load-balancing) nem para DNS e certificados (dns-tls-certificates)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · redes na nuvem"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ resource "aws_security_group_rule" "banco_da_api" {
 - Sucesso: só os fluxos previstos funcionam.
 - Falha esperada: conexão da internet ao banco é recusada.
 - Limites: nomes e recursos variam entre provedores.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste conectividade e regras com a menor abertura.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as redes, rotas e regras.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate tráfego e endereços internos como dados.
+- **Interrompa se:** a solução exigir abrir o banco para a internet.
 
 ## Referências
 

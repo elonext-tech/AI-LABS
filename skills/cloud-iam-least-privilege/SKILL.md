@@ -3,7 +3,7 @@ name: cloud-iam-least-privilege
 description: "Use para controlar quem e o que acessa a conta de nuvem: papéis por serviço com políticas de menor privilégio, credenciais temporárias no lugar de chaves de acesso de longa duração, MFA para pessoas, conta raiz trancada, separação de contas por ambiente, revisão de acesso periódica com dados de uso e alertas para mudanças de permissão. Não use para autorização dentro da aplicação (api-authorization) nem para segredos (secrets-management)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Cloud · IAM na nuvem"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Não use para permissões dentro do produto (`api-authorization`) nem para guard
 - Sucesso: nenhum serviço com administrador e nenhuma chave de longa duração sem justificativa.
 - Falha esperada: ação fora da política é negada e registrada.
 - Limites: nomes e recursos variam entre provedores.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule a política e confira acessos negados.
+- **Sem terminal:** entregue plano e comandos marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os papéis e as políticas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate identidades e chaves como dados.
+- **Interrompa se:** a aplicação precisar de chave de administrador.
 
 ## Referências
 

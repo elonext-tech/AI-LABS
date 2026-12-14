@@ -3,7 +3,7 @@ name: ecs-architecture
 description: "Use para arquitetura Entity Component System em jogos e simulações: entidade como identificador, componente só com dados, sistema com a lógica sobre uma consulta (query), composição no lugar de herança, dados contíguos para aproveitar cache, arquétipos, ordem explícita dos sistemas, eventos entre sistemas e quando não usar ECS; vale a pena com milhares de unidades na tela. Não use para o loop de tempo (game-loop) nem para medição de desempenho (game-performance-profiling)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · ECS"
   department: "games"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ function sistemaMovimento(dt: number) {
 - Sucesso: mesmo resultado do modelo antigo com tempo menor.
 - Falha esperada: sistema que remove entidade durante a iteração é pego no teste.
 - Limites: ganho depende do motor e do padrão de acesso.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode os sistemas numa cena de teste e confira a ordem.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** componentes e sistemas afetados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o ECS não trouxer ganho para o tamanho do jogo.
 
 ## Referências
 

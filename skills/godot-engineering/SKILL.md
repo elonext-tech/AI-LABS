@@ -3,7 +3,7 @@ name: godot-engineering
 description: "Use para jogos no Godot: árvore de cena com nó de responsabilidade única, cena reutilizável como componente, sinal para comunicação de baixo para cima, autoload só para estado global de verdade, GDScript tipado, _physics_process para movimento e física, Resource para dados, e exportar para desktop, web e celular com predefinições versionadas. Não use para salvar progresso (game-save-systems) nem para mapeamento de controles (game-input-controls)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · Godot"
   department: "games"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ func receber_dano(valor: int) -> void:
 - Sucesso: cada cena roda sozinha e o jogo exporta para as plataformas-alvo.
 - Falha esperada: script tipado acusa tipo errado no editor.
 - Limites: recursos variam entre Godot 3 e 4.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a cena isolada e confira sinais.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** a árvore de cena.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a solução exigir caminho absoluto entre cenas.
 
 ## Referências
 

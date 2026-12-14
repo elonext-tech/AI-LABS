@@ -1274,7 +1274,7 @@
       "pt": "Use para validar o contrato HTTP entre um Worker Cloudflare e seus clientes (web, app, painel): métodos, rotas, autenticação, códigos de erro, CORS e preflight, timeouts e compatibilidade entre versões. Não use para configuração, bindings, cache, custo ou deploy (cloudflare-engineering).",
       "en": "Validate the HTTP contract between a Cloudflare Worker and its clients: methods, routes, authentication, error codes, CORS and preflight, timeouts and version compatibility."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1285,7 +1285,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineer/SKILL.md",
-    "sha256": "dec73242751048e98ba251762581d444dc5cc393f2fe8e29696964aa6d1d6c5c",
+    "sha256": "1e794dcde08e59b98ce52b3452b143679c40d2c025e4eadaa28dde2dbc0ca9d5",
     "department": "cloud"
   },
   {
@@ -1297,7 +1297,7 @@
       "pt": "Use para criar, configurar ou revisar Cloudflare Workers e Pages: wrangler.jsonc/toml, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), segredos, cache de borda, ambientes, observabilidade, limites e custo. Não use para comparar só o contrato HTTP entre o Worker e seus clientes (cloudflare-engineer).",
       "en": "Build, configure or review Cloudflare Workers and Pages: wrangler config, compatibility_date, bindings (KV, D1, R2, Durable Objects, Queues), secrets, edge cache, environments, observability, limits and cost."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1308,7 +1308,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloudflare-engineering/SKILL.md",
-    "sha256": "d67ceed2f53b704431cbe46192a92bb5c1936a32ba1dd233af3e4da8528000a3",
+    "sha256": "87dd66e2190baf546fd8a73e25e87599428287e4aa625ed22fff3d20833c2cc4",
     "department": "cloud"
   },
   {
@@ -1343,7 +1343,7 @@
       "pt": "Use para comparar o desempenho do seu app de comunicação (chamada, vídeo, mensagens) com concorrentes em condições iguais: mesmos aparelhos, rede controlada, mídia e duração, várias repetições, métricas observáveis (tempo para conectar, latência boca-a-ouvido, recuperação de perda, CPU e bateria), mediana e percentis, respeitando termos de uso. Não use para pesquisa de mercado e funcionalidades (competitive-research).",
       "en": "Benchmark a communication app against competitors under equal conditions: same devices, controlled network, media and duration, repeated runs, observable metrics (time to connect, end-to-end latency, loss recovery, CPU and battery), medians and percentiles, within terms of use."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1354,7 +1354,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/competitive-benchmarking/SKILL.md",
-    "sha256": "0a17c852321c84972d606f76117d849f742cd70f53f386c538dc65aff768464a",
+    "sha256": "28ab10047c8c78f9f530d183bfefeb214e04be5791b716e430c7f9c00a34e508",
     "department": "communication"
   },
   {
@@ -1409,10 +1409,10 @@
     "area": "Cloud e infraestrutura",
     "title": "Otimização de custos",
     "description": {
-      "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas): unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
+      "pt": "Use para estimar e reduzir custos de nuvem e serviços (Firebase, Cloudflare, AWS, GCP, GitHub Actions, APIs pagas), inclusive quando a conta da nuvem sobe de repente: unidade cobrada, custo por usuário ou requisição, cenários normal, pico e falha, cotas, egress, armazenamento e retenção, cache, lotes, alertas de orçamento e comparação antes de adotar um serviço. Não use só para leituras do Firestore (firebase-zero-cost).",
       "en": "Estimate and reduce cloud and service costs: billed unit, per-user cost, normal/peak/failure scenarios, quotas, egress, retention, caching, batching and budget alerts."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1423,7 +1423,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-optimization/SKILL.md",
-    "sha256": "1a9fe845be16e85747f36e7f94cb820e1fb5fc3c94bba882bb17dc5ec65ca65b",
+    "sha256": "b42bf9fe1344734b930ab7dd148c6effb4c1413424115d9b681a5d88a56cd8da",
     "department": "cloud"
   },
   {
@@ -1504,7 +1504,7 @@
       "pt": "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering).",
       "en": "Deploy sites, apps and services safely: CI/CD, staging and production with approval, per-environment secrets, one promoted build, smoke tests, cache and rollback."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1515,7 +1515,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "4e9051f5348741b14b09265b4fae80e165d84221af50ebeca48055b79b90ebf8",
+    "sha256": "b7873f97dc7917f7acb59bf8177bc9f7406cfc78656cfc4ed77884c0aa57c9e2",
     "department": "cloud"
   },
   {
@@ -1550,7 +1550,7 @@
       "pt": "Use para criar ou alterar Firebase com segurança: Firestore (modelo, consultas, índices), Security Rules com request.auth e validação de campos, testes de regras no Emulator Suite com @firebase/rules-unit-testing, Firebase Auth e custom claims, App Check, Cloud Functions com autorização no handler e Admin SDK, sem tocar em dados reais. Não use para reduzir leituras e custo no plano gratuito (firebase-zero-cost).",
       "en": "Build or change Firebase safely: Firestore model and indexes, Security Rules with field validation, rules tests in the Emulator Suite, Auth claims, App Check and authorized Cloud Functions."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1561,7 +1561,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-engineering/SKILL.md",
-    "sha256": "0dbefacad09d32f6654a927eb5bbab6b0176d705217f57c95dff1d44fc469789",
+    "sha256": "17dfe2f61266f99746f6d17983686b419169c16f74255175d6a92444c00156f0",
     "department": "cloud"
   },
   {
@@ -1573,7 +1573,7 @@
       "pt": "Use para manter apps Firebase dentro da cota gratuita (plano Spark) ou baixar a conta no Blaze: contar leituras por sessão, listeners onSnapshot e reconexões, paginação com limit(), cache offline, agregações count() e sum(), documentos de resumo, Hosting e Storage, alertas de orçamento e uso no console. Não use para regras de segurança e funções (firebase-engineering).",
       "en": "Keep Firebase apps within the free quota or lower Blaze bills: reads per session, listeners and reconnects, limit(), offline cache, count()/sum() aggregations, summary documents and budget alerts."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1584,7 +1584,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/firebase-zero-cost/SKILL.md",
-    "sha256": "dc437260373414be47208216aef913bdb65810436a863804958402b0314dec24",
+    "sha256": "988c0b8a571e4be560b79236569249f74b249ed5363674b6fadcd4de6f64e68b",
     "department": "cloud"
   },
   {
@@ -1596,7 +1596,7 @@
       "pt": "Use para criar e manter imagens de contêiner: Dockerfile multi-stage com imagem base mínima e fixada por digest, usuário não root, .dockerignore, ordem das camadas para aproveitar cache, um processo por contêiner, configuração por variáveis de ambiente, HEALTHCHECK, varredura da imagem e build reproduzível no CI. Não use para orquestrar no Kubernetes (kubernetes-workloads) nem para a cadeia de assinatura (supply-chain-security).",
       "en": "Build and maintain container images: multi-stage Dockerfiles with minimal digest-pinned bases, non-root users, .dockerignore, cache-friendly layers, one process per container, env-based config, HEALTHCHECK, image scanning and reproducible CI builds."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1607,7 +1607,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/docker-containers/SKILL.md",
-    "sha256": "86769ef9cfc9fce92c5808ac92fc50dac1d17cf1892aaf9472cae841127f6c95",
+    "sha256": "e16f6ae93b8d64795acd236b2f57f580a8b5134bc4777e0b639033f6a0340c31",
     "department": "cloud"
   },
   {
@@ -1619,7 +1619,7 @@
       "pt": "Use para rodar aplicações no Kubernetes de forma estável: Deployment com rolling update, readiness, liveness e startup probes corretas, requests e limits de CPU e memória, PodDisruptionBudget, encerramento gracioso, ConfigMap e Secret, namespace com cotas, contexto de segurança sem root e diagnóstico de pods reiniciando. Não use para construir a imagem (docker-containers) nem para o fluxo GitOps (gitops-deployments).",
       "en": "Run applications on Kubernetes reliably: rolling Deployments, correct readiness, liveness and startup probes, measured requests and limits, PodDisruptionBudgets, graceful shutdown, ConfigMaps and Secrets, quotas and non-root security contexts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1630,7 +1630,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/kubernetes-workloads/SKILL.md",
-    "sha256": "6b55c635769bc4dd921aebbd9e2188f3910513de04a0b2b23e42f35412abbcae",
+    "sha256": "040e4693307d95b5643eb2a04332eca74230d833d00dff0f232f72dfa20ea6ce",
     "department": "cloud"
   },
   {
@@ -1642,7 +1642,7 @@
       "pt": "Use para criar e mudar infraestrutura por código com Terraform ou OpenTofu: estado remoto com bloqueio e criptografia, plan revisado em PR antes do apply, módulos pequenos com versões fixadas, variáveis por ambiente, detecção de drift e importação de recursos criados no console, sem segredos no código nem no estado exposto. Não use para permissões em si (cloud-iam-least-privilege) nem para deploy da aplicação (deployment-engineering).",
       "en": "Manage infrastructure as code with Terraform or OpenTofu: locked and encrypted remote state, plans reviewed in PRs before apply, pinned small modules, per-environment variables, drift detection and imports, without secrets in code."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1653,7 +1653,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/infrastructure-as-code/SKILL.md",
-    "sha256": "cd1f100436a1b7c9fa4b1c9b0b94ff45004f61ad8935f6aca8ba402cd3722a33",
+    "sha256": "097d4a55514f3a51dfb3e00fef5181cd1271843bbce4e3bdb760c8a75c9a88de",
     "department": "cloud"
   },
   {
@@ -1665,7 +1665,7 @@
       "pt": "Use para controlar quem e o que acessa a conta de nuvem: papéis por serviço com políticas de menor privilégio, credenciais temporárias no lugar de chaves de acesso de longa duração, MFA para pessoas, conta raiz trancada, separação de contas por ambiente, revisão de acesso periódica com dados de uso e alertas para mudanças de permissão. Não use para autorização dentro da aplicação (api-authorization) nem para segredos (secrets-management).",
       "en": "Control access to cloud accounts: least-privilege roles per service, temporary credentials instead of long-lived access keys, MFA and SSO for people, locked root account, per-environment accounts, access reviews and permission-change alerts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1676,7 +1676,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-iam-least-privilege/SKILL.md",
-    "sha256": "65259a0629eb16a623aaae01f91231fc672b025caf921de99a9eaf57df4f1157",
+    "sha256": "cbe98157f77e1f3f4adedc5c0f1662132d64974c3d5dba57526b0d2ccbcee0dc",
     "department": "cloud"
   },
   {
@@ -1688,7 +1688,7 @@
       "pt": "Use para desenhar e corrigir redes na nuvem: VPC com sub-redes públicas e privadas, banco e serviços internos sem IP público, grupos de segurança e firewall por menor privilégio, saída controlada por NAT ou proxy, endpoints privados para serviços gerenciados, faixas CIDR planejadas sem sobreposição e registros de fluxo para diagnóstico. Não use para balanceadores (load-balancing) nem para DNS e certificados (dns-tls-certificates).",
       "en": "Design and fix cloud networks: VPCs with public and private subnets, no public IPs for internal services, least-privilege security groups and firewalls, controlled egress via NAT or proxy, private endpoints, planned CIDRs and flow logs."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1699,7 +1699,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-networking/SKILL.md",
-    "sha256": "9ee7f8f1975c73f347a586be41df6826d118747c87f83872fb115265c74535ed",
+    "sha256": "0a3a29e9a1e9351cfabaf12b3c5b79f1bc6e8e7353fff6baad549d610310c7e9",
     "department": "cloud"
   },
   {
@@ -1711,7 +1711,7 @@
       "pt": "Use para funções e contêineres serverless (AWS Lambda, Cloud Functions, Cloud Run): partida a frio (cold start) medida e reduzida, timeout menor que o do chamador, concorrência e limites para proteger o banco, processamento idempotente porque eventos podem chegar mais de uma vez, fila de mensagens mortas (dead-letter) para falhas, inicialização fora do handler, logs estruturados e custo por invocação. Não use para Cloudflare Workers (cloudflare-engineering) nem para Firebase Functions (firebase-engineering).",
       "en": "Serverless functions and containers (Lambda, Cloud Functions, Cloud Run): measured cold starts, timeouts below the caller's, concurrency limits that protect databases, idempotent processing, dead-letter queues, init outside the handler and cost per invocation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1722,7 +1722,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/serverless-functions/SKILL.md",
-    "sha256": "844362e04e85a23ac798166fc09fe5392a42a6469a76438d82ebf60ea6433da7",
+    "sha256": "719e42cd485736d8b938ba8846c2611b33387b7ff019b16572555ccb69bd53a3",
     "department": "cloud"
   },
   {
@@ -1734,7 +1734,7 @@
       "pt": "Use para planejar como voltar depois de perder uma região, conta ou provedor: RTO e RPO definidos com o negócio por sistema, estratégia proporcional (backup e restauração, pilot light, warm standby ou ativo-ativo), cópias em outra região e conta, runbook passo a passo, dependências externas mapeadas e exercícios de failover com tempo medido. Não use para backup e restauração de um banco (backup-and-recovery) nem para metas de disponibilidade diária (reliability-engineering).",
       "en": "Plan recovery after losing a region, account or provider: business-defined RTO and RPO per system, proportional strategy (backup/restore, pilot light, warm standby, active-active), cross-region and cross-account copies, runbooks and timed failover drills."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1745,7 +1745,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/disaster-recovery-planning/SKILL.md",
-    "sha256": "a74eb27b7e77ee096525ea44fafd05c4cce3509c76b027af0bf549d4022153f9",
+    "sha256": "328886a57495aa89aeeeabec88fd484eda087caa9f5879b58526bed121a19581",
     "department": "cloud"
   },
   {
@@ -1757,7 +1757,7 @@
       "pt": "Use para domínios, DNS e certificados TLS: registro A, AAAA, CNAME, MX e TXT, TTL baixo antes de mudanças e alto depois, migração de provedor sem queda, certificados por ACME (Let's Encrypt) com renovação automática e alerta antes de expirar, registro CAA, cadeia completa, HTTPS em todos os subdomínios e proteção da conta do registrador. Não use para cabeçalhos HSTS e CSP (browser-security-headers) nem para algoritmos de criptografia (cryptography-practices).",
       "en": "Domains, DNS and TLS certificates: A, CNAME, MX and TXT records, TTL planning, zero-downtime provider migration, ACME certificates with automatic renewal and expiry alerts, CAA records, full chains and registrar account protection."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1768,7 +1768,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dns-tls-certificates/SKILL.md",
-    "sha256": "e8c53af66f87bf1909374547937f9f323778a37fdc21008c0fefdf3a10eb6090",
+    "sha256": "8788b55e039430ba7e8b8f76893432f2787d6bfc87a81e212d1d7fce87d8ac7b",
     "department": "cloud"
   },
   {
@@ -1780,7 +1780,7 @@
       "pt": "Use para aguentar picos e planejar crescimento: teste de carga com perfil realista, capacidade por réplica medida, escalonamento automático horizontal por métrica que acompanha a carga (CPU, requisições, fila), mínimo e máximo de réplicas, tempo de subida considerado, dependências que não escalam (banco, terceiros), cotas do provedor e plano de capacidade com margem. Não use para otimizar código lento (backend-performance) nem para custos (cost-optimization).",
       "en": "Handle peaks and plan growth: realistic load tests, measured per-replica capacity, horizontal autoscaling on load-tracking metrics, min and max replicas, startup time, non-scaling dependencies, provider quotas and capacity plans with headroom."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1791,7 +1791,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/autoscaling-capacity/SKILL.md",
-    "sha256": "f58c9fd6816ad091c880f06c1d765b3ab6cf1c9bb5571513e68fa2db4635102c",
+    "sha256": "330b71dfc25ef58b2dbcd5123055dec76ba1ade88df983004ac6c9f93a952435",
     "department": "cloud"
   },
   {
@@ -1803,7 +1803,7 @@
       "pt": "Use para organizar ambientes de desenvolvimento, staging e produção: paridade entre eles (mesma imagem, mesma infraestrutura por código, mesmas versões), diferenças só por configuração, contas ou projetos separados por ambiente, ambientes efêmeros de preview por pull request, dados fictícios ou anonimizados fora da produção, acesso mais restrito em produção e limpeza automática do que não é usado. Não use para o pipeline de deploy (deployment-engineering) nem para infraestrutura como código em si (infrastructure-as-code).",
       "en": "Organize dev, staging and production: parity through the same image and infrastructure code, config-only differences, separate accounts per environment, ephemeral PR previews, synthetic or anonymized data outside production and cleanup."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1814,7 +1814,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/environment-management/SKILL.md",
-    "sha256": "21c90b919fb93f131b7690ad8372ed90042a4f9626fd35828e02dc54334e527f",
+    "sha256": "88179302aacf63c119125a10f70e3241fd9c31c2ee32f06a23cfb475747cd225",
     "department": "cloud"
   },
   {
@@ -1826,7 +1826,7 @@
       "pt": "Use para operar servidores e máquinas virtuais Linux com segurança: acesso SSH só por chave e sem root, sudo com usuários nomeados, atualizações de segurança automáticas (unattended-upgrades) com reinício planejado, firewall com portas mínimas, serviços como unidades do systemd com reinício, rotação de logs (logrotate) e monitoramento de disco, memória e serviços. Não use para contêineres (docker-containers) nem para Kubernetes (kubernetes-workloads).",
       "en": "Operate Linux servers and VMs safely: key-only SSH without root, named sudo users, automatic security updates with planned reboots, minimal firewall, systemd services with restart, logrotate and disk, memory and service monitoring."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1837,7 +1837,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/linux-server-operations/SKILL.md",
-    "sha256": "1e4409ba692cf45e9b99bab01a5389fde220da3e159ad46eae14402f0e6ad28f",
+    "sha256": "b6b7d86b299c50dd2f0af19be2f51a2c610a7ab811d6c604f64fd877ce84de1b",
     "department": "cloud"
   },
   {
@@ -1849,7 +1849,7 @@
       "pt": "Use para implantar no Kubernetes a partir do Git: estado desejado declarativo em repositório, agente (Argo CD ou Flux) que sincroniza e detecta drift, mudanças só por pull request com revisão, separação entre repositório da aplicação e de configuração, promoção entre ambientes por commit, reverter por revert do commit e segredos fora do Git em texto puro. Não use para o pipeline de build (deployment-engineering) nem para manifestos em si (kubernetes-workloads).",
       "en": "Deploy to Kubernetes from Git: declarative desired state, Argo CD or Flux syncing and detecting drift, changes only through reviewed pull requests, environment promotion by commit, rollback by revert and secrets kept out of plain-text Git."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1860,7 +1860,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gitops-deployments/SKILL.md",
-    "sha256": "804978e9321258a9148d11027256e0602b35a4e7729a868828c7c1dc3c405fa7",
+    "sha256": "315c4ea507c11e3d5a57fa85dea3f9c487ba08c686fdadc9f83018166048dd86",
     "department": "cloud"
   },
   {
@@ -1872,7 +1872,7 @@
       "pt": "Use para distribuir tráfego entre servidores com segurança: balanceador de camada 7 ou camada 4 conforme o caso, verificação de saúde (health check) que reflete se a instância pode atender, drenagem de conexões (draining) no deploy, timeouts coerentes entre balanceador e aplicação, terminação TLS, sessões sem depender de afinidade, distribuição por zonas e cabeçalhos de IP real confiáveis. Não use para DNS (dns-tls-certificates) nem para escalonamento (autoscaling-capacity).",
       "en": "Distribute traffic safely: layer 7 or layer 4 load balancers, health checks that reflect readiness, connection draining during deploys, consistent timeouts, TLS termination, sessions without stickiness, multi-zone spread and trusted client IP headers."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1883,7 +1883,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/load-balancing/SKILL.md",
-    "sha256": "cc7ef5e0994f712107fd8d6ea73d45f221256fe272d6f7be66cc6e399eee2f65",
+    "sha256": "74d476d584532d0d65c0bb6ced2fd40dc17d5555c8e8ec34d5e5f783790c52af",
     "department": "cloud"
   },
   {
@@ -1895,7 +1895,7 @@
       "pt": "Use para planejar a ida de sistemas para a nuvem ou entre nuvens: inventário de aplicações, dados e dependências, estratégia por aplicação (rehost, replatform, refactor, recompra, retirar ou manter), ondas de migração começando pelas de menor risco, ensaio do corte (cutover) com critérios de sucesso e volta, sincronização de dados, custo estimado antes e depois e desligamento do ambiente antigo. Não use para reescrever código legado (legacy-migration) nem para custo contínuo (cost-optimization).",
       "en": "Plan moving systems to or between clouds: application, data and dependency inventory, per-application strategy (rehost, replatform, refactor, repurchase, retire, retain), risk-ordered waves, rehearsed cutover with rollback, data sync, cost estimates and decommissioning."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1906,7 +1906,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cloud-migration-planning/SKILL.md",
-    "sha256": "b3b65553c686f5bc7ba1c1928697b5eb8a471ceac0deb0bfbce5cf710282c066",
+    "sha256": "219fde48d7fb359328dd967355a62e16f278208c4653c68b604cfbe9217b9f69",
     "department": "cloud"
   },
   {
@@ -1964,7 +1964,7 @@
       "pt": "Use para estruturar o loop de jogos e simulações no navegador: requestAnimationFrame, atualização em passo fixo com acumulador, interpolação na renderização, limite contra a espiral da morte, pausa em aba oculta, entrada desacoplada, física determinística com semente e testes que repetem entradas em taxas de quadro diferentes. Não use para animação de interface (gsap-motion).",
       "en": "Structure browser game and simulation loops: requestAnimationFrame, fixed-step updates with an accumulator, render interpolation, spiral-of-death cap, hidden-tab pause, decoupled input, seeded deterministic physics and frame-rate independent tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1975,7 +1975,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-loop/SKILL.md",
-    "sha256": "c3eb371c61c86ce092aebf217e169e726e38c90dfd48d1243cc410954cb07fa1",
+    "sha256": "9324753277bf10f742cfb75cc6b77b372ee94f87e30aca7cdbda51a710678924",
     "department": "games"
   },
   {
@@ -1987,7 +1987,7 @@
       "pt": "Use para dar forma a um jogo antes e durante a produção: loop principal (core loop) em segundos, minutos e sessões, mecânicas e regras, objetivo e recompensa claros, pilares de experiência, documento de design curto e vivo, protótipo jogável cedo, escopo cortado ao que a equipe entrega, e decisões validadas com playtest. Não use para regras de interface (game-ui-hud) nem para números de economia (game-balancing-economy).",
       "en": "Shape a game before and during production: core loop at seconds, minutes and sessions, mechanics and rules, clear goals and rewards, experience pillars, a short living design document, an early playable prototype, scope cut to what the team can ship, and decisions validated by playtests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1998,7 +1998,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-design-fundamentals/SKILL.md",
-    "sha256": "00bc15c65f77861c0e6f56124b73c015319f7d77a50361c500cc6db45e90bc1d",
+    "sha256": "0b7599dd32d770e4d64f208582d3148eef218c5372a65760d8581c527e77ebc4",
     "department": "games"
   },
   {
@@ -2010,7 +2010,7 @@
       "pt": "Use para projetos Unity organizados e rápidos: MonoBehaviour pequenos com responsabilidade única, menos lógica em Update, prefab e variantes, ScriptableObject para dados e configuração, assembly definition para compilar rápido e separar camadas, Addressables para carregar sob demanda, cena por contexto, Profiler antes de otimizar e versão do editor fixada. Não use para arquitetura ECS pura (ecs-architecture) nem para medição detalhada de desempenho (game-performance-profiling).",
       "en": "Organized, fast Unity projects: small single-purpose MonoBehaviours, less logic in Update, prefabs and variants, ScriptableObjects for data, assembly definitions for fast compiles, Addressables for on-demand loading, scenes per context, Profiler before optimizing and a pinned editor version."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2021,7 +2021,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/unity-engineering/SKILL.md",
-    "sha256": "b9e4255778304959159560cebb4daac429246112d8dfdc553f26ba5fc309b989",
+    "sha256": "f7520ef937e90a87c853f2ddaf57a4aaf50dd830ae1ca9c0c2b3a3ffb446e3dc",
     "department": "games"
   },
   {
@@ -2033,7 +2033,7 @@
       "pt": "Use para jogos no Godot: árvore de cena com nó de responsabilidade única, cena reutilizável como componente, sinal para comunicação de baixo para cima, autoload só para estado global de verdade, GDScript tipado, _physics_process para movimento e física, Resource para dados, e exportar para desktop, web e celular com predefinições versionadas. Não use para salvar progresso (game-save-systems) nem para mapeamento de controles (game-input-controls).",
       "en": "Godot games: scene trees with single-purpose nodes, reusable scenes as components, signals for upward communication, autoloads only for truly global state, typed GDScript, _physics_process for movement, Resources for data, and versioned export presets for desktop, web and mobile."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2044,7 +2044,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/godot-engineering/SKILL.md",
-    "sha256": "9f4c522ed7fe58dcbbc953f9b813c1739ca8b687296643d2542f20972dbb754c",
+    "sha256": "5a5df402dfea29e3c80930ffbb2748f27b2c4209138bbf97adb8db51b432ddf2",
     "department": "games"
   },
   {
@@ -2056,7 +2056,7 @@
       "pt": "Use para projetos Unreal Engine: gameplay framework (GameMode, PlayerController, Pawn, Actor, componentes), divisão entre C++ para sistemas e Blueprint para conteúdo, UPROPERTY e UFUNCTION expostos com cuidado, Blueprints pequenos e sem lógica pesada no Tick, Unreal Insights para medir, e empacotar (packaging) por plataforma com configuração versionada. Não use para comportamento de NPC (game-ai-behavior) nem para orçamento de quadro geral (game-performance-profiling).",
       "en": "Unreal Engine projects: gameplay framework (GameMode, PlayerController, Pawn, Actor, components), C++ for systems and Blueprints for content, careful UPROPERTY and UFUNCTION exposure, small Blueprints without heavy Tick logic, Unreal Insights for measurement, and versioned packaging per platform."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2067,7 +2067,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/unreal-engineering/SKILL.md",
-    "sha256": "c865a4bed3c737bb15469bacd88cb491f7a2a33de59fefb998423e7108308e67",
+    "sha256": "a96d6848c4ae64f3ba385d0f814668366704f50b757e2a14ad807935407cceb2",
     "department": "games"
   },
   {
@@ -2079,7 +2079,7 @@
       "pt": "Use para jogos 2D que rodam no navegador: escolha entre Phaser (motor completo), PixiJS (renderização) ou canvas próprio, sprite em atlas de textura, WebGL com fallback para canvas, tela de carregamento com progresso, escala para várias telas e densidades, controles de toque, áudio liberado após interação, pausa em aba oculta e tamanho do pacote controlado. Não use para o loop de atualização em si (game-loop) nem para desenho 2D sem jogo (canvas-2d-graphics).",
       "en": "2D browser games: choose Phaser, PixiJS or a custom canvas, sprites in texture atlases, WebGL with canvas fallback, loading screen with progress, scaling for screens and pixel densities, touch controls, audio unlocked after interaction, pausing on hidden tabs and controlled bundle size."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2090,7 +2090,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/web-game-engines/SKILL.md",
-    "sha256": "d3d4d1cd8adf4e036ed5dcddaffde22de1ba599e82c61751fb6598dc12291381",
+    "sha256": "809d5c2194833c73f9588fd7f4e1d9413657fad688d5f0f5c87e941cc5709938",
     "department": "games"
   },
   {
@@ -2102,7 +2102,7 @@
       "pt": "Use para arquitetura Entity Component System em jogos e simulações: entidade como identificador, componente só com dados, sistema com a lógica sobre uma consulta (query), composição no lugar de herança, dados contíguos para aproveitar cache, arquétipos, ordem explícita dos sistemas, eventos entre sistemas e quando não usar ECS; vale a pena com milhares de unidades na tela. Não use para o loop de tempo (game-loop) nem para medição de desempenho (game-performance-profiling).",
       "en": "Entity Component System architecture: entities as ids, data-only components, systems running over queries, composition instead of inheritance, contiguous data for cache efficiency, archetypes, explicit system order, events between systems and when not to use ECS."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2113,7 +2113,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ecs-architecture/SKILL.md",
-    "sha256": "d63b328feb89b1eb33556ba06c772afca7ff4421284282a228b0f81aa30dc8d9",
+    "sha256": "e8c0e80a32661ce129fe3e94e3c98f34189a3cfaea9643cca8a8d43fbc78ebc4",
     "department": "games"
   },
   {
@@ -2125,7 +2125,7 @@
       "pt": "Use para física e colisão de jogos: passo fixo (fixed timestep) para estabilidade, broadphase e formas simples (AABB, círculo, cápsula), colisão contínua contra tunelamento (tunneling) de objetos rápidos, camada e máscara de colisão, trigger para áreas, corpo rígido (rigidbody) cinemático ou dinâmico, e física de personagem separada da física de objetos. Não use para o loop de tempo em si (game-loop) nem para a rede de jogos online (multiplayer-netcode).",
       "en": "Game physics and collision: fixed timestep for stability, broadphase and simple shapes (AABB, circle, capsule), continuous collision against tunneling, collision layers and masks, triggers, kinematic or dynamic rigidbodies, and character physics separate from object physics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2136,7 +2136,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-physics-collision/SKILL.md",
-    "sha256": "cbe1dd84a216e2421a064c0a9c7f795104d962f86fb1f9fcf46ab791d424f35f",
+    "sha256": "4719a54dca3fa98769b211ebdee0d766c2328494ef346318dcfa62d7b6141695",
     "department": "games"
   },
   {
@@ -2148,7 +2148,7 @@
       "pt": "Use para jogos online: servidor autoritativo, taxa de tick, envio de entradas e não de posições, predição (prediction) no cliente com reconciliação pelo servidor, interpolação de outros jogadores, compensação de lag em tiros, rollback para luta e jogos de precisão, validação contra trapaça (cheat) e limites de banda. Não use para chamadas de voz e vídeo (webrtc-engineer) nem para física local (game-physics-collision).",
       "en": "Online game networking: authoritative server, tick rate, sending inputs instead of positions, client-side prediction with server reconciliation, interpolation of other players, lag compensation for hits, rollback for fighting games, server-side validation against cheating and bandwidth limits."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2159,7 +2159,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multiplayer-netcode/SKILL.md",
-    "sha256": "7b53d0b4cb4134893eb12f82397c948881391591d0057ebb2d3374f203007c00",
+    "sha256": "b447e1b4aa82d47d925b91b8c7a2d0eeb66818e2b0714f2f16632dd4ad9a6426",
     "department": "games"
   },
   {
@@ -2171,7 +2171,7 @@
       "pt": "Use para controles de jogos: ação abstrata em vez de tecla fixa, remapear teclas e botões, gamepad com zona morta (dead zone), buffer de entrada e coyote time para precisão justa, toque com áreas grandes e controles virtuais, vibração opcional, ícones do controle em uso e salvamento das preferências. Não use para menus e foco da interface (game-ui-hud) nem para a revisão completa de acessibilidade (game-accessibility).",
       "en": "Game controls: abstract actions instead of fixed keys, remapping, gamepads with dead zones, input buffering and coyote time, large touch areas and virtual controls, optional vibration, icons for the active device and saved preferences."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2182,7 +2182,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-input-controls/SKILL.md",
-    "sha256": "3f02ddbf51170fdb9976233929cef641687e7375737bcb0c1845499369fddc59",
+    "sha256": "09016617fb8e449726d15dce57e6a7cb853d1195aec281a39ad638f88802619a",
     "department": "games"
   },
   {
@@ -2194,7 +2194,7 @@
       "pt": "Use para comportamento de inimigos e NPCs: máquina de estados para comportamentos simples, árvore de comportamento (behavior tree) para comportamentos compostos, IA por utilidade para escolhas com vários fatores, busca de caminho A* e navmesh, percepção (visão, audição, memória), patrulha e perseguição, custo por quadro limitado e ferramentas de depuração visual. Não use para modelos de linguagem (prompt-engineering) nem para geração de fases (procedural-content-generation).",
       "en": "Enemy and NPC behavior: state machines for simple behaviors, behavior trees for composite ones, utility AI for multi-factor choices, A* and navmesh pathfinding, perception (sight, hearing, memory), patrol and chase, bounded per-frame cost and visual debugging tools."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2205,7 +2205,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-ai-behavior/SKILL.md",
-    "sha256": "bae665490943250247a39d9d138279d75994586cbd0023fba395689e9d597839",
+    "sha256": "d692aaaa94a45039fd4845de133a64a38282c6cb6974a1a1a30f93d71682c97b",
     "department": "games"
   },
   {
@@ -2217,7 +2217,7 @@
       "pt": "Use para gerar fases, mapas e itens por algoritmo: semente (seed) para reproduzir, determinístico entre plataformas, masmorra por BSP ou salas e corredores, wave function collapse com regras de vizinhança, ruído para terreno, validação de jogabilidade (caminho até a saída, dificuldade) e mistura com conteúdo feito à mão. Não use para shaders e texturas procedurais (procedural-graphics) nem para regras de design (game-design-fundamentals).",
       "en": "Generate levels, maps and items algorithmically: seeds for reproducibility, determinism across platforms, BSP or room-and-corridor dungeons, wave function collapse, noise for terrain, playability validation (path to exit, difficulty) and mixing with handmade content."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2228,7 +2228,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/procedural-content-generation/SKILL.md",
-    "sha256": "6c01428a117d53bf2a1811c14530a4740180d772a82fabee2c33f0ee35221df2",
+    "sha256": "8e3536c1fca0d346f34865008ddeb01ea50e997dcddc4195979351780df9738f",
     "department": "games"
   },
   {
@@ -2240,7 +2240,7 @@
       "pt": "Use para balancear dificuldade e economia de jogos: curva de dificuldade e de progressão, economia com fonte e dreno de moedas, planilha de parâmetros, simulação antes de lançar, telemetria por fase, ajustes por configuração remota, e cuidado com compras e caixas de recompensa conforme a lei. Não use para compras dentro do app em si (in-app-purchases) nem para testes com jogadores (playtesting-analytics).",
       "en": "Balance game difficulty and economy: difficulty and progression curves, currency sources and sinks, parameter spreadsheets, simulation before launch, per-level telemetry, remote-config tuning, and care with purchases and loot boxes under the law."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2251,7 +2251,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-balancing-economy/SKILL.md",
-    "sha256": "9f2fbde3541de6e90ab39a8d8969dfe5c879b6d7ade224d6be4d0467bc599196",
+    "sha256": "4e5c120a5e982d9df8cd4abf4df78b08e82e0f25b9c3e27df38be7221c7a542f",
     "department": "games"
   },
   {
@@ -2263,7 +2263,7 @@
       "pt": "Use para salvar o progresso dos jogadores: formato com número de versão e migração entre versões, escrita atômica (arquivo temporário e troca), checksum contra corrupção, backup do save anterior, autosave em momentos seguros, save na nuvem com resolução de conflito, e separação entre progresso e configurações. Não use para dados do navegador em geral (client-side-storage) nem para backup de banco de servidor (backup-and-recovery).",
       "en": "Save player progress: versioned formats with migrations, atomic writes, checksums against corruption, backup of the previous save, autosave at safe points, cloud saves with conflict resolution, and progress separated from settings."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2274,7 +2274,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-save-systems/SKILL.md",
-    "sha256": "12ecefc637283153da6b514ee181f317bd1c071e67e7e084052d7c8c476ba8f3",
+    "sha256": "565e0d3ee5734cac573604d216e0b3d00b00de7cfcbf8bbeba3b3cbf77ff7302",
     "department": "games"
   },
   {
@@ -2286,7 +2286,7 @@
       "pt": "Use para o áudio de jogos: mixagem por barramento (música, efeitos, voz, interface) com volume separado, música adaptativa que muda com o estado do jogo, variação de efeitos repetidos (tom e amostras), áudio espacial e atenuação por distância, compressão e limite contra estouro, Web Audio no navegador, formatos e memória por plataforma. Não use para áudio de chamadas (voice-audio-processing) nem para legendas e acessibilidade em geral (game-accessibility).",
       "en": "Game audio: bus mixing (music, effects, voice, UI) with separate volumes, adaptive music that follows game state, variation for repeated effects, spatial audio and distance attenuation, compression and limiting against clipping, Web Audio in the browser, formats and memory per platform."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2297,7 +2297,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-audio-design/SKILL.md",
-    "sha256": "b318149c58af6203d57da7c9a77c4186bdf8b62309ed0d1e67e11b3c6e1a12ab",
+    "sha256": "a3df0c9bfdad15e4fa0eff83d6644668216a0f9637bd8d7b69dd033c4d41fd73",
     "department": "games"
   },
   {
@@ -2309,7 +2309,7 @@
       "pt": "Use para a interface de jogos: HUD mínimo e legível sobre a ação, hierarquia do que importa agora, menu de pausa e configurações, navegação por gamepad com foco visível e ordem previsível, área segura em TVs e celulares com entalhe, escala da interface ajustável, feedback imediato de ações e estados, e textos traduzíveis. Não use para controles de jogo (game-input-controls) nem para interfaces de apps comuns (advanced-ui-ux).",
       "en": "Game interfaces: a minimal readable HUD, hierarchy of what matters now, pause and settings menus, gamepad navigation with visible focus and predictable order, safe areas on TVs and notched phones, adjustable UI scale, immediate feedback and translatable text."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2320,7 +2320,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-ui-hud/SKILL.md",
-    "sha256": "512ee7d3e007fdaba68930a16b49e011baa2fffbc99e34f121ae24581f146707",
+    "sha256": "da6dabfafce37551db141b4e35e75a7214523829e8e41c6ad4db75619b0a8259",
     "department": "games"
   },
   {
@@ -2332,7 +2332,7 @@
       "pt": "Use para manter o jogo fluido: orçamento de quadro (16,6 ms a 60 fps), medir com profiler no aparelho mínimo (min spec), separar CPU e GPU, reduzir draw call com batching e atlas, LOD e culling, pool de objetos contra picos de coleta de lixo (garbage collection), carregamento assíncrono e metas por plataforma. Não use para desempenho de páginas web (performance-engineering) nem para animações de interface (motion-performance).",
       "en": "Keep games smooth: frame budget (16.6 ms at 60 fps), profiling on the minimum-spec device, CPU versus GPU, fewer draw calls with batching and atlases, LOD and culling, object pools against garbage collection spikes, async loading and per-platform targets."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2343,7 +2343,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-performance-profiling/SKILL.md",
-    "sha256": "dfb1d61c3963cabb7dc5ce2a4d24cc127dee7dd01d359c5bd5e766837ed823d7",
+    "sha256": "0efa2de16f9edc5327c204a88f3a12c6c7b037f97412a670651918573195c302",
     "department": "games"
   },
   {
@@ -2355,7 +2355,7 @@
       "pt": "Use para tornar jogos jogáveis por mais pessoas: remapear todos os controles, legenda com quem fala e sons importantes, tamanho do texto ajustável, modos para daltonismo sem depender só de cor, opções de dificuldade e assistência, redução de movimento e tremor de câmera, indicação visual de áudio, e as diretrizes de acessibilidade de jogos como referência. Não use para acessibilidade de sites e apps (accessibility-engineering) nem para remapear controles em si (game-input-controls).",
       "en": "Make games playable by more people: full control remapping, subtitles with speaker names and key sounds, adjustable text size, color-blind modes that never rely on color alone, difficulty and assist options, reduced motion and camera shake, visual cues for audio, guided by game accessibility guidelines."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2366,7 +2366,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-accessibility/SKILL.md",
-    "sha256": "f53e6fbdada67a00115816ab0e746b0298892ee3daae604e676d9bdbd32238e3",
+    "sha256": "952c9822c846cf30bd1c3767b120480e996fc2d248f1bcc5ed90aeb4cf88d4a6",
     "department": "games"
   },
   {
@@ -2378,7 +2378,7 @@
       "pt": "Use para aprender com jogadores reais: playtest com observação sem ajudar, hipótese antes de cada sessão, roteiro e perguntas depois, telemetria por evento de jogo, funil de onboarding e de fases, retenção por dia, mapa de calor de mortes e saídas, consentimento e anonimização, e decisões registradas a partir dos dados. Não use para testes de usabilidade de apps (usability-testing) nem para balancear números (game-balancing-economy).",
       "en": "Learn from real players: observed playtests without helping, a hypothesis per session, post-session questions, gameplay event telemetry, onboarding and level funnels, day-based retention, death and quit heatmaps, consent and anonymization, and decisions recorded from data."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2389,7 +2389,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/playtesting-analytics/SKILL.md",
-    "sha256": "b6445dc08a39df5b9166a55c0fdff91ffa0c662999b06f6fd7ef3ebe099c5ebf",
+    "sha256": "7fc36316c815713c5045d1bd17f21d7db32857a694ac685356d6f5c7057c0bf3",
     "department": "games"
   },
   {
@@ -2401,7 +2401,7 @@
       "pt": "Use para publicar jogos: página da loja (Steam e outras) com capturas e requisitos reais, classificação etária (rating) por IARC, ESRB, PEGI e a classificação indicativa brasileira, build de release com versão e símbolos, revisão da loja e certificação de consoles, patch e notas de versão, e plano de lançamento com datas. Não use para lojas de apps de celular (app-store-release) nem para o pipeline de deploy web (deployment-engineering).",
       "en": "Ship games: store pages (Steam and others) with real screenshots and requirements, age ratings via IARC, ESRB, PEGI and Brazil's classificação indicativa, release builds with versions and symbols, store review and console certification, patches and notes, and a dated launch plan."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2412,7 +2412,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-release-ratings/SKILL.md",
-    "sha256": "6c01710f2b580db343172a4e2149eb10af3f36c06fd5558dbd8332224504d35f",
+    "sha256": "d8c509eb9388c58a218d71c7a1e3169918da9d53a12809b3d2df4aae3d8f53c6",
     "department": "games"
   },
   {
@@ -3091,7 +3091,7 @@
       "pt": "Use para renderizar grades com muitos vídeos (reuniões, câmeras, transmissões): chave estável por fonte, um elemento por track com srcObject, sem recriar ao reordenar, pausar ou reduzir o que não está visível com IntersectionObserver, simulcast e camadas por tamanho do tile, limites de decodificação e memória, e liberação de tracks encerradas. Não use para conexão (webrtc-engineer).",
       "en": "Render grids with many videos: stable key per source, one element per track with srcObject, no re-creation on reorder, pause or downscale offscreen tiles with IntersectionObserver, simulcast layers by tile size, decode and memory limits, and track cleanup."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3102,7 +3102,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/multi-stream-rendering/SKILL.md",
-    "sha256": "e84be922a717f16201207a803659ce3daffb4cc46b4ebad7b004d1da3dafa99d",
+    "sha256": "83a79aed080d4c9ebc7ccbaf80dbd33491f13cda0bc2d0ba021d6767e2aafd0e",
     "department": "communication"
   },
   {
@@ -3597,7 +3597,7 @@
       "pt": "Use para diagnosticar desempenho de mídia em chamadas WebRTC: quadros perdidos, congelamentos, FPS, jitter, perda de pacotes, limitação por CPU ou banda, medidos com getStats em deltas por intervalo. Não use para páginas lentas ou Core Web Vitals (performance-engineering) nem para falha de conexão ICE (webrtc-engineer).",
       "en": "Diagnose media performance in WebRTC calls: dropped frames, freezes, FPS, jitter, packet loss and CPU or bandwidth limitation, measured as getStats deltas."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3608,7 +3608,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineer/SKILL.md",
-    "sha256": "53eda1bad2bf9c7cce2434d6a3ed1743c696fc4addba144d351a97623f0ee0af",
+    "sha256": "2f9f13a0f4e0f3b7bd29fccb83dcaf62d651562bcd58eca7d9cfc32205d64423",
     "department": "communication"
   },
   {
@@ -6817,7 +6817,7 @@
       "pt": "Use para diagnosticar e construir chamadas de vídeo e voz WebRTC que não conectam, caem ou não reconectam: sinalização e oferta/resposta, ICE, STUN e TURN (UDP, TCP e TLS 443), candidatos e pares, NAT e firewall corporativo, restartIce, codecs, getStats e chrome://webrtc-internals. Não use para qualidade de vídeo numa chamada já conectada (performance-engineer) nem para a interface (ui-ux-designer).",
       "en": "Diagnose and build WebRTC video and voice calls that fail to connect, drop or do not reconnect: signaling and offer/answer, ICE, STUN and TURN (UDP, TCP, TLS 443), candidates and pairs, NAT and corporate firewalls, restartIce, codecs, getStats and webrtc-internals."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6828,7 +6828,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webrtc-engineer/SKILL.md",
-    "sha256": "61bb89ac0acba5120f45a0fd4cadaca741e34de556c74fef2a42b273ea0298e3",
+    "sha256": "788416510785b620b8f11aaf82f4fcf641594ff5da4e6bd7cf73827918e14878",
     "department": "communication"
   },
   {
@@ -6840,7 +6840,7 @@
       "pt": "Use para escolher, configurar e escalar o servidor de mídia de chamadas em grupo: quando sair de mesh para SFU (ou MCU), LiveKit, mediasoup ou equivalente, salas por servidor, portas UDP, encaminhamento seletivo de camadas, cascata entre servidores e regiões, limites de CPU e banda medidos, e reconexão quando um nó cai. Não use para depurar ICE de uma chamada um a um (webrtc-engineer) nem para a grade de vídeos na tela (multi-stream-rendering).",
       "en": "Choose, configure and scale the media server for group calls: when to move from mesh to an SFU (or MCU), LiveKit, mediasoup or similar, rooms per node, UDP ports, selective forwarding of layers, cascading across servers and regions, measured CPU and bandwidth limits, and reconnection when a node fails."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6851,7 +6851,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sfu-media-servers/SKILL.md",
-    "sha256": "6df46670852923ed7d63c74e2ea8c5cb925bdb6bd7ed51276b412b6fcf9b392f",
+    "sha256": "1d757e9c7d0acb06f23789aaf435bedd94a9eda2e44967a880b655f9b3e8d2fc",
     "department": "communication"
   },
   {
@@ -6863,7 +6863,7 @@
       "pt": "Use para operar servidores TURN próprios (coturn ou equivalente): credenciais temporárias geradas pelo backend com segredo compartilhado, realm, portas UDP, TCP e TLS na 443, faixa de portas de relay, banda e custo de relay medidos, servidores por região, bloqueio de relay para redes internas e monitoramento de alocações. Não use para diagnosticar por que uma chamada não conecta (webrtc-engineer).",
       "en": "Operate your own TURN servers (coturn or similar): time-limited credentials generated by the backend from a shared secret, realm, UDP, TCP and TLS on 443, relay port range, measured relay bandwidth and cost, per-region servers, relay blocked to internal networks and allocation monitoring."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6874,7 +6874,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/turn-server-operations/SKILL.md",
-    "sha256": "92e4dbcbe2bc37e724006b25f8df36ef32c71d8ce97fdd420deb9cee00126a8b",
+    "sha256": "077457153d7553d8066861633687c80f70aae580bd9453c0ae57c47280372597",
     "department": "communication"
   },
   {
@@ -6886,7 +6886,7 @@
       "pt": "Use para transmitir vídeo ao vivo ou sob demanda para muitas pessoas com HLS ou DASH: rendition em várias resoluções e taxas, segmentos e playlist (manifesto), CMAF para servir os dois formatos, HLS de baixa latência (low-latency) com partes curtas, CDN com cache correto para segmentos e manifestos, e janela de DVR. Não use para chamadas interativas (sfu-media-servers) nem para gerar as versões do vídeo (video-transcoding).",
       "en": "Stream live or on-demand video to large audiences with HLS or DASH: renditions at several resolutions and bitrates, segments and playlists, CMAF to serve both formats, low-latency HLS with short parts, CDN caching for segments and manifests, and DVR window."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6897,7 +6897,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/adaptive-bitrate-streaming/SKILL.md",
-    "sha256": "2fd777203ef57138b19dc482dcf7d57cda3da7cc7782d2aa71e63c8cc5886839",
+    "sha256": "4723efe9eb842f24fae84a489e20995fa97850b34285d6fd056e4103c0b7c78b",
     "department": "communication"
   },
   {
@@ -6909,7 +6909,7 @@
       "pt": "Use para converter vídeos enviados ou gravados com ffmpeg ou serviço gerenciado: codec por público (H.264 para compatibilidade, HEVC, VP9 ou AV1 para economia), escada de resoluções e taxa de bits (bitrate) por conteúdo, keyframe a cada segmento, áudio normalizado, fila de processamento com tentativas e limite, aceleração por hardware medida e custo por minuto. Não use para empacotar HLS ou DASH (adaptive-bitrate-streaming) nem para o envio do arquivo pelo usuário (secure-file-upload).",
       "en": "Convert uploaded or recorded video with ffmpeg or a managed service: codec per audience (H.264 for compatibility, HEVC, VP9 or AV1 for savings), resolution and bitrate ladder per content, keyframes per segment, normalized audio, processing queue with retries and limits, measured hardware acceleration and cost per minute."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6920,7 +6920,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/video-transcoding/SKILL.md",
-    "sha256": "531d935459779475c620ed34458c70fa17935fc1e635d3c78621a26c22738849",
+    "sha256": "220632ce6de84077b3e6a07d57719e73ed72ba3ecbb0521bd40333901d8a8e73",
     "department": "communication"
   },
   {
@@ -6932,7 +6932,7 @@
       "pt": "Use para receber transmissões ao vivo de OBS, câmeras e encoders: escolha entre RTMP (compatível), SRT (resiste a perda na internet) e WHIP (WebRTC, baixa latência), chave de transmissão por canal tratada como segredo, latência e buffer do SRT ajustados, reconexão automática do encoder, redundância com entrada principal e reserva, e validação do sinal antes de ir ao ar. Não use para distribuir aos espectadores (adaptive-bitrate-streaming).",
       "en": "Receive live streams from OBS, cameras and encoders: choose RTMP (compatible), SRT (loss-resilient over the internet) or WHIP (WebRTC, low latency), per-channel stream keys handled as secrets, SRT latency buffer, encoder auto-reconnect, primary and backup inputs, and signal validation before going live."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6943,7 +6943,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/live-ingest-protocols/SKILL.md",
-    "sha256": "408dc4066c93ea4d78ce89ac895b9c7c7b201ef71619bcb5837529531662f1ed",
+    "sha256": "b96a61bc610d0958a06ef01d2afa5f06ba26e96d68c6ae779caaf9ea8929fd96",
     "department": "communication"
   },
   {
@@ -6955,7 +6955,7 @@
       "pt": "Use para construir ou corrigir o player de vídeo na web: HLS nativo no Safari e hls.js com Media Source Extensions (MSE) nos demais, tempo de início (startup) medido, buffer e troca de qualidade, autoplay só sem som, legendas e controles acessíveis, tratamento de erro com nova tentativa, métricas de travamento e pré-carregamento consciente de dados. Não use para gerar o fluxo (adaptive-bitrate-streaming) nem para vídeo de chamada (multi-stream-rendering).",
       "en": "Build or fix the web video player: native HLS in Safari and hls.js with Media Source Extensions elsewhere, measured startup time, buffer and quality switching, muted-only autoplay, accessible captions and controls, error handling with retries, stall metrics and data-aware preloading."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6966,7 +6966,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/video-player-engineering/SKILL.md",
-    "sha256": "c559d13f4a576ca42e8b5087c6bc330d73311ac6c608fb821f89b24bb9a6f9b5",
+    "sha256": "24c54430a9ddf7ad3a6a50f041e96c200fc71d1d0860279c858520b252fbba11",
     "department": "communication"
   },
   {
@@ -6978,7 +6978,7 @@
       "pt": "Use para melhorar o áudio de chamadas: cancelamento de eco, supressão de ruído e controle automático de ganho no navegador ou no app, Opus com FEC e DTX, taxa de amostragem e mono para voz, fone ou headset para evitar eco, medição de nível e de perda, e cuidado com processamento duplicado entre sistema e aplicação. Não use para trocar de microfone ou permissões (media-device-management) nem para métricas de vídeo (performance-engineer).",
       "en": "Improve call audio: echo cancellation, noise suppression and automatic gain control in browser or app, Opus with FEC and DTX, mono voice at the right sample rate, headsets against echo, level and loss measurement, and avoiding duplicated processing between system and app."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6989,7 +6989,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/voice-audio-processing/SKILL.md",
-    "sha256": "a676c79c5de009a69a9d495eecc6f1ee0eeab4f98f477bf0af782116ff4fdc25",
+    "sha256": "f49177996870b3a7fb2be9adfb0b3bfee9baf7ad6921fd39d4ef667f5e2f7f59",
     "department": "communication"
   },
   {
@@ -7001,7 +7001,7 @@
       "pt": "Use para controlar o vídeo enviado em chamadas WebRTC: simulcast com duas ou três camadas, SVC com scalabilityMode, maxBitrate e resolução por camada, degradationPreference (resolução ou quadros), estimativa de banda e controle de congestionamento, e limites para quem tem internet ruim não derrubar a qualidade de todos. Não use para renderizar a grade (multi-stream-rendering) nem para escolher o servidor de mídia (sfu-media-servers).",
       "en": "Control video sent in WebRTC calls: simulcast with two or three layers, SVC through scalabilityMode, maxBitrate and resolution per layer, degradationPreference, bandwidth estimation and congestion control, so participants with poor connections do not degrade everyone."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7012,7 +7012,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/simulcast-bandwidth/SKILL.md",
-    "sha256": "a0b49123a1615cbeb66360db8ffee140f2239d774a6e845e8d333331e2c3f4a5",
+    "sha256": "9c918e3506d70f7d5a24cab3e89b3c7b39d9d41a2ff4451ecd15fb49d6faa8b3",
     "department": "communication"
   },
   {
@@ -7024,7 +7024,7 @@
       "pt": "Use para medir a qualidade de todas as chamadas em produção: coleta periódica de getStats em deltas, métricas por sessão (perda de pacotes, jitter, RTT, congelamentos, MOS estimado), envio em lote com amostra e sem dados pessoais, agregação por percentil, região, rede e versão do app, painéis e alerta de regressão, e consentimento quando exigido. Não use para depurar uma chamada específica (performance-engineer) nem para comparar com concorrentes (competitive-benchmarking).",
       "en": "Measure the quality of every production call: periodic getStats deltas, per-session metrics (packet loss, jitter, RTT, freezes, estimated MOS), batched sampled upload without personal data, percentile aggregation by region, network and app version, dashboards, regression alerts and consent where required."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7035,7 +7035,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/call-quality-telemetry/SKILL.md",
-    "sha256": "a257e7684dcb46b1baecee59c376714edb2e62aaafc3a9889267e480e743c18f",
+    "sha256": "625f9975b7aefe091f381564633674d19622df2518d4bdc7c32b118ac928b5fe",
     "department": "communication"
   },
   {
@@ -7047,7 +7047,7 @@
       "pt": "Use para compartilhar a tela em chamadas pelo navegador ou app: getDisplayMedia a partir de um gesto, contentHint de texto ou movimento, resolução e taxa de quadros para texto nítido, áudio da aba quando suportado, aviso e cuidado com dados sensíveis na tela, indicador visível e botão de parar, e tratamento quando a pessoa para pelo navegador. Não use para controlar a banda do vídeo em geral (simulcast-bandwidth) nem para câmera e microfone (media-device-management).",
       "en": "Share screens in calls from browser or app: getDisplayMedia from a user gesture, text or motion contentHint, resolution and frame rate for crisp text, tab audio where supported, warnings about sensitive data, visible indicator and stop button, and handling when the browser stops the share."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7058,7 +7058,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/screen-sharing/SKILL.md",
-    "sha256": "880cdae11bf012f9147a8f35af8fce6f9bea0861242a8814ac274e32dbaf8190",
+    "sha256": "72efa99372b4603d86b5fc7cb5f09479d555c0495a5b7aa60956b88acd68926f",
     "department": "communication"
   },
   {
@@ -7070,7 +7070,7 @@
       "pt": "Use para gravar reuniões e chamadas: gravação no servidor (composição da sala ou faixa separada por participante), consentimento e aviso visível e sonoro, quem pode iniciar e parar, armazenamento com criptografia e acesso restrito, retenção e exclusão, processamento após a chamada e download auditado. Não use para transcrição e legendas (live-captions-transcription) nem para o armazenamento de objetos em geral (object-storage).",
       "en": "Record meetings and calls: server-side recording (room composite or per-participant tracks), visible and audible notice and consent, who can start and stop, encrypted storage with restricted access, retention and deletion, post-call processing and audited downloads."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7081,7 +7081,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/call-recording/SKILL.md",
-    "sha256": "4fa4c2262837ed51f9e8909df131f5e7970935335979a7683fdd35d70cca5fbe",
+    "sha256": "54cd155f605370796e7aaf74e2ce9b06ee85cfe40125f38fc857f9430cc54db1",
     "department": "communication"
   },
   {
@@ -7093,7 +7093,7 @@
       "pt": "Use para o domínio de um chat entre pessoas: id da mensagem gerado no cliente para evitar duplicata, ordem por sequência da conversa, estados enviada, entregue e lida (recibo), presença e indicador de digitando com limite de frequência, histórico paginado e não lidas, sincronização entre aparelhos, edição e exclusão, anexos, moderação e denúncia. Não use para o transporte WebSocket em si (realtime-backend) nem para notificações push (notification-delivery).",
       "en": "Model person-to-person chat: client-generated message ids against duplicates, ordering by per-conversation sequence, sent, delivered and read receipts, rate-limited presence and typing indicators, paginated history and unread counts, multi-device sync, edits and deletes, attachments, moderation and reporting."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7104,7 +7104,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-messaging-systems/SKILL.md",
-    "sha256": "4fe4307fa981d6ad97037bdce55b1b7d4b33dd7e06352bf42ba9059e29b38cb2",
+    "sha256": "80b5da2f79fa46820c29f792216aa2442c915c1a37a2f0553b2992bae4efc71f",
     "department": "communication"
   },
   {
@@ -7116,7 +7116,7 @@
       "pt": "Use para legenda ao vivo e transcrição de chamadas e vídeos: reconhecimento de fala no servidor ou no aparelho, latência e precisão medidas, idioma escolhido ou detectado, vocabulário do domínio, identificação de quem fala, saída em WebVTT, aviso e consentimento, revisão humana para atas e uso oficial, e retenção do texto. Não use para gravar a chamada (call-recording) nem para acessibilidade geral da interface (accessibility-engineering).",
       "en": "Live captions and transcription for calls and video: server or on-device speech recognition, measured latency and accuracy, chosen or detected language, domain vocabulary, speaker attribution, WebVTT output, notice and consent, human review for minutes and official use, and text retention."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7127,7 +7127,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/live-captions-transcription/SKILL.md",
-    "sha256": "a4d5e189774c9e9a775594c669d83be10523a15b7566ec6be5be1d4a0d452f20",
+    "sha256": "bbd2c118145fa80e6beec535ba9abf92f642f5105ec3ffd76ba042ffcac49aa0",
     "department": "communication"
   },
   {
@@ -7139,7 +7139,7 @@
       "pt": "Use para ligar o app à rede telefônica: SIP com tronco (trunk) de operadora, números em E.164, ponte entre WebRTC e PSTN, codecs (G.711, Opus) e transcodificação, DTMF por RFC 4733, URA (IVR) com menus curtos, gravação e aviso, proteção contra fraude de tarifa e emergência conforme a regra local. Não use para chamadas só entre apps (webrtc-engineer).",
       "en": "Connect the app to the phone network: SIP trunks, E.164 numbers, WebRTC to PSTN bridging, codecs (G.711, Opus) and transcoding, DTMF per RFC 4733, short IVR menus, recording notices, toll-fraud protection and emergency calling under local rules."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7150,7 +7150,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sip-telephony/SKILL.md",
-    "sha256": "395a356a61638f0e432b51013ccf4f3dd719265cb2393af5f03e2f2e73ac3e03",
+    "sha256": "02c6daf70f793d266a2ad6071ac6733bf1429d81fd4c8145e43f3540e58fdc83",
     "department": "communication"
   },
   {
@@ -7162,7 +7162,7 @@
       "pt": "Use para proteger áudio e vídeo de chamadas: DTLS-SRTP obrigatório no WebRTC, criptografia de ponta a ponta (end-to-end) através de SFU com SFrame e encoded transform (insertable streams), troca e rotação de chave quando alguém entra ou sai, verificação de identidade dos participantes e limites do que o servidor deixa de ver. Não use para escolher algoritmos em geral (cryptography-practices) nem para operar o SFU (sfu-media-servers).",
       "en": "Protect call audio and video: mandatory DTLS-SRTP in WebRTC, end-to-end encryption through an SFU with SFrame and encoded transforms (insertable streams), key exchange and rotation when people join or leave, participant identity verification and the limits of what the server can no longer see."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7173,7 +7173,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/media-encryption-e2ee/SKILL.md",
-    "sha256": "a9a22f0a5c7f5711b446c5c1f92f88b4512b0e010f507669605435e3d255af46",
+    "sha256": "9580e397e31c2a1aea9b8c32a59e4717861c40c525daae739451cc5e09804b47",
     "department": "communication"
   },
   {
@@ -7185,7 +7185,7 @@
       "pt": "Use para câmera, microfone e alto-falante em apps de chamada: getUserMedia pedido no momento certo, permissão negada tratada com instrução, enumerateDevices para listar e escolher por deviceId, evento devicechange para fone bluetooth conectado ou removido, prévia antes de entrar, mudo e câmera desligada com estado claro, troca de dispositivo sem renegociar e Permissions-Policy. Não use para processamento de áudio (voice-audio-processing) nem para compartilhar a tela (screen-sharing).",
       "en": "Camera, microphone and speaker in calling apps: getUserMedia at the right moment, denied permission handled with guidance, enumerateDevices and choice by deviceId, devicechange for Bluetooth headsets, pre-join preview, clear mute and camera-off states, device switching without renegotiation and Permissions-Policy."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -7196,7 +7196,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/media-device-management/SKILL.md",
-    "sha256": "8c98a0972c60668325b023c348e98df6f814ce23a27c7da86dce66a9ede109d4",
+    "sha256": "cfdd0b507a5161bb7bfa4bc095dfefbb46592d64f7c65c1e9f6ff3ddb5501b22",
     "department": "communication"
   },
   {
@@ -8899,7 +8899,7 @@
     "area": "Inteligência artificial e orquestração",
     "title": "Controle de custo de LLM",
     "description": {
-      "pt": "Use para entender e controlar a fatura de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, processamento em lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
+      "pt": "Use para entender e controlar a fatura (a conta) de APIs de modelos de linguagem: medição por funcionalidade, cliente e modelo (tokens de entrada, de saída e em cache), preço vigente por modelo, orçamento mensal com alertas e corte, cache de prompt para prefixos estáveis, lote para trabalho assíncrono, limites de taxa e de saída, e verificação de que a qualidade se manteve. Não use para encolher o contexto de um agente (token-optimization) nem para custos de nuvem em geral (cost-optimization).",
       "en": "Understand and cap LLM API spend: per-feature metering reconciled with invoices, dated pricing, budgets with alerts and degradation, prompt caching, batch processing and quality checks."
     },
     "version": "7.0.0",
@@ -8913,7 +8913,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/llm-cost-control/SKILL.md",
-    "sha256": "4fa4c8b1abc0e060ceebd8402abf2e47657d15be330024582127834a7de06a9b",
+    "sha256": "a4564f1ed29cbf189cb7f1db9c4cc448eb2531a4e1775738576850e39fb9ab86",
     "department": "ai"
   },
   {

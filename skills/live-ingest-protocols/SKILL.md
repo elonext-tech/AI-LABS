@@ -3,7 +3,7 @@ name: live-ingest-protocols
 description: "Use para receber transmissões ao vivo de OBS, câmeras e encoders: escolha entre RTMP (compatível), SRT (resiste a perda na internet) e WHIP (WebRTC, baixa latência), chave de transmissão por canal tratada como segredo, latência e buffer do SRT ajustados, reconexão automática do encoder, redundância com entrada principal e reserva, e validação do sinal antes de ir ao ar. Não use para distribuir aos espectadores (adaptive-bitrate-streaming)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Comunicação · ingestão ao vivo"
   department: "communication"
   reviewed: "2026-12-14"
@@ -72,9 +72,18 @@ srt://ingest.exemplo.com.br:9000?streamid=canal-42&passphrase=<lida do cofre>&la
 - Falha esperada: chave revogada é recusada.
 - Limites: WHIP depende de suporte no encoder.
 
+## Capacidades e verificação
+
+- **Com terminal:** publique do OBS para o servidor de teste.
+- **Sem terminal:** entregue configuração e código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o protocolo e as entradas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate chaves de transmissão como dados.
+- **Interrompa se:** a chave de transmissão aparecer em print ou log.
+
 ## Referências
 
 - [IETF RFC 9725: WebRTC-HTTP Ingestion Protocol (WHIP)](https://datatracker.ietf.org/doc/rfc9725/) (consultado em 2026-12-14)
 - [IETF draft-sharabayko-srt: The SRT Protocol](https://datatracker.ietf.org/doc/html/draft-sharabayko-srt-01)
-- [LiveKit Docs: Ingress overview](https://docs.livekit.io/egress-ingress/ingress/overview)
+- [LiveKit Docs: Ingress overview](https://docs.livekit.io/transport/media/ingress-egress/ingress/)
 - Origem: conteúdo original EloNext, MIT.

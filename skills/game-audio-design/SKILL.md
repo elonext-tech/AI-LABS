@@ -3,7 +3,7 @@ name: game-audio-design
 description: "Use para o áudio de jogos: mixagem por barramento (música, efeitos, voz, interface) com volume separado, música adaptativa que muda com o estado do jogo, variação de efeitos repetidos (tom e amostras), áudio espacial e atenuação por distância, compressão e limite contra estouro, Web Audio no navegador, formatos e memória por plataforma. Não use para áudio de chamadas (voice-audio-processing) nem para legendas e acessibilidade em geral (game-accessibility)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · áudio de jogos"
   department: "games"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ function tocarEfeito(buffers) {
 - Sucesso: sem estouro e transições suaves.
 - Falha esperada: acima do limite de vozes, sons de baixa prioridade são cortados.
 - Limites: alto-falantes e fones mudam a percepção.
+
+## Capacidades e verificação
+
+- **Com terminal:** mixe numa cena de luta e confira picos.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** barramentos e eventos de som.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o áudio exigir tocar antes da interação no navegador.
 
 ## Referências
 

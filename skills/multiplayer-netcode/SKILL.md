@@ -3,7 +3,7 @@ name: multiplayer-netcode
 description: "Use para jogos online: servidor autoritativo, taxa de tick, envio de entradas e não de posições, predição (prediction) no cliente com reconciliação pelo servidor, interpolação de outros jogadores, compensação de lag em tiros, rollback para luta e jogos de precisão, validação contra trapaça (cheat) e limites de banda. Não use para chamadas de voz e vídeo (webrtc-engineer) nem para física local (game-physics-collision)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Jogos · netcode"
   department: "games"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ function aoReceberDoServidor(estado: Estado, ultimaSeqConfirmada: number) {
 - Sucesso: movimento suave com 150 ms e correções raras.
 - Falha esperada: comando de velocidade impossível é recusado pelo servidor.
 - Limites: latência alta sempre tem compromisso entre justiça e resposta.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule latência e perda entre dois clientes.
+- **Sem terminal:** entregue código e configuração marcados como não executados no motor.
+- **Sem navegação ou API:** sem rede, use a documentação local do motor e marque a data.
+- **Contexto limitado:** o modelo de rede.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de jogadores e IPs como dados.
+- **Interrompa se:** o cliente decidir a posição.
 
 ## Referências
 
