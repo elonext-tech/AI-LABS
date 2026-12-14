@@ -14,17 +14,17 @@ Start with a task. A *skill* is an instruction file you can read or supply to a 
 
 The [catalog](catalog.json) at revision `6baa2b5` contains **217 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
 
-- **131 EloNext entries** include 102 skills, 20 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
+- **147 EloNext entries** include 116 skills, 22 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
 
 ## Departments (AI-LABS 6.0)
 
-The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **102 of 400 skills** and **2 of 20 complete departments** (AI and orchestration; software engineering). See the [responsibility matrix](docs/departments.md). The target is not complete.
+The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **116 of 400 skills** and **3 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development). See the [responsibility matrix](docs/departments.md). The target is not complete.
 
 ## Platforms
 
-- **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 102 first-party skills. Review and configure the [20 agent profiles](agents/) separately.
+- **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 116 first-party skills. Review and configure the [22 agent profiles](agents/) separately.
 - **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode and Codex CLI** — the controller has experimental adapters tested with simulated responses. Check the client version before authorizing a run.
 - **Cursor and other assistants** — hand off context manually. To use a skill in Claude Code, review the Portuguese text and adapt it to your environment. Codex TOML profiles are platform-specific.
 

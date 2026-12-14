@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **102 de 400 skills próprias**, **20 de 60 agentes** associados a um papel, **2 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **116 de 400 skills próprias**, **22 de 60 agentes** associados a um papel, **3 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 102/400 first-party skills, 20/60 agents with a role, 2/20 complete departments.
+Real progress: 116/400 first-party skills, 22/60 agents with a role, 3/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -16,7 +16,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`. Os perfis
 |---:|---|---:|---:|---|---|---|---|
 | 1 | Inteligência artificial e orquestração | 20 | 20 | `ai_solution_architect` | `ai_systems_engineer` | `ai_evaluation_auditor` | `agent-handoff`, `agent-memory`, `agent-tool-design`, `agent-workflow-design`, `checkpoint-recovery`, `context-engineering`, `cross-agent-review`, `llm-cost-control`, `llm-evaluation`, `llm-observability`, `mlops-lifecycle`, `model-fine-tuning`, `model-routing`, `multi-ai-orchestration`, `prompt-engineering`, `rag-engineering`, `structured-output`, `token-optimization`, `udp-learn`, `udp-universal-v6` |
 | 2 | Engenharia de software | 20 | 20 | `udp_architecture` | `software_engineer` | `udp_review` | `architecture-decision-records`, `cli-tool-design`, `code-preservation`, `concurrency-engineering`, `distributed-systems-design`, `domain-driven-design`, `error-handling-design`, `legacy-migration`, `library-api-design`, `modular-design`, `project-preservation`, `reliability-engineering`, `requirements-engineering`, `root-cause-analysis`, `safe-refactoring`, `software-architecture`, `static-analysis`, `technical-debt-management`, `technology-update-audit`, `type-system-adoption` |
-| 3 | Frontend e desenvolvimento web | 6 | 20 | — | `udp_frontend` | — | `frontend-engineering`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `professional-web-builder`, `responsive-design` |
+| 3 | Frontend e desenvolvimento web | 20 | 20 | `frontend_architect` | `udp_frontend` | `frontend_auditor` | `browser-compatibility`, `client-routing`, `client-side-storage`, `css-architecture`, `file-upload-ui`, `frontend-build-tooling`, `frontend-engineering`, `frontend-observability`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `large-list-rendering`, `professional-web-builder`, `progressive-web-app`, `realtime-web-ui`, `rendering-strategies`, `responsive-design`, `third-party-scripts`, `web-components`, `web-internationalization` |
 | 4 | Backend e APIs | 3 | 20 | — | `udp_backend` | — | `api-engineering`, `backend-engineering`, `saas-development` |
 | 5 | Banco de dados | 1 | 20 | — | `udp_database` | — | `database-architecture` |
 | 6 | Design e experiência do usuário | 10 | 20 | `udp_ux` | — | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `design-system`, `image-brief`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `visual-benchmarking` |
@@ -65,12 +65,15 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Design e experiência do usuário → Gráficos 3D e animações | 2 |
 | Design e experiência do usuário → Testes, qualidade e desempenho | 2 |
 | Design e experiência do usuário → Cibersegurança defensiva | 1 |
-| Frontend e desenvolvimento web → Backend e APIs | 1 |
-| Frontend e desenvolvimento web → Cloud e infraestrutura | 1 |
+| Frontend e desenvolvimento web → Backend e APIs | 4 |
+| Frontend e desenvolvimento web → Cloud e infraestrutura | 3 |
 | Frontend e desenvolvimento web → Banco de dados | 1 |
-| Frontend e desenvolvimento web → Design e experiência do usuário | 6 |
+| Frontend e desenvolvimento web → Gestão de projetos e publicação | 1 |
+| Frontend e desenvolvimento web → Design e experiência do usuário | 11 |
 | Frontend e desenvolvimento web → Gráficos 3D e animações | 1 |
-| Frontend e desenvolvimento web → Testes, qualidade e desempenho | 5 |
+| Frontend e desenvolvimento web → Testes, qualidade e desempenho | 12 |
+| Frontend e desenvolvimento web → Cibersegurança defensiva | 3 |
+| Frontend e desenvolvimento web → Engenharia de software | 2 |
 | Jogos e experiências interativas → Gráficos 3D e animações | 1 |
 | Gráficos 3D e animações → Design e experiência do usuário | 1 |
 | Desenvolvimento mobile → Comunicação e transmissão digital | 1 |

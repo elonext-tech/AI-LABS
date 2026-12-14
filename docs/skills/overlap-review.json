@@ -615,6 +615,105 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "authentication-security|css-architecture": {
+   "decision": "distinct",
+   "reason": "distintas: coincidência lexical (reutilizar, reuse); domínios sem relação. Sem fusão.",
+   "signals": {
+    "selection": "password reset link can be reused"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-compatibility|frontend-observability": {
+   "decision": "distinct",
+   "reason": "distintas: decidir se um recurso pode ser usado (matriz, Baseline) × medir erros em produção; vocabulário comum (navegador, produção). Sem fusão.",
+   "signals": {
+    "selection": "posso usar essa API nova do navegador em produção?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cli-tool-design|third-party-scripts": {
+   "decision": "distinct",
+   "reason": "distintas: \"script\" de linha de comando × script de terceiro no navegador; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "o script pede confirmação e quebra quando roda no CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "client-routing|large-list-rendering": {
+   "decision": "boundary",
+   "reason": "fronteira: client-routing restaura a rolagem da página por entrada do histórico; large-list-rendering restaura itens carregados e posição dentro de uma lista virtualizada ou infinita. Complementares, sem fusão.",
+   "signals": {
+    "selection": "restore scroll position when the user navigates back"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "client-side-storage|cost-optimization": {
+   "decision": "distinct",
+   "reason": "distintas: mudança de IDF do corpus; cota de armazenamento do navegador × custo de serviços. Sem fusão.",
+   "signals": {
+    "selection": "estimate the monthly cost before adopting a managed queue"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "competitive-research|third-party-scripts": {
+   "decision": "distinct",
+   "reason": "distintas: \"vendor\" aparece nas duas; falha de seleção da consulta de third-party-scripts registrada sem ajuste do texto.",
+   "signals": {
+    "selection": "a vendor script could steal form data, how do we limit it"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-build-tooling|type-system-adoption": {
+   "decision": "distinct",
+   "reason": "distintas: falha de seleção registrada; type-system-adoption trata tipos, frontend-build-tooling trata segredos no bundle. Sem ajuste para o caso.",
+   "signals": {
+    "selection": "a chave da API apareceu no JavaScript publicado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-engineering|web-components": {
+   "decision": "boundary",
+   "reason": "fronteira: frontend-engineering cobre componentes de um framework; web-components cobre elementos nativos reutilizáveis entre frameworks. Exclusão já declarada na descrição de web-components.",
+   "signals": {
+    "selection": "compartilhar um widget entre sites React e Vue"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-observability|llm-observability": {
+   "decision": "distinct",
+   "reason": "distintas: erros e Web Vitals no navegador × traces de chamadas a LLM; ambas excluem a outra na descrição. Falha de seleção registrada sem ajuste.",
+   "signals": {
+    "selection": "stack traces from production are minified and useless"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "large-list-rendering|rendering-strategies": {
+   "decision": "distinct",
+   "reason": "distintas: página em branco até o JavaScript carregar é caso de rendering-strategies (acertou no top-3); large-list-rendering aparece por \"página\" e \"carregar\". Sem fusão.",
+   "signals": {
+    "selection": "a página aparece em branco até o JavaScript carregar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "progressive-web-app|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "distintas: \"atualizar\" versão do app instalado × versão de framework; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "vale atualizar o Next.js para a versão nova?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
