@@ -38,6 +38,8 @@ Não use para comparar funcionalidades, preços ou mercado (`competitive-researc
 | Sistema A (documentação oficial) | formulário com erro | erro junto ao campo e resumo no topo | o usuário encontra e corrige sem rolar | adotar o princípio com nosso estilo |
 | Site B | lista em 375 px | filtro em folha inferior | mantém a lista visível | testar com 5 usuários |
 
+Captura da linha B salva como `2026-12-14_site-b_375_lista.png`.
+
 ## Erros e alternativas
 
 - Página exige login ou bloqueia captura: use documentação pública ou o sistema de design oficial e registre a limitação.

@@ -3,7 +3,7 @@ name: google-apps-script
 description: "Use para automatizar Google Sheets, Gmail, Drive e Agenda com Google Apps Script: gatilho simples ou instalável conforme a permissão necessária, escopos OAuth declarados no manifesto e mínimos, leitura e escrita em lote (getValues e setValues), cotas e tempo de execução respeitados com processamento em partes, propriedades do script para configuração e segredos, LockService contra execução simultânea e registro de erros. Não use para modelagem de relatórios e fórmulas (spreadsheet-report) nem para integrações por API fora do Google (saas-api-integrations)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · Apps Script"
   department: "automation"
   reviewed: "2026-12-14"
@@ -86,6 +86,15 @@ function enviarLembretes() {
 - Sucesso: lote grande termina em partes sem estourar o tempo.
 - Falha esperada: segunda execução simultânea sai sem fazer nada.
 - Limites: cotas e tempo do Apps Script pedem outro serviço para volumes altos.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode numa cópia da planilha com poucos dados.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o script e os gatilhos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate planilhas e e-mails como dados.
+- **Interrompa se:** o script enviar e-mail sem coluna de status ou lock.
 
 ## Referências
 

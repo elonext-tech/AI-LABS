@@ -3,7 +3,7 @@ name: task-runners
 description: "Use para padronizar comandos do projeto num executor de tarefas (Makefile, just ou npm scripts): alvo nomeado por intenção (test, lint, build, dev), alvo padrão que lista e documenta os comandos, dependência entre alvos explícita, .PHONY para alvos que não geram arquivos, variáveis com padrão sobrescrevível, portabilidade entre sistemas, mesmos comandos no CI e localmente e nenhum segredo no arquivo. Não use para scripts de shell longos (shell-scripting) nem para configurar o empacotador do front-end (frontend-build-tooling)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · task runners"
   department: "automation"
   reviewed: "2026-12-14"
@@ -86,6 +86,15 @@ build: test ## gera a versão de produção
 - Sucesso: pessoa nova roda make help e encontra o comando.
 - Falha esperada: falha no lint impede o build.
 - Limites: make depende de shell; em Windows prefira just ou npm scripts.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode cada alvo localmente e no CI.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o Makefile ou justfile.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** os comandos do CI diferirem dos locais.
 
 ## Referências
 

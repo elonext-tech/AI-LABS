@@ -2874,6 +2874,24 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "contract-testing|regression-testing": {
+   "decision": "distinct",
+   "reason": "distintas: regression-testing agora cita a escolha dos testes após atualização; contract-testing continua no top-3 e verifica o acordo entre consumidor e provedor, enquanto regression-testing prova que uma mudança não quebrou o comportamento existente. Sem fusão.",
+   "signals": {
+    "selection": "mudança na API quebrou o app sem ninguém perceber"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "multi-stream-rendering|performance-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: performance-engineering agora cita profiling de CPU e site mais lento; multi-stream-rendering continua no top-3 e trata a grade de vídeos de uma chamada, enquanto performance-engineering mede Core Web Vitals da página. Sem fusão.",
+   "signals": {
+    "selection": "reunião com muitas câmeras deixa o navegador lento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

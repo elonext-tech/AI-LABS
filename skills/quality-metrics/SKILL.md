@@ -3,7 +3,7 @@ name: quality-metrics
 description: "Use para medir se a qualidade do software está melhorando sem criar metas que distorcem: poucas métricas ligadas a decisões, defeitos escapados para produção por versão, taxa de falha de mudança (change failure rate) e tempo de recuperação das métricas DORA, saúde da suíte (tempo, instabilidade), tendência em vez de número isolado, painel (dashboard) com dono e revisão mensal, e nenhuma meta individual por pessoa. Não use para métricas de serviço e SLO (reliability-engineering) nem para monitorar automações (workflow-monitoring)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · métricas de qualidade"
   department: "quality"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ ORDER BY 1;
 - Sucesso: decisão tomada a partir da tendência.
 - Falha esperada: métrica sem decisão é removida.
 - Limites: métricas não medem tudo; ouça a equipe e os usuários.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule as métricas a partir da fonte registrada.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as métricas e as decisões.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados por pessoa como dados.
+- **Interrompa se:** a métrica virar meta individual de defeitos.
 
 ## Referências
 

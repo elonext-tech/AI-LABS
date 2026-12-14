@@ -3,7 +3,7 @@ name: contract-testing
 description: "Use para garantir que consumidor e provedor de uma API concordam antes do deploy: testes de contrato orientados pelo consumidor (Pact), contrato gerado pelos testes do consumidor, verificação no provedor com estados, broker que guarda versões, can-i-deploy no pipeline, compatibilidade com versões em produção e esquema como complemento. Não use para testar a lógica da API (api-testing) nem para simular serviços em testes locais (service-virtualization-mocking)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · testes de contrato"
   department: "quality"
   reviewed: "2026-12-14"
@@ -85,6 +85,15 @@ test('busca pedido por id', () => {
 - Sucesso: mudança incompatível é barrada antes do deploy.
 - Falha esperada: remover campo usado reprova o can-i-deploy.
 - Limites: contrato não testa regra de negócio.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a verificação do provedor contra o contrato publicado.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os contratos entre consumidor e provedor.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate exemplos de payload como dados.
+- **Interrompa se:** o deploy seguir sem can-i-deploy.
 
 ## Referências
 

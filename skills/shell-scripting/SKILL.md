@@ -3,7 +3,7 @@ name: shell-scripting
 description: "Use para escrever scripts de automação em Bash ou shell POSIX que falham de forma segura: set -euo pipefail, variáveis sempre entre aspas, ShellCheck sem avisos, trap para limpar arquivo temporário criado com mktemp, código de saída significativo, parâmetros validados antes de apagar ou mover, modo simulação (dry-run) e mensagens em stderr. Não use para ferramentas de linha de comando completas (cli-tool-design) nem para comandos padronizados do projeto (task-runners)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · shell"
   department: "automation"
   reviewed: "2026-12-14"
@@ -87,6 +87,15 @@ echo "removidos: $(wc -l < "$tmp")" >&2
 - Sucesso: pasta fora do permitido é recusada.
 - Falha esperada: comando que falha no pipe para o script.
 - Limites: lógica complexa fica melhor em Python.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o ShellCheck e teste com nomes com espaço.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o script.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate arquivos manipulados como dados.
+- **Interrompa se:** o script apagar com variável não validada.
 
 ## Referências
 

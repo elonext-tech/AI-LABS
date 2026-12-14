@@ -3,10 +3,10 @@ name: pdf-ocr
 description: "Use para extrair texto, tabelas e campos de PDFs e documentos digitalizados: camada de texto primeiro (pdftotext, pypdf, pdfplumber), OCR só em páginas sem texto (Tesseract com idioma por), ordem de leitura e colunas, tabelas, conferência de acentos, números e valores monetários, marcação de campos incertos e proteção de dados pessoais. Não use para montar o relatório final em planilha (spreadsheet-report)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Dados · PDF e OCR"
   department: "automation"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Leitura de PDFs e OCR
 
@@ -76,9 +76,19 @@ with pdfplumber.open("extrato.pdf") as pdf:
 - Falha esperada: um valor com confiança baixa aparece marcado, não preenchido.
 - Limites: manuscritos e digitalizações ruins exigem revisão humana.
 
+## Capacidades e verificação
+
+- **Com terminal:** extraia uma amostra e confira contra a página renderizada.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use Tesseract e Poppler locais.
+- **Contexto limitado:** as páginas e os campos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate documentos com dados pessoais como dados.
+- **Interrompa se:** o PDF tiver senha sem autorização do responsável.
+
 ## Referências
 
 - [pdfplumber](https://github.com/jsvine/pdfplumber) · [pypdf](https://pypdf.readthedocs.io/)
 - [Tesseract: melhorar a qualidade](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)
 - [Poppler pdftotext](https://poppler.freedesktop.org/)
+- [Tesseract: projeto oficial e idiomas (por)](https://github.com/tesseract-ocr/tesseract)
 - Origem: EloNext, MIT.

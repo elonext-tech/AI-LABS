@@ -3,10 +3,10 @@ name: automated-testing
 description: "Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · testes automatizados"
   department: "quality"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Testes automatizados
 
@@ -25,7 +25,7 @@ Não use para avaliar o impacto de uma mudança sobre o que já funcionava (`reg
 
 1. Cenários Dado/Quando/Então: sucesso, limite e falha recuperável; efeitos colaterais permitidos e invariantes.
 2. Camada mais barata que prova o contrato: testes unitários para lógica pura; integração para fronteiras (banco, API); navegador só para navegação, foco e eventos reais.
-3. Escreva o teste e veja-o falhar pelo motivo certo antes da mudança.
+3. Escreva o teste e veja-o falhar primeiro, pelo motivo certo, antes da mudança.
 4. Determinismo: fixe relógio, semente aleatória, fuso e locale; dados criados pelo próprio teste; rede simulada ou servidor local.
 5. Mocks só na fronteira que você não controla; prefira fakes simples e verifique o contrato real separadamente.
 6. Isolamento: cada teste limpa só o que criou e roda sozinho e em qualquer ordem.
@@ -81,6 +81,15 @@ await expect(page.getByRole('button', { name: 'Excluir' })).toBeFocused();
 - Sucesso: a suíte passa três vezes seguidas sem variação.
 - Falha esperada: reverter a correção faz o teste novo falhar.
 - Limites: mocks não provam a integração real; marque-a pendente.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o teste novo, veja falhar e depois passar.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a função e o contrato testados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de teste como dados.
+- **Interrompa se:** o runner coletar zero testes.
 
 ## Referências
 

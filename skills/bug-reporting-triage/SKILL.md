@@ -3,7 +3,7 @@ name: bug-reporting-triage
 description: "Use para escrever relatórios de bug que alguém consegue reproduzir e para organizar a fila: título específico, passos numerados para reproduzir, resultado esperado e obtido, ambiente e versão, evidência (captura, vídeo, log), severidade separada de prioridade, busca por duplicados antes de abrir, triagem regular com dono e prazo e fechamento com teste de regressão. Não use para descobrir a causa raiz (root-cause-analysis) nem para incidentes em produção (incident-response)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · triagem de bugs"
   department: "quality"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ Severidade: crítica · Prioridade: P1 · Dono: time-checkout
 - Sucesso: fila com dono e prazo em cada item crítico.
 - Falha esperada: relatório sem passos volta ao autor.
 - Limites: bugs intermitentes pedem logs e mais dados.
+
+## Capacidades e verificação
+
+- **Com terminal:** reproduza o bug seguindo só os passos do relatório.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o relatório e a fila.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais nas evidências como dados.
+- **Interrompa se:** o relatório trouxer dados pessoais sem mascarar.
 
 ## Referências
 

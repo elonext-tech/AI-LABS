@@ -3,7 +3,7 @@ name: property-based-testing
 description: "Use para testar funções com milhares de entradas geradas automaticamente: propriedade (property) que vale para qualquer entrada, gerador (generator) de dados válidos e de borda, invariantes como ida e volta, ordem e idempotência, redução (shrink) até o menor caso que falha, semente para reproduzir, exemplos fixos para casos de borda já achados e limite de tempo no CI, com Hypothesis ou fast-check. Não use para testes de exemplo comuns (automated-testing) nem para APIs inteiras a partir do esquema (api-testing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · testes por propriedade"
   department: "quality"
   reviewed: "2026-12-14"
@@ -80,6 +80,15 @@ def test_ida_e_volta_codificacao(texto):
 - Sucesso: caso de borda real encontrado e fixado.
 - Falha esperada: propriedade quebrada mostra o menor exemplo.
 - Limites: não prova ausência de bugs.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a propriedade com semente fixa e redução ativa.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a função e suas invariantes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a propriedade repetir a implementação.
 
 ## Referências
 

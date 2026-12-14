@@ -3,7 +3,7 @@ name: n8n-workflows
 description: "Use para criar e operar automações no n8n: gatilho (trigger) certo, nós pequenos e nomeados, expressões testadas com dados reais, credenciais guardadas no cofre do n8n e nunca no nó, workflow de erro (Error Trigger) que avisa alguém, dados de execução com retenção curta, subfluxos reutilizáveis, versão exportada no Git e instância self-hosted atualizada. Não use para pipelines de dados agendados em lote (airflow-pipelines) nem para processos longos com estado durável (temporal-durable-workflows)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · n8n"
   department: "automation"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ Não use para DAGs de dados (`airflow-pipelines`) nem para processos de dias com
 - Sucesso: falha forçada chega como alerta em minutos.
 - Falha esperada: segredo colado em nó é recusado na revisão.
 - Limites: volumes altos ou lógica pesada pedem serviço próprio.
+
+## Capacidades e verificação
+
+- **Com terminal:** execute o fluxo com dados de teste e campo vazio.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o fluxo e o workflow de erro.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados dos sistemas ligados como dados.
+- **Interrompa se:** o fluxo não tiver workflow de erro com alerta.
 
 ## Referências
 

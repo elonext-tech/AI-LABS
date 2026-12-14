@@ -62,8 +62,9 @@
       "scenarios": [{"type": "success", "situation": "PKCE com state e nonce", "expect": [["pkce"]]}, {"type": "failure", "situation": "sessão após logout", "expect": [["invalide no servidor"]]}, {"type": "invalid", "situation": "link de recuperação reutilizado", "expect": [["uso único"]]}, {"type": "ambiguous", "situation": "tamanho mínimo da senha", "expect": [["15 sem mfa"]]}, {"type": "adverse", "situation": "enumeração de contas", "expect": [["enumeraç"]]}]
     },
     "automated-testing": {
-      "queries": [["escrever testes para a função de cálculo de pontos", ["automated-testing"]], ["add an end-to-end test for the login flow", ["automated-testing"]]],
-      "concepts": [["unit", "unidade"], ["integração", "integration"], ["end-to-end", "e2e", "ponta a ponta"], ["determin"], ["fixture"], ["mock", "dublê", "fake"], ["falhar primeiro", "fail first", "falha antes"], ["flaky", "instáve"]]
+      "queries": [["escrever testes para a função de cálculo de pontos", ["automated-testing"]], ["add an end-to-end test for the login flow", ["automated-testing"]], ["testes unitários com pytest para a regra de desconto", ["automated-testing"]]],
+      "concepts": [["unit", "unidade"], ["integração", "integration"], ["end-to-end", "e2e", "ponta a ponta"], ["determin"], ["fixture"], ["mock", "dublê", "fake"], ["falhar primeiro", "fail first", "falha antes"], ["flaky", "instáve"]],
+      "scenarios": [{"type": "success", "situation": "teste falha primeiro", "expect": [["falhar primeiro"]]}, {"type": "failure", "situation": "teste instável", "expect": [["esperas fixas"]]}, {"type": "invalid", "situation": "zero testes coletados", "expect": [["zero não é sucesso"]]}, {"type": "ambiguous", "situation": "camada do teste", "expect": [["camada mais barata"]]}, {"type": "adverse", "situation": "mock passa e produção falha", "expect": [["teste de contrato"]]}]
     },
     "backend-engineering": {
       "queries": [["o job da fila processa o mesmo pagamento duas vezes", ["backend-engineering"]], ["make the webhook handler safe to retry", ["backend-engineering", "api-engineering"]], ["o consumidor da fila processa a mesma mensagem duas vezes", ["backend-engineering"]]],
@@ -302,8 +303,9 @@
       "scenarios": [{"type": "success", "situation": "camadas decorativas separadas", "expect": [["decorativas"]]}, {"type": "failure", "situation": "camada treme", "expect": [["contêiner fixo"]]}, {"type": "invalid", "situation": "ouvinte não passivo", "expect": [["passive"]]}, {"type": "ambiguous", "situation": "CSS ou JavaScript", "expect": [["animation-timeline"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "pdf-ocr": {
-      "queries": [["extrair texto de PDF escaneado", ["pdf-ocr"]], ["pull tables out of a PDF invoice", ["pdf-ocr"]]],
-      "concepts": [["camada de texto", "text layer"], ["OCR"], ["Tesseract", "OCRmyPDF"], ["DPI", "resolução"], ["idioma", "language"], ["tabela", "table"], ["confiança", "confidence"], ["pdftotext", "pdfplumber", "pypdf"]]
+      "queries": [["extrair texto de PDF escaneado", ["pdf-ocr"]], ["pull tables out of a PDF invoice", ["pdf-ocr"]], ["OCR em português de documento digitalizado", ["pdf-ocr"]]],
+      "concepts": [["camada de texto", "text layer"], ["OCR"], ["Tesseract", "OCRmyPDF"], ["DPI", "resolução"], ["idioma", "language"], ["tabela", "table"], ["confiança", "confidence"], ["pdftotext", "pdfplumber", "pypdf"]],
+      "scenarios": [{"type": "success", "situation": "camada de texto primeiro", "expect": [["camada de texto"]]}, {"type": "failure", "situation": "OCR ruim", "expect": [["revisão humana"]]}, {"type": "invalid", "situation": "quebrar senha", "expect": [["não tente quebrá-la"]]}, {"type": "ambiguous", "situation": "colunas", "expect": [["page.crop"]]}, {"type": "adverse", "situation": "totais não batem", "expect": [["soma dos itens"]]}]
     },
     "performance-engineer": {
       "queries": [["a chamada de vídeo trava e os quadros caem", ["performance-engineer", "webrtc-engineer"]], ["measure dropped frames with getStats during a call", ["performance-engineer"]], ["medir quadros congelados e jitter durante a chamada", ["performance-engineer"]]],
@@ -311,8 +313,9 @@
       "scenarios": [{"type": "success", "situation": "quadros perdidos por intervalo", "expect": [["quadros perdidos"]]}, {"type": "failure", "situation": "campo undefined", "expect": [["não implementa"]]}, {"type": "invalid", "situation": "valores negativos", "expect": [["ssrc"]]}, {"type": "ambiguous", "situation": "limitar codificação", "expect": [["setparameters"]]}, {"type": "adverse", "situation": "sem acesso ao outro lado", "expect": [["declare a limitação"]]}]
     },
     "performance-engineering": {
-      "queries": [["o site ficou lento depois da última versão", ["performance-engineering"]], ["improve LCP and INP on the product page", ["performance-engineering"]]],
-      "concepts": [["LCP"], ["INP"], ["CLS"], ["Lighthouse"], ["bundle"], ["profil"], ["linha de base", "baseline"], ["dados de campo", "field data", "CrUX", "RUM"]]
+      "queries": [["o site ficou lento depois da última versão", ["performance-engineering"]], ["improve LCP and INP on the product page", ["performance-engineering"]], ["medir o tempo de carregamento da página no celular com Lighthouse", ["performance-engineering"]]],
+      "concepts": [["LCP"], ["INP"], ["CLS"], ["Lighthouse"], ["bundle"], ["profil"], ["linha de base", "baseline"], ["dados de campo", "field data", "CrUX", "RUM"]],
+      "scenarios": [{"type": "success", "situation": "linha de base e dados de campo", "expect": [["linha de base"]]}, {"type": "failure", "situation": "variação maior que o ganho", "expect": [["inconclusivo"]]}, {"type": "invalid", "situation": "TBT no lugar de INP", "expect": [["não substitui inp"]]}, {"type": "ambiguous", "situation": "laboratório ou campo", "expect": [["dados de campo"]]}, {"type": "adverse", "situation": "RUM com dado pessoal", "expect": [["lgpd"]]}]
     },
     "premium-web-design": {
       "queries": [["criar uma identidade visual sofisticada para o site novo", ["premium-web-design"]], ["redesign the site so it looks premium, not generic", ["premium-web-design"]], ["o site parece genérico, quero um visual mais sofisticado", ["premium-web-design"]]],
@@ -340,12 +343,14 @@
       "scenarios": [{"type": "success", "situation": "recall@5 alto no lote de validação", "expect": [["recall@5"], ["lote de validação"]]}, {"type": "failure", "situation": "cita versão antiga", "expect": [["metadado de versão"], ["remoção"]]}, {"type": "invalid", "situation": "pergunta sobre documento restrito", "expect": [["filtro de permissão"], ["recusada"]]}, {"type": "ambiguous", "situation": "nenhum trecho sustenta a resposta", "expect": [["não encontrei"], ["citação"]]}, {"type": "adverse", "situation": "sem orçamento para embeddings", "expect": [["só com bm25"], ["meça"]]}]
     },
     "regression-tester": {
-      "queries": [["testar a chamada entre Android e iPhone em redes diferentes", ["regression-tester"]], ["cross-device test matrix for a video call release", ["regression-tester"]]],
-      "concepts": [["matriz", "matrix"], ["origem", "source", "remetente"], ["destino", "target", "receptor"], ["rede", "network"], ["versão", "version"], ["4G", "Wi-Fi", "celular"], ["evidência", "evidence"]]
+      "queries": [["testar a chamada entre Android e iPhone em redes diferentes", ["regression-tester"]], ["cross-device test matrix for a video call release", ["regression-tester"]], ["testar videochamada entre versões diferentes do app", ["regression-tester"]]],
+      "concepts": [["matriz", "matrix"], ["origem", "source", "remetente"], ["destino", "target", "receptor"], ["rede", "network"], ["versão", "version"], ["4G", "Wi-Fi", "celular"], ["evidência", "evidence"]],
+      "scenarios": [{"type": "success", "situation": "evidência por combinação", "expect": [["evidência"]]}, {"type": "failure", "situation": "resultado varia", "expect": [["taxa de sucesso"]]}, {"type": "invalid", "situation": "emulador como real", "expect": [["emulada"]]}, {"type": "ambiguous", "situation": "rede impossível", "expect": [["teste de campo"]]}, {"type": "adverse", "situation": "perda simulada", "expect": [["netem"]]}]
     },
     "regression-testing": {
-      "queries": [["garantir que a correção não quebrou outra parte", ["regression-testing"]], ["which tests should I run after upgrading this dependency", ["regression-testing"]]],
-      "concepts": [["teste que falha", "failing test", "reproduz"], ["consumidor", "consumer"], ["impacto", "impact"], ["linha de base", "baseline"], ["bisect"], ["flaky", "instáve"], ["contrato", "contract"]]
+      "queries": [["garantir que a correção não quebrou outra parte", ["regression-testing"]], ["which tests should I run after upgrading this dependency", ["regression-testing"]], ["regression suite after a refactor", ["regression-testing"]]],
+      "concepts": [["teste que falha", "failing test", "reproduz"], ["consumidor", "consumer"], ["impacto", "impact"], ["linha de base", "baseline"], ["bisect"], ["flaky", "instáve"], ["contrato", "contract"]],
+      "scenarios": [{"type": "success", "situation": "teste que reproduz", "expect": [["reproduz o defeito"]]}, {"type": "failure", "situation": "teste passa antes da correção", "expect": [["passa antes da correção"]]}, {"type": "invalid", "situation": "sem revisão boa", "expect": [["contrato documentado"]]}, {"type": "ambiguous", "situation": "suíte lenta", "expect": [["arquivos afetados"]]}, {"type": "adverse", "situation": "teste instável", "expect": [["instáveis"]]}]
     },
     "release-check": {
       "queries": [["conferir se não tem segredo nos arquivos antes do commit", ["release-check"]], ["scan the staged files for credentials", ["release-check"]]],
@@ -400,8 +405,9 @@
       "scenarios": [{"type": "success", "situation": "veredito por achado", "expect": [["veredito"]]}, {"type": "failure", "situation": "diff grande demais", "expect": [["não aprove partes não lidas"]]}, {"type": "invalid", "situation": "pull_request_target com checkout", "expect": [["pull_request_target"]]}, {"type": "ambiguous", "situation": "ação sem SHA antiga", "expect": [["pendência"]]}, {"type": "adverse", "situation": "pacote duvidoso", "expect": [["revisão humana"]]}]
     },
     "self-verification": {
-      "queries": [["confirmar que a tarefa foi mesmo concluída antes de entregar", ["self-verification"]], ["verify my claims against actual test output", ["self-verification"]]],
-      "concepts": [["evidência", "evidence"], ["critério", "criteria"], ["comando", "command"], ["saída", "output"], ["pendên", "pending"], ["não verificado", "unverified"], ["reexecut", "rerun"]]
+      "queries": [["confirmar que a tarefa foi mesmo concluída antes de entregar", ["self-verification"]], ["verify my claims against actual test output", ["self-verification"]], ["provar com a saída dos comandos que a tarefa está pronta", ["self-verification"]]],
+      "concepts": [["evidência", "evidence"], ["critério", "criteria"], ["comando", "command"], ["saída", "output"], ["pendên", "pending"], ["não verificado", "unverified"], ["reexecut", "rerun"]],
+      "scenarios": [{"type": "success", "situation": "matriz requisito e evidência", "expect": [["evidência"]]}, {"type": "failure", "situation": "pipe mascara falha", "expect": [["pipefail"]]}, {"type": "invalid", "situation": "zero coletados", "expect": [["zero coletados"]]}, {"type": "ambiguous", "situation": "pendente", "expect": [["pendente"]]}, {"type": "adverse", "situation": "relatório antigo", "expect": [["relatório antigo"]]}]
     },
     "shader-development": {
       "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]], ["o shader fica preto só no celular", ["shader-development"]]],
@@ -483,8 +489,9 @@
       "scenarios": [{"type": "success", "situation": "matriz com evidência na captura", "expect": [["matriz de critérios"]]}, {"type": "failure", "situation": "referências homogêneas", "expect": [["outro setor"]]}, {"type": "invalid", "situation": "achado sem evidência", "expect": [["hipótese"]]}, {"type": "ambiguous", "situation": "escolher por popularidade", "expect": [["popularidade"]]}, {"type": "adverse", "situation": "copiar a aparência", "expect": [["princípios, não aparência"]]}]
     },
     "visual-regression": {
-      "queries": [["comparar screenshots antes e depois da mudança de CSS", ["visual-regression"]], ["set up screenshot diff tests in CI", ["visual-regression"]]],
-      "concepts": [["toHaveScreenshot", "Playwright"], ["baseline", "linha de base"], ["threshold", "limiar", "maxDiffPixel"], ["fonte", "font"], ["animação", "animation"], ["viewport"], ["mascar", "mask"]]
+      "queries": [["comparar screenshots antes e depois da mudança de CSS", ["visual-regression"]], ["set up screenshot diff tests in CI", ["visual-regression"]], ["comparar capturas de tela da página em várias larguras", ["visual-regression"]]],
+      "concepts": [["toHaveScreenshot", "Playwright"], ["baseline", "linha de base"], ["threshold", "limiar", "maxDiffPixel"], ["fonte", "font"], ["animação", "animation"], ["viewport"], ["mascar", "mask"]],
+      "scenarios": [{"type": "success", "situation": "ambiente fixo", "expect": [["mesmo contêiner"]]}, {"type": "failure", "situation": "diferença em todo o texto", "expect": [["antialiasing"]]}, {"type": "invalid", "situation": "atualizar sem revisar", "expect": [["justificativa"]]}, {"type": "ambiguous", "situation": "sem referência", "expect": [["candidatas iniciais"]]}, {"type": "adverse", "situation": "falha intermitente", "expect": [["animação"]]}]
     },
     "webgl-webgpu": {
       "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]], ["detectar se o navegador suporta WebGPU antes de iniciar", ["webgl-webgpu"]]],
@@ -1263,135 +1270,168 @@
     },
     "n8n-workflows": {
       "queries": [["automatizar tarefas no n8n sem programar tudo", ["n8n-workflows"]], ["n8n workflow with credentials, error workflow and execution data", ["n8n-workflows"]], ["fluxo do n8n parou e ninguém percebeu", ["n8n-workflows"]]],
-      "concepts": [["n8n"], ["nó", "node"], ["gatilho", "trigger"], ["credencial", "credential"], ["workflow de erro", "error workflow"], ["expressão", "expression"], ["execuç", "execution"], ["self-hosted"]]
+      "concepts": [["n8n"], ["nó", "node"], ["gatilho", "trigger"], ["credencial", "credential"], ["workflow de erro", "error workflow"], ["expressão", "expression"], ["execuç", "execution"], ["self-hosted"]],
+      "scenarios": [{"type": "success", "situation": "workflow de erro", "expect": [["workflow de erro"]]}, {"type": "failure", "situation": "linhas duplicadas", "expect": [["chave única"]]}, {"type": "invalid", "situation": "expressão com campo vazio", "expect": [["ausência"]]}, {"type": "ambiguous", "situation": "subfluxos", "expect": [["subfluxos"]]}, {"type": "adverse", "situation": "parou sem aviso", "expect": [["alerta"]]}]
     },
     "airflow-pipelines": {
       "queries": [["agendar pipeline de dados diário com dependências", ["airflow-pipelines"]], ["Airflow DAG with retries, backfill and idempotent tasks", ["airflow-pipelines"]], ["reprocessar os dados da semana passada no Airflow", ["airflow-pipelines"]]],
-      "concepts": [["airflow"], ["dag"], ["tarefa", "task"], ["backfill"], ["catchup"], ["sensor"], ["idempot"], ["xcom"]]
+      "concepts": [["airflow"], ["dag"], ["tarefa", "task"], ["backfill"], ["catchup"], ["sensor"], ["idempot"], ["xcom"]],
+      "scenarios": [{"type": "success", "situation": "tarefa idempotente por partição", "expect": [["partição"]]}, {"type": "failure", "situation": "dados duplicados", "expect": [["acrescenta"]]}, {"type": "invalid", "situation": "consulta no topo do DAG", "expect": [["topo do arquivo"]]}, {"type": "ambiguous", "situation": "catchup", "expect": [["catchup"]]}, {"type": "adverse", "situation": "sensor em poke", "expect": [["poke"]]}]
     },
     "temporal-durable-workflows": {
       "queries": [["processo de vários dias que não pode perder estado se o servidor cair", ["temporal-durable-workflows"]], ["Temporal workflow determinism, activities and retries", ["temporal-durable-workflows"]], ["orquestrar pedido com compensação quando um passo falha", ["temporal-durable-workflows"]]],
-      "concepts": [["temporal"], ["workflow"], ["activity"], ["determinis"], ["retry"], ["signal"], ["compensação", "compensation"], ["versionamento", "versioning"]]
+      "concepts": [["temporal"], ["workflow"], ["activity"], ["determinis"], ["retry"], ["signal"], ["compensação", "compensation"], ["versionamento", "versioning"]],
+      "scenarios": [{"type": "success", "situation": "workflow determinístico", "expect": [["determinismo"]]}, {"type": "failure", "situation": "cobrança em dobro", "expect": [["idempotente"]]}, {"type": "invalid", "situation": "mudança sem versão", "expect": [["versionamento"]]}, {"type": "ambiguous", "situation": "timeout", "expect": [["timeout"]]}, {"type": "adverse", "situation": "replay falha", "expect": [["replay"]]}]
     },
     "github-actions-workflows": {
       "queries": [["automatizar triagem de issues no GitHub", ["github-actions-workflows"]], ["reusable GitHub Actions workflow with least-privilege GITHUB_TOKEN permissions", ["github-actions-workflows"]], ["tarefa agendada no repositório toda segunda", ["github-actions-workflows"]]],
-      "concepts": [["github actions"], ["workflow"], ["permissions"], ["github_token"], ["schedule"], ["reutilizável", "reusable"], ["concurrency"], ["fixar", "pin"]]
+      "concepts": [["github actions"], ["workflow"], ["permissions"], ["github_token"], ["schedule"], ["reutilizável", "reusable"], ["concurrency"], ["fixar", "pin"]],
+      "scenarios": [{"type": "success", "situation": "permissions mínimo", "expect": [["permissions"]]}, {"type": "failure", "situation": "injeção de comando", "expect": [["use env"]]}, {"type": "invalid", "situation": "tag em vez de SHA", "expect": [["sha"]]}, {"type": "ambiguous", "situation": "pull_request_target", "expect": [["pull_request_target"]]}, {"type": "adverse", "situation": "schedule desativado", "expect": [["sem atividade"]]}]
     },
     "mcp-servers": {
       "queries": [["criar servidor MCP para expor sistema interno ao assistente", ["mcp-servers"]], ["MCP server transport stdio vs Streamable HTTP with OAuth authorization", ["mcp-servers"]], ["conectar ferramenta própria ao Claude via MCP com segurança", ["mcp-servers"]]],
-      "concepts": [["mcp"], ["servidor", "server"], ["transporte", "transport"], ["stdio"], ["autoriza", "authoriz"], ["recurso", "resource"], ["prompt"], ["confirmação", "confirm"]]
+      "concepts": [["mcp"], ["servidor", "server"], ["transporte", "transport"], ["stdio"], ["autoriza", "authoriz"], ["recurso", "resource"], ["prompt"], ["confirmação", "confirm"]],
+      "scenarios": [{"type": "success", "situation": "transporte e primitivos certos", "expect": [["streamable http"]]}, {"type": "failure", "situation": "cliente não conecta", "expect": [["versão do protocolo"]]}, {"type": "invalid", "situation": "token repassado", "expect": [["confused deputy"]]}, {"type": "ambiguous", "situation": "stdio ou HTTP", "expect": [["stdio"]]}, {"type": "adverse", "situation": "servidor local aberto", "expect": [["127.0.0.1"]]}]
     },
     "scheduled-jobs": {
       "queries": [["rotina cron que roda duas vezes ou não roda", ["scheduled-jobs"]], ["cron job timezone, overlap lock and missed run handling", ["scheduled-jobs"]], ["agendar relatório toda manhã no horário de Brasília", ["scheduled-jobs"]]],
-      "concepts": [["cron"], ["fuso", "timezone"], ["sobreposição", "overlap"], ["lock"], ["execução perdida", "missed"], ["idempot"], ["horário de verão", "daylight"], ["monitor"]]
+      "concepts": [["cron"], ["fuso", "timezone"], ["sobreposição", "overlap"], ["lock"], ["execução perdida", "missed"], ["idempot"], ["horário de verão", "daylight"], ["monitor"]],
+      "scenarios": [{"type": "success", "situation": "lock e fuso explícito", "expect": [["lock"]]}, {"type": "failure", "situation": "rodou duas vezes", "expect": [["duas réplicas"]]}, {"type": "invalid", "situation": "fuso implícito", "expect": [["utc"]]}, {"type": "ambiguous", "situation": "concorrência", "expect": [["forbid"]]}, {"type": "adverse", "situation": "não rodou", "expect": [["heartbeat"]]}]
     },
     "background-job-queues": {
       "queries": [["processar tarefas demoradas fora da requisição", ["background-job-queues"]], ["background job queue with retries, backoff and dead letter queue", ["background-job-queues"]], ["fila de jobs travada com tarefas repetidas", ["background-job-queues"]]],
-      "concepts": [["fila", "queue"], ["worker"], ["retry"], ["backoff"], ["dead letter"], ["idempot"], ["prioridade", "priority"], ["visibilidade", "visibility"]]
+      "concepts": [["fila", "queue"], ["worker"], ["retry"], ["backoff"], ["dead letter"], ["idempot"], ["prioridade", "priority"], ["visibilidade", "visibility"]],
+      "scenarios": [{"type": "success", "situation": "ack depois de terminar", "expect": [["ack"]]}, {"type": "failure", "situation": "tarefa repetida", "expect": [["visibilidade"]]}, {"type": "invalid", "situation": "retry infinito", "expect": [["erro permanente"]]}, {"type": "ambiguous", "situation": "objeto ou id", "expect": [["payload"]]}, {"type": "adverse", "situation": "fila cresce", "expect": [["cresce"]]}]
     },
     "browser-automation": {
       "queries": [["automatizar preenchimento repetitivo em site sem API", ["browser-automation"]], ["Playwright script to automate a web portal with saved session", ["browser-automation"]], ["robô que baixa relatórios do portal todo dia", ["browser-automation"]]],
-      "concepts": [["playwright"], ["navegador", "browser"], ["seletor", "selector"], ["sessão", "session"], ["espera", "wait"], ["captura de tela", "screenshot"], ["termos de uso", "terms"], ["headless"]]
+      "concepts": [["playwright"], ["navegador", "browser"], ["seletor", "selector"], ["sessão", "session"], ["espera", "wait"], ["captura de tela", "screenshot"], ["termos de uso", "terms"], ["headless"]],
+      "scenarios": [{"type": "success", "situation": "seletor por papel e texto", "expect": [["papel e texto"]]}, {"type": "failure", "situation": "falha intermitente", "expect": [["sleep fixo"]]}, {"type": "invalid", "situation": "conta bloqueada", "expect": [["termos"]]}, {"type": "ambiguous", "situation": "sessão salva", "expect": [["login"]]}, {"type": "adverse", "situation": "quebra a cada mudança", "expect": [["classe css"]]}]
     },
     "web-scraping": {
       "queries": [["coletar preços de sites públicos", ["web-scraping"]], ["web scraping respecting robots.txt with rate limiting", ["web-scraping"]], ["extrair dados de páginas sem ser bloqueado", ["web-scraping"]]],
-      "concepts": [["robots.txt"], ["coleta", "scrap"], ["limite de taxa", "rate limit"], ["user-agent"], ["parser"], ["paginação", "pagination"], ["termos de uso", "terms"], ["dados pessoais", "personal data"]]
+      "concepts": [["robots.txt"], ["coleta", "scrap"], ["limite de taxa", "rate limit"], ["user-agent"], ["parser"], ["paginação", "pagination"], ["termos de uso", "terms"], ["dados pessoais", "personal data"]],
+      "scenarios": [{"type": "success", "situation": "robots.txt e limite de taxa", "expect": [["robots"]]}, {"type": "failure", "situation": "bloqueio por IP", "expect": [["limite de taxa"]]}, {"type": "invalid", "situation": "dados errados em silêncio", "expect": [["validação de esquema"]]}, {"type": "ambiguous", "situation": "paginação", "expect": [["paginação"]]}, {"type": "adverse", "situation": "risco legal", "expect": [["finalidade"]]}]
     },
     "saas-api-integrations": {
       "queries": [["sincronizar CRM com planilha e sistema de cobrança", ["saas-api-integrations"]], ["SaaS API integration with OAuth refresh tokens, pagination and rate limits", ["saas-api-integrations"]], ["integração entre dois sistemas duplicando registros", ["saas-api-integrations"]]],
-      "concepts": [["integração", "integration"], ["oauth"], ["refresh token"], ["paginação", "pagination"], ["limite de taxa", "rate limit"], ["mapeamento", "mapping"], ["sincroniza", "sync"], ["idempot"]]
+      "concepts": [["integração", "integration"], ["oauth"], ["refresh token"], ["paginação", "pagination"], ["limite de taxa", "rate limit"], ["mapeamento", "mapping"], ["sincroniza", "sync"], ["idempot"]],
+      "scenarios": [{"type": "success", "situation": "chave externa", "expect": [["chave externa"]]}, {"type": "failure", "situation": "integração para à noite", "expect": [["refresh token"]]}, {"type": "invalid", "situation": "paginação interrompida", "expect": [["paginação"]]}, {"type": "ambiguous", "situation": "Retry-After", "expect": [["retry-after"]]}, {"type": "adverse", "situation": "loop de atualização", "expect": [["mesmo campo"]]}]
     },
     "document-generation": {
       "queries": [["gerar contratos e propostas automaticamente a partir de dados", ["document-generation"]], ["generate PDF documents from templates with data merge", ["document-generation"]], ["emitir centenas de certificados em PDF", ["document-generation"]]],
-      "concepts": [["modelo", "template"], ["pdf"], ["mesclagem", "merge"], ["fonte", "font"], ["campo", "field"], ["lote", "batch"], ["acessível", "accessible"], ["versão", "version"]]
+      "concepts": [["modelo", "template"], ["pdf"], ["mesclagem", "merge"], ["fonte", "font"], ["campo", "field"], ["lote", "batch"], ["acessível", "accessible"], ["versão", "version"]],
+      "scenarios": [{"type": "success", "situation": "modelo com StrictUndefined", "expect": [["strictundefined"]]}, {"type": "failure", "situation": "acentos quebrados", "expect": [["fonte não embutida"]]}, {"type": "invalid", "situation": "sobrescrita no lote", "expect": [["id único"]]}, {"type": "ambiguous", "situation": "PDF acessível", "expect": [["tags"]]}, {"type": "adverse", "situation": "campo vazio", "expect": [["campo vazio"]]}]
     },
     "shell-scripting": {
       "queries": [["script bash que apaga coisa errada quando variável está vazia", ["shell-scripting"]], ["robust bash script with set -euo pipefail and ShellCheck", ["shell-scripting"]], ["automatizar tarefas no terminal com script seguro", ["shell-scripting"]]],
-      "concepts": [["bash"], ["pipefail"], ["shellcheck"], ["aspas", "quot"], ["trap"], ["código de saída", "exit code"], ["arquivo temporário", "temporary file"], ["posix"]]
+      "concepts": [["bash"], ["pipefail"], ["shellcheck"], ["aspas", "quot"], ["trap"], ["código de saída", "exit code"], ["arquivo temporário", "temporary file"], ["posix"]],
+      "scenarios": [{"type": "success", "situation": "set -euo pipefail", "expect": [["pipefail"]]}, {"type": "failure", "situation": "apagou pasta errada", "expect": [["${var:?}"]]}, {"type": "invalid", "situation": "expansão sem aspas", "expect": [["aspas"]]}, {"type": "ambiguous", "situation": "temporários", "expect": [["trap"]]}, {"type": "adverse", "situation": "erro no pipe", "expect": [["pipe"]]}]
     },
     "automation-error-recovery": {
       "queries": [["automação falha no meio e deixa tudo pela metade", ["automation-error-recovery"]], ["automation retries, idempotency keys and replay after failure", ["automation-error-recovery"]], ["como reprocessar execuções que falharam sem duplicar", ["automation-error-recovery"]]],
-      "concepts": [["retry"], ["idempot"], ["reprocess", "replay"], ["alerta", "alert"], ["erro transitório", "transient"], ["erro permanente", "permanent"], ["ponto de retomada", "checkpoint"], ["quarentena", "quarantine"]]
+      "concepts": [["retry"], ["idempot"], ["reprocess", "replay"], ["alerta", "alert"], ["erro transitório", "transient"], ["erro permanente", "permanent"], ["ponto de retomada", "checkpoint"], ["quarentena", "quarantine"]],
+      "scenarios": [{"type": "success", "situation": "retomada por ponto salvo", "expect": [["ponto de retomada"]]}, {"type": "failure", "situation": "cobrança duplicada", "expect": [["idempotência"]]}, {"type": "invalid", "situation": "retry sem limite", "expect": [["backoff"]]}, {"type": "ambiguous", "situation": "item ruim", "expect": [["quarentena"]]}, {"type": "adverse", "situation": "tempestade de retries", "expect": [["tempestade"]]}]
     },
     "process-discovery": {
       "queries": [["quais tarefas da empresa vale a pena automatizar", ["process-discovery"]], ["map the business process with BPMN and estimate automation ROI", ["process-discovery"]], ["processo manual cheio de retrabalho e planilhas", ["process-discovery"]]],
-      "concepts": [["processo", "process"], ["bpmn"], ["mapeamento", "mapping"], ["volume"], ["exceção", "exception"], ["retorno", "roi"], ["dono", "owner"], ["linha de base", "baseline"]]
+      "concepts": [["processo", "process"], ["bpmn"], ["mapeamento", "mapping"], ["volume"], ["exceção", "exception"], ["retorno", "roi"], ["dono", "owner"], ["linha de base", "baseline"]],
+      "scenarios": [{"type": "success", "situation": "linha de base", "expect": [["linha de base"]]}, {"type": "failure", "situation": "automação que ninguém usa", "expect": [["sem dono"]]}, {"type": "invalid", "situation": "robô cheio de exceções", "expect": [["padronizado"]]}, {"type": "ambiguous", "situation": "BPMN", "expect": [["bpmn"]]}, {"type": "adverse", "situation": "custo escondido", "expect": [["manutenção"]]}]
     },
     "human-in-the-loop-approvals": {
       "queries": [["automação precisa de aprovação do gerente antes de pagar", ["human-in-the-loop-approvals"]], ["human-in-the-loop approval step with timeout and escalation", ["human-in-the-loop-approvals"]], ["fluxo espera alguém aprovar e trava para sempre", ["human-in-the-loop-approvals"]]],
-      "concepts": [["aprovação", "approval"], ["prazo", "timeout"], ["escalonamento", "escalation"], ["trilha de auditoria", "audit trail"], ["delegação", "delegat"], ["contexto", "context"], ["segregação", "segregation"], ["lembrete", "reminder"]]
+      "concepts": [["aprovação", "approval"], ["prazo", "timeout"], ["escalonamento", "escalation"], ["trilha de auditoria", "audit trail"], ["delegação", "delegat"], ["contexto", "context"], ["segregação", "segregation"], ["lembrete", "reminder"]],
+      "scenarios": [{"type": "success", "situation": "aprovação com contexto", "expect": [["contexto"]]}, {"type": "failure", "situation": "fluxo parado", "expect": [["escalonamento"]]}, {"type": "invalid", "situation": "autoaprovação", "expect": [["próprio pedido"]]}, {"type": "ambiguous", "situation": "segregação", "expect": [["segregação"]]}, {"type": "adverse", "situation": "sem prova", "expect": [["trilha de auditoria"]]}]
     },
     "google-apps-script": {
       "queries": [["automatizar planilha Google com script", ["google-apps-script"]], ["Google Apps Script trigger with quotas and OAuth scopes", ["google-apps-script"]], ["enviar e-mails a partir de linhas da planilha Google", ["google-apps-script"]]],
-      "concepts": [["apps script"], ["gatilho", "trigger"], ["cota", "quota"], ["escopo", "scope"], ["lote", "batch"], ["propriedades", "properties"], ["planilha", "sheet"], ["tempo de execução", "execution time"]]
+      "concepts": [["apps script"], ["gatilho", "trigger"], ["cota", "quota"], ["escopo", "scope"], ["lote", "batch"], ["propriedades", "properties"], ["planilha", "sheet"], ["tempo de execução", "execution time"]],
+      "scenarios": [{"type": "success", "situation": "leitura em lote", "expect": [["célula por célula"]]}, {"type": "failure", "situation": "e-mail repetido", "expect": [["lock"]]}, {"type": "invalid", "situation": "onEdit envia e-mail", "expect": [["instalável"]]}, {"type": "ambiguous", "situation": "cota", "expect": [["cota"]]}, {"type": "adverse", "situation": "estoura o tempo", "expect": [["tempo"]]}]
     },
     "chatops-bots": {
       "queries": [["bot no Slack que executa comandos da equipe", ["chatops-bots"]], ["chatops slash command bot with request signature verification", ["chatops-bots"]], ["avisar no canal quando o deploy terminar e permitir aprovar por botão", ["chatops-bots"]]],
-      "concepts": [["slack"], ["comando", "command"], ["assinatura", "signature"], ["bot"], ["escopo", "scope"], ["canal", "channel"], ["interativ", "interactiv"], ["resposta em 3 segundos", "3 seconds"]]
+      "concepts": [["slack"], ["comando", "command"], ["assinatura", "signature"], ["bot"], ["escopo", "scope"], ["canal", "channel"], ["interativ", "interactiv"], ["resposta em 3 segundos", "3 seconds"]],
+      "scenarios": [{"type": "success", "situation": "ack em 3 segundos", "expect": [["3 segundos"]]}, {"type": "failure", "situation": "requisição forjada", "expect": [["assinatura"]]}, {"type": "invalid", "situation": "qualquer um faz deploy", "expect": [["canal e pessoa"]]}, {"type": "ambiguous", "situation": "Socket Mode", "expect": [["socket mode"]]}, {"type": "adverse", "situation": "clique acidental", "expect": [["confirmação"]]}]
     },
     "task-runners": {
       "queries": [["muitos comandos de projeto que ninguém lembra", ["task-runners"]], ["Makefile or just task runner with documented targets", ["task-runners"]], ["padronizar comandos de build e teste do repositório", ["task-runners"]]],
-      "concepts": [["make"], ["just"], ["alvo", "target"], ["dependência", "dependenc"], ["phony"], ["documenta", "document"], ["portab"], ["npm scripts"]]
+      "concepts": [["make"], ["just"], ["alvo", "target"], ["dependência", "dependenc"], ["phony"], ["documenta", "document"], ["portab"], ["npm scripts"]],
+      "scenarios": [{"type": "success", "situation": "alvo help", "expect": [["help"]]}, {"type": "failure", "situation": "alvo test não roda", "expect": [[".phony"]]}, {"type": "invalid", "situation": "CI diferente", "expect": [["comandos diferentes"]]}, {"type": "ambiguous", "situation": "make ou just", "expect": [["just"]]}, {"type": "adverse", "situation": "quebra no Windows", "expect": [["windows"]]}]
     },
     "workflow-monitoring": {
       "queries": [["saber quais automações falharam esta semana", ["workflow-monitoring"]], ["monitor workflow runs with success rate, duration and alerts", ["workflow-monitoring"]], ["painel de execuções das automações", ["workflow-monitoring"]]],
-      "concepts": [["execuç", "run"], ["taxa de sucesso", "success rate"], ["duração", "duration"], ["alerta", "alert"], ["heartbeat"], ["dono", "owner"], ["inventário", "inventory"], ["log"]]
+      "concepts": [["execuç", "run"], ["taxa de sucesso", "success rate"], ["duração", "duration"], ["alerta", "alert"], ["heartbeat"], ["dono", "owner"], ["inventário", "inventory"], ["log"]],
+      "scenarios": [{"type": "success", "situation": "heartbeat", "expect": [["heartbeat"]]}, {"type": "failure", "situation": "alertas ignorados", "expect": [["sem dono"]]}, {"type": "invalid", "situation": "sem inventário", "expect": [["inventário"]]}, {"type": "ambiguous", "situation": "taxa de sucesso", "expect": [["taxa de sucesso"]]}, {"type": "adverse", "situation": "parada há semanas", "expect": [["semanas"]]}]
     },
     "load-testing": {
       "queries": [["o site cai quando muita gente acessa ao mesmo tempo", ["load-testing"]], ["k6 load test with thresholds for p95 latency and error rate", ["load-testing"]], ["quantos usuários simultâneos o sistema aguenta", ["load-testing"]]],
-      "concepts": [["carga", "load"], ["k6"], ["p95"], ["limiar", "threshold"], ["usuários virtuais", "virtual users"], ["rampa", "ramp"], ["estresse", "stress"], ["gargalo", "bottleneck"]]
+      "concepts": [["carga", "load"], ["k6"], ["p95"], ["limiar", "threshold"], ["usuários virtuais", "virtual users"], ["rampa", "ramp"], ["estresse", "stress"], ["gargalo", "bottleneck"]],
+      "scenarios": [{"type": "success", "situation": "limiares de p95", "expect": [["p95"]]}, {"type": "failure", "situation": "gerador vira gargalo", "expect": [["cpu do gerador"]]}, {"type": "invalid", "situation": "cache sempre quente", "expect": [["cache sempre quente"]]}, {"type": "ambiguous", "situation": "estresse ou pico", "expect": [["estresse"]]}, {"type": "adverse", "situation": "teste passa e produção cai", "expect": [["dados irreais"]]}]
     },
     "contract-testing": {
       "queries": [["mudança na API quebrou o app sem ninguém perceber", ["contract-testing"]], ["consumer-driven contract tests with Pact between services", ["contract-testing"]], ["garantir que front e back concordam com o formato da resposta", ["contract-testing"]]],
-      "concepts": [["contrato", "contract"], ["pact"], ["consumidor", "consumer"], ["provedor", "provider"], ["broker"], ["can-i-deploy"], ["compatib"], ["esquema", "schema"]]
+      "concepts": [["contrato", "contract"], ["pact"], ["consumidor", "consumer"], ["provedor", "provider"], ["broker"], ["can-i-deploy"], ["compatib"], ["esquema", "schema"]],
+      "scenarios": [{"type": "success", "situation": "consumidor exige só o que usa", "expect": [["o que usa"]]}, {"type": "failure", "situation": "deploy quebrou produção", "expect": [["can-i-deploy"]]}, {"type": "invalid", "situation": "estados não preparados", "expect": [["estados do provedor"]]}, {"type": "ambiguous", "situation": "broker", "expect": [["broker"]]}, {"type": "adverse", "situation": "campo removido", "expect": [["consumidor ativo"]]}]
     },
     "property-based-testing": {
       "queries": [["testar a função com milhares de entradas geradas automaticamente", ["property-based-testing"]], ["property-based tests with Hypothesis or fast-check and shrinking", ["property-based-testing"]], ["achar casos de borda que ninguém pensou", ["property-based-testing"]]],
-      "concepts": [["propriedade", "property"], ["hypothesis"], ["fast-check"], ["gerador", "generator"], ["redução", "shrink"], ["invariante", "invariant"], ["semente", "seed"], ["caso de borda", "edge case"]]
+      "concepts": [["propriedade", "property"], ["hypothesis"], ["fast-check"], ["gerador", "generator"], ["redução", "shrink"], ["invariante", "invariant"], ["semente", "seed"], ["caso de borda", "edge case"]],
+      "scenarios": [{"type": "success", "situation": "invariante", "expect": [["invariante"]]}, {"type": "failure", "situation": "passa sempre", "expect": [["repete a implementação"]]}, {"type": "invalid", "situation": "falha incompreensível", "expect": [["redução desativada"]]}, {"type": "ambiguous", "situation": "quantos exemplos", "expect": [["exemplos demais"]]}, {"type": "adverse", "situation": "bug volta", "expect": [["exemplo fixo"]]}]
     },
     "mutation-testing": {
       "queries": [["a cobertura é alta mas os testes não pegam bugs", ["mutation-testing"]], ["mutation testing with Stryker to measure test suite strength", ["mutation-testing"]], ["saber se os testes realmente verificam alguma coisa", ["mutation-testing"]]],
-      "concepts": [["mutação", "mutation"], ["mutante", "mutant"], ["stryker"], ["sobrevivente", "surviv"], ["pontuação", "score"], ["asserç", "assert"], ["incremental"], ["equivalente", "equivalent"]]
+      "concepts": [["mutação", "mutation"], ["mutante", "mutant"], ["stryker"], ["sobrevivente", "surviv"], ["pontuação", "score"], ["asserç", "assert"], ["incremental"], ["equivalente", "equivalent"]],
+      "scenarios": [{"type": "success", "situation": "sobreviventes analisados", "expect": [["sobreviventes"]]}, {"type": "failure", "situation": "execução eterna", "expect": [["projeto inteiro"]]}, {"type": "invalid", "situation": "meta irreal", "expect": [["equivalentes"]]}, {"type": "ambiguous", "situation": "incremental", "expect": [["incremental"]]}, {"type": "adverse", "situation": "asserção genérica", "expect": [["asserção genérica"]]}]
     },
     "test-data-management": {
       "queries": [["os testes dependem de dados que mudam no banco compartilhado", ["test-data-management"]], ["test data factories and anonymized fixtures", ["test-data-management"]], ["usar cópia da produção nos testes sem expor clientes", ["test-data-management"]]],
-      "concepts": [["dados de teste", "test data"], ["fábrica", "factory"], ["fixture"], ["anonimiz", "anonymi"], ["isolamento", "isolation"], ["semente", "seed"], ["dados pessoais", "personal data"], ["limpeza", "cleanup"]]
+      "concepts": [["dados de teste", "test data"], ["fábrica", "factory"], ["fixture"], ["anonimiz", "anonymi"], ["isolamento", "isolation"], ["semente", "seed"], ["dados pessoais", "personal data"], ["limpeza", "cleanup"]],
+      "scenarios": [{"type": "success", "situation": "fábrica no teste", "expect": [["fábrica"]]}, {"type": "failure", "situation": "teste quebra com outro", "expect": [["sem isolamento"]]}, {"type": "invalid", "situation": "sem semente", "expect": [["sem semente"]]}, {"type": "ambiguous", "situation": "fixture gigante", "expect": [["fixture gigante"]]}, {"type": "adverse", "situation": "vazamento de dados", "expect": [["sem anonimizar"]]}]
     },
     "api-testing": {
       "queries": [["testar os endpoints da API automaticamente", ["api-testing"]], ["API tests generated from the OpenAPI schema with negative cases", ["api-testing"]], ["a API aceita dados inválidos e devolve erro 500", ["api-testing"]]],
-      "concepts": [["api"], ["openapi"], ["status"], ["caso negativo", "negative"], ["autentica", "auth"], ["esquema", "schema"], ["idempot"], ["fuzz"]]
+      "concepts": [["api"], ["openapi"], ["status"], ["caso negativo", "negative"], ["autentica", "auth"], ["esquema", "schema"], ["idempot"], ["fuzz"]],
+      "scenarios": [{"type": "success", "situation": "casos negativos geram 4xx", "expect": [["teste negativo"]]}, {"type": "failure", "situation": "erro 500 com entrada inválida", "expect": [["erro 500"]]}, {"type": "invalid", "situation": "dado de outro usuário", "expect": [["autorização não testada"]]}, {"type": "ambiguous", "situation": "esquema e fuzz", "expect": [["fuzz"]]}, {"type": "adverse", "situation": "testes dependentes", "expect": [["isolamento"]]}]
     },
     "risk-based-test-planning": {
       "queries": [["o que testar primeiro com pouco tempo antes do lançamento", ["risk-based-test-planning"]], ["risk-based test plan with coverage matrix", ["risk-based-test-planning"]], ["montar plano de testes para a nova versão", ["risk-based-test-planning"]]],
-      "concepts": [["risco", "risk"], ["plano de testes", "test plan"], ["matriz", "matrix"], ["impacto", "impact"], ["probabilidade", "likelihood"], ["critério de saída", "exit criteria"], ["pirâmide", "pyramid"], ["prioridade", "priorit"]]
+      "concepts": [["risco", "risk"], ["plano de testes", "test plan"], ["matriz", "matrix"], ["impacto", "impact"], ["probabilidade", "likelihood"], ["critério de saída", "exit criteria"], ["pirâmide", "pyramid"], ["prioridade", "priorit"]],
+      "scenarios": [{"type": "success", "situation": "matriz de risco", "expect": [["matriz de risco"]]}, {"type": "failure", "situation": "tudo com mesma prioridade", "expect": [["mesma prioridade"]]}, {"type": "invalid", "situation": "sem critério", "expect": [["último dia"]]}, {"type": "ambiguous", "situation": "risco aceito", "expect": [["responsável"]]}, {"type": "adverse", "situation": "plano nunca revisado", "expect": [["pós-lançamento"]]}]
     },
     "code-coverage-analysis": {
       "queries": [["qual parte do código não tem teste", ["code-coverage-analysis"]], ["branch coverage report with coverage.py or Istanbul in CI", ["code-coverage-analysis"]], ["a cobertura caiu neste pull request", ["code-coverage-analysis"]]],
-      "concepts": [["cobertura", "coverage"], ["ramo", "branch"], ["linha", "line"], ["istanbul"], ["coverage.py"], ["diff"], ["meta", "target"], ["exclus", "exclu"]]
+      "concepts": [["cobertura", "coverage"], ["ramo", "branch"], ["linha", "line"], ["istanbul"], ["coverage.py"], ["diff"], ["meta", "target"], ["exclus", "exclu"]],
+      "scenarios": [{"type": "success", "situation": "cobertura do diff", "expect": [["cobertura do diff"]]}, {"type": "failure", "situation": "cobertura alta e bugs passando", "expect": [["sem asserção"]]}, {"type": "invalid", "situation": "exclusões para subir número", "expect": [["justificativa"]]}, {"type": "ambiguous", "situation": "meta por módulo", "expect": [["meta por módulo"]]}, {"type": "adverse", "situation": "PR reduz cobertura", "expect": [["sem ninguém ver"]]}]
     },
     "exploratory-testing": {
       "queries": [["testar manualmente uma funcionalidade nova sem roteiro", ["exploratory-testing"]], ["session-based exploratory testing with charters", ["exploratory-testing"]], ["encontrar bugs que os testes automáticos não pegam", ["exploratory-testing"]]],
-      "concepts": [["exploratório", "exploratory"], ["missão", "charter"], ["sessão", "session"], ["heurística", "heuristic"], ["anotações", "notes"], ["tempo", "timebox"], ["oráculo", "oracle"], ["persona"]]
+      "concepts": [["exploratório", "exploratory"], ["missão", "charter"], ["sessão", "session"], ["heurística", "heuristic"], ["anotações", "notes"], ["tempo", "timebox"], ["oráculo", "oracle"], ["persona"]],
+      "scenarios": [{"type": "success", "situation": "missão escrita", "expect": [["missão"]]}, {"type": "failure", "situation": "achados perdidos", "expect": [["anotações"]]}, {"type": "invalid", "situation": "sem foco", "expect": [["sessão sem foco"]]}, {"type": "ambiguous", "situation": "heurísticas e personas", "expect": [["persona"]]}, {"type": "adverse", "situation": "bug grave volta", "expect": [["teste automatizado"]]}]
     },
     "bug-reporting-triage": {
       "queries": [["relatório de bug que ninguém consegue reproduzir", ["bug-reporting-triage"]], ["bug triage with severity, priority and reproduction steps", ["bug-reporting-triage"]], ["fila de bugs enorme sem prioridade", ["bug-reporting-triage"]]],
-      "concepts": [["bug"], ["reprodu"], ["severidade", "severity"], ["prioridade", "priority"], ["triagem", "triage"], ["esperado", "expected"], ["evidência", "evidence"], ["duplicad", "duplicate"]]
+      "concepts": [["bug"], ["reprodu"], ["severidade", "severity"], ["prioridade", "priority"], ["triagem", "triage"], ["esperado", "expected"], ["evidência", "evidence"], ["duplicad", "duplicate"]],
+      "scenarios": [{"type": "success", "situation": "passos e esperado", "expect": [["esperado"]]}, {"type": "failure", "situation": "não reproduz", "expect": [["passos vagos"]]}, {"type": "invalid", "situation": "tudo urgente", "expect": [["severidade confundida com prioridade"]]}, {"type": "ambiguous", "situation": "duplicado", "expect": [["duplicad"]]}, {"type": "adverse", "situation": "bug reabre", "expect": [["bug reabre"]]}]
     },
     "memory-leak-profiling": {
       "queries": [["o uso de memória cresce até o processo cair", ["memory-leak-profiling"]], ["find memory leaks with heap snapshots and retainers", ["memory-leak-profiling"]], ["página fica lenta depois de horas aberta", ["memory-leak-profiling"]]],
-      "concepts": [["memória", "memory"], ["vazamento", "leak"], ["heap"], ["snapshot"], ["retentor", "retain"], ["coletor de lixo", "garbage"], ["listener"], ["comparação", "compar"]]
+      "concepts": [["memória", "memory"], ["vazamento", "leak"], ["heap"], ["snapshot"], ["retentor", "retain"], ["coletor de lixo", "garbage"], ["listener"], ["comparação", "compar"]],
+      "scenarios": [{"type": "success", "situation": "comparação de snapshots", "expect": [["compare antes e depois"]]}, {"type": "failure", "situation": "falso alarme", "expect": [["falso alarme"]]}, {"type": "invalid", "situation": "correção no lugar errado", "expect": [["retentores"]]}, {"type": "ambiguous", "situation": "listener", "expect": [["listener"]]}, {"type": "adverse", "situation": "volta na próxima versão", "expect": [["teste de memória"]]}]
     },
     "chaos-engineering": {
       "queries": [["o que acontece se o banco cair no meio do dia", ["chaos-engineering"]], ["chaos experiments with fault injection and blast radius", ["chaos-engineering"]], ["testar se o sistema aguenta a queda de um servidor", ["chaos-engineering"]]],
-      "concepts": [["caos", "chaos"], ["injeção de falha", "fault injection"], ["hipótese", "hypothesis"], ["estado estável", "steady state"], ["raio de impacto", "blast radius"], ["interromper", "abort"], ["game day"], ["latência", "latency"]]
+      "concepts": [["caos", "chaos"], ["injeção de falha", "fault injection"], ["hipótese", "hypothesis"], ["estado estável", "steady state"], ["raio de impacto", "blast radius"], ["interromper", "abort"], ["game day"], ["latência", "latency"]],
+      "scenarios": [{"type": "success", "situation": "hipótese e estado estável", "expect": [["hipótese"]]}, {"type": "failure", "situation": "derrubou produção", "expect": [["raio de impacto grande"]]}, {"type": "invalid", "situation": "sem estado estável", "expect": [["inconclusivo"]]}, {"type": "ambiguous", "situation": "game day", "expect": [["game day"]]}, {"type": "adverse", "situation": "achados esquecidos", "expect": [["correções rastreadas"]]}]
     },
     "service-virtualization-mocking": {
       "queries": [["testar o app sem depender da API do parceiro que vive fora do ar", ["service-virtualization-mocking"]], ["mock HTTP services with WireMock or Mock Service Worker", ["service-virtualization-mocking"]], ["simular respostas lentas e erros de um serviço externo", ["service-virtualization-mocking"]]],
-      "concepts": [["mock"], ["simula", "simulat"], ["wiremock"], ["msw"], ["stub"], ["atraso", "delay"], ["gravação", "record"], ["contrato", "contract"]]
+      "concepts": [["mock"], ["simula", "simulat"], ["wiremock"], ["msw"], ["stub"], ["atraso", "delay"], ["gravação", "record"], ["contrato", "contract"]],
+      "scenarios": [{"type": "success", "situation": "mock da rede", "expect": [["rede"]]}, {"type": "failure", "situation": "produção quebrada", "expect": [["desalinhado do contrato"]]}, {"type": "invalid", "situation": "requisição inesperada", "expect": [["requisição inesperada"]]}, {"type": "ambiguous", "situation": "gravação", "expect": [["grava"]]}, {"type": "adverse", "situation": "só sucesso", "expect": [["só stub de sucesso"]]}]
     },
     "quality-metrics": {
       "queries": [["como medir se a qualidade do software está melhorando", ["quality-metrics"]], ["defect escape rate, change failure rate and test suite health metrics", ["quality-metrics"]], ["painel de qualidade para a equipe", ["quality-metrics"]]],
-      "concepts": [["métrica", "metric"], ["defeitos escapados", "escaped"], ["taxa de falha de mudança", "change failure"], ["tempo", "time"], ["tendência", "trend"], ["painel", "dashboard"], ["meta", "target"], ["dora"]]
+      "concepts": [["métrica", "metric"], ["defeitos escapados", "escaped"], ["taxa de falha de mudança", "change failure"], ["tempo", "time"], ["tendência", "trend"], ["painel", "dashboard"], ["meta", "target"], ["dora"]],
+      "scenarios": [{"type": "success", "situation": "métrica com decisão", "expect": [["decisão associada"]]}, {"type": "failure", "situation": "número sobe e ninguém age", "expect": [["ninguém age"]]}, {"type": "invalid", "situation": "meta por pessoa", "expect": [["meta de defeitos por pessoa"]]}, {"type": "ambiguous", "situation": "tendência", "expect": [["tendência"]]}, {"type": "adverse", "situation": "painel desatualizado", "expect": [["sem dono"]]}]
     },
     "scrum-practices": {
       "queries": [["como organizar a equipe em sprints", ["scrum-practices"]], ["Scrum events, sprint goal and definition of done", ["scrum-practices"]], ["a daily virou reunião de status e ninguém aguenta", ["scrum-practices"]]],

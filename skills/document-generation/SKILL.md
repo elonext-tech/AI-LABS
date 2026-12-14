@@ -3,7 +3,7 @@ name: document-generation
 description: "Use para gerar documentos a partir de dados (contratos, propostas, certificados, recibos) em PDF ou DOCX: modelo (template) versionado separado dos dados, mesclagem (merge) com campos validados e escapados, fontes embutidas com licença, PDF acessível com tags e idioma, geração em lote numa fila com nome de arquivo único, revisão humana para documentos com efeito legal e registro de qual versão do modelo gerou cada arquivo. Não use para extrair texto de PDFs existentes (pdf-ocr) nem para relatórios em planilha (spreadsheet-report)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · documentos gerados"
   department: "automation"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ def gerar(registro):
 - Sucesso: lote de 500 com relatório de falhas.
 - Falha esperada: registro sem nome não gera documento.
 - Limites: validade jurídica depende de revisão humana e assinatura.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere um lote de teste e confira campos, fonte e tags.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o modelo e os dados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais dos documentos como dados.
+- **Interrompa se:** o documento sair com campo vazio sem validação.
 
 ## Referências
 

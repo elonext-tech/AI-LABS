@@ -1,9 +1,9 @@
 ---
 name: chaos-engineering
-description: "Use para testar, de forma controlada, se o sistema aguenta falhas reais: estado estável (steady state) medido, hipótese escrita antes, injeção de falha (fault injection) de latência, erro, queda de instância ou dependência, raio de impacto (blast radius) pequeno e crescente, condição para interromper (abort) automática, game day com a equipe, começo em ambiente de teste e achados que viram correções. Não use para carga e capacidade (load-testing) nem para metas de SLO (reliability-engineering)."
+description: "Use para testar, de forma controlada, se o sistema aguenta falhas reais: estado estável (steady state) medido, hipótese escrita antes, injeção de falha (fault injection) de latência, erro, queda de instância, do banco ou de outra dependência (o que acontece se ela cair), raio de impacto (blast radius) pequeno e crescente, condição para interromper (abort) automática, game day com a equipe, começo em ambiente de teste e achados que viram correções. Não use para carga e capacidade (load-testing) nem para metas de SLO (reliability-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · engenharia do caos"
   department: "quality"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ Não use para testes de carga (`load-testing`) nem para SLO e orçamento de erro
 - Sucesso: hipótese confirmada ou falha encontrada em ambiente controlado.
 - Falha esperada: alarme dispara e o experimento para sozinho.
 - Limites: produção só depois de maturidade e com aprovação.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o experimento em teste com condição de interrupção.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o experimento e o raio de impacto.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados do sistema afetado como dados.
+- **Interrompa se:** o experimento em produção não tiver interrupção automática nem autorização.
 
 ## Referências
 
