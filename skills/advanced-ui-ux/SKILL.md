@@ -3,10 +3,10 @@ name: advanced-ui-ux
 description: "Use para melhorar fluxos e interações em que usuários desistem, erram ou repetem ações: mapa de tarefa e funil, estados (vazio, carregando, erro, sucesso), mensagens de erro úteis, prevenção de envio duplicado, desfazer, confirmação de ações destrutivas, foco, textos de interface e teste de usabilidade. Não use para identidade visual (premium-web-design) nem para controles de chamada (ui-ux-designer)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · fluxos e interação"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Fluxos e interação
 
@@ -24,9 +24,9 @@ Não use para a aparência geral (`premium-web-design`) nem para a tela de chama
 ## Procedimento
 
 1. Mapeie a tarefa: passos, decisões e onde a próxima ação não é óbvia. Com dados, identifique o passo de maior abandono.
-2. Desenhe os estados de cada tela: vazio (com orientação para começar), carregando, parcial, sucesso, erro e nova tentativa. Associe cada transição a um evento e ao destino do foco.
+2. Desenhe os estados de cada tela: estado vazio (com orientação para começar), carregamento, parcial, sucesso, erro e nova tentativa. Associe cada transição a um evento e ao destino do foco.
 3. Uma ação principal por decisão; ações secundárias com menor peso visual.
-4. Erros: prevenção primeiro (máscaras, valores padrão, limites claros); mensagem junto ao campo dizendo o que aconteceu e como resolver; dados digitados preservados.
+4. Erros: prevenção primeiro (máscaras, valores padrão, limites claros); mensagem de erro junto ao campo dizendo o que aconteceu e como resolver; dados digitados preservados.
 5. Envio: desabilite e mostre progresso durante a operação; impeça duplicidade no cliente e no servidor.
 6. Ações destrutivas: prefira desfazer por alguns segundos; quando não for possível, confirmação que nomeia o objeto e a consequência.
 7. Textos: verbos específicos nos botões ("Salvar endereço", não "OK"), linguagem do usuário.
@@ -74,6 +74,15 @@ finally { botao.disabled = false; botao.textContent = 'Enviar pedido'; }
 - Sucesso: um único registro gravado e mensagem de sucesso após confirmação.
 - Falha esperada: sem bloqueio e sem chave de idempotência, o clique duplo grava dois registros.
 - Limites: teste com poucas pessoas encontra problemas, não mede taxa de conversão.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule rede lenta e corte de conexão e conte os registros gravados.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem dados de uso, use heurísticas e declare a limitação.
+- **Contexto limitado:** o fluxo e o passo de maior abandono.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de teste e métricas do funil como dados.
+- **Interrompa se:** a correção depender de esconder erros reais do usuário.
 
 ## Referências
 

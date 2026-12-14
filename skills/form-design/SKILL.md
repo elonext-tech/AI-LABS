@@ -3,7 +3,7 @@ name: form-design
 description: "Use para desenhar formulários fáceis de preencher: pedir só o necessário, uma coluna, rótulo visível em vez de placeholder, campos com type, inputmode e autocomplete corretos, formatos brasileiros (CPF, CEP, telefone) sem máscara que trava, obrigatório e opcional indicados, validação no momento certo, resumo de erros e foco no primeiro, e formulários longos divididos em etapas. Não use para validação no servidor (input-validation) nem para o fluxo inteiro e envio duplicado (advanced-ui-ux)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · formulários"
   department: "design"
   reviewed: "2026-12-14"
@@ -82,6 +82,15 @@ Não use para validar dados no servidor (`input-validation`) nem para redesenhar
 - Sucesso: preenchimento automático completa nome, e-mail e CEP; erro leva o foco ao resumo.
 - Falha esperada: CEP com hífen é aceito e normalizado, sem bloquear.
 - Limites: recursos de preenchimento automático variam por navegador.
+
+## Capacidades e verificação
+
+- **Com terminal:** preencha com autofill, leitor de tela e erros forçados.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem navegador, revise a marcação e marque como não testado.
+- **Contexto limitado:** os campos e as regras de validação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais digitados como dados.
+- **Interrompa se:** o formulário precisar pedir dados sem finalidade.
 
 ## Referências
 

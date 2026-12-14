@@ -3,10 +3,10 @@ name: parallax-engineering
 description: "Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Animação · paralaxe"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Paralaxe com movimento limitado
 
@@ -81,6 +81,15 @@ console.assert(deslocamento(50, 0, 100) === 0 && deslocamento(125, 0, 100) === 8
 - Sucesso: centro = 0, extremo = amplitude, movimento reduzido sem transformação.
 - Falha esperada: largura zero sem guarda retorna `NaN` e a asserção falha.
 - Limites: deslocamento plano não reproduz oclusão de uma cena 3D.
+
+## Capacidades e verificação
+
+- **Com terminal:** grave a rolagem e confira que não há layout forçado.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** as camadas decorativas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a paralaxe atrapalhar a leitura do conteúdo.
 
 ## Referências
 

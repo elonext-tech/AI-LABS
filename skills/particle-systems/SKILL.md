@@ -3,7 +3,7 @@ name: particle-systems
 description: "Use para sistemas de partículas na web (fumaça, faíscas, poeira, chuva, confete): orçamento de partículas por dispositivo, Points ou InstancedMesh, atualização em shader ou compute na GPU em vez de laço na CPU, pool sem criar objetos por quadro, emissão, vida e cor por curvas, transparência e blending aditivo, ordenação, texturas em atlas e pausa fora da tela. Não use para geração procedural de cenas (procedural-graphics) nem para efeitos de tela inteira (postprocessing-effects)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos · sistemas de partículas"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -84,9 +84,18 @@ renderer.setAnimationLoop((t) => { mat.uniforms.tempo.value = t / 1000; renderer
 - Falha esperada: perfil baixo forçado reduz a quantidade e mantém os quadros.
 - Limites: compute shaders exigem WebGPU; mantenha a versão em vertex shader como alternativa.
 
+## Capacidades e verificação
+
+- **Com terminal:** meça tempo de quadro com o número máximo de partículas.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o emissor e o orçamento.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o efeito exigir mais partículas que o orçamento do aparelho.
+
 ## Referências
 
-- [Three.js: Points](https://threejs.org/docs/#api/en/objects/Points) (consultado em 2026-12-14)
-- [Three.js: InstancedMesh](https://threejs.org/docs/#api/en/objects/InstancedMesh)
+- [Three.js: Points](https://threejs.org/docs/pages/Points.html) (consultado em 2026-12-14)
+- [Three.js: InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html)
 - [W3C: WebGPU (compute)](https://www.w3.org/TR/webgpu/)
 - Origem: conteúdo original EloNext, MIT.

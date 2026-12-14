@@ -3,10 +3,10 @@ name: shader-development
 description: "Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "3D · shaders"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Shaders em GLSL ES e WGSL
 
@@ -75,6 +75,15 @@ for (const m of info.messages) console.log(m.type, m.lineNum, m.message);
 - Sucesso: a captura confere com a referência e o log de compilação está vazio.
 - Falha esperada: remover a guarda de `normalize` com vetor nulo produz pixels NaN detectados na leitura do alvo.
 - Limites: compilar o módulo não valida o pipeline inteiro; drivers diferem entre aparelhos.
+
+## Capacidades e verificação
+
+- **Com terminal:** compile e confira os logs de compilação em cada caminho.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o shader e seus uniforms.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o shader exigir extensão ausente sem alternativa.
 
 ## Referências
 

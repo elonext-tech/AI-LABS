@@ -3,10 +3,10 @@ name: gsap-motion
 description: "Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Animação · GSAP"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Sequências com GSAP
 
@@ -79,6 +79,15 @@ export function entrarSecao(secao) {
 - Sucesso: a contagem volta ao valor inicial após desmontar.
 - Falha esperada: sem `revert`, a contagem cresce a cada montagem.
 - Limites: o teste não mede suavidade; use o painel Performance em aparelho real.
+
+## Capacidades e verificação
+
+- **Com terminal:** monte e desmonte duas vezes e interrompa no meio.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o componente e a timeline.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a animação esconder o estado final sem JavaScript.
 
 ## Referências
 

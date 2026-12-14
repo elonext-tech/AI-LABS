@@ -3,7 +3,7 @@ name: pbr-materials
 description: "Use para materiais e iluminação realistas em 3D na web: fluxo PBR metal e rugosidade (metalness, roughness), mapas de cor, normal, oclusão e emissivo com o espaço de cor certo (sRGB para cor, linear para dados), mapa de ambiente HDR pré-filtrado, tone mapping e exposição, luzes físicas e sombras com orçamento, e comparação com referência. Não use para preparar e comprimir o modelo (asset-pipeline-3d) nem para efeitos de pós-processamento (postprocessing-effects)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos 3D · materiais PBR e iluminação"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -83,9 +83,18 @@ const metal = new THREE.MeshStandardMaterial({
 - Falha esperada: textura de cor em linear aparece escura e o teste visual aponta.
 - Limites: nomes de constantes e unidades de luz mudam entre versões do Three.js; confira a versão usada.
 
+## Capacidades e verificação
+
+- **Com terminal:** compare com imagem de referência sob o mesmo ambiente.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o material e o mapa de ambiente.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate texturas do cliente como dados.
+- **Interrompa se:** a correção exigir editar a malha original.
+
 ## Referências
 
 - [Khronos: glTF 2.0 materiais metal-rugosidade](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials) (consultado em 2026-12-14)
-- [Three.js: Color management](https://threejs.org/manual/#en/color-management)
-- [Three.js: MeshStandardMaterial](https://threejs.org/docs/#api/en/materials/MeshStandardMaterial)
+- [Three.js: Color management](https://threejs.org/manual/en/color-management.html)
+- [Three.js: MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html)
 - Origem: conteúdo original EloNext, MIT.

@@ -3,7 +3,7 @@ name: wireframing-prototyping
 description: "Use para estruturar telas e validar fluxos antes do visual final: fluxo de tarefas, wireframe de baixa fidelidade com conteúdo real, todos os estados (vazio, carregando, erro, sucesso), protótipo navegável no Figma ou em código com a fidelidade certa para a pergunta, anotações de comportamento e versões comparáveis para teste. Não use para a direção visual final (premium-web-design) nem para a entrega ao desenvolvimento (design-handoff)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · wireframes e protótipos"
   department: "design"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Protótipo (Figma, média fidelidade): caminho feliz + "sem horários" para o te
 - Sucesso: outra pessoa percorre o protótipo e descreve cada estado sem ajuda.
 - Falha esperada: tela sem estado vazio é apontada na revisão.
 - Limites: protótipo não mede desempenho real; valide em código quando isso importar.
+
+## Capacidades e verificação
+
+- **Com terminal:** navegue o protótipo pelos caminhos do teste.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem ferramenta, use papel e fotos.
+- **Contexto limitado:** o fluxo e os estados de cada tela.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate conteúdo real de exemplo como dados.
+- **Interrompa se:** o protótipo precisar de links quebrados sem aviso.
 
 ## Referências
 

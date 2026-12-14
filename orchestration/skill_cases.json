@@ -2,12 +2,14 @@
   "about": "Casos por skill escritos antes da reescrita de 2026-12-13, para medir antes e depois com o mesmo critério. queries: pedidos realistas com as skills aceitas. concepts: tópicos que um procedimento especializado deve cobrir; cada item aceita sinônimos (comparação sem diferenciar maiúsculas). A cobertura de conceitos é uma medida estrutural do texto, não uma avaliação com modelo real. Per-skill cases written before the rewrite; concept coverage is a structural text measure, not a live-model result.",
   "skills": {
     "accessibility-engineering": {
-      "queries": [["o leitor de tela não anuncia o erro do formulário", ["accessibility-engineering"]], ["keyboard users get stuck inside the modal", ["accessibility-engineering"]]],
-      "concepts": [["WCAG"], ["contraste", "contrast"], ["foco", "focus"], ["aria"], ["leitor de tela", "screen reader"], ["prefers-reduced-motion", "movimento reduzido"], ["axe"], ["teclado", "keyboard"]]
+      "queries": [["o leitor de tela não anuncia o erro do formulário", ["accessibility-engineering"]], ["keyboard users get stuck inside the modal", ["accessibility-engineering"]], ["o foco do teclado some depois de fechar o menu", ["accessibility-engineering"]]],
+      "concepts": [["WCAG"], ["contraste", "contrast"], ["foco", "focus"], ["aria"], ["leitor de tela", "screen reader"], ["prefers-reduced-motion", "movimento reduzido"], ["axe"], ["teclado", "keyboard"]],
+      "scenarios": [{"type": "success", "situation": "modal com foco preso e devolvido", "expect": [["dialog"], ["foco"]]}, {"type": "failure", "situation": "axe limpo mas leitor de tela falha", "expect": [["teste manual"]]}, {"type": "invalid", "situation": "aria-label em tudo", "expect": [["aria errado é pior"]]}, {"type": "ambiguous", "situation": "qual critério aplicar ao alvo", "expect": [["24×24"]]}, {"type": "adverse", "situation": "foco some após atualização", "expect": [["foco some"]]}]
     },
     "advanced-ui-ux": {
-      "queries": [["usuários desistem no meio do checkout", ["advanced-ui-ux"]], ["people keep submitting the signup form twice", ["advanced-ui-ux", "frontend-engineering"]]],
-      "concepts": [["funil", "funnel"], ["estado vazio", "empty state"], ["carregamento", "loading"], ["mensagem de erro", "error message"], ["desfazer", "undo"], ["tarefa", "task"], ["teste de usabilidade", "usability"]]
+      "queries": [["usuários desistem no meio do checkout", ["advanced-ui-ux"]], ["people keep submitting the signup form twice", ["advanced-ui-ux", "frontend-engineering"]], ["a tela vazia não explica o que fazer primeiro", ["advanced-ui-ux"]]],
+      "concepts": [["funil", "funnel"], ["estado vazio", "empty state"], ["carregamento", "loading"], ["mensagem de erro", "error message"], ["desfazer", "undo"], ["tarefa", "task"], ["teste de usabilidade", "usability"]],
+      "scenarios": [{"type": "success", "situation": "envio único com progresso", "expect": [["idempotencykey", "duplicidade"]]}, {"type": "failure", "situation": "resposta 200 sem gravar", "expect": [["lendo o dado depois"]]}, {"type": "invalid", "situation": "confirmação genérica em ação destrutiva", "expect": [["nomeia o objeto"]]}, {"type": "ambiguous", "situation": "desfazer ou confirmar", "expect": [["desfazer"]]}, {"type": "adverse", "situation": "muitos problemas ao mesmo tempo", "expect": [["maior abandono"]]}]
     },
     "agent-handoff": {
       "queries": [["passar a tarefa para o Codex continuar amanhã", ["agent-handoff", "checkpoint-recovery"]], ["write a handoff note so another agent can pick this up", ["agent-handoff"]], ["deixar anotado o estado da tarefa antes do limite de uso acabar", ["agent-handoff"]]],
@@ -69,8 +71,9 @@
       "concepts": [["leitor", "reader"], ["fonte primária", "primary source"], ["título", "title", "headline"], ["exemplo", "example"], ["revis", "review"], ["data", "date"], ["direito", "licen", "copyright"]]
     },
     "chat-design": {
-      "queries": [["desenhar o fluxo do chatbot de atendimento", ["chat-design"]], ["the assistant should hand off to a human agent", ["chat-design"]]],
-      "concepts": [["intenção", "intent"], ["confirma", "confirm"], ["humano", "human"], ["contexto", "context"], ["fallback", "não entend"], ["dados pessoais", "personal data", "privacidade"], ["transcri", "conversa de exemplo"]]
+      "queries": [["desenhar o fluxo do chatbot de atendimento", ["chat-design"]], ["the assistant should hand off to a human agent", ["chat-design"]], ["o chatbot não entende quando o cliente muda de ideia", ["chat-design"]]],
+      "concepts": [["intenção", "intent"], ["confirma", "confirm"], ["humano", "human"], ["contexto", "context"], ["fallback", "não entend"], ["dados pessoais", "personal data", "privacidade"], ["transcri", "conversa de exemplo"]],
+      "scenarios": [{"type": "success", "situation": "pedido com confirmação explícita", "expect": [["confirmação explícita"]]}, {"type": "failure", "situation": "bot entende errado", "expect": [["pergunta de esclarecimento"]]}, {"type": "invalid", "situation": "responder política sem fonte", "expect": [["nunca invente"]]}, {"type": "ambiguous", "situation": "qual pedido cancelar", "expect": [["uma pergunta de esclarecimento"]]}, {"type": "adverse", "situation": "usuário frustrado", "expect": [["ofereça humano"]]}]
     },
     "checkpoint-recovery": {
       "queries": [["a sessão caiu, como retomar de onde parou", ["checkpoint-recovery", "agent-handoff"]], ["resume work after the agent crashed mid-task", ["checkpoint-recovery"]], ["the laptop rebooted during the migration, what do I check before continuing", ["checkpoint-recovery"]]],
@@ -78,8 +81,9 @@
       "scenarios": [{"type": "success", "situation": "queda entre gravar um arquivo e commitar", "expect": [["preserve"], ["testes rápidos"]]}, {"type": "failure", "situation": "HEAD diferente do registro", "expect": [["outro agente avançou"], ["log"]]}, {"type": "invalid", "situation": "checkpoint corrompido", "expect": [["checkpoint corrompido"], ["reconstrua"]]}, {"type": "ambiguous", "situation": "não se sabe se o deploy aconteceu", "expect": [["consultados no destino"], ["confirmação humana"]]}, {"type": "adverse", "situation": "sem terminal na retomada", "expect": [["sem terminal"], ["não repita nenhuma etapa"]]}]
     },
     "cinematic-scroll": {
-      "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]]],
-      "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]]
+      "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]], ["storytelling page with pinned scenes while scrolling", ["cinematic-scroll"]]],
+      "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]],
+      "scenarios": [{"type": "success", "situation": "capítulos legíveis sem animação", "expect": [["funciona sem animação"]]}, {"type": "failure", "situation": "conteúdo pula ao fixar", "expect": [["pinspacing"]]}, {"type": "invalid", "situation": "sequestrar a rolagem", "expect": [["nunca intercepte"]]}, {"type": "ambiguous", "situation": "CSS ou ScrollTrigger", "expect": [["animation-timeline"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["estados finais visíveis"]]}]
     },
     "cli-tool-design": {
       "queries": [["criar uma ferramenta de linha de comando fácil de usar e de automatizar", ["cli-tool-design"]], ["what exit codes and stdout vs stderr conventions should my CLI follow", ["cli-tool-design"]], ["o script pede confirmação e quebra quando roda no CI", ["cli-tool-design"]]],
@@ -140,8 +144,9 @@
       "concepts": [["staging"], ["rollback"], ["smoke"], ["variáve", "environment variable", "env"], ["cache"], ["migra"], ["aprova", "approval"], ["artefato", "artifact"]]
     },
     "design-system": {
-      "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]]],
-      "concepts": [["token"], ["componente", "component"], ["variante", "variant"], ["estado", "state"], ["contraste", "contrast"], ["documenta"], ["CSS custom propert", "variáveis CSS", "--"]]
+      "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]], ["padronizar os componentes do app com tema claro e escuro", ["design-system"]]],
+      "concepts": [["token"], ["componente", "component"], ["variante", "variant"], ["estado", "state"], ["contraste", "contrast"], ["documenta"], ["CSS custom propert", "variáveis CSS", "--"]],
+      "scenarios": [{"type": "success", "situation": "tokens em três camadas", "expect": [["primitivos"], ["semânticos"]]}, {"type": "failure", "situation": "componente muda de cor em um tema só", "expect": [["troque pelo semântico"]]}, {"type": "invalid", "situation": "token para valor usado uma vez", "expect": [["dois usos"]]}, {"type": "ambiguous", "situation": "token de componente", "expect": [["só quando necessário"]]}, {"type": "adverse", "situation": "migração quebra consumidor", "expect": [["reverta"]]}]
     },
     "distributed-systems-design": {
       "queries": [["dois serviços ficam com dados diferentes depois de uma falha de rede", ["distributed-systems-design"]], ["design a saga across order, payment and stock services", ["distributed-systems-design"]], ["timeouts e retries em cascata derrubaram todos os serviços", ["distributed-systems-design"]]],
@@ -185,12 +190,14 @@
       "concepts": [["git ls-files"], ["permissions"], ["branch"], ["secret scanning", "segredo"], ["Dependabot"], ["CODEOWNERS"], ["SECURITY.md", "política de segurança"], ["pull_request_target"]]
     },
     "gsap-motion": {
-      "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]]],
-      "concepts": [["timeline"], ["Flip"], ["gsap.context", "useGSAP", "matchMedia"], ["revert", "kill"], ["prefers-reduced-motion"], ["ScrollTrigger"], ["transform"], ["licen"]]
+      "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]], ["a animação do GSAP roda duas vezes no componente React", ["gsap-motion"]]],
+      "concepts": [["timeline"], ["Flip"], ["gsap.context", "useGSAP", "matchMedia"], ["revert", "kill"], ["prefers-reduced-motion"], ["ScrollTrigger"], ["transform"], ["licen"]],
+      "scenarios": [{"type": "success", "situation": "timeline com rótulos", "expect": [["rótulos"]]}, {"type": "failure", "situation": "animação dupla em React", "expect": [["usegsap"]]}, {"type": "invalid", "situation": "nova timeline a cada clique", "expect": [["kill"]]}, {"type": "ambiguous", "situation": "Flip ou CSS", "expect": [["flip.getstate"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["gsap.matchmedia"]]}]
     },
     "image-brief": {
-      "queries": [["preparar o briefing de uma foto para o banner do site", ["image-brief"]], ["write an image prompt for a product hero shot", ["image-brief"]]],
-      "concepts": [["proporção", "aspect ratio"], ["luz", "light"], ["espaço para texto", "space for text", "área livre"], ["texto alternativo", "alt"], ["direito", "licen", "rights"], ["formato", "format"], ["referência", "reference"]]
+      "queries": [["preparar o briefing de uma foto para o banner do site", ["image-brief"]], ["write an image prompt for a product hero shot", ["image-brief"]], ["briefing de ilustração para a página de produto", ["image-brief"]]],
+      "concepts": [["proporção", "aspect ratio"], ["luz", "light"], ["espaço para texto", "space for text", "área livre"], ["texto alternativo", "alt"], ["direito", "licen", "rights"], ["formato", "format"], ["referência", "reference"]],
+      "scenarios": [{"type": "success", "situation": "briefing com proporções e área livre", "expect": [["área livre"]]}, {"type": "failure", "situation": "recorte corta o assunto", "expect": [["ponto focal"]]}, {"type": "invalid", "situation": "texto dentro da imagem", "expect": [["sem textos na imagem"]]}, {"type": "ambiguous", "situation": "foto ou ilustração", "expect": [["ilustração própria"]]}, {"type": "adverse", "situation": "referência para copiar", "expect": [["nunca para copiar"]]}]
     },
     "interactive-portfolio": {
       "queries": [["montar um portfólio com projetos interativos", ["interactive-portfolio"]], ["case study pages for a designer portfolio", ["interactive-portfolio"]], ["portfólio de designer com os projetos em 3D", ["interactive-portfolio"]]],
@@ -217,8 +224,9 @@
       "scenarios": [{"type": "success", "situation": "nova função numa versão minor", "expect": [["minor"], ["changelog"]]}, {"type": "failure", "situation": "quebra em versão minor", "expect": [["quebra em versão minor"]]}, {"type": "invalid", "situation": "remoção sem aviso", "expect": [["descontinuação antes de remoção"]]}, {"type": "ambiguous", "situation": "mudança de comportamento documentado", "expect": [["também é incompatível"]]}, {"type": "adverse", "situation": "usuários dependem de funções internas", "expect": [["funções internas"]]}]
     },
     "liquid-glass-design": {
-      "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]]],
-      "concepts": [["backdrop-filter"], ["@supports"], ["contraste", "contrast"], ["prefers-reduced-transparency", "transparência reduzida"], ["fallback"], ["desempenho", "performance", "GPU"], ["camada", "layer"]]
+      "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]], ["menu translúcido sobre o vídeo do topo", ["liquid-glass-design"]]],
+      "concepts": [["backdrop-filter"], ["@supports"], ["contraste", "contrast"], ["prefers-reduced-transparency", "transparência reduzida"], ["fallback"], ["desempenho", "performance", "GPU"], ["camada", "layer"]],
+      "scenarios": [{"type": "success", "situation": "vidro com fallback opaco", "expect": [["@supports"]]}, {"type": "failure", "situation": "queda de quadros ao rolar", "expect": [["reduza a área"]]}, {"type": "invalid", "situation": "texto ilegível sobre foto", "expect": [["aumente a opacidade"]]}, {"type": "ambiguous", "situation": "CSS ou 3D", "expect": [["meshphysicalmaterial"]]}, {"type": "adverse", "situation": "transparência reduzida pedida", "expect": [["prefers-reduced-transparency"]]}]
     },
     "llm-cost-control": {
       "queries": [["a conta da API do modelo triplicou este mês e não sabemos por quê", ["llm-cost-control"]], ["set a monthly budget and alerts for LLM API spending per feature", ["llm-cost-control"]], ["usar cache de prompt e processamento em lote para baratear", ["llm-cost-control"]]],
@@ -260,8 +268,9 @@
       "scenarios": [{"type": "success", "situation": "pedidos usa só a interface de pagamentos", "expect": [["interface pública"], ["regra de dependência"]]}, {"type": "failure", "situation": "centenas de violações no primeiro dia", "expect": [["exceções"]]}, {"type": "invalid", "situation": "módulo comum que cresce sem fim", "expect": [["divida por conceito"]]}, {"type": "ambiguous", "situation": "módulos que sempre mudam juntos", "expect": [["devam ser um só"]]}, {"type": "adverse", "situation": "linguagem sem ferramenta pronta", "expect": [["lê os imports"]]}]
     },
     "motion-performance": {
-      "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
-      "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]]
+      "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]], ["o painel Performance mostra quadros perdidos durante a transição", ["motion-performance"]]],
+      "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]],
+      "scenarios": [{"type": "success", "situation": "gravação com custo dominante", "expect": [["custo dominante"]]}, {"type": "failure", "situation": "resultados variam", "expect": [["máquina ocupada"]]}, {"type": "invalid", "situation": "will-change em tudo", "expect": [["só nos elementos animados"]]}, {"type": "ambiguous", "situation": "layout ou paint", "expect": [["paint flashing"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["snapshots"]]}]
     },
     "multi-ai-orchestration": {
       "queries": [["dividir o trabalho entre Codex e Claude sem conflito", ["multi-ai-orchestration"]], ["split a large feature across several AI agents", ["multi-ai-orchestration"]], ["três agentes trabalhando em partes diferentes do mesmo repositório", ["multi-ai-orchestration"]]],
@@ -273,8 +282,9 @@
       "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]]
     },
     "parallax-engineering": {
-      "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]]],
-      "concepts": [["transform"], ["prefers-reduced-motion"], ["requestAnimationFrame"], ["passive"], ["decorativ"], ["touch", "toque"], ["will-change"]]
+      "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]], ["camadas do fundo se movem com o mouse", ["parallax-engineering"]]],
+      "concepts": [["transform"], ["prefers-reduced-motion"], ["requestAnimationFrame"], ["passive"], ["decorativ"], ["touch", "toque"], ["will-change"]],
+      "scenarios": [{"type": "success", "situation": "camadas decorativas separadas", "expect": [["decorativas"]]}, {"type": "failure", "situation": "camada treme", "expect": [["contêiner fixo"]]}, {"type": "invalid", "situation": "ouvinte não passivo", "expect": [["passive"]]}, {"type": "ambiguous", "situation": "CSS ou JavaScript", "expect": [["animation-timeline"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "pdf-ocr": {
       "queries": [["extrair texto de PDF escaneado", ["pdf-ocr"]], ["pull tables out of a PDF invoice", ["pdf-ocr"]]],
@@ -289,8 +299,9 @@
       "concepts": [["LCP"], ["INP"], ["CLS"], ["Lighthouse"], ["bundle"], ["profil"], ["linha de base", "baseline"], ["dados de campo", "field data", "CrUX", "RUM"]]
     },
     "premium-web-design": {
-      "queries": [["criar uma identidade visual sofisticada para o site novo", ["premium-web-design"]], ["redesign the site so it looks premium, not generic", ["premium-web-design"]]],
-      "concepts": [["hierarquia", "hierarchy"], ["tipografia", "typography"], ["paleta", "palette"], ["grid", "grade"], ["espaço", "spacing", "whitespace"], ["contraste", "contrast"], ["genéric"]]
+      "queries": [["criar uma identidade visual sofisticada para o site novo", ["premium-web-design"]], ["redesign the site so it looks premium, not generic", ["premium-web-design"]], ["o site parece genérico, quero um visual mais sofisticado", ["premium-web-design"]]],
+      "concepts": [["hierarquia", "hierarchy"], ["tipografia", "typography"], ["paleta", "palette"], ["grid", "grade"], ["espaço", "spacing", "whitespace"], ["contraste", "contrast"], ["genéric"]],
+      "scenarios": [{"type": "success", "situation": "plano com paleta e hierarquia", "expect": [["paleta"]]}, {"type": "failure", "situation": "tudo parece importante", "expect": [["três níveis"]]}, {"type": "invalid", "situation": "imagem de terceiros sem licença", "expect": [["sem licença"]]}, {"type": "ambiguous", "situation": "onde concentrar ousadia", "expect": [["memor"]]}, {"type": "adverse", "situation": "visual genérico", "expect": [["genérico"]]}]
     },
     "professional-web-builder": {
       "queries": [["fazer o site institucional completo da empresa", ["professional-web-builder"]], ["build a multi-page business website with SEO", ["professional-web-builder"]], ["site institucional da clínica com várias páginas", ["professional-web-builder"]]],
@@ -375,8 +386,9 @@
       "concepts": [["evidência", "evidence"], ["critério", "criteria"], ["comando", "command"], ["saída", "output"], ["pendên", "pending"], ["não verificado", "unverified"], ["reexecut", "rerun"]]
     },
     "shader-development": {
-      "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]]],
-      "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]]
+      "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]], ["o shader fica preto só no celular", ["shader-development"]]],
+      "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]],
+      "scenarios": [{"type": "success", "situation": "pipeline provado com cor constante", "expect": [["cor constante"]]}, {"type": "failure", "situation": "tela preta", "expect": [["isole o estágio"]]}, {"type": "invalid", "situation": "normalize de vetor nulo", "expect": [["vetor nulo"]]}, {"type": "ambiguous", "situation": "precisão", "expect": [["highp"]]}, {"type": "adverse", "situation": "alinhamento WGSL", "expect": [["16 bytes"]]}]
     },
     "software-architecture": {
       "queries": [["escolher entre monólito modular e microsserviços para o novo produto", ["software-architecture"]], ["which architecture style fits a small team with one product", ["software-architecture"]], ["avaliar a arquitetura atual contra requisitos de escala e disponibilidade", ["software-architecture"]]],
@@ -408,8 +420,9 @@
       "scenarios": [{"type": "success", "situation": "auditoria anual de um app Node e Android", "expect": [["fonte oficial"], ["data limite", "data de consulta"]]}, {"type": "failure", "situation": "afirmação de suporte sem fonte", "expect": [["sem fonte é removida"]]}, {"type": "invalid", "situation": "versões informadas de memória", "expect": [["não de memória"]]}, {"type": "ambiguous", "situation": "blog e documentação oficial discordam", "expect": [["vale a oficial"], ["registre as duas"]]}, {"type": "adverse", "situation": "site oficial inacessível", "expect": [["fonte inacessível"], ["marque pendente"]]}]
     },
     "threejs-engineering": {
-      "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]]],
-      "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]]
+      "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]], ["carregar modelo GLB comprimido com Draco no Three.js", ["threejs-engineering"]]],
+      "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]],
+      "scenarios": [{"type": "success", "situation": "GLB comprimido e enquadrado", "expect": [["box3"]]}, {"type": "failure", "situation": "modelo escuro", "expect": [["mapa de ambiente"]]}, {"type": "invalid", "situation": "duas cópias de three", "expect": [["uma só cópia"]]}, {"type": "ambiguous", "situation": "WebGPU ou WebGL", "expect": [["webgpurenderer"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["dispose"]]}]
     },
     "token-optimization": {
       "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]], ["o agente lê arquivos inteiros toda vez e estoura o contexto", ["token-optimization"]]],
@@ -422,8 +435,9 @@
       "scenarios": [{"type": "success", "situation": "TypeScript a partir de JavaScript por etapas", "expect": [["allowjs"], ["strictnullchecks"]]}, {"type": "failure", "situation": "milhares de erros ao ligar strict", "expect": [["big bang"]]}, {"type": "invalid", "situation": "tipos tratados como validação de dados externos", "expect": [["tipos não validam dados externos"]]}, {"type": "ambiguous", "situation": "biblioteca sem tipos", "expect": [["stub"]]}, {"type": "adverse", "situation": "any se espalha pelo código", "expect": [["contador no ci"]]}]
     },
     "typography-engineering": {
-      "queries": [["a fonte demora a carregar e o texto pula", ["typography-engineering"]], ["choose line length and font sizes for long articles", ["typography-engineering"]]],
-      "concepts": [["font-display"], ["preload"], ["size-adjust", "métricas", "metric"], ["subset"], ["clamp("], ["medida", "measure", "ch"], ["line-height", "entrelinha"], ["WOFF2"]]
+      "queries": [["a fonte demora a carregar e o texto pula", ["typography-engineering"]], ["choose line length and font sizes for long articles", ["typography-engineering"]], ["tamanho de fonte e entrelinha para leitura no celular", ["typography-engineering"]]],
+      "concepts": [["font-display"], ["preload"], ["size-adjust", "métricas", "metric"], ["subset"], ["clamp("], ["medida", "measure", "ch"], ["line-height", "entrelinha"], ["WOFF2"]],
+      "scenarios": [{"type": "success", "situation": "reserva com size-adjust", "expect": [["size-adjust"]]}, {"type": "failure", "situation": "texto invisível ao carregar", "expect": [["font-display"]]}, {"type": "invalid", "situation": "subset sem acentos", "expect": [["latim estendido"]]}, {"type": "ambiguous", "situation": "swap ou optional", "expect": [["optional"]]}, {"type": "adverse", "situation": "licença não permite hospedagem", "expect": [["licença compatível"]]}]
     },
     "udp-android-oauth-check": {
       "queries": [["login com Google no Android dá erro 10", ["udp-android-oauth-check"]], ["DEVELOPER_ERROR on Google Sign-In after Play signing", ["udp-android-oauth-check"]]],
@@ -440,20 +454,23 @@
       "scenarios": [{"type": "success", "situation": "pedido de checkout mais rápido", "expect": [["critérios observáveis"], ["menor conjunto"]]}, {"type": "failure", "situation": "skills demais carregadas", "expect": [["skills demais"], ["volte aos critérios"]]}, {"type": "invalid", "situation": "critério não observável", "expect": [["não observável"], ["defina uma medida"]]}, {"type": "ambiguous", "situation": "pedido ambíguo", "expect": [["leitura mais provável"], ["registre a escolha"]]}, {"type": "adverse", "situation": "sem catálogo local", "expect": [["sem terminal"], ["lista de nomes e descrições"]]}]
     },
     "ui-ux-designer": {
-      "queries": [["organizar os botões da tela de chamada", ["ui-ux-designer"]], ["design the in-call controls for a video app", ["ui-ux-designer"]]],
-      "concepts": [["mudo", "mute"], ["câmera", "camera"], ["encerrar", "hang up", "end call"], ["alvo de toque", "touch target", "44", "48"], ["estado", "state"], ["leitor de tela", "screen reader", "aria"], ["picture-in-picture", "PiP"]]
+      "queries": [["organizar os botões da tela de chamada", ["ui-ux-designer"]], ["design the in-call controls for a video app", ["ui-ux-designer"]], ["botão de encerrar chamada fácil de tocar por engano", ["ui-ux-designer"]]],
+      "concepts": [["mudo", "mute"], ["câmera", "camera"], ["encerrar", "hang up", "end call"], ["alvo de toque", "touch target", "44", "48"], ["estado", "state"], ["leitor de tela", "screen reader", "aria"], ["picture-in-picture", "PiP"]],
+      "scenarios": [{"type": "success", "situation": "controles primários visíveis", "expect": [["encerrar"]]}, {"type": "failure", "situation": "usuário não percebe que está mudo", "expect": [["microfone desligado"]]}, {"type": "invalid", "situation": "permissão negada sem saída", "expect": [["só com áudio"]]}, {"type": "ambiguous", "situation": "muitos controles", "expect": [["mais"]]}, {"type": "adverse", "situation": "toque acidental em encerrar", "expect": [["toque acidental"]]}]
     },
     "visual-benchmarking": {
-      "queries": [["analisar o visual dos sites de referência para escolher um estilo", ["visual-benchmarking"]], ["build a mood board comparing competitor interfaces", ["visual-benchmarking"]]],
-      "concepts": [["captura", "screenshot"], ["critério", "criteria"], ["tipografia", "typography"], ["direito", "licen", "copy"], ["padrão", "pattern"], ["viewport"], ["decisão", "decision"]]
+      "queries": [["analisar o visual dos sites de referência para escolher um estilo", ["visual-benchmarking"]], ["build a mood board comparing competitor interfaces", ["visual-benchmarking"]], ["estudar interfaces de referência antes de escolher a direção visual", ["visual-benchmarking"]]],
+      "concepts": [["captura", "screenshot"], ["critério", "criteria"], ["tipografia", "typography"], ["direito", "licen", "copy"], ["padrão", "pattern"], ["viewport"], ["decisão", "decision"]],
+      "scenarios": [{"type": "success", "situation": "matriz com evidência na captura", "expect": [["matriz de critérios"]]}, {"type": "failure", "situation": "referências homogêneas", "expect": [["outro setor"]]}, {"type": "invalid", "situation": "achado sem evidência", "expect": [["hipótese"]]}, {"type": "ambiguous", "situation": "escolher por popularidade", "expect": [["popularidade"]]}, {"type": "adverse", "situation": "copiar a aparência", "expect": [["princípios, não aparência"]]}]
     },
     "visual-regression": {
       "queries": [["comparar screenshots antes e depois da mudança de CSS", ["visual-regression"]], ["set up screenshot diff tests in CI", ["visual-regression"]]],
       "concepts": [["toHaveScreenshot", "Playwright"], ["baseline", "linha de base"], ["threshold", "limiar", "maxDiffPixel"], ["fonte", "font"], ["animação", "animation"], ["viewport"], ["mascar", "mask"]]
     },
     "webgl-webgpu": {
-      "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]]],
-      "concepts": [["navigator.gpu"], ["requestAdapter"], ["webglcontextlost"], ["webglcontextrestored"], ["device.lost", "lost"], ["fallback"], ["limits", "limites"], ["MAX_TEXTURE_SIZE", "maxTextureDimension"]]
+      "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]], ["detectar se o navegador suporta WebGPU antes de iniciar", ["webgl-webgpu"]]],
+      "concepts": [["navigator.gpu"], ["requestAdapter"], ["webglcontextlost"], ["webglcontextrestored"], ["device.lost", "lost"], ["fallback"], ["limits", "limites"], ["MAX_TEXTURE_SIZE", "maxTextureDimension"]],
+      "scenarios": [{"type": "success", "situation": "adaptador e dispositivo checados", "expect": [["requestadapter"]]}, {"type": "failure", "situation": "requestDevice rejeita", "expect": [["peça menos"]]}, {"type": "invalid", "situation": "navigator.gpu basta", "expect": [["não basta"]]}, {"type": "ambiguous", "situation": "qual alternativa", "expect": [["webgl 2"]]}, {"type": "adverse", "situation": "contexto perdido", "expect": [["webglcontextlost"]]}]
     },
     "webrtc-engineer": {
       "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
@@ -711,95 +728,118 @@
     },
     "user-interviews": {
       "queries": [["entrevistar clientes antes de construir a funcionalidade", ["user-interviews"]], ["write a discussion guide without leading questions", ["user-interviews"]], ["como recrutar participantes para pesquisa com usuários", ["user-interviews"]]],
-      "concepts": [["roteiro", "discussion guide"], ["pergunta indutora", "leading question"], ["recrutamento", "recruit"], ["consentimento", "consent"], ["síntese", "synthesis"], ["comportamento passado", "past behavior"], ["anotações", "notes"], ["jobs to be done", "jtbd"]]
+      "concepts": [["roteiro", "discussion guide"], ["pergunta indutora", "leading question"], ["recrutamento", "recruit"], ["consentimento", "consent"], ["síntese", "synthesis"], ["comportamento passado", "past behavior"], ["anotações", "notes"], ["jobs to be done", "jtbd"]],
+      "scenarios": [{"type": "success", "situation": "roteiro sobre a última vez", "expect": [["última vez"]]}, {"type": "failure", "situation": "conclusão de uma pessoa", "expect": [["duas pessoas"]]}, {"type": "invalid", "situation": "pergunta indutora", "expect": [["indutora"]]}, {"type": "ambiguous", "situation": "quem recrutar", "expect": [["desistiu"]]}, {"type": "adverse", "situation": "gravações esquecidas", "expect": [["plano de guarda"]]}]
     },
     "usability-testing": {
       "queries": [["teste de usabilidade com cinco usuários", ["usability-testing"]], ["moderated usability test with task scenarios", ["usability-testing"]], ["usuários não conseguem concluir a compra, como testar", ["usability-testing"]]],
-      "concepts": [["tarefa", "task"], ["cenário", "scenario"], ["pensar em voz alta", "think aloud"], ["moderado", "moderated"], ["taxa de sucesso", "success rate"], ["severidade", "severity"], ["cinco", "five"], ["piloto", "pilot"]]
+      "concepts": [["tarefa", "task"], ["cenário", "scenario"], ["pensar em voz alta", "think aloud"], ["moderado", "moderated"], ["taxa de sucesso", "success rate"], ["severidade", "severity"], ["cinco", "five"], ["piloto", "pilot"]],
+      "scenarios": [{"type": "success", "situation": "cinco participantes por perfil", "expect": [["cinco participantes"]]}, {"type": "failure", "situation": "moderador ajuda", "expect": [["moderador ajuda"]]}, {"type": "invalid", "situation": "cenário com palavras da interface", "expect": [["palavras da interface"]]}, {"type": "ambiguous", "situation": "moderado ou não", "expect": [["não moderado"]]}, {"type": "adverse", "situation": "uma rodada só", "expect": [["reteste"]]}]
     },
     "information-architecture": {
       "queries": [["organizar o menu e as categorias do site", ["information-architecture"]], ["card sorting to define navigation labels", ["information-architecture"]], ["usuários não acham a página de configurações", ["information-architecture"]]],
-      "concepts": [["card sorting"], ["tree testing", "teste de árvore"], ["rótulo", "label"], ["navegação", "navigation"], ["taxonomia", "taxonomy"], ["hierarquia", "hierarchy"], ["sitemap", "mapa do site"], ["busca", "search"]]
+      "concepts": [["card sorting"], ["tree testing", "teste de árvore"], ["rótulo", "label"], ["navegação", "navigation"], ["taxonomia", "taxonomy"], ["hierarquia", "hierarchy"], ["sitemap", "mapa do site"], ["busca", "search"]],
+      "scenarios": [{"type": "success", "situation": "tree testing com tarefas", "expect": [["primeiro clique"]]}, {"type": "failure", "situation": "tudo em Outros", "expect": [["categoria sem regra"]]}, {"type": "invalid", "situation": "menu igual ao organograma", "expect": [["organograma"]]}, {"type": "ambiguous", "situation": "card sorting aberto ou fechado", "expect": [["fechado"]]}, {"type": "adverse", "situation": "busca para compensar árvore ruim", "expect": [["precisam navegar"]]}]
     },
     "ux-writing": {
       "queries": [["textos dos botões e mensagens do app estão confusos", ["ux-writing"]], ["define voice and tone for product copy", ["ux-writing"]], ["glossário de termos da interface", ["ux-writing"]]],
-      "concepts": [["microcopy", "microtexto"], ["voz", "voice"], ["tom", "tone"], ["glossário", "glossary"], ["verbo", "verb"], ["linguagem simples", "plain language"], ["mensagem de erro", "error message"], ["consistência", "consistency"]]
+      "concepts": [["microcopy", "microtexto"], ["voz", "voice"], ["tom", "tone"], ["glossário", "glossary"], ["verbo", "verb"], ["linguagem simples", "plain language"], ["mensagem de erro", "error message"], ["consistência", "consistency"]],
+      "scenarios": [{"type": "success", "situation": "botão com verbo de resultado", "expect": [["salvar endereço"]]}, {"type": "failure", "situation": "mesmo conceito com nomes diferentes", "expect": [["glossário"]]}, {"type": "invalid", "situation": "tom brincalhão em erro de pagamento", "expect": [["tom não ajustado"]]}, {"type": "ambiguous", "situation": "voz ou tom", "expect": [["voz"]]}, {"type": "adverse", "situation": "texto não cabe na tradução", "expect": [["concatenada"]]}]
     },
     "wireframing-prototyping": {
       "queries": [["fazer wireframe da tela antes do visual", ["wireframing-prototyping"]], ["clickable prototype to validate the flow", ["wireframing-prototyping"]], ["protótipo no Figma para testar com usuários", ["wireframing-prototyping"]]],
-      "concepts": [["wireframe"], ["baixa fidelidade", "low fidelity"], ["alta fidelidade", "high fidelity"], ["protótipo", "prototype"], ["fluxo", "flow"], ["figma"], ["estado", "state"], ["anotação", "annotation"]]
+      "concepts": [["wireframe"], ["baixa fidelidade", "low fidelity"], ["alta fidelidade", "high fidelity"], ["protótipo", "prototype"], ["fluxo", "flow"], ["figma"], ["estado", "state"], ["anotação", "annotation"]],
+      "scenarios": [{"type": "success", "situation": "fluxo antes da tela", "expect": [["fluxo antes da tela"]]}, {"type": "failure", "situation": "estados faltando", "expect": [["caminho feliz"]]}, {"type": "invalid", "situation": "cores no wireframe", "expect": [["fidelidade alta cedo"]]}, {"type": "ambiguous", "situation": "fidelidade", "expect": [["baixa fidelidade"]]}, {"type": "adverse", "situation": "teste confuso", "expect": [["links quebrados"]]}]
     },
     "data-visualization-design": {
       "queries": [["qual gráfico usar para comparar vendas por região", ["data-visualization-design"]], ["accessible chart colors and labels", ["data-visualization-design"]], ["o gráfico de pizza está confuso", ["data-visualization-design"]]],
-      "concepts": [["gráfico de barras", "bar chart"], ["eixo", "axis"], ["rótulo direto", "direct label"], ["paleta", "palette"], ["sequencial", "sequential"], ["pizza", "pie"], ["texto alternativo", "alt text"], ["tabela", "table"]]
+      "concepts": [["gráfico de barras", "bar chart"], ["eixo", "axis"], ["rótulo direto", "direct label"], ["paleta", "palette"], ["sequencial", "sequential"], ["pizza", "pie"], ["texto alternativo", "alt text"], ["tabela", "table"]],
+      "scenarios": [{"type": "success", "situation": "barras ordenadas com título-conclusão", "expect": [["começam em zero"]]}, {"type": "failure", "situation": "legenda com 12 cores", "expect": [["destaque uma"]]}, {"type": "invalid", "situation": "vermelho e verde como único sinal", "expect": [["daltonismo"]]}, {"type": "ambiguous", "situation": "pizza ou barras", "expect": [["2 ou 3 partes"]]}, {"type": "adverse", "situation": "pedido de eixo cortado", "expect": [["eixo cortado"]]}]
     },
     "form-design": {
       "queries": [["formulário de cadastro longo e confuso", ["form-design"]], ["when to validate form fields inline", ["form-design"]], ["campos de endereço e telefone para o Brasil", ["form-design"]]],
-      "concepts": [["rótulo", "label"], ["autocomplete"], ["inputmode"], ["validação", "validation"], ["placeholder"], ["obrigatório", "required"], ["uma coluna", "single column"], ["resumo de erros", "error summary"]]
+      "concepts": [["rótulo", "label"], ["autocomplete"], ["inputmode"], ["validação", "validation"], ["placeholder"], ["obrigatório", "required"], ["uma coluna", "single column"], ["resumo de erros", "error summary"]],
+      "scenarios": [{"type": "success", "situation": "autocomplete correto", "expect": [["autocomplete"]]}, {"type": "failure", "situation": "campo esvaziado ao errar", "expect": [["preserve o que foi digitado"]]}, {"type": "invalid", "situation": "placeholder como rótulo", "expect": [["placeholder como rótulo"]]}, {"type": "ambiguous", "situation": "quando validar", "expect": [["ao sair do campo"]]}, {"type": "adverse", "situation": "máscara impede colar CPF", "expect": [["normalize"]]}]
     },
     "iconography": {
       "queries": [["criar um conjunto de ícones consistente para o app", ["iconography"]], ["icon button needs an accessible name", ["iconography"]], ["ícones em SVG com tamanhos e grade", ["iconography"]]],
-      "concepts": [["ícone", "icon"], ["grade", "grid"], ["svg"], ["traço", "stroke"], ["nome acessível", "accessible name"], ["currentcolor"], ["tamanho", "size"], ["metáfora", "metaphor"]]
+      "concepts": [["ícone", "icon"], ["grade", "grid"], ["svg"], ["traço", "stroke"], ["nome acessível", "accessible name"], ["currentcolor"], ["tamanho", "size"], ["metáfora", "metaphor"]],
+      "scenarios": [{"type": "success", "situation": "ícone com texto e currentColor", "expect": [["currentcolor"]]}, {"type": "failure", "situation": "ícone borrado", "expect": [["fora da grade"]]}, {"type": "invalid", "situation": "mesmo ícone com dois significados", "expect": [["dois significados"]]}, {"type": "ambiguous", "situation": "só ícone ou com texto", "expect": [["metáfora é universal"]]}, {"type": "adverse", "situation": "botão sem nome", "expect": [["aria-label"]]}]
     },
     "design-handoff": {
       "queries": [["entregar o design para os desenvolvedores sem retrabalho", ["design-handoff"]], ["design QA comparing the build to the mockup", ["design-handoff"]], ["especificar estados e espaçamentos para o front", ["design-handoff"]]],
-      "concepts": [["handoff", "entrega"], ["dev mode"], ["tokens"], ["estados", "states"], ["especificação", "specification"], ["critérios de aceite", "acceptance criteria"], ["design qa", "revisão visual"], ["responsivo", "responsive"]]
+      "concepts": [["handoff", "entrega"], ["dev mode"], ["tokens"], ["estados", "states"], ["especificação", "specification"], ["critérios de aceite", "acceptance criteria"], ["design qa", "revisão visual"], ["responsivo", "responsive"]],
+      "scenarios": [{"type": "success", "situation": "entrega com estados e critérios de aceite", "expect": [["critérios de aceite"]]}, {"type": "failure", "situation": "estados descobertos na implementação", "expect": [["só a tela padrão"]]}, {"type": "invalid", "situation": "valores soltos", "expect": [["fora dos tokens"]]}, {"type": "ambiguous", "situation": "valor novo vira token", "expect": [["vira token"]]}, {"type": "adverse", "situation": "tela muda sem aviso", "expect": [["status e histórico"]]}]
     },
     "heuristic-evaluation": {
       "queries": [["avaliar a interface com as heurísticas de Nielsen", ["heuristic-evaluation"]], ["expert review of usability problems with severity", ["heuristic-evaluation"]], ["revisão rápida de usabilidade sem usuários", ["heuristic-evaluation"]]],
-      "concepts": [["heurística", "heuristic"], ["nielsen"], ["severidade", "severity"], ["avaliadores", "evaluators"], ["visibilidade do estado", "visibility of system status"], ["consistência", "consistency"], ["prevenção de erros", "error prevention"], ["evidência", "evidence"]]
+      "concepts": [["heurística", "heuristic"], ["nielsen"], ["severidade", "severity"], ["avaliadores", "evaluators"], ["visibilidade do estado", "visibility of system status"], ["consistência", "consistency"], ["prevenção de erros", "error prevention"], ["evidência", "evidence"]],
+      "scenarios": [{"type": "success", "situation": "avaliadores separados e consolidação", "expect": [["em separado"], ["consolide"]]}, {"type": "failure", "situation": "um avaliador só", "expect": [["fração dos problemas"]]}, {"type": "invalid", "situation": "tudo severidade alta", "expect": [["frequência e impacto"]]}, {"type": "ambiguous", "situation": "problema de acessibilidade", "expect": [["wcag"]]}, {"type": "adverse", "situation": "tratar como teste com usuários", "expect": [["usuários reais"]]}]
     },
     "asset-pipeline-3d": {
       "queries": [["exportar modelo do Blender em glTF leve para o site", ["asset-pipeline-3d"]], ["compress textures to KTX2 and meshes with meshopt", ["asset-pipeline-3d"]], ["o arquivo GLB tem 80 MB e demora a carregar", ["asset-pipeline-3d", "threejs-engineering"]]],
-      "concepts": [["gltf", "glb"], ["blender"], ["ktx2"], ["meshopt", "draco"], ["orçamento", "budget"], ["polígonos", "triangles"], ["gltf-transform"], ["licença", "license"]]
+      "concepts": [["gltf", "glb"], ["blender"], ["ktx2"], ["meshopt", "draco"], ["orçamento", "budget"], ["polígonos", "triangles"], ["gltf-transform"], ["licença", "license"]],
+      "scenarios": [{"type": "success", "situation": "GLB com Meshopt e KTX2", "expect": [["ktx2"], ["meshopt"]]}, {"type": "failure", "situation": "modelo pesado demais", "expect": [["80 mb", "orçamento"]]}, {"type": "invalid", "situation": "normal em ETC1S", "expect": [["uastc"]]}, {"type": "ambiguous", "situation": "Draco ou Meshopt", "expect": [["draco"]]}, {"type": "adverse", "situation": "licença do modelo desconhecida", "expect": [["licença"]]}]
     },
     "pbr-materials": {
       "queries": [["material metálico parece plástico no Three.js", ["pbr-materials"]], ["HDR environment map and tone mapping for realistic lighting", ["pbr-materials"]], ["cores das texturas ficam lavadas na cena 3D", ["pbr-materials"]]],
-      "concepts": [["pbr"], ["metalness"], ["roughness"], ["environment", "ambiente"], ["tone mapping"], ["srgb"], ["normal map"], ["hdr"]]
+      "concepts": [["pbr"], ["metalness"], ["roughness"], ["environment", "ambiente"], ["tone mapping"], ["srgb"], ["normal map"], ["hdr"]],
+      "scenarios": [{"type": "success", "situation": "metalness e roughness corretos", "expect": [["roughness"]]}, {"type": "failure", "situation": "metal parece plástico", "expect": [["mapa de ambiente", "environment"]]}, {"type": "invalid", "situation": "textura de dados em sRGB", "expect": [["linear"]]}, {"type": "ambiguous", "situation": "tone mapping", "expect": [["tone mapping"]]}, {"type": "adverse", "situation": "cores lavadas", "expect": [["srgb"]]}]
     },
     "skeletal-animation": {
       "queries": [["personagem 3D com animação de andar e correr", ["skeletal-animation"]], ["blend animations with AnimationMixer crossfade", ["skeletal-animation"]], ["animação importada do Mixamo fica torta", ["skeletal-animation"]]],
-      "concepts": [["esqueleto", "skeleton"], ["animationmixer"], ["clip"], ["crossfade", "transição"], ["retarget"], ["skinnedmesh"], ["morph"], ["root motion"]]
+      "concepts": [["esqueleto", "skeleton"], ["animationmixer"], ["clip"], ["crossfade", "transição"], ["retarget"], ["skinnedmesh"], ["morph"], ["root motion"]],
+      "scenarios": [{"type": "success", "situation": "crossfade com AnimationMixer", "expect": [["crossfade"]]}, {"type": "failure", "situation": "animação torta", "expect": [["mixamo", "escala"]]}, {"type": "invalid", "situation": "mixer não atualizado", "expect": [["update"]]}, {"type": "ambiguous", "situation": "retargeting", "expect": [["retarget"]]}, {"type": "adverse", "situation": "muitos personagens", "expect": [["fora da tela"]]}]
     },
     "svg-animation": {
       "queries": [["animar o desenho de um traço em SVG", ["svg-animation"]], ["morph one SVG path into another", ["svg-animation"]], ["ícone SVG animado acessível", ["svg-animation"]]],
-      "concepts": [["svg"], ["stroke-dashoffset"], ["path"], ["viewbox"], ["smil"], ["morph"], ["prefers-reduced-motion"], ["role"]]
+      "concepts": [["svg"], ["stroke-dashoffset"], ["path"], ["viewbox"], ["smil"], ["morph"], ["prefers-reduced-motion"], ["role"]],
+      "scenarios": [{"type": "success", "situation": "traço desenhado com dasharray", "expect": [["stroke-dasharray"]]}, {"type": "failure", "situation": "morph com pontos diferentes", "expect": [["pontos"]]}, {"type": "invalid", "situation": "SVG sem nome acessível", "expect": [["title", "aria"]]}, {"type": "ambiguous", "situation": "CSS ou SMIL", "expect": [["css"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "lottie-animation": {
       "queries": [["colocar animação Lottie no site sem pesar", ["lottie-animation"]], ["dotLottie file from After Effects for the app", ["lottie-animation"]], ["animação Lottie travando no celular", ["lottie-animation"]]],
-      "concepts": [["lottie"], ["dotlottie"], ["after effects"], ["renderizador", "renderer"], ["tamanho", "size"], ["loop"], ["prefers-reduced-motion"], ["licença", "license"]]
+      "concepts": [["lottie"], ["dotlottie"], ["after effects"], ["renderizador", "renderer"], ["tamanho", "size"], ["loop"], ["prefers-reduced-motion"], ["licença", "license"]],
+      "scenarios": [{"type": "success", "situation": "dotLottie leve", "expect": [["dotlottie"]]}, {"type": "failure", "situation": "travando no celular", "expect": [["celular"]]}, {"type": "invalid", "situation": "sem movimento reduzido", "expect": [["prefers-reduced-motion"]]}, {"type": "ambiguous", "situation": "Lottie ou CSS", "expect": [["css"]]}, {"type": "adverse", "situation": "arquivo de origem desconhecida", "expect": [["licença", "origem"]]}]
     },
     "canvas-2d-graphics": {
       "queries": [["desenho no canvas fica borrado na tela retina", ["canvas-2d-graphics"]], ["draw thousands of shapes on HTML canvas efficiently", ["canvas-2d-graphics"]], ["clique em formas desenhadas no canvas", ["canvas-2d-graphics"]]],
-      "concepts": [["canvas"], ["devicepixelratio"], ["offscreencanvas"], ["requestanimationframe"], ["hit testing", "detecção de clique"], ["camadas", "layers"], ["path2d"], ["alternativa acessível", "accessible alternative"]]
+      "concepts": [["canvas"], ["devicepixelratio"], ["offscreencanvas"], ["requestanimationframe"], ["hit testing", "detecção de clique"], ["camadas", "layers"], ["path2d"], ["alternativa acessível", "accessible alternative"]],
+      "scenarios": [{"type": "success", "situation": "camadas e desenho em lote", "expect": [["camadas"], ["path2d"]]}, {"type": "failure", "situation": "desenho borrado", "expect": [["devicepixelratio"]]}, {"type": "invalid", "situation": "loop sem mudança", "expect": [["cpu alta"]]}, {"type": "ambiguous", "situation": "canvas ou worker", "expect": [["offscreencanvas"]]}, {"type": "adverse", "situation": "imagem grande trava a página", "expect": [["worker"]]}]
     },
     "css-animation": {
       "queries": [["transição entre páginas com View Transitions", ["css-animation"]], ["CSS keyframes animation without jank", ["css-animation"]], ["animar abertura de menu só com CSS", ["css-animation"]]],
-      "concepts": [["transition"], ["@keyframes"], ["view transition"], ["transform"], ["opacity"], ["prefers-reduced-motion"], ["will-change"], ["easing"]]
+      "concepts": [["transition"], ["@keyframes"], ["view transition"], ["transform"], ["opacity"], ["prefers-reduced-motion"], ["will-change"], ["easing"]],
+      "scenarios": [{"type": "success", "situation": "transform e opacity", "expect": [["transform"], ["opacity"]]}, {"type": "failure", "situation": "animação engasga", "expect": [["layout"]]}, {"type": "invalid", "situation": "sem movimento reduzido", "expect": [["prefers-reduced-motion"]]}, {"type": "ambiguous", "situation": "transição ou keyframes", "expect": [["@keyframes"]]}, {"type": "adverse", "situation": "navegador sem suporte", "expect": [["@supports"]]}]
     },
     "postprocessing-effects": {
       "queries": [["efeito bloom na cena Three.js", ["postprocessing-effects"]], ["post-processing pipeline is too slow on mobile", ["postprocessing-effects"]], ["adicionar profundidade de campo e vinheta", ["postprocessing-effects"]]],
-      "concepts": [["bloom"], ["effectcomposer"], ["pass"], ["resolução", "resolution"], ["tone mapping"], ["antialias", "fxaa", "smaa"], ["custo", "cost"], ["mobile", "celular"]]
+      "concepts": [["bloom"], ["effectcomposer"], ["pass"], ["resolução", "resolution"], ["tone mapping"], ["antialias", "fxaa", "smaa"], ["custo", "cost"], ["mobile", "celular"]],
+      "scenarios": [{"type": "success", "situation": "cadeia com passe de saída", "expect": [["passe de saída"]]}, {"type": "failure", "situation": "cores diferentes com composer", "expect": [["tone mapping aplicado duas vezes"]]}, {"type": "invalid", "situation": "bloom com limiar baixo", "expect": [["limiar"]]}, {"type": "ambiguous", "situation": "FXAA ou SMAA", "expect": [["smaa"]]}, {"type": "adverse", "situation": "celular a 20 quadros", "expect": [["meia resolução"]]}]
     },
     "procedural-graphics": {
       "queries": [["gerar terreno procedural com ruído", ["procedural-graphics"]], ["seeded random generation of 3D scenes", ["procedural-graphics"]], ["padrões generativos no canvas", ["procedural-graphics"]]],
-      "concepts": [["procedural"], ["ruído", "noise"], ["semente", "seed"], ["simplex", "perlin"], ["instancing", "instâncias"], ["determinístico", "deterministic"], ["lod"], ["fbm"]]
+      "concepts": [["procedural"], ["ruído", "noise"], ["semente", "seed"], ["simplex", "perlin"], ["instancing", "instâncias"], ["determinístico", "deterministic"], ["lod"], ["fbm"]],
+      "scenarios": [{"type": "success", "situation": "geração com semente", "expect": [["semente"]]}, {"type": "failure", "situation": "resultado diferente a cada carga", "expect": [["seed", "semente"]]}, {"type": "invalid", "situation": "ruído sem limite", "expect": [["limite"]]}, {"type": "ambiguous", "situation": "ruído ou regras", "expect": [["ruído"]]}, {"type": "adverse", "situation": "geração trava a página", "expect": [["worker"]]}]
     },
     "particle-systems": {
       "queries": [["sistema de partículas com milhares de pontos", ["particle-systems"]], ["GPU particles with instancing", ["particle-systems"]], ["fumaça e faíscas em tempo real no navegador", ["particle-systems"]]],
-      "concepts": [["partícula", "particle"], ["instancedmesh", "instancing"], ["points"], ["compute"], ["transparência", "transparency"], ["orçamento", "budget"], ["pool"], ["blending"]]
+      "concepts": [["partícula", "particle"], ["instancedmesh", "instancing"], ["points"], ["compute"], ["transparência", "transparency"], ["orçamento", "budget"], ["pool"], ["blending"]],
+      "scenarios": [{"type": "success", "situation": "instancing na GPU", "expect": [["instanced"]]}, {"type": "failure", "situation": "queda de quadros", "expect": [["orçamento"]]}, {"type": "invalid", "situation": "criar objetos por quadro", "expect": [["reutiliz", "pool"]]}, {"type": "ambiguous", "situation": "CPU ou GPU", "expect": [["gpu"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "interaction-3d": {
       "queries": [["clicar em objetos da cena 3D", ["interaction-3d"]], ["orbit controls and touch gestures for a 3D viewer", ["interaction-3d"]], ["visualizador 3D acessível por teclado", ["interaction-3d"]]],
-      "concepts": [["raycaster", "raycasting"], ["orbitcontrols"], ["toque", "touch"], ["teclado", "keyboard"], ["foco", "focus"], ["pointer events"], ["alternativa", "fallback"], ["cursor"]]
+      "concepts": [["raycaster", "raycasting"], ["orbitcontrols"], ["toque", "touch"], ["teclado", "keyboard"], ["foco", "focus"], ["pointer events"], ["alternativa", "fallback"], ["cursor"]],
+      "scenarios": [{"type": "success", "situation": "raycaster com ponteiro", "expect": [["raycaster"]]}, {"type": "failure", "situation": "clique pega objeto errado", "expect": [["coordenadas"]]}, {"type": "invalid", "situation": "só mouse", "expect": [["teclado"]]}, {"type": "ambiguous", "situation": "orbit ou outro controle", "expect": [["orbitcontrols"]]}, {"type": "adverse", "situation": "gesto rouba a rolagem", "expect": [["rolagem"]]}]
     },
     "webxr-experiences": {
       "queries": [["experiência de realidade virtual no navegador", ["webxr-experiences"]], ["WebXR augmented reality hit test", ["webxr-experiences"]], ["botão para entrar em VR no site 3D", ["webxr-experiences"]]],
-      "concepts": [["webxr"], ["immersive-vr"], ["immersive-ar"], ["issessionsupported"], ["hit test"], ["conforto", "comfort"], ["https"], ["controle", "controller"]]
+      "concepts": [["webxr"], ["immersive-vr"], ["immersive-ar"], ["issessionsupported"], ["hit test"], ["conforto", "comfort"], ["https"], ["controle", "controller"]],
+      "scenarios": [{"type": "success", "situation": "botão só com suporte", "expect": [["issessionsupported"]]}, {"type": "failure", "situation": "botão não faz nada", "expect": [["gesto"]]}, {"type": "invalid", "situation": "câmera movida pelo código", "expect": [["enjoam"]]}, {"type": "ambiguous", "situation": "espaço de referência", "expect": [["local-floor"]]}, {"type": "adverse", "situation": "sem XR", "expect": [["mesmo conteúdo em 3d"]]}]
     },
     "motion-design": {
       "queries": [["definir duração e easing das animações do produto", ["motion-design"]], ["motion principles for UI transitions", ["motion-design"]], ["animações exageradas distraem o usuário", ["motion-design"]]],
-      "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]]
+      "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]],
+      "scenarios": [{"type": "success", "situation": "tokens de duração e easing", "expect": [["tokens de duração"]]}, {"type": "failure", "situation": "interface lenta", "expect": [["animações longas"]]}, {"type": "invalid", "situation": "animação que só enfeita", "expect": [["sem propósito"]]}, {"type": "ambiguous", "situation": "duração por tamanho", "expect": [["distância"]]}, {"type": "adverse", "situation": "pessoas sentem enjoo", "expect": [["enjoo"]]}]
     },
     "ios-app-engineering": {
       "queries": [["app iOS perde o estado quando volta do segundo plano", ["ios-app-engineering"]], ["SwiftUI scenePhase and state restoration", ["ios-app-engineering"]], ["tela do iPhone trava ao abrir com UIKit", ["ios-app-engineering", "mobile-performance"]]],

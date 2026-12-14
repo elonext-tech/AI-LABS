@@ -1,12 +1,12 @@
 ---
 name: motion-performance
-description: "Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering)."
+description: "Use para investigar e corrigir animações que engasgam, no celular ou no computador: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Animação · desempenho"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Desempenho de animações
 
@@ -76,6 +76,15 @@ Não encaminha para outras skills. Recebe pedidos de GSAP, paralaxe, rolagem, vi
 - Sucesso: quadros acima de 20 ms caem para perto de zero após a correção.
 - Falha esperada: animar `width` em vez de `transform` volta a gerar layout a cada quadro no painel.
 - Limites: `requestAnimationFrame` mede intervalos de callback, não a apresentação real dos quadros nem energia; bateria e temperatura exigem teste físico.
+
+## Capacidades e verificação
+
+- **Com terminal:** grave 3 vezes com o mesmo estado e compare quadros perdidos.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem aparelho fraco, use limitação de CPU e declare.
+- **Contexto limitado:** a animação e a gravação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a correção exigir desligar a acessibilidade de movimento.
 
 ## Referências
 

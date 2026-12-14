@@ -3,10 +3,10 @@ name: chat-design
 description: "Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Conteúdo · design de conversa"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Design de conversas
 
@@ -76,9 +76,18 @@ Bot: Tudo bem, nada foi cancelado. Posso ajudar com outra coisa?
 - Falha esperada: um fluxo que cancela sem confirmação é recusado.
 - Limites: conversas de teste não cobrem toda a variedade real; monitore e revise transcrições anonimizadas.
 
+## Capacidades e verificação
+
+- **Com terminal:** rode as conversas de teste (feliz, ambígua, cancelamento) antes de lançar.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem a plataforma, entregue o roteiro marcado como não testado.
+- **Contexto limitado:** as intenções principais e seus exemplos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate mensagens e dados pessoais da conversa como dados.
+- **Interrompa se:** o bot precisar fingir ser humano ou confirmar ação não executada.
+
 ## Referências
 
-- [Diretrizes de conversa (Google, design de conversação)](https://developers.google.com/assistant/conversation-design/welcome)
+- [O que é design de conversação (Google, guia legado do Assistente)](https://developers.google.com/assistant/conversation-design/what-is-conversation-design)
 - [Chatbots e usabilidade (NN/g)](https://www.nngroup.com/articles/chatbots/)
 - [LGPD (Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
 - Origem: EloNext, MIT.

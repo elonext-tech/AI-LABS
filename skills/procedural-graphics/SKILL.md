@@ -3,7 +3,7 @@ name: procedural-graphics
 description: "Use para gerar gráficos por regras e ruído em vez de desenhar à mão: gerador aleatório com semente para resultados determinísticos, ruído simplex ou Perlin em camadas (fbm) para terrenos e texturas, distribuição de objetos com instâncias, níveis de detalhe (LOD), geração em worker ou na GPU, limites de tempo e memória e arte generativa em canvas. Não use para sistemas de partículas (particle-systems) nem para shaders em geral (shader-development)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos · geração procedural"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -87,9 +87,18 @@ function altura(x, z, { oitavas = 5, escala = 0.004, persistencia = 0.5 } = {}) 
 - Falha esperada: parâmetro fora do limite é recusado antes de gerar.
 - Limites: resultados na GPU podem variar levemente entre fabricantes.
 
+## Capacidades e verificação
+
+- **Com terminal:** gere com semente fixa e compare saídas.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o gerador e a semente.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a geração depender de aleatoriedade sem semente.
+
 ## Referências
 
-- [Three.js: InstancedMesh](https://threejs.org/docs/#api/en/objects/InstancedMesh) (consultado em 2026-12-14)
+- [Three.js: InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) (consultado em 2026-12-14)
 - [MDN: Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
 - [W3C: WebGPU](https://www.w3.org/TR/webgpu/)
 - Origem: conteúdo original EloNext, MIT.

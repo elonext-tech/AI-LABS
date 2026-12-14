@@ -3,7 +3,7 @@ name: svg-animation
 description: "Use para animar SVG na interface: escolher entre CSS, Web Animations API, SMIL ou biblioteca, desenho de traço com stroke-dasharray e stroke-dashoffset, morph de path com pontos compatíveis, transform-origin e transform-box, viewBox responsivo, SVG inline otimizado, papel e nome acessível, prefers-reduced-motion e custo de repintura. Não use para ícones estáticos (iconography) nem para animações com timelines GSAP (gsap-motion)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos · animação de SVG"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ Não use para desenhar ícones estáticos (`iconography`) nem para sequências c
 - Sucesso: animação completa, sem quadros perdidos e com nome acessível anunciado.
 - Falha esperada: com movimento reduzido ativo, só o estado final aparece.
 - Limites: suporte a SMIL e a algumas propriedades CSS em SVG varia entre navegadores.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira em navegadores e com movimento reduzido.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o SVG e a animação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a animação esconder informação essencial.
 
 ## Referências
 

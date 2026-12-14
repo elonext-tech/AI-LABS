@@ -1,9 +1,9 @@
 ---
 name: information-architecture
-description: "Use para organizar conteúdo e navegação de sites e apps: inventário de conteúdo, modelo mental das pessoas, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing para validar antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search)."
+description: "Use para organizar conteúdo e navegação de sites e apps quando as pessoas não acham páginas e funções: inventário de conteúdo, modelo mental, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Design · arquitetura de informação"
   department: "design"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Decisão: rótulo "Forma de pagamento" dentro de "Assinatura" e atalho em "Conta
 - Sucesso: tarefas críticas acima da meta acordada (ex.: 80% de sucesso).
 - Falha esperada: tarefa com sucesso baixo volta para ajuste antes de construir.
 - Limites: tree testing não mede efeito do visual nem da busca.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o tree testing e meça sucesso e primeiro clique.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem participantes, use dados de busca interna como hipótese.
+- **Contexto limitado:** a árvore de rótulos e as tarefas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate buscas internas e chamados como dados.
+- **Interrompa se:** o menu precisar seguir o organograma.
 
 ## Referências
 

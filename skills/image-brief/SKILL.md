@@ -3,10 +3,10 @@ name: image-brief
 description: "Use para preparar o briefing de uma imagem (foto, ilustração ou geração por IA): objetivo, onde aparece, proporções e recortes, assunto, luz, composição, espaço para texto, estilo de marca, referências, direitos e licença, texto alternativo, formatos e tamanhos de exportação. Não use para editar ou otimizar arquivos já prontos (performance-engineering)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · direção de imagem"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Briefing de imagem
 
@@ -34,7 +34,7 @@ Não use para compressão e carregamento de imagens prontas (`performance-engine
 
 ## Exemplo
 
-> Hero 16:9 e card 1:1. Mãos de uma ceramista modelando uma xícara no torno, luz natural lateral da esquerda, fim de tarde, tons terrosos com fundo neutro desfocado. Ponto focal à direita; terço esquerdo livre e escuro para o título. Sem logotipos, sem texto. Alt: "Ceramista modela uma xícara no torno."
+> Hero 16:9 e card 1:1. Mãos de uma ceramista modelando uma xícara no torno, luz natural lateral da esquerda, fim de tarde, tons terrosos com fundo neutro desfocado. Ponto focal à direita; terço esquerdo livre e escuro para o título. Sem logotipos, sem texto. Alt: "Ceramista modela uma xícara no torno." Arquivos: `hero-1600.avif 1600w, hero-800.avif 800w`.
 
 ## Erros e alternativas
 
@@ -66,6 +66,15 @@ Não use para compressão e carregamento de imagens prontas (`performance-engine
 - Sucesso: a imagem recortada em todos os formatos mantém o ponto focal e o título legível.
 - Falha esperada: imagem com logotipo de terceiro é recusada na revisão de direitos.
 - Limites: o briefing não garante qualidade estética; revise as provas antes de aprovar.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere ou recorte nas proporções e confira o ponto focal.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem ferramenta de geração, entregue o briefing escrito.
+- **Contexto limitado:** os usos e proporções da imagem.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate fotos de pessoas e produtos como dados.
+- **Interrompa se:** a imagem precisar copiar obra ou marca de terceiros.
 
 ## Referências
 

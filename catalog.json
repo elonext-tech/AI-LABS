@@ -53,9 +53,9 @@
     "title": "Acessibilidade aplicada",
     "description": {
       "pt": "Use para auditar e corrigir barreiras de acessibilidade em interfaces web segundo a WCAG 2.2 AA: semântica, nome acessível, teclado e foco, diálogos e menus (ARIA APG), contraste, alvos de toque, refluxo, mensagens de erro, movimento reduzido e leitores de tela. Não use para layout responsivo em geral (responsive-design) nem para redesenho visual (premium-web-design).",
-      "en": "Audit and fix web accessibility barriers against WCAG 2.2 AA: semantics, accessible names, keyboard and focus, ARIA APG dialogs and menus, contrast, target size, reflow, error messages, reduced motion and screen readers."
+      "en": "Audit and fix web accessibility barriers against WCAG 2.2 AA: semantics, accessible names, keyboard users stuck in or lost from modals and menus (ARIA APG), focus, contrast, target size, reflow, error messages, reduced motion and screen readers."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -66,7 +66,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accessibility-engineering/SKILL.md",
-    "sha256": "333fe1ba1ff4c12d0f5fcd59049c3dd61bd1cca039fe1af9c4dfb0c6f0ab66e3",
+    "sha256": "9f113ed9c26a0cf3b4a805cf73f0c13d895315add7f5d13c0782e817b40683e4",
     "department": "design"
   },
   {
@@ -76,9 +76,9 @@
     "title": "Fluxos e interação",
     "description": {
       "pt": "Use para melhorar fluxos e interações em que usuários desistem, erram ou repetem ações: mapa de tarefa e funil, estados (vazio, carregando, erro, sucesso), mensagens de erro úteis, prevenção de envio duplicado, desfazer, confirmação de ações destrutivas, foco, textos de interface e teste de usabilidade. Não use para identidade visual (premium-web-design) nem para controles de chamada (ui-ux-designer).",
-      "en": "Improve flows where users abandon, err or repeat actions: task map and funnel, empty/loading/error/success states, useful error messages, duplicate-submit prevention, undo, destructive-action confirmation, focus, UI copy and usability tests."
+      "en": "Improve flows where users abandon, err or repeat actions: task map and funnel, empty/loading/error/success states, useful error messages, preventing a form from being submitted twice, undo, destructive-action confirmation, focus, UI copy and usability tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -89,7 +89,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/advanced-ui-ux/SKILL.md",
-    "sha256": "6df2c56587dcbadd2c5577202227c1711e0e52e25fa0758685ae73f745bab2be",
+    "sha256": "bc2f40c77c88062936c22e43477bdc9558043e5e135d47677046ea11a72782f7",
     "department": "design"
   },
   {
@@ -1205,7 +1205,7 @@
       "pt": "Use para desenhar a conversa de um chatbot ou assistente: intenções e exemplos, contexto mínimo, perguntas de esclarecimento, confirmação antes de ações, cancelamento e correção, falhas e fallback, passagem para atendimento humano, tom, privacidade e conversas de teste. Não use para a engenharia de prompts e contexto do modelo (context-engineering).",
       "en": "Design a chatbot or assistant conversation: intents and examples, minimal context, clarifying questions, confirmation before actions, cancel and correction, fallback, human handoff, tone, privacy and test conversations."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1216,7 +1216,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chat-design/SKILL.md",
-    "sha256": "f4cba65cce1b09fe65156346b3e80a6dadebfaa39f9897c4424be81245afd8d7",
+    "sha256": "4b09b5fadf92a26a4a3e8e7bc2bb629b5fc6e0a927d6993969521d278386c520",
     "department": "design"
   },
   {
@@ -1251,7 +1251,7 @@
       "pt": "Use para narrativas guiadas pela rolagem: capítulos, cenas fixadas (pin), movimentos de câmera 3D ou revelações sincronizadas ao scroll com CSS scroll-driven animations (animation-timeline) ou GSAP ScrollTrigger, sem sequestrar a rolagem, com âncoras, teclado, CLS controlado e movimento reduzido. Não use para paralaxe decorativa simples (parallax-engineering).",
       "en": "Scroll-driven storytelling: chapters, pinned scenes, 3D camera moves or reveals synced to scroll with CSS scroll-driven animations or GSAP ScrollTrigger, without scroll hijacking, with anchors, keyboard, controlled CLS and reduced motion."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1262,7 +1262,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cinematic-scroll/SKILL.md",
-    "sha256": "7dac546ae10164e205e66d42ea1d65ba7c02844f901ca86013d9630df516b64c",
+    "sha256": "d5bb31a2d090c1d487a40eedbb7eeb8d185ee23aed2c136ac94c5a763c71ab2c",
     "department": "graphics"
   },
   {
@@ -1524,10 +1524,10 @@
     "area": "Design e experiência do usuário",
     "title": "Sistema de design",
     "description": {
-      "pt": "Use para criar ou consolidar um sistema de design: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes e estados, documentação e migração gradual dos consumidores. Não use para criar a direção visual do zero (premium-web-design).",
-      "en": "Create or consolidate a design system: value inventory, primitive and semantic tokens in CSS custom properties or DTCG format, light and dark themes, components with variants and states, documentation and gradual consumer migration."
+      "pt": "Use para criar ou consolidar um sistema de design quando botões, cores e espaçamentos variam de tela para tela: inventário de valores, tokens primitivos e semânticos (cor, tipo, espaço, raio, sombra, movimento) em CSS custom properties ou formato DTCG, temas claro e escuro, componentes com variantes, tamanhos e estados, documentação e migração gradual. Não use para criar a direção visual do zero (premium-web-design).",
+      "en": "Create or consolidate a design system when buttons, colors and spacing differ from screen to screen: value inventory, primitive and semantic tokens in CSS custom properties or DTCG format, light and dark themes, components with variants and states, documentation and gradual migration."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1538,7 +1538,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-system/SKILL.md",
-    "sha256": "2c50b46ec6226e82caeabc45661f0d4defc49f819db3138af7ad0003300cffb8",
+    "sha256": "3cbfcc85ea62f87d0f2c823621c7f0180f5f8af90d307b4b253841958efc294c",
     "department": "design"
   },
   {
@@ -2447,7 +2447,7 @@
       "pt": "Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll).",
       "en": "GSAP animation: labeled and overlapping timelines, reversal and interruption, Flip layout transitions, ScrollTrigger, gsap.matchMedia for reduced motion, gsap.context or useGSAP cleanup in React, transform and opacity, and the Standard No Charge license."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2458,7 +2458,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gsap-motion/SKILL.md",
-    "sha256": "736bd1e89a9aeb5465fb8b0a486d89580066552783b93670b2ee91fcc6f8b7ad",
+    "sha256": "d0259f508584d1b815b6bae9c4efce526a5b99773d4b90334725b1ccaf90cb5e",
     "department": "graphics"
   },
   {
@@ -2470,7 +2470,7 @@
       "pt": "Use para preparar o briefing de uma imagem (foto, ilustração ou geração por IA): objetivo, onde aparece, proporções e recortes, assunto, luz, composição, espaço para texto, estilo de marca, referências, direitos e licença, texto alternativo, formatos e tamanhos de exportação. Não use para editar ou otimizar arquivos já prontos (performance-engineering).",
       "en": "Write an image brief (photo, illustration or AI generation): goal, placement, aspect ratios and crops, subject, light, composition, space for text, brand style, references, rights, alt text and export formats."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -2481,7 +2481,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/image-brief/SKILL.md",
-    "sha256": "866adb9678396d60ec54d9ad24d424884201de2a26b1288f464c01d4b70e5aa8",
+    "sha256": "a2d781a1f08d27d93d02e6bd19d02ff2eb81da7bd3da083db26c8ee11b51fcb2",
     "department": "design"
   },
   {
@@ -2999,7 +2999,7 @@
       "pt": "Use para criar superfícies translúcidas, vidro fosco ou material refrativo legíveis: backdrop-filter com @supports e fallback opaco, contraste sobre fundos extremos, prefers-reduced-transparency e forced-colors, custo de composição na GPU e, para refração real em 3D, MeshPhysicalMaterial com transmission. Não use para o visual completo do site (premium-web-design).",
       "en": "Readable translucent, frosted-glass or refractive surfaces: backdrop-filter with @supports and opaque fallback, contrast over extreme backgrounds, reduced transparency and forced colors, GPU compositing cost and Three.js transmission."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3010,7 +3010,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/liquid-glass-design/SKILL.md",
-    "sha256": "be9a0227d102556afd2e469f954352de9d91a5f1e1d7080404b992a59e498148",
+    "sha256": "40240fd993138d5df7d899fad4328699a863da7d4226fdbf8cda72e2f63e04c6",
     "department": "design"
   },
   {
@@ -3042,10 +3042,10 @@
     "area": "Gráficos 3D e animações",
     "title": "Desempenho de animações",
     "description": {
-      "pt": "Use para investigar e corrigir animações que engasgam: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).",
-      "en": "Investigate and fix janky animation: Performance panel recordings, dropped frames, long tasks and Long Animation Frames, style/layout/paint/composite cost, safe properties, sparing will-change, layers, particles, offscreen scenes and growing memory."
+      "pt": "Use para investigar e corrigir animações que engasgam, no celular ou no computador: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering).",
+      "en": "Find what causes janky animation and fix it: Performance panel recordings, dropped frames, long tasks and Long Animation Frames, style/layout/paint/composite cost, safe properties, sparing will-change, layers, particles, offscreen scenes and growing memory."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3056,7 +3056,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-performance/SKILL.md",
-    "sha256": "7e193e2336fe899623d217463c8c4480d9185f2c930d2af64440c69db7480b32",
+    "sha256": "4f185f6d9b4276ef776a97fcdad6ebc962f782508011686f91cc88106d1e8780",
     "department": "graphics"
   },
   {
@@ -3114,7 +3114,7 @@
       "pt": "Use para paralaxe decorativa por ponteiro ou rolagem sem prejudicar leitura e acessibilidade: camadas decorativas separadas do conteúdo, amplitude limitada, transform com no máximo uma escrita por quadro em requestAnimationFrame, ouvintes passive, dispositivos sem hover, movimento reduzido e alternativa CSS. Não use para narrativas por rolagem com capítulos (cinematic-scroll).",
       "en": "Decorative pointer or scroll parallax that keeps content readable and accessible: decorative layers only, bounded amplitude, one transform write per frame, passive listeners, no-hover devices, reduced motion and CSS fallback."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3125,7 +3125,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/parallax-engineering/SKILL.md",
-    "sha256": "81f80d43dd9854a9e18cd0cf381985f1e4f4507a2d8ffaebc9621de3a3d79316",
+    "sha256": "0676c15b962d82d12ea40dec4754779c13642de3a3df94236a884081233ffb73",
     "department": "graphics"
   },
   {
@@ -3643,7 +3643,7 @@
       "pt": "Use para definir ou refazer a direção visual de um site ou app com identidade própria e acabamento profissional: briefing, plano de tokens (cor, tipo, grade, espaço), hierarquia, composição, imagens, movimento contido e crítica por capturas, evitando a aparência genérica de página gerada. Não use para implementar componentes (frontend-engineering) nem para consolidar tokens existentes (design-system).",
       "en": "Define or redo the visual direction of a site or app with its own identity: brief, token plan (color, type, grid, spacing), hierarchy, composition, imagery, restrained motion and screenshot critique, avoiding the generic generated-page look."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3654,7 +3654,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/premium-web-design/SKILL.md",
-    "sha256": "7bbdcac5e9f0688e2fdda6a0cb0a0ce1a6e3b95a2bcf4b136312747a8081f6c9",
+    "sha256": "33538e45944c44f8f7e088baa199b6236a9b7c4b7f13249d580c6e5b3c7d89d5",
     "department": "design"
   },
   {
@@ -4678,7 +4678,7 @@
       "pt": "Use para escrever, revisar ou depurar shaders GLSL ES (WebGL) e WGSL (WebGPU), incluindo ShaderMaterial e TSL no Three.js: estágios, uniforms e bindings, alinhamento de buffers, precisão, espaço de cor linear e sRGB, NaN e divisões por zero, ramificações, ray marching com limites, diagnóstico de compilação e alternativa sem suporte. Não use para montar a cena (threejs-engineering).",
       "en": "Write, review or debug GLSL ES (WebGL) and WGSL (WebGPU) shaders, including Three.js ShaderMaterial and TSL: stages, uniforms and bindings, buffer alignment, precision, linear vs sRGB color, NaN guards, branching, bounded ray marching and compile diagnostics."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4689,7 +4689,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/shader-development/SKILL.md",
-    "sha256": "5ead3517ebdf496f3caaf9943e7ebf0f6282700185e51d66503f6e65c8aeee68",
+    "sha256": "8ae3a911ebb976db8a637e62fb1c574474a4feae3c5f0eb42f84c195ec5ddc87",
     "department": "graphics"
   },
   {
@@ -5621,7 +5621,7 @@
       "pt": "Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu).",
       "en": "Build, optimize or debug Three.js and React Three Fiber scenes: version and imports, glTF/GLB with Draco, KTX2 or Meshopt, camera framing, lighting and color space, pixel ratio, draw calls and instancing, GPU memory with dispose and renderer.info, WebGPURenderer and static fallback."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5632,7 +5632,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threejs-engineering/SKILL.md",
-    "sha256": "c40a93ef0c984b19aa968ed62b8b194ee9c81b57b094ae92dc5dd059cf89ab5a",
+    "sha256": "1c8fe02ac81fbae1a8424682554300e998563530ba676d5e334ab05bfe8b28c7",
     "department": "graphics"
   },
   {
@@ -5667,7 +5667,7 @@
       "pt": "Use para escolher, carregar e ajustar fontes web e a leitura: escala tipográfica fluida com clamp(), medida e entrelinha, WOFF2, subset com acentos, preload, font-display, fonte de reserva com size-adjust para evitar CLS, fontes variáveis, licença e espaçamento WCAG. Não use para a direção visual completa (premium-web-design).",
       "en": "Choose, load and tune web fonts and reading: fluid type scale with clamp(), measure and line height, WOFF2, subsets with accents, preload, font-display, size-adjusted fallbacks to avoid CLS, variable fonts and licensing."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5678,7 +5678,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/typography-engineering/SKILL.md",
-    "sha256": "041b3aca2f9723421b1164d43970a73ec263bb26ad36b3c309e9508a2190515b",
+    "sha256": "0d2ed4263434200af0fa0afd725df6ad502e1986c5e9dd3b1939f65571c0c19c",
     "department": "design"
   },
   {
@@ -6104,7 +6104,7 @@
       "pt": "Use para desenhar a tela e os controles de chamadas de vídeo e áudio: microfone, câmera, alto-falante, compartilhar tela, encerrar, estados (conectando, sem rede, mudo, reconectando), alvos de toque, layout em retrato e paisagem, picture-in-picture, teclado e leitor de tela. Não use para fluxos gerais de formulário (advanced-ui-ux) nem para a parte técnica da mídia (webrtc-engineer).",
       "en": "Design the screen and controls of video and voice calls: mic, camera, speaker, screen share, hang up, connecting/muted/reconnecting states, touch targets, portrait and landscape, picture-in-picture, keyboard and screen readers."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6115,7 +6115,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ui-ux-designer/SKILL.md",
-    "sha256": "640ea2eebf56d6b07966f3b4805d7a635b116be562ef96cef211843dddc0501b",
+    "sha256": "f252cdc20ceb6ef738136cf1ffd231e1a52d64f6327f9db513b6784a67c72014",
     "department": "design"
   },
   {
@@ -6127,7 +6127,7 @@
       "pt": "Use para estudar referências visuais e de interface antes de decidir uma direção: escolha de referências pertinentes, capturas no mesmo estado e viewport, matriz de critérios (hierarquia, tipografia, navegação, feedback, acessibilidade, movimento), padrões observados e tradução em decisões autorais, respeitando direitos. Não use para pesquisa de mercado ou preços (competitive-research).",
       "en": "Study visual and UI references before choosing a direction: pertinent references and a mood board comparing reference and competitor interfaces, same-state captures, criteria matrix, observed patterns and authored decisions that respect rights."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6138,7 +6138,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "830e9397496acd2e3a6af110642c9ff3ac95a74a6e59ede8bb9085d3d2c0ae72",
+    "sha256": "e1110bdd51634328c31a63147522dcd3786433af6743bf246edb3f4cf42706e8",
     "department": "design"
   },
   {
@@ -6495,7 +6495,7 @@
       "pt": "Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development).",
       "en": "Choose and initialize the GPU rendering path (WebGPU or WebGL 2) with fallback: requestAdapter and requestDevice with limits and features, device.lost, webglcontextlost and webglcontextrestored, canvas sizing with devicePixelRatio and recovery without duplicate loops."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6506,7 +6506,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webgl-webgpu/SKILL.md",
-    "sha256": "903e4387076930227e991889e1bcf419fb2f508323b9a7ddf04ffe1989460651",
+    "sha256": "5dcda9a64aa63391bb1d19b859b6eb9f02d39269b282ea7173c16783aa09498a",
     "department": "graphics"
   },
   {
@@ -6518,7 +6518,7 @@
       "pt": "Use para preparar modelos 3D para a web: orçamento de triângulos, texturas e tamanho por dispositivo, exportação glTF ou GLB do Blender com escala, eixos e materiais corretos, limpeza de geometria, compressão de malhas com meshopt ou Draco, texturas KTX2, otimização reproduzível com gltf-transform, nomes estáveis, validação e licença do modelo. Não use para montar e renderizar a cena no Three.js (threejs-engineering) nem para materiais e iluminação (pbr-materials).",
       "en": "Prepare 3D models for the web: triangle, texture and size budgets per device, glTF/GLB export with correct scale, axes and materials, mesh cleanup, Draco or Meshopt compression, KTX2 textures, LODs and validation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6529,7 +6529,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/asset-pipeline-3d/SKILL.md",
-    "sha256": "c4a063ee0d2e982d106db4c3311ad8fe308e08310defe115ceacda064c9b6428",
+    "sha256": "6d33e6cdabeb6db28f8de5f99653a63d1c131a9ba21f1be75e067c2d1b8d6f17",
     "department": "graphics"
   },
   {
@@ -6541,7 +6541,7 @@
       "pt": "Use para materiais e iluminação realistas em 3D na web: fluxo PBR metal e rugosidade (metalness, roughness), mapas de cor, normal, oclusão e emissivo com o espaço de cor certo (sRGB para cor, linear para dados), mapa de ambiente HDR pré-filtrado, tone mapping e exposição, luzes físicas e sombras com orçamento, e comparação com referência. Não use para preparar e comprimir o modelo (asset-pipeline-3d) nem para efeitos de pós-processamento (postprocessing-effects).",
       "en": "Realistic materials and lighting on the web: metalness/roughness PBR workflow, color, normal, occlusion and emissive maps in the right color space, environment maps, tone mapping and per-device cost."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6552,7 +6552,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/pbr-materials/SKILL.md",
-    "sha256": "7c24f57927f54a3ca343828b01b7828e8be5777757f887b8a26dd75ae2b5b962",
+    "sha256": "1cb22819f2e7a764636dc154231f426f97dc12d7a8e8ecfdc7724408bac26513",
     "department": "graphics"
   },
   {
@@ -6564,7 +6564,7 @@
       "pt": "Use para personagens e objetos animados por esqueleto na web: SkinnedMesh e esqueleto do glTF, AnimationMixer com clips e ações, transições por crossfade, camadas e pesos, máquina de estados (parado, andar, correr), retarget entre esqueletos diferentes, root motion, morph targets para rosto e otimização de clips. Não use para animação de interface (gsap-motion) nem para preparar o arquivo do modelo (asset-pipeline-3d).",
       "en": "Skeleton-animated characters and objects on the web: SkinnedMesh from glTF, AnimationMixer clips and actions, crossfades, layers and weights, state machines, root motion and bone budgets."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6575,7 +6575,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/skeletal-animation/SKILL.md",
-    "sha256": "9d9a67138d2fa146c965043e229d490ab623ee3c5677e2edc13346c8d7fb4c29",
+    "sha256": "df866a8174b3df63e078e36399eab0b242ba61c8d1d4ef5fb4bb531570cf676d",
     "department": "graphics"
   },
   {
@@ -6587,7 +6587,7 @@
       "pt": "Use para animar SVG na interface: escolher entre CSS, Web Animations API, SMIL ou biblioteca, desenho de traço com stroke-dasharray e stroke-dashoffset, morph de path com pontos compatíveis, transform-origin e transform-box, viewBox responsivo, SVG inline otimizado, papel e nome acessível, prefers-reduced-motion e custo de repintura. Não use para ícones estáticos (iconography) nem para animações com timelines GSAP (gsap-motion).",
       "en": "Animate SVG in interfaces: choosing CSS, Web Animations API, SMIL or a library, stroke drawing, path morphing with compatible points, accessible names and reduced motion."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6598,7 +6598,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/svg-animation/SKILL.md",
-    "sha256": "acb1a000ecd557bef9358ee39f24e1341db6cf848132a822c0580e449d184503",
+    "sha256": "339ab81bc2e09ebdfd34eb1142c89d8c2e6b4704d5d0ef1c6a5962cc52f5b5a8",
     "department": "graphics"
   },
   {
@@ -6610,7 +6610,7 @@
       "pt": "Use para animações Lottie em sites e apps: quando Lottie vale mais que vídeo, GIF ou CSS, exportação do After Effects com recursos suportados, formato dotLottie compactado, tamanho do arquivo e das imagens embutidas, renderizador SVG ou canvas, carregamento sob demanda, pausa fora da tela, loop com propósito, prefers-reduced-motion, alternativa estática e licença da animação. Não use para animar SVG à mão (svg-animation) nem para vídeo de fundo.",
       "en": "Lottie animations in sites and apps: when Lottie beats video, GIF or CSS, After Effects export with supported features, compressed dotLottie, size and playback budgets, controls and reduced motion."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6621,7 +6621,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lottie-animation/SKILL.md",
-    "sha256": "36c6936f8575d25f93b02132466a4af399c149debfd02b72706e5fcc1fe35070",
+    "sha256": "cd74e3854ae7cac8a2bfdacb9d844c33e3d33f35962f8f5a79de6aeccbf244aa",
     "department": "graphics"
   },
   {
@@ -6631,9 +6631,9 @@
     "title": "Gráficos com Canvas 2D",
     "description": {
       "pt": "Use para gráficos e desenhos com Canvas 2D: escala por devicePixelRatio para nitidez, loop com requestAnimationFrame só quando algo muda, camadas em canvas separados, Path2D e desenho em lote, detecção de clique (hit testing) em formas, OffscreenCanvas em worker para trabalho pesado, imagens e fontes carregadas antes, alternativa acessível e limites de memória. Não use para cenas 3D (threejs-engineering) nem para shaders (shader-development).",
-      "en": "Graphics with Canvas 2D: devicePixelRatio scaling, requestAnimationFrame only when something changes, layered canvases, Path2D, OffscreenCanvas in workers and an accessible alternative."
+      "en": "Graphics with Canvas 2D: drawing thousands of shapes efficiently with batching and Path2D, devicePixelRatio scaling, requestAnimationFrame only when something changes, layered canvases, hit testing, OffscreenCanvas in workers and an accessible alternative."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6644,7 +6644,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/canvas-2d-graphics/SKILL.md",
-    "sha256": "43d9873e58d958f56f1d2e61749931ddef4935b59bda2b611bb3396efe11c95e",
+    "sha256": "026bfcb31f7e102ee2abacbe7065edfad302621c748d96113fd1f9902a5747a0",
     "department": "graphics"
   },
   {
@@ -6656,7 +6656,7 @@
       "pt": "Use para animações e transições nativas em CSS: transition e @keyframes com transform e opacity, easing e duração por tokens, animação de entrada e saída de elementos (display e allow-discrete, @starting-style), View Transitions API para trocas de estado e de página, will-change com moderação, prefers-reduced-motion e detecção de suporte com alternativa. Não use para timelines GSAP (gsap-motion) nem para animações guiadas por rolagem (cinematic-scroll).",
       "en": "Native CSS animations and transitions: transform and opacity, token-based easing and duration, entry and exit animations, View Transitions, scroll-driven animations and reduced motion."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6667,7 +6667,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/css-animation/SKILL.md",
-    "sha256": "c6f18ba075afe92e35f70aa53f5c38b7f747b4575746b47db950ccac033d1d13",
+    "sha256": "cacf3e65abc68d4a9a54944dc8f24f15ffc121928624fe79d4b44dd89e8d8372",
     "department": "graphics"
   },
   {
@@ -6677,9 +6677,9 @@
     "title": "Efeitos de pós-processamento",
     "description": {
       "pt": "Use para efeitos de pós-processamento em cenas 3D na web: EffectComposer e passes, ordem correta (render, efeitos, tone mapping e saída em sRGB), bloom seletivo, profundidade de campo, oclusão de ambiente, vinheta e granulação, antialiasing (FXAA, SMAA ou MSAA), resolução reduzida, orçamento por dispositivo e desligamento progressivo. Não use para materiais e iluminação (pbr-materials) nem para escrever shaders do zero (shader-development).",
-      "en": "Post-processing for 3D web scenes: EffectComposer and pass order, selective bloom, depth of field, antialiasing, tone mapping and sRGB output, with per-device cost and fallbacks."
+      "en": "Post-processing for 3D web scenes: EffectComposer and pass order, selective bloom, depth of field, antialiasing, tone mapping and sRGB output, and fixing pipelines too slow on mobile with half resolution and per-device budgets."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6690,7 +6690,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/postprocessing-effects/SKILL.md",
-    "sha256": "c3e353f05c4e1f4648b91faecf200ea0e732a915465481d2c620df9f1bf7f95c",
+    "sha256": "9c6012da578f51cf45d2ce2ce3fc99d8d94dbb89bfb37b85ca73294d1808f026",
     "department": "graphics"
   },
   {
@@ -6702,7 +6702,7 @@
       "pt": "Use para gerar gráficos por regras e ruído em vez de desenhar à mão: gerador aleatório com semente para resultados determinísticos, ruído simplex ou Perlin em camadas (fbm) para terrenos e texturas, distribuição de objetos com instâncias, níveis de detalhe (LOD), geração em worker ou na GPU, limites de tempo e memória e arte generativa em canvas. Não use para sistemas de partículas (particle-systems) nem para shaders em geral (shader-development).",
       "en": "Rule- and noise-based graphics: seeded random generators for deterministic results, layered simplex or Perlin noise (fbm), terrain, textures and patterns, with budgets and reproducible seeds."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6713,7 +6713,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/procedural-graphics/SKILL.md",
-    "sha256": "c17ef002b878df75795377fa755e1acce05917d33a451f1ef4f2413865d1be3d",
+    "sha256": "85da648c9eafe57983169f6dc7ed5521018885f7fd77ca93c4c855a01f6053bb",
     "department": "graphics"
   },
   {
@@ -6725,7 +6725,7 @@
       "pt": "Use para sistemas de partículas na web (fumaça, faíscas, poeira, chuva, confete): orçamento de partículas por dispositivo, Points ou InstancedMesh, atualização em shader ou compute na GPU em vez de laço na CPU, pool sem criar objetos por quadro, emissão, vida e cor por curvas, transparência e blending aditivo, ordenação, texturas em atlas e pausa fora da tela. Não use para geração procedural de cenas (procedural-graphics) nem para efeitos de tela inteira (postprocessing-effects).",
       "en": "Particle systems on the web (smoke, sparks, dust, rain, confetti): per-device particle budgets, Points or InstancedMesh, shader or compute updates, pooling, blending and reduced motion."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6736,7 +6736,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/particle-systems/SKILL.md",
-    "sha256": "b25422f6310ac9429763c345cf65274c6fbf79ed0885636edec8640024fe29dd",
+    "sha256": "bc4f5efd4a06c134b9d6100336867420ba4651838026cd6af71ab47151e0ade8",
     "department": "graphics"
   },
   {
@@ -6748,7 +6748,7 @@
       "pt": "Use para interação com cenas 3D na web: seleção de objetos por raycasting com pointer events, OrbitControls e limites de câmera, gestos de toque (girar, pinçar, arrastar) sem bloquear a rolagem da página, foco e controle por teclado, cursor e realce no objeto apontado, estado que o leitor de tela entende e alternativa 2D quando o 3D não carrega. Não use para montar a cena e o renderer (threejs-engineering) nem para experiências de realidade virtual (webxr-experiences).",
       "en": "Interaction with 3D web scenes: raycast picking with pointer events, OrbitControls and camera limits, touch gestures without blocking scroll, keyboard access, focus and accessible equivalents."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6759,7 +6759,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/interaction-3d/SKILL.md",
-    "sha256": "54db9787dfd50535ae73ed836e34d87019bc5f0cdc05ecd50f55f0a1e1425c95",
+    "sha256": "fee90d84e905f7f0ecd4493df4def8b5529bbb4c21d36d6f19b6b4c7acf35bd2",
     "department": "graphics"
   },
   {
@@ -6768,10 +6768,10 @@
     "area": "Gráficos 3D e animações",
     "title": "Experiências WebXR",
     "description": {
-      "pt": "Use para experiências de realidade virtual e aumentada no navegador com WebXR: detecção de suporte com navigator.xr.isSessionSupported, sessões immersive-vr e immersive-ar iniciadas por gesto do usuário em HTTPS, espaços de referência, controles e mãos, hit test para posicionar objetos no mundo real, conforto (taxa de quadros, sem mover a câmera à força), permissões e alternativa sem XR. Não use para interação 3D comum na tela (interaction-3d) nem para apps nativos de AR.",
+      "pt": "Use para experiências de realidade virtual e aumentada no navegador com WebXR: botão de entrar em VR ou AR só quando há suporte (navigator.xr.isSessionSupported), sessões immersive-vr e immersive-ar iniciadas por gesto do usuário em HTTPS, espaços de referência, controles e mãos, hit test para posicionar objetos no mundo real, conforto (taxa de quadros, sem mover a câmera à força), permissões e alternativa sem XR. Não use para interação 3D comum na tela (interaction-3d) nem para apps nativos de AR.",
       "en": "VR and AR in the browser with WebXR: support detection, immersive-vr and immersive-ar sessions started by user gesture, reference spaces, input, hit testing, comfort, frame budget and 2D fallback."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6782,7 +6782,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/webxr-experiences/SKILL.md",
-    "sha256": "80b38d5c9a04e7cff30a31f2ccc2d71058405a8e67e93481b3f7ab47a1bcee65",
+    "sha256": "442112db9fcd87c355c4702db049aeca0a15d1b309061c2bfefae0eb8cf8c3ac",
     "department": "graphics"
   },
   {
@@ -6792,9 +6792,9 @@
     "title": "Design de movimento",
     "description": {
       "pt": "Use para definir o movimento de um produto antes de implementar: propósito de cada animação (orientar, dar retorno, mostrar relação, continuidade), tokens de duração e easing, coreografia de vários elementos, entrada mais lenta que saída, distância e escala proporcionais, movimento reduzido e riscos vestibulares, e revisão de animações que distraem. Não use para implementar com CSS ou GSAP (css-animation, gsap-motion) nem para medir desempenho (motion-performance).",
-      "en": "Define a product's motion before implementing it: purpose of each animation, duration and easing tokens, choreography, reduced-motion versions and acceptance criteria shared by design and engineering."
+      "en": "Define a product's motion principles before implementing UI transitions: purpose of each animation, duration and easing tokens, choreography, reduced-motion versions and acceptance criteria shared by design and engineering."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6805,7 +6805,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-design/SKILL.md",
-    "sha256": "5a8810c82ac95bf21ebee6df146f6313fefd0b628121810b5c85179be67fc518",
+    "sha256": "549d9e529b0375a850c3f391672ab866e55ef6c49eda04088f59964af161963e",
     "department": "graphics"
   },
   {
@@ -10558,7 +10558,7 @@
       "pt": "Use para entrevistar pessoas usuárias e descobrir problemas reais antes de construir: objetivo e perguntas de pesquisa, recrutamento pelo comportamento e não pela opinião, consentimento e dados pessoais, roteiro com perguntas abertas sobre comportamento passado, sem perguntas indutoras, condução e escuta, anotações e síntese por padrões (jobs to be done) com evidências. Não use para testar uma interface com tarefas (usability-testing) nem para análise de mercado e concorrentes (competitive-research).",
       "en": "Interview users to find real problems before building: research questions tied to a decision, recruiting by behavior, consent and personal data, open questions about past behavior without leading questions, note-taking and evidence-based synthesis."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10569,7 +10569,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/user-interviews/SKILL.md",
-    "sha256": "fc4adfc361700230da9dd8569e36fbb94b5dcb64b4929e22a6dabfe5cdceef5b",
+    "sha256": "1668b56d4f0a1f08349fc443acbcaae732271c228652e9f40ee1f737508bc048",
     "department": "design"
   },
   {
@@ -10581,7 +10581,7 @@
       "pt": "Use para testar se pessoas conseguem usar uma interface: objetivo e métricas (taxa de sucesso, tempo, erros), cenários de tarefa realistas sem dar a resposta, teste moderado ou não moderado, protocolo de pensar em voz alta, piloto, cerca de cinco participantes por rodada, observação sem ajudar, severidade dos problemas e reteste após corrigir. Não use para descobrir problemas antes de existir solução (user-interviews) nem para revisão por especialista sem usuários (heuristic-evaluation).",
       "en": "Test whether people can use an interface: success, time and error metrics, realistic task scenarios, moderated or unmoderated sessions, think-aloud, pilot, about five participants per round, severity ratings and retesting after fixes."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10592,7 +10592,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/usability-testing/SKILL.md",
-    "sha256": "4749a25a739f57146fcff47bcf4f735a559fa4b3add734b88adb8060445a60fa",
+    "sha256": "24558af9d3032ae8e6a2e1bce46e7b6c3c5d7742ebae3315377b7d0000b7d790",
     "department": "design"
   },
   {
@@ -10601,10 +10601,10 @@
     "area": "Design e experiência do usuário",
     "title": "Arquitetura de informação",
     "description": {
-      "pt": "Use para organizar conteúdo e navegação de sites e apps: inventário de conteúdo, modelo mental das pessoas, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing para validar antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search).",
+      "pt": "Use para organizar conteúdo e navegação de sites e apps quando as pessoas não acham páginas e funções: inventário de conteúdo, modelo mental, card sorting aberto ou fechado, taxonomia e rótulos nas palavras de quem usa, hierarquia e profundidade, menus, caminho de navegação (breadcrumb), busca como complemento e tree testing antes de construir. Não use para layout visual das telas (premium-web-design) nem para busca técnica no banco (full-text-search).",
       "en": "Organize content and navigation: content inventory, users' mental models, open and closed card sorting, taxonomy and labels in users' words, shallow hierarchy, menus and breadcrumbs, search as a complement and tree testing before building."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10615,7 +10615,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/information-architecture/SKILL.md",
-    "sha256": "7732a9b6fb998757ef864557ba6929adb0b80df30eb2d0b041ad69b96ecb034d",
+    "sha256": "c09b35f33e9708d7f0b10c6d385bc3d981aad98f7b5dc37915993e85d26bed42",
     "department": "design"
   },
   {
@@ -10627,7 +10627,7 @@
       "pt": "Use para escrever e padronizar os textos da interface (microcopy): voz da marca e tom por situação, linguagem simples, botões com verbo que diz o resultado, mensagens de erro que dizem o que aconteceu e como resolver, confirmações, estados vazios, glossário de termos para consistência, inclusão e preparo para tradução. Não use para o fluxo e os estados da tela em si (advanced-ui-ux) nem para textos de marketing e artigos (blog-editor).",
       "en": "Write and standardize interface copy: brand voice and situational tone, plain language, verb-led buttons, error messages that say what happened and how to fix it, empty states, a glossary for consistency and translation-ready strings."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10638,7 +10638,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ux-writing/SKILL.md",
-    "sha256": "f03f9f346e4f3a41e8068e3dd5ce4d18241c900c40beaab47790c5b2249ef104",
+    "sha256": "b20a90ad5ccc8bc45c23190a5890b7991b770e054f8e9aac0fcf5b7befd2061e",
     "department": "design"
   },
   {
@@ -10650,7 +10650,7 @@
       "pt": "Use para estruturar telas e validar fluxos antes do visual final: fluxo de tarefas, wireframe de baixa fidelidade com conteúdo real, todos os estados (vazio, carregando, erro, sucesso), protótipo navegável no Figma ou em código com a fidelidade certa para a pergunta, anotações de comportamento e versões comparáveis para teste. Não use para a direção visual final (premium-web-design) nem para a entrega ao desenvolvimento (design-handoff).",
       "en": "Structure screens and validate flows before visual design: task flows, low-fidelity wireframes with real content, every state, clickable prototypes at the fidelity the question needs, behavior annotations and comparable alternatives."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10661,7 +10661,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/wireframing-prototyping/SKILL.md",
-    "sha256": "76e21548ab3dab5e77a196705eee12d6bcb4e39a30da0ed225072b5edc6a2230",
+    "sha256": "40f4fbc6710e93d51efce81655cc7d56955843c7100728771cb56ead6ade4f99",
     "department": "design"
   },
   {
@@ -10673,7 +10673,7 @@
       "pt": "Use para desenhar gráficos e painéis que comunicam: pergunta antes do gráfico, escolha pelo tipo de comparação (barras para comparar, linha para tendência, evitar pizza com muitas fatias), eixo começando em zero nas barras, rótulo direto em vez de legenda, paleta categórica ou sequencial acessível, cor nunca como único sinal, texto alternativo e tabela equivalente. Não use para relatórios em planilha (spreadsheet-report) nem para métricas de serviço (backend-observability).",
       "en": "Design charts and dashboards that communicate: question first, chart type by comparison, zero-based bars, direct labels, accessible categorical and sequential palettes, color never the only cue, alt text and an equivalent table."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10684,7 +10684,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/data-visualization-design/SKILL.md",
-    "sha256": "ce0b6f3ccbc49e98f966f2acd4d9c272bf4637a342f8da5ddf0c58dbc5d0d839",
+    "sha256": "cb02654778cbc9923aa8f1e8cac5b16cfbb69f4d9ca3388b3c4ad030b71ed3d7",
     "department": "design"
   },
   {
@@ -10696,7 +10696,7 @@
       "pt": "Use para desenhar formulários fáceis de preencher: pedir só o necessário, uma coluna, rótulo visível em vez de placeholder, campos com type, inputmode e autocomplete corretos, formatos brasileiros (CPF, CEP, telefone) sem máscara que trava, obrigatório e opcional indicados, validação no momento certo, resumo de erros e foco no primeiro, e formulários longos divididos em etapas. Não use para validação no servidor (input-validation) nem para o fluxo inteiro e envio duplicado (advanced-ui-ux).",
       "en": "Design forms that are easy to complete: ask only what is needed, single column, visible labels, correct type, inputmode and autocomplete, tolerant Brazilian formats, clear required and optional fields, well-timed validation and an error summary."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10707,7 +10707,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/form-design/SKILL.md",
-    "sha256": "fb6f6c5daa74f9cc54bda720c2356094e1e02e78e89a18c1c77bf856576ef832",
+    "sha256": "460f2478ed4667ed6fc8cf212373a51250a863b535f70b601fffc1680aea117c",
     "department": "design"
   },
   {
@@ -10719,7 +10719,7 @@
       "pt": "Use para criar ou padronizar ícones de interface: quando usar ícone com ou sem texto, metáfora reconhecível, grade e área de segurança, tamanhos fixos, espessura de traço e cantos consistentes, SVG otimizado com currentColor e viewBox, ícone decorativo escondido de leitores de tela, botão só com ícone com nome acessível, contraste e alvo de toque, e licença de bibliotecas. Não use para logotipos e identidade da marca (premium-web-design) nem para briefing de imagens (image-brief).",
       "en": "Create or standardize interface icons: when to pair icons with text, recognizable metaphors, grid and safe area, fixed sizes, consistent stroke, clean SVG with currentColor, accessible names for icon buttons, contrast, target size and licenses."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10730,7 +10730,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/iconography/SKILL.md",
-    "sha256": "30ed7582aea3761da0a866bd178665beefa8c0528f6e5ae612e33f7cdd7e2424",
+    "sha256": "d313b3a89164ab2482156508f509761618e94795f21a9eb580f6f84ed62c750f",
     "department": "design"
   },
   {
@@ -10740,9 +10740,9 @@
     "title": "Entrega de design para desenvolvimento",
     "description": {
       "pt": "Use para entregar design ao desenvolvimento sem retrabalho: arquivo organizado e com status, tokens e componentes do sistema em vez de valores soltos, todos os estados e variações, comportamento responsivo e de conteúdo longo, anotações de interação e acessibilidade, critérios de aceite, Dev Mode ou especificação equivalente, e design QA comparando o que foi construído com o combinado. Não use para criar o sistema de design (design-system) nem para fazer wireframes e protótipos (wireframing-prototyping).",
-      "en": "Hand design over to development without rework: organized files with status, system tokens and components, every state and variant, responsive and long-content behavior, interaction and accessibility notes, acceptance criteria and design QA."
+      "en": "Hand design over to development without rework: organized files with status, system tokens and components, every state and variant, responsive behavior, interaction and accessibility notes, acceptance criteria, Dev Mode specs and design QA of the built screens against the mockup."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10753,7 +10753,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/design-handoff/SKILL.md",
-    "sha256": "f075db4b630797b02412ac7ce5ea1a1bd0158adda61ac91020e820e92b6be995",
+    "sha256": "82f488f70abc13752d6f91370b03705f04049961cdd2c368f5bbf48779523e20",
     "department": "design"
   },
   {
@@ -10765,7 +10765,7 @@
       "pt": "Use para revisão de usabilidade por especialistas sem usuários: escopo e tarefas, de 3 a 5 avaliadores trabalhando em separado, as 10 heurísticas de Nielsen (visibilidade do estado do sistema, consistência, prevenção de erros, reconhecer em vez de lembrar e outras), achados com evidência por captura, escala de severidade de 0 a 4, consolidação e recomendações priorizadas. Não use para testes com pessoas usuárias (usability-testing) nem para estudar referências visuais (visual-benchmarking).",
       "en": "Expert usability review without users: scope and tasks, three to five independent evaluators, Nielsen's ten heuristics, findings with screenshot evidence, 0 to 4 severity ratings, consolidation and prioritized recommendations."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10776,7 +10776,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/heuristic-evaluation/SKILL.md",
-    "sha256": "b1a5fb6c0e3fa26a9605894dcaf1cb5e89eddc333038d0ad8e0a822c19bab69f",
+    "sha256": "b087db79c3545fa27e517d21454f6f0c022487805eb53b33870b23216be9282c",
     "department": "design"
   },
   {

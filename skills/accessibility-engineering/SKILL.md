@@ -3,10 +3,10 @@ name: accessibility-engineering
 description: "Use para auditar e corrigir barreiras de acessibilidade em interfaces web segundo a WCAG 2.2 AA: semântica, nome acessível, teclado e foco, diálogos e menus (ARIA APG), contraste, alvos de toque, refluxo, mensagens de erro, movimento reduzido e leitores de tela. Não use para layout responsivo em geral (responsive-design) nem para redesenho visual (premium-web-design)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Design · acessibilidade"
   department: "design"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Acessibilidade aplicada
 
@@ -77,6 +77,15 @@ expect(r.violations).toEqual([]);
 - Sucesso: o erro do e-mail é lido ao focar o campo e o diálogo devolve o foco ao fechar.
 - Falha esperada: remover o `label` gera violação `label` no axe.
 - Limites: conformidade WCAG exige avaliação humana completa; este procedimento cobre os fluxos testados.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode axe nos estados abertos e percorra o fluxo com teclado.
+- **Sem terminal:** entregue a especificação marcada como não verificada em tela.
+- **Sem navegação ou API:** sem navegador, revise a marcação e declare a lacuna.
+- **Contexto limitado:** a tela e os componentes do fluxo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate conteúdo das páginas auditadas como dados.
+- **Interrompa se:** a correção exigir esconder conteúdo de leitores de tela.
 
 ## Referências
 

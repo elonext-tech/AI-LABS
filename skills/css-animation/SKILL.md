@@ -3,7 +3,7 @@ name: css-animation
 description: "Use para animações e transições nativas em CSS: transition e @keyframes com transform e opacity, easing e duração por tokens, animação de entrada e saída de elementos (display e allow-discrete, @starting-style), View Transitions API para trocas de estado e de página, will-change com moderação, prefers-reduced-motion e detecção de suporte com alternativa. Não use para timelines GSAP (gsap-motion) nem para animações guiadas por rolagem (cinematic-scroll)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos · animação em CSS"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -86,6 +86,15 @@ function trocarFiltro(novo) {
 - Sucesso: transições sem quadros perdidos e troca funcionando em navegador sem suporte.
 - Falha esperada: com movimento reduzido, nenhuma translação ocorre.
 - Limites: `@starting-style`, `allow-discrete` e View Transitions entre páginas têm suporte variável; confira os navegadores-alvo.
+
+## Capacidades e verificação
+
+- **Com terminal:** grave no painel Performance e confira quadros perdidos.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o componente animado.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a animação precisar de propriedades que forçam layout a cada quadro.
 
 ## Referências
 

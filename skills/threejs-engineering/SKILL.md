@@ -3,10 +3,10 @@ name: threejs-engineering
 description: "Use para criar, otimizar ou depurar cenas 3D com Three.js e React Three Fiber: versão e imports, glTF/GLB com Draco, KTX2 ou Meshopt, câmera e enquadramento, iluminação e espaço de cor, pixel ratio, draw calls e instancing, memória GPU com dispose e renderer.info, WebGPURenderer e alternativa estática. Não use para shaders escritos à mão (shader-development) nem para escolher entre WebGL e WebGPU de baixo nível (webgl-webgpu)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "3D · Three.js"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Cenas e ativos Three.js
 
@@ -82,9 +82,18 @@ scene.add(gltf.scene);
 - Falha esperada: sem `dispose`, a contagem cresce a cada ciclo.
 - Limites: `renderer.info` não mede toda a memória da GPU; confirme no aparelho real.
 
+## Capacidades e verificação
+
+- **Com terminal:** meça draw calls e memória após trocar de cena 3 vezes.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** a cena e os ativos carregados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate modelos do cliente como dados.
+- **Interrompa se:** a correção exigir editar a malha sem aprovação.
+
 ## Referências
 
 - [Manual do Three.js: descarte de recursos](https://threejs.org/manual/en/cleanup.html)
-- [GLTFLoader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader) · [Gerenciamento de cor](https://threejs.org/manual/en/color-management.html)
+- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) · [Gerenciamento de cor](https://threejs.org/manual/en/color-management.html)
 - [glTF Validator (Khronos)](https://github.khronos.org/glTF-Validator/)
 - Origem: EloNext, MIT.
