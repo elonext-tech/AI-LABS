@@ -2223,5 +2223,275 @@
         "media-device-management"
       ]
     ]
+  ],
+  "about9": "Escrito em 2026-12-14 durante o lote 13, antes de qualquer mudança no roteamento ou na busca e sem executar a busca nessas consultas. Três consultas por departamento concluído (1 a 12) e seis de automação. Valida a correção do roteamento quando a entrada de um departamento novo tira o departamento certo da lista. Written during batch 13, before any routing change, without running retrieval on these queries.",
+  "holdout9": [
+    [
+      "the agent loses context in long conversations",
+      [
+        "context-engineering",
+        "agent-memory"
+      ]
+    ],
+    [
+      "reduzir o gasto com chamadas ao modelo de linguagem",
+      [
+        "llm-cost-control",
+        "token-optimization",
+        "model-routing"
+      ]
+    ],
+    [
+      "o modelo precisa responder sempre em JSON válido",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "decidir entre monólito modular e microsserviços",
+      [
+        "software-architecture",
+        "modular-design",
+        "distributed-systems-design"
+      ]
+    ],
+    [
+      "two threads update the same counter and lose writes",
+      [
+        "concurrency-engineering"
+      ]
+    ],
+    [
+      "registrar por que escolhemos este banco de dados",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "o menu do site não funciona no celular",
+      [
+        "responsive-design",
+        "frontend-engineering"
+      ]
+    ],
+    [
+      "web components reutilizáveis entre frameworks",
+      [
+        "web-components"
+      ]
+    ],
+    [
+      "the page layout jumps while images load",
+      [
+        "performance-engineering",
+        "rendering-strategies"
+      ]
+    ],
+    [
+      "paginate a REST API that returns thousands of records",
+      [
+        "api-engineering"
+      ]
+    ],
+    [
+      "limitar quantas requisições cada cliente faz por minuto",
+      [
+        "abuse-rate-limiting"
+      ]
+    ],
+    [
+      "cache responses so the database stops getting hammered",
+      [
+        "server-caching"
+      ]
+    ],
+    [
+      "a consulta SQL ficou lenta depois que a tabela cresceu",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "replicate the database to another region for failover",
+      [
+        "replication-failover"
+      ]
+    ],
+    [
+      "dividir a tabela de eventos por mês",
+      [
+        "table-partitioning"
+      ]
+    ],
+    [
+      "usuários não encontram o botão de cancelar assinatura",
+      [
+        "usability-testing",
+        "heuristic-evaluation",
+        "ux-writing"
+      ]
+    ],
+    [
+      "build a consistent set of buttons, colors and tokens",
+      [
+        "design-system"
+      ]
+    ],
+    [
+      "textos de erro confusos nos formulários",
+      [
+        "ux-writing",
+        "form-design"
+      ]
+    ],
+    [
+      "modelo 3D pesado demora para abrir no site",
+      [
+        "asset-pipeline-3d",
+        "threejs-engineering"
+      ]
+    ],
+    [
+      "animate a character walking with bones",
+      [
+        "skeletal-animation"
+      ]
+    ],
+    [
+      "efeito de brilho e desfoque depois da renderização",
+      [
+        "postprocessing-effects"
+      ]
+    ],
+    [
+      "the app drains the battery and freezes on scroll",
+      [
+        "mobile-performance"
+      ]
+    ],
+    [
+      "abrir uma tela específica do app a partir de um link",
+      [
+        "mobile-deep-links"
+      ]
+    ],
+    [
+      "store the login token safely on the phone",
+      [
+        "mobile-secure-storage"
+      ]
+    ],
+    [
+      "someone could inject SQL through the search box",
+      [
+        "injection-prevention"
+      ]
+    ],
+    [
+      "chaves de API espalhadas pelo código",
+      [
+        "secrets-management"
+      ]
+    ],
+    [
+      "plan how an attacker could abuse the new feature",
+      [
+        "threat-modeling"
+      ]
+    ],
+    [
+      "the Kubernetes pods restart when traffic spikes",
+      [
+        "kubernetes-workloads",
+        "autoscaling-capacity"
+      ]
+    ],
+    [
+      "descrever a infraestrutura em código versionado",
+      [
+        "infrastructure-as-code"
+      ]
+    ],
+    [
+      "the cloud bill doubled last month",
+      [
+        "cost-optimization"
+      ]
+    ],
+    [
+      "áudio com eco e ruído na chamada de vídeo",
+      [
+        "voice-audio-processing"
+      ]
+    ],
+    [
+      "transmitir ao vivo para milhares de espectadores",
+      [
+        "live-ingest-protocols",
+        "adaptive-bitrate-streaming"
+      ]
+    ],
+    [
+      "record meetings with consent from everyone",
+      [
+        "call-recording"
+      ]
+    ],
+    [
+      "o personagem atravessa a parede quando corre rápido",
+      [
+        "game-physics-collision"
+      ]
+    ],
+    [
+      "players cheat by sending fake positions to the server",
+      [
+        "multiplayer-netcode"
+      ]
+    ],
+    [
+      "gerar masmorras diferentes a cada partida",
+      [
+        "procedural-content-generation"
+      ]
+    ],
+    [
+      "conectar o formulário do site ao CRM sem programar",
+      [
+        "n8n-workflows",
+        "saas-api-integrations"
+      ]
+    ],
+    [
+      "the nightly data job reprocessed and doubled the sales",
+      [
+        "airflow-pipelines",
+        "automation-error-recovery"
+      ]
+    ],
+    [
+      "rotina que roda toda segunda às 8h no horário de Brasília",
+      [
+        "scheduled-jobs"
+      ]
+    ],
+    [
+      "expose our ticket system to the AI assistant safely",
+      [
+        "mcp-servers"
+      ]
+    ],
+    [
+      "robô que entra no site do fornecedor e baixa as notas",
+      [
+        "browser-automation"
+      ]
+    ],
+    [
+      "script de terminal que não para quando um comando falha",
+      [
+        "shell-scripting"
+      ]
+    ]
   ]
 }

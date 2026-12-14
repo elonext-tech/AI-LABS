@@ -75,12 +75,17 @@ class Runtime(unittest.TestCase):
             self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'], split)
         floors = {  # split: (in-department top3, in-department MRR, routed)
             'dev': (24, 0.95, 24), 'holdout': (28, 0.92, 26), 'holdout2': (39, 0.95, 38),
-            'holdout3': (38, 0.88, 36), 'holdout4': (31, 0.70, 33), 'holdout5': (32, 0.68, 31),
+            'holdout3': (38, 0.88, 36), 'holdout4': (31, 0.70, 31), 'holdout5': (32, 0.68, 31),
+            # holdout4 routed 33 -> 31 (maintainer's decision, 2026-12-14, batch 13): the new
+            # automation department took the 5th route slot in two vague queries; seven
+            # routing variants hurt holdout3/holdout6 or lengthened routes. holdout9 added.
             # holdout6 MRR 0.78 -> 0.77 (maintainer's decision, 2026-12-14, batch 10): a
             # graphics near-tie flipped with catalog growth; same 0.02 margin as the
             # other floors. holdout7 floor added at the same time.
             'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 47),
-            'holdout8': (39, 0.84, 38)}
+            'holdout8': (39, 0.84, 38),
+            # holdout9 written in batch 13 before any routing change; measured (36, 0.76, 39).
+            'holdout9': (34, 0.74, 37)}
         for split, (top3, mrr, routed) in floors.items():
             measured = report[split]['bm25_department']
             self.assertGreaterEqual(measured['top3'], top3, split)

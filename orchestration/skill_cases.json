@@ -1020,6 +1020,82 @@
     "game-release-ratings": {
       "queries": [["publicar o jogo na Steam", ["game-release-ratings"]], ["age rating with IARC, ESRB and PEGI before release", ["game-release-ratings"]], ["classificação indicativa do jogo", ["game-release-ratings"]]],
       "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]]
+    },
+    "n8n-workflows": {
+      "queries": [["automatizar tarefas no n8n sem programar tudo", ["n8n-workflows"]], ["n8n workflow with credentials, error workflow and execution data", ["n8n-workflows"]], ["fluxo do n8n parou e ninguém percebeu", ["n8n-workflows"]]],
+      "concepts": [["n8n"], ["nó", "node"], ["gatilho", "trigger"], ["credencial", "credential"], ["workflow de erro", "error workflow"], ["expressão", "expression"], ["execuç", "execution"], ["self-hosted"]]
+    },
+    "airflow-pipelines": {
+      "queries": [["agendar pipeline de dados diário com dependências", ["airflow-pipelines"]], ["Airflow DAG with retries, backfill and idempotent tasks", ["airflow-pipelines"]], ["reprocessar os dados da semana passada no Airflow", ["airflow-pipelines"]]],
+      "concepts": [["airflow"], ["dag"], ["tarefa", "task"], ["backfill"], ["catchup"], ["sensor"], ["idempot"], ["xcom"]]
+    },
+    "temporal-durable-workflows": {
+      "queries": [["processo de vários dias que não pode perder estado se o servidor cair", ["temporal-durable-workflows"]], ["Temporal workflow determinism, activities and retries", ["temporal-durable-workflows"]], ["orquestrar pedido com compensação quando um passo falha", ["temporal-durable-workflows"]]],
+      "concepts": [["temporal"], ["workflow"], ["activity"], ["determinis"], ["retry"], ["signal"], ["compensação", "compensation"], ["versionamento", "versioning"]]
+    },
+    "github-actions-workflows": {
+      "queries": [["automatizar triagem de issues no GitHub", ["github-actions-workflows"]], ["reusable GitHub Actions workflow with least-privilege GITHUB_TOKEN permissions", ["github-actions-workflows"]], ["tarefa agendada no repositório toda segunda", ["github-actions-workflows"]]],
+      "concepts": [["github actions"], ["workflow"], ["permissions"], ["github_token"], ["schedule"], ["reutilizável", "reusable"], ["concurrency"], ["fixar", "pin"]]
+    },
+    "mcp-servers": {
+      "queries": [["criar servidor MCP para expor sistema interno ao assistente", ["mcp-servers"]], ["MCP server transport stdio vs Streamable HTTP with OAuth authorization", ["mcp-servers"]], ["conectar ferramenta própria ao Claude via MCP com segurança", ["mcp-servers"]]],
+      "concepts": [["mcp"], ["servidor", "server"], ["transporte", "transport"], ["stdio"], ["autoriza", "authoriz"], ["recurso", "resource"], ["prompt"], ["confirmação", "confirm"]]
+    },
+    "scheduled-jobs": {
+      "queries": [["rotina cron que roda duas vezes ou não roda", ["scheduled-jobs"]], ["cron job timezone, overlap lock and missed run handling", ["scheduled-jobs"]], ["agendar relatório toda manhã no horário de Brasília", ["scheduled-jobs"]]],
+      "concepts": [["cron"], ["fuso", "timezone"], ["sobreposição", "overlap"], ["lock"], ["execução perdida", "missed"], ["idempot"], ["horário de verão", "daylight"], ["monitor"]]
+    },
+    "background-job-queues": {
+      "queries": [["processar tarefas demoradas fora da requisição", ["background-job-queues"]], ["background job queue with retries, backoff and dead letter queue", ["background-job-queues"]], ["fila de jobs travada com tarefas repetidas", ["background-job-queues"]]],
+      "concepts": [["fila", "queue"], ["worker"], ["retry"], ["backoff"], ["dead letter"], ["idempot"], ["prioridade", "priority"], ["visibilidade", "visibility"]]
+    },
+    "browser-automation": {
+      "queries": [["automatizar preenchimento repetitivo em site sem API", ["browser-automation"]], ["Playwright script to automate a web portal with saved session", ["browser-automation"]], ["robô que baixa relatórios do portal todo dia", ["browser-automation"]]],
+      "concepts": [["playwright"], ["navegador", "browser"], ["seletor", "selector"], ["sessão", "session"], ["espera", "wait"], ["captura de tela", "screenshot"], ["termos de uso", "terms"], ["headless"]]
+    },
+    "web-scraping": {
+      "queries": [["coletar preços de sites públicos", ["web-scraping"]], ["web scraping respecting robots.txt with rate limiting", ["web-scraping"]], ["extrair dados de páginas sem ser bloqueado", ["web-scraping"]]],
+      "concepts": [["robots.txt"], ["coleta", "scrap"], ["limite de taxa", "rate limit"], ["user-agent"], ["parser"], ["paginação", "pagination"], ["termos de uso", "terms"], ["dados pessoais", "personal data"]]
+    },
+    "saas-api-integrations": {
+      "queries": [["sincronizar CRM com planilha e sistema de cobrança", ["saas-api-integrations"]], ["SaaS API integration with OAuth refresh tokens, pagination and rate limits", ["saas-api-integrations"]], ["integração entre dois sistemas duplicando registros", ["saas-api-integrations"]]],
+      "concepts": [["integração", "integration"], ["oauth"], ["refresh token"], ["paginação", "pagination"], ["limite de taxa", "rate limit"], ["mapeamento", "mapping"], ["sincroniza", "sync"], ["idempot"]]
+    },
+    "document-generation": {
+      "queries": [["gerar contratos e propostas automaticamente a partir de dados", ["document-generation"]], ["generate PDF documents from templates with data merge", ["document-generation"]], ["emitir centenas de certificados em PDF", ["document-generation"]]],
+      "concepts": [["modelo", "template"], ["pdf"], ["mesclagem", "merge"], ["fonte", "font"], ["campo", "field"], ["lote", "batch"], ["acessível", "accessible"], ["versão", "version"]]
+    },
+    "shell-scripting": {
+      "queries": [["script bash que apaga coisa errada quando variável está vazia", ["shell-scripting"]], ["robust bash script with set -euo pipefail and ShellCheck", ["shell-scripting"]], ["automatizar tarefas no terminal com script seguro", ["shell-scripting"]]],
+      "concepts": [["bash"], ["pipefail"], ["shellcheck"], ["aspas", "quot"], ["trap"], ["código de saída", "exit code"], ["arquivo temporário", "temporary file"], ["posix"]]
+    },
+    "automation-error-recovery": {
+      "queries": [["automação falha no meio e deixa tudo pela metade", ["automation-error-recovery"]], ["automation retries, idempotency keys and replay after failure", ["automation-error-recovery"]], ["como reprocessar execuções que falharam sem duplicar", ["automation-error-recovery"]]],
+      "concepts": [["retry"], ["idempot"], ["reprocess", "replay"], ["alerta", "alert"], ["erro transitório", "transient"], ["erro permanente", "permanent"], ["ponto de retomada", "checkpoint"], ["quarentena", "quarantine"]]
+    },
+    "process-discovery": {
+      "queries": [["quais tarefas da empresa vale a pena automatizar", ["process-discovery"]], ["map the business process with BPMN and estimate automation ROI", ["process-discovery"]], ["processo manual cheio de retrabalho e planilhas", ["process-discovery"]]],
+      "concepts": [["processo", "process"], ["bpmn"], ["mapeamento", "mapping"], ["volume"], ["exceção", "exception"], ["retorno", "roi"], ["dono", "owner"], ["linha de base", "baseline"]]
+    },
+    "human-in-the-loop-approvals": {
+      "queries": [["automação precisa de aprovação do gerente antes de pagar", ["human-in-the-loop-approvals"]], ["human-in-the-loop approval step with timeout and escalation", ["human-in-the-loop-approvals"]], ["fluxo espera alguém aprovar e trava para sempre", ["human-in-the-loop-approvals"]]],
+      "concepts": [["aprovação", "approval"], ["prazo", "timeout"], ["escalonamento", "escalation"], ["trilha de auditoria", "audit trail"], ["delegação", "delegat"], ["contexto", "context"], ["segregação", "segregation"], ["lembrete", "reminder"]]
+    },
+    "google-apps-script": {
+      "queries": [["automatizar planilha Google com script", ["google-apps-script"]], ["Google Apps Script trigger with quotas and OAuth scopes", ["google-apps-script"]], ["enviar e-mails a partir de linhas da planilha Google", ["google-apps-script"]]],
+      "concepts": [["apps script"], ["gatilho", "trigger"], ["cota", "quota"], ["escopo", "scope"], ["lote", "batch"], ["propriedades", "properties"], ["planilha", "sheet"], ["tempo de execução", "execution time"]]
+    },
+    "chatops-bots": {
+      "queries": [["bot no Slack que executa comandos da equipe", ["chatops-bots"]], ["chatops slash command bot with request signature verification", ["chatops-bots"]], ["avisar no canal quando o deploy terminar e permitir aprovar por botão", ["chatops-bots"]]],
+      "concepts": [["slack"], ["comando", "command"], ["assinatura", "signature"], ["bot"], ["escopo", "scope"], ["canal", "channel"], ["interativ", "interactiv"], ["resposta em 3 segundos", "3 seconds"]]
+    },
+    "task-runners": {
+      "queries": [["muitos comandos de projeto que ninguém lembra", ["task-runners"]], ["Makefile or just task runner with documented targets", ["task-runners"]], ["padronizar comandos de build e teste do repositório", ["task-runners"]]],
+      "concepts": [["make"], ["just"], ["alvo", "target"], ["dependência", "dependenc"], ["phony"], ["documenta", "document"], ["portab"], ["npm scripts"]]
+    },
+    "workflow-monitoring": {
+      "queries": [["saber quais automações falharam esta semana", ["workflow-monitoring"]], ["monitor workflow runs with success rate, duration and alerts", ["workflow-monitoring"]], ["painel de execuções das automações", ["workflow-monitoring"]]],
+      "concepts": [["execuç", "run"], ["taxa de sucesso", "success rate"], ["duração", "duration"], ["alerta", "alert"], ["heartbeat"], ["dono", "owner"], ["inventário", "inventory"], ["log"]]
     }
   }
 }

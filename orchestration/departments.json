@@ -173,7 +173,11 @@
    "en": "Automation and productivity",
    "references": "n8n, Apache Airflow, Temporal, GitHub Actions, MCP",
    "regulated": false,
-   "agents": {}
+   "agents": {
+    "automation_architect": "planner",
+    "automation_engineer": "executor",
+    "automation_auditor": "auditor"
+   }
   },
   {
    "id": "quality",
@@ -260,6 +264,7 @@
   "security",
   "cloud",
   "communication",
-  "games"
+  "games",
+  "automation"
  ]
 }
