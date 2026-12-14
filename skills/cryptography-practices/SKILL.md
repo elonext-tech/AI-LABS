@@ -3,7 +3,7 @@ name: cryptography-practices
 description: "Use para aplicar criptografia sem criar fraquezas: nunca criptografia própria, algoritmos com autenticação (AES-GCM, ChaCha20-Poly1305 ou AEAD da biblioteca), hash de senha com Argon2id, TLS 1.2 ou 1.3 com configuração atual, gerador aleatório seguro (CSPRNG) para tokens, chaves em KMS ou cofre com rotação, separação de chaves por finalidade e criptografia de envelope. Não use para login e senhas em si (authentication-security) nem para criptografia do banco (database-security)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · criptografia"
   department: "security"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ cifrado = AESGCM(chave).encrypt(nonce, dados, b"pedido:123")
 - Sucesso: dado adulterado é recusado e tokens têm entropia suficiente.
 - Falha esperada: decifrar com nonce ou dado associado diferente falha.
 - Limites: recomendações mudam; revise algoritmos periodicamente.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode os testes de vetores conhecidos da biblioteca.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** os pontos de criptografia.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate chaves e dados protegidos como dados.
+- **Interrompa se:** a solução exigir criptografia própria.
 
 ## Referências
 

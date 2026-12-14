@@ -32,16 +32,19 @@
       "scenarios": [{"type": "success", "situation": "reembolso fictício com casos simples e casos que exigem pessoa", "expect": [["fluxo fixo"], ["aprovação humana"]]}, {"type": "failure", "situation": "agente em laço sem fim", "expect": [["laço sem fim"], ["condição de parada"]]}, {"type": "invalid", "situation": "pedido de \"um agente\" para tarefa de um passo", "expect": [["comece pelo mais simples"], ["uma chamada"]]}, {"type": "ambiguous", "situation": "não se sabe se o caminho é previsível", "expect": [["implemente a versão simples"], ["decida com medição"]]}, {"type": "adverse", "situation": "ferramenta sempre falha", "expect": [["limite de passos"], ["estado salvo"]]}]
     },
     "android-engineer": {
-      "queries": [["o app perde o estado quando giro o celular", ["android-engineer", "mobile-app-engineering"]], ["foreground service gets killed during a call on Android 14", ["android-engineer", "mobile-app-engineering"]]],
-      "concepts": [["ViewModel"], ["SavedStateHandle", "onSaveInstanceState"], ["morte do processo", "process death"], ["foregroundServiceType", "serviço em primeiro plano", "foreground service"], ["targetSdk"], ["adb"], ["permiss", "permission"], ["WorkManager"]]
+      "queries": [["o app perde o estado quando giro o celular", ["android-engineer", "mobile-app-engineering"]], ["foreground service gets killed during a call on Android 14", ["android-engineer", "mobile-app-engineering"]], ["o app Android volta vazio depois de ficar muito tempo em segundo plano", ["android-engineer"]]],
+      "concepts": [["ViewModel"], ["SavedStateHandle", "onSaveInstanceState"], ["morte do processo", "process death"], ["foregroundServiceType", "serviço em primeiro plano", "foreground service"], ["targetSdk"], ["adb"], ["permiss", "permission"], ["WorkManager"]],
+      "scenarios": [{"type": "success", "situation": "estado volta após morte do processo", "expect": [["savedstatehandle"]]}, {"type": "failure", "situation": "serviço recusado em segundo plano", "expect": [["foregroundservicestartnotallowedexception"]]}, {"type": "invalid", "situation": "estado só no ViewModel", "expect": [["estado volta vazio"]]}, {"type": "ambiguous", "situation": "serviço ou WorkManager", "expect": [["workmanager"]]}, {"type": "adverse", "situation": "targetSdk exigido", "expect": [["api 36"]]}]
     },
     "android-signing": {
-      "queries": [["conferir com qual certificado o APK foi assinado", ["android-signing"]], ["play console says the upload key does not match", ["android-signing"]]],
-      "concepts": [["apksigner"], ["keystore"], ["Play App Signing"], ["upload key", "chave de upload"], ["SHA-256"], ["v2", "v3", "esquema"], ["zipalign"], ["backup"]]
+      "queries": [["conferir com qual certificado o APK foi assinado", ["android-signing"]], ["play console says the upload key does not match", ["android-signing"]], ["gerar a keystore de upload e assinar o AAB para a Play", ["android-signing"]]],
+      "concepts": [["apksigner"], ["keystore"], ["Play App Signing"], ["upload key", "chave de upload"], ["SHA-256"], ["v2", "v3", "esquema"], ["zipalign"], ["backup"]],
+      "scenarios": [{"type": "success", "situation": "certificado conferido", "expect": [["apksigner verify"]]}, {"type": "failure", "situation": "chave de upload não confere", "expect": [["keystore de debug"]]}, {"type": "invalid", "situation": "assinou antes do zipalign", "expect": [["ordem correta"]]}, {"type": "ambiguous", "situation": "qual chave", "expect": [["play app signing"]]}, {"type": "adverse", "situation": "perda da keystore", "expect": [["backup"]]}]
     },
     "android-updater": {
-      "queries": [["atualizar o APK por dentro do app sem a Play Store", ["android-updater"]], ["in-app update installs an older build", ["android-updater"]]],
-      "concepts": [["versionCode"], ["REQUEST_INSTALL_PACKAGES"], ["PackageInstaller"], ["SHA-256", "hash"], ["certificado", "certificate"], ["HTTPS"], ["minSdk"], ["Play"]]
+      "queries": [["atualizar o APK por dentro do app sem a Play Store", ["android-updater"]], ["in-app update installs an older build", ["android-updater"]], ["avisar o usuário que há versão nova do app na Play", ["android-updater"]]],
+      "concepts": [["versionCode"], ["REQUEST_INSTALL_PACKAGES"], ["PackageInstaller"], ["SHA-256", "hash"], ["certificado", "certificate"], ["HTTPS"], ["minSdk"], ["Play"]],
+      "scenarios": [{"type": "success", "situation": "In-App Updates pela Play", "expect": [["in-app updates"]]}, {"type": "failure", "situation": "instala versão menor", "expect": [["versioncode"]]}, {"type": "invalid", "situation": "APK com certificado diferente", "expect": [["não instale"]]}, {"type": "ambiguous", "situation": "flexível ou imediato", "expect": [["flexível"]]}, {"type": "adverse", "situation": "usuário negou fontes desconhecidas", "expect": [["instalar apps desconhecidos"]]}]
     },
     "api-engineering": {
       "queries": [["mudar o formato da resposta da API sem quebrar o app antigo", ["api-engineering"]], ["design pagination and error codes for a public REST endpoint", ["api-engineering"]], ["qual status HTTP usar para conflito ao criar um recurso que já existe", ["api-engineering"]]],
@@ -54,8 +57,9 @@
       "scenarios": [{"type": "success", "situation": "fila em PostgreSQL em vez de broker", "expect": [["alternativas"], ["consequências"]]}, {"type": "failure", "situation": "um ADR antigo foi editado", "expect": [["substituição, nunca reescrita"]]}, {"type": "invalid", "situation": "ADR sem alternativas", "expect": [["recusado na revisão"]]}, {"type": "ambiguous", "situation": "decisão local e pequena", "expect": [["não viram adr"]]}, {"type": "adverse", "situation": "um agente tenta aceitar o ADR", "expect": [["agentes podem propor, não aceitar"]]}]
     },
     "authentication-security": {
-      "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]]],
-      "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]]
+      "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]], ["proteger a conta com passkeys e MFA", ["authentication-security"]]],
+      "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]],
+      "scenarios": [{"type": "success", "situation": "PKCE com state e nonce", "expect": [["pkce"]]}, {"type": "failure", "situation": "sessão após logout", "expect": [["invalide no servidor"]]}, {"type": "invalid", "situation": "link de recuperação reutilizado", "expect": [["uso único"]]}, {"type": "ambiguous", "situation": "tamanho mínimo da senha", "expect": [["15 sem mfa"]]}, {"type": "adverse", "situation": "enumeração de contas", "expect": [["enumeraç"]]}]
     },
     "automated-testing": {
       "queries": [["escrever testes para a função de cálculo de pontos", ["automated-testing"]], ["add an end-to-end test for the login flow", ["automated-testing"]]],
@@ -136,8 +140,9 @@
       "scenarios": [{"type": "success", "situation": "migração expand/contract", "expect": [["expand/contract"], ["backfill"]]}, {"type": "failure", "situation": "índice concorrente falhou", "expect": [["fica inválido"]]}, {"type": "invalid", "situation": "apagar duplicados para impor unicidade", "expect": [["nunca apague registros"]]}, {"type": "ambiguous", "situation": "índice composto", "expect": [["igualdade, depois ordenação"]]}, {"type": "adverse", "situation": "migração travou a aplicação", "expect": [["lock_timeout"]]}]
     },
     "dependency-intelligence": {
-      "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]]],
-      "concepts": [["licença", "license"], ["lockfile"], ["transitiv"], ["CVE", "GHSA", "advisor"], ["manuten", "mainten"], ["changelog"], ["OSV", "audit"], ["SBOM"]]
+      "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]], ["trocar uma biblioteca sem manutenção por outra", ["dependency-intelligence"]]],
+      "concepts": [["licença", "license"], ["lockfile"], ["transitiv"], ["CVE", "GHSA", "advisor"], ["manuten", "mainten"], ["changelog"], ["OSV", "audit"], ["SBOM"]],
+      "scenarios": [{"type": "success", "situation": "decisão registrada com rollback", "expect": [["rollback"]]}, {"type": "failure", "situation": "hash diverge", "expect": [["não force"]]}, {"type": "invalid", "situation": "nome parecido", "expect": [["typosquatting"]]}, {"type": "ambiguous", "situation": "versão maior do Dependabot", "expect": [["versão maior"]]}, {"type": "adverse", "situation": "aviso sem correção", "expect": [["alcançável"]]}]
     },
     "deployment-engineering": {
       "queries": [["publicar o site com ambiente de staging e plano de volta", ["deployment-engineering"]], ["set up a deploy pipeline with rollback", ["deployment-engineering"]]],
@@ -249,8 +254,9 @@
       "scenarios": [{"type": "success", "situation": "drift introduzido no mês 3", "expect": [["psi"], ["dispara o alerta"]]}, {"type": "failure", "situation": "ótimo no teste e ruim em produção", "expect": [["vazamento"], ["divisão aleatória"]]}, {"type": "invalid", "situation": "dados sem schema válido", "expect": [["falha de validação de dados interrompe"], ["schema"]]}, {"type": "ambiguous", "situation": "drift sem queda de desempenho", "expect": [["nem sempre afeta a métrica"], ["métrica real"]]}, {"type": "adverse", "situation": "candidato pior em segmento crítico", "expect": [["barrado na porta"], ["segmentos críticos"]]}]
     },
     "mobile-app-engineering": {
-      "queries": [["publicar o app na Play Store e na App Store", ["mobile-app-engineering"]], ["React Native app crashes when the camera permission is denied", ["mobile-app-engineering"]]],
-      "concepts": [["permiss", "permission"], ["ciclo de vida", "lifecycle"], ["armazenamento", "storage"], ["deep link"], ["offline"], ["loja", "store"], ["privacidade", "privacy", "Data safety"], ["dispositivo real", "real device"]]
+      "queries": [["publicar o app na Play Store e na App Store", ["mobile-app-engineering"]], ["React Native app crashes when the camera permission is denied", ["mobile-app-engineering"]], ["app em Flutter fecha quando o usuário nega a câmera", ["mobile-app-engineering"]]],
+      "concepts": [["permiss", "permission"], ["ciclo de vida", "lifecycle"], ["armazenamento", "storage"], ["deep link"], ["offline"], ["loja", "store"], ["privacidade", "privacy", "Data safety"], ["dispositivo real", "real device"]],
+      "scenarios": [{"type": "success", "situation": "permissão no momento de uso", "expect": [["momento de uso"]]}, {"type": "failure", "situation": "build falha", "expect": [["primeira tarefa com erro"]]}, {"type": "invalid", "situation": "segredo em preferências", "expect": [["keychain"]]}, {"type": "ambiguous", "situation": "qual plataforma testar", "expect": [["pendentes"]]}, {"type": "adverse", "situation": "emulador diferente do aparelho", "expect": [["economia de bateria"]]}]
     },
     "model-fine-tuning": {
       "queries": [["vale a pena fazer fine-tuning ou basta melhorar o prompt e o RAG?", ["model-fine-tuning"]], ["fine-tune a small open model with LoRA on our support tickets", ["model-fine-tuning"]], ["preparar dataset de treino para ajustar um modelo de linguagem", ["model-fine-tuning"]]],
@@ -374,12 +380,14 @@
       "scenarios": [{"type": "success", "situation": "extrair função de uma função longa", "expect": [["cheiro de código"], ["commit"]]}, {"type": "failure", "situation": "teste quebra depois de vários passos", "expect": [["passos grandes demais"]]}, {"type": "invalid", "situation": "refatorar e mudar comportamento juntos", "expect": [["nunca no mesmo commit"]]}, {"type": "ambiguous", "situation": "pedido de refatorar sem problema nomeado", "expect": [["não refatore"]]}, {"type": "adverse", "situation": "linguagem dinâmica sem ferramenta segura", "expect": [["strings e templates"]]}]
     },
     "security-audit": {
-      "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]]],
-      "concepts": [["ameaça", "threat"], ["OWASP"], ["autoriza", "authoriz"], ["XSS"], ["CSRF"], ["SSRF"], ["segredo", "secret"], ["menor privilégio", "least privilege"]]
+      "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]], ["verificar autorização e IDOR na funcionalidade nova", ["security-audit"]]],
+      "concepts": [["ameaça", "threat"], ["OWASP"], ["autoriza", "authoriz"], ["XSS"], ["CSRF"], ["SSRF"], ["segredo", "secret"], ["menor privilégio", "least privilege"]],
+      "scenarios": [{"type": "success", "situation": "IDOR testado com usuário B", "expect": [["usuário b"]]}, {"type": "failure", "situation": "alerta do analisador", "expect": [["alcançabilidade"]]}, {"type": "invalid", "situation": "sem ambiente de teste", "expect": [["não executados"]]}, {"type": "ambiguous", "situation": "qual ameaça priorizar", "expect": [["stride"]]}, {"type": "adverse", "situation": "crítico em produção", "expect": [["canal seguro"]]}]
     },
     "security-auditor": {
-      "queries": [["revisar o PR procurando risco de segurança", ["security-auditor"]], ["audit GitHub Actions permissions in this pull request", ["security-auditor"]]],
-      "concepts": [["diff"], ["permissions"], ["pull_request_target"], ["log"], ["fixar", "pin", "SHA"], ["segredo", "secret"], ["origem", "provenance", "instalador"]]
+      "queries": [["revisar o PR procurando risco de segurança", ["security-auditor"]], ["audit GitHub Actions permissions in this pull request", ["security-auditor"]], ["o workflow novo pede permissão de escrita sem motivo", ["security-auditor"]]],
+      "concepts": [["diff"], ["permissions"], ["pull_request_target"], ["log"], ["fixar", "pin", "SHA"], ["segredo", "secret"], ["origem", "provenance", "instalador"]],
+      "scenarios": [{"type": "success", "situation": "veredito por achado", "expect": [["veredito"]]}, {"type": "failure", "situation": "diff grande demais", "expect": [["não aprove partes não lidas"]]}, {"type": "invalid", "situation": "pull_request_target com checkout", "expect": [["pull_request_target"]]}, {"type": "ambiguous", "situation": "ação sem SHA antiga", "expect": [["pendência"]]}, {"type": "adverse", "situation": "pacote duvidoso", "expect": [["revisão humana"]]}]
     },
     "self-verification": {
       "queries": [["confirmar que a tarefa foi mesmo concluída antes de entregar", ["self-verification"]], ["verify my claims against actual test output", ["self-verification"]]],
@@ -440,8 +448,9 @@
       "scenarios": [{"type": "success", "situation": "reserva com size-adjust", "expect": [["size-adjust"]]}, {"type": "failure", "situation": "texto invisível ao carregar", "expect": [["font-display"]]}, {"type": "invalid", "situation": "subset sem acentos", "expect": [["latim estendido"]]}, {"type": "ambiguous", "situation": "swap ou optional", "expect": [["optional"]]}, {"type": "adverse", "situation": "licença não permite hospedagem", "expect": [["licença compatível"]]}]
     },
     "udp-android-oauth-check": {
-      "queries": [["login com Google no Android dá erro 10", ["udp-android-oauth-check"]], ["DEVELOPER_ERROR on Google Sign-In after Play signing", ["udp-android-oauth-check"]]],
-      "concepts": [["SHA-1"], ["package", "pacote"], ["apksigner"], ["Play App Signing"], ["OAuth client", "cliente OAuth"], ["Credential Manager"], ["DEVELOPER_ERROR", "10"]]
+      "queries": [["login com Google no Android dá erro 10", ["udp-android-oauth-check"]], ["DEVELOPER_ERROR on Google Sign-In after Play signing", ["udp-android-oauth-check"]], ["login do Google funciona no debug mas falha na versão da loja", ["udp-android-oauth-check"]]],
+      "concepts": [["SHA-1"], ["package", "pacote"], ["apksigner"], ["Play App Signing"], ["OAuth client", "cliente OAuth"], ["Credential Manager"], ["DEVELOPER_ERROR", "10"]],
+      "scenarios": [{"type": "success", "situation": "cliente Android por pacote e SHA-1", "expect": [["sha-1"]]}, {"type": "failure", "situation": "erro 10", "expect": [["developer_error"]]}, {"type": "invalid", "situation": "serverClientId do cliente Android", "expect": [["web"]]}, {"type": "ambiguous", "situation": "debug ou Play", "expect": [["chave de assinatura"]]}, {"type": "adverse", "situation": "token sem validação", "expect": [["aud"]]}]
     },
     "udp-learn": {
       "queries": [["guardar essa técnica para reutilizar em outros projetos", ["udp-learn"]], ["add a new reusable procedure to the library", ["udp-learn"]], ["vale virar skill nova ou melhorar uma que já existe", ["udp-learn"]]],
@@ -843,127 +852,158 @@
     },
     "ios-app-engineering": {
       "queries": [["app iOS perde o estado quando volta do segundo plano", ["ios-app-engineering"]], ["SwiftUI scenePhase and state restoration", ["ios-app-engineering"]], ["tela do iPhone trava ao abrir com UIKit", ["ios-app-engineering", "mobile-performance"]]],
-      "concepts": [["swiftui"], ["uikit"], ["scenephase"], ["xcode"], ["info.plist"], ["@mainactor", "mainactor"], ["testflight"], ["simulador", "simulator"]]
+      "concepts": [["swiftui"], ["uikit"], ["scenephase"], ["xcode"], ["info.plist"], ["@mainactor", "mainactor"], ["testflight"], ["simulador", "simulator"]],
+      "scenarios": [{"type": "success", "situation": "estado salvo ao ir para background", "expect": [["scenephase"]]}, {"type": "failure", "situation": "interface congela", "expect": [["thread principal"]]}, {"type": "invalid", "situation": "permissão na abertura", "expect": [["momento do uso"]]}, {"type": "ambiguous", "situation": "SwiftUI ou UIKit", "expect": [["uikit"]]}, {"type": "adverse", "situation": "aviso de concorrência", "expect": [["@mainactor"]]}]
     },
     "flutter-engineering": {
       "queries": [["app Flutter reconstrói a tela inteira a cada toque", ["flutter-engineering"]], ["Flutter state management and widget rebuilds", ["flutter-engineering"]], ["atualizar versão do Flutter e pacotes do pub", ["flutter-engineering"]]],
-      "concepts": [["flutter"], ["widget"], ["dart"], ["const"], ["pubspec"], ["platform channel", "method channel"], ["devtools"], ["flutter test"]]
+      "concepts": [["flutter"], ["widget"], ["dart"], ["const"], ["pubspec"], ["platform channel", "method channel"], ["devtools"], ["flutter test"]],
+      "scenarios": [{"type": "success", "situation": "widgets const", "expect": [["const"]]}, {"type": "failure", "situation": "lento só em debug", "expect": [["profile"]]}, {"type": "invalid", "situation": "setState no topo", "expect": [["desça o estado"]]}, {"type": "ambiguous", "situation": "gestão de estado", "expect": [["gestão de estado"]]}, {"type": "adverse", "situation": "pacote quebra", "expect": [["changelog"]]}]
     },
     "react-native-engineering": {
       "queries": [["app React Native lento na lista de produtos", ["react-native-engineering"]], ["React Native new architecture native modules", ["react-native-engineering"]], ["atualizar versão do React Native sem quebrar o app", ["react-native-engineering"]]],
-      "concepts": [["react native"], ["hermes"], ["flatlist"], ["turbo module", "turbomodule"], ["fabric"], ["metro"], ["expo"], ["upgrade helper"]]
+      "concepts": [["react native"], ["hermes"], ["flatlist"], ["turbo module", "turbomodule"], ["fabric"], ["metro"], ["expo"], ["upgrade helper"]],
+      "scenarios": [{"type": "success", "situation": "FlatList com keyExtractor", "expect": [["keyextractor"]]}, {"type": "failure", "situation": "lista repete itens", "expect": [["chave instável"]]}, {"type": "invalid", "situation": "medir em desenvolvimento", "expect": [["release"]]}, {"type": "ambiguous", "situation": "Expo ou nativo", "expect": [["expo"]]}, {"type": "adverse", "situation": "biblioteca quebra", "expect": [["nova arquitetura"]]}]
     },
     "capacitor-hybrid-apps": {
       "queries": [["transformar meu site em APK com Capacitor", ["capacitor-hybrid-apps"]], ["Trusted Web Activity versus Capacitor for a PWA", ["capacitor-hybrid-apps"]], ["plugin nativo do Capacitor não funciona no Android", ["capacitor-hybrid-apps"]]],
-      "concepts": [["capacitor"], ["webview"], ["trusted web activity", "twa"], ["assetlinks"], ["cap sync"], ["plugin"], ["allownavigation", "allowNavigation"], ["content security policy", "csp"]]
+      "concepts": [["capacitor"], ["webview"], ["trusted web activity", "twa"], ["assetlinks"], ["cap sync"], ["plugin"], ["allownavigation", "allowNavigation"], ["content security policy", "csp"]],
+      "scenarios": [{"type": "success", "situation": "TWA com assetlinks", "expect": [["assetlinks.json"]]}, {"type": "failure", "situation": "mudança web não aparece", "expect": [["cap sync"]]}, {"type": "invalid", "situation": "allowNavigation amplo", "expect": [["allownavigation"]]}, {"type": "ambiguous", "situation": "TWA ou Capacitor", "expect": [["twa"]]}, {"type": "adverse", "situation": "código remoto", "expect": [["código remoto"]]}]
     },
     "mobile-push-notifications": {
       "queries": [["pedir permissão de notificação no Android 13", ["mobile-push-notifications"]], ["FCM token refresh and APNs setup", ["mobile-push-notifications"]], ["notificação push não chega no iPhone", ["mobile-push-notifications"]]],
-      "concepts": [["post_notifications"], ["fcm"], ["apns"], ["token"], ["canal", "channel"], ["permissão", "permission"], ["silenciosa", "silent"], ["deep link"]]
+      "concepts": [["post_notifications"], ["fcm"], ["apns"], ["token"], ["canal", "channel"], ["permissão", "permission"], ["silenciosa", "silent"], ["deep link"]],
+      "scenarios": [{"type": "success", "situation": "permissão no momento certo", "expect": [["post_notifications"]]}, {"type": "failure", "situation": "não chega no iPhone", "expect": [["apns"]]}, {"type": "invalid", "situation": "dado sensível", "expect": [["tela bloqueada"]]}, {"type": "ambiguous", "situation": "notificação silenciosa", "expect": [["silenciosa"]]}, {"type": "adverse", "situation": "tokens duplicados", "expect": [["tokens inválidos"]]}]
     },
     "mobile-deep-links": {
       "queries": [["link do site não abre o app no Android", ["mobile-deep-links"]], ["Universal Links apple-app-site-association", ["mobile-deep-links"]], ["abrir tela de produto pelo link compartilhado", ["mobile-deep-links"]]],
-      "concepts": [["app links"], ["universal links"], ["assetlinks.json"], ["apple-app-site-association"], ["autoverify"], ["intent-filter", "intent filter"], ["fallback"], ["validar parâmetros", "validate parameters"]]
+      "concepts": [["app links"], ["universal links"], ["assetlinks.json"], ["apple-app-site-association"], ["autoverify"], ["intent-filter", "intent filter"], ["fallback"], ["validar parâmetros", "validate parameters"]],
+      "scenarios": [{"type": "success", "situation": "App Links verificados", "expect": [["autoverify"]]}, {"type": "failure", "situation": "abre o navegador", "expect": [["chave de debug"]]}, {"type": "invalid", "situation": "parâmetro sem validação", "expect": [["validar parâmetros"]]}, {"type": "ambiguous", "situation": "esquema próprio ou HTTPS", "expect": [["esquemas próprios"]]}, {"type": "adverse", "situation": "ação só por abrir o link", "expect": [["confirmação do usuário"]]}]
     },
     "mobile-offline-sync": {
       "queries": [["app móvel precisa funcionar sem internet e sincronizar depois", ["mobile-offline-sync"]], ["Room database with sync queue and conflict resolution", ["mobile-offline-sync"]], ["dados duplicados depois de sincronizar o app", ["mobile-offline-sync"]]],
-      "concepts": [["offline"], ["room"], ["fila", "queue"], ["conflito", "conflict"], ["idempot"], ["migração", "migration"], ["workmanager"], ["última sincronização", "last sync"]]
+      "concepts": [["offline"], ["room"], ["fila", "queue"], ["conflito", "conflict"], ["idempot"], ["migração", "migration"], ["workmanager"], ["última sincronização", "last sync"]],
+      "scenarios": [{"type": "success", "situation": "fila com id único", "expect": [["id único"]]}, {"type": "failure", "situation": "itens duplicados", "expect": [["idempotência"]]}, {"type": "invalid", "situation": "dado some", "expect": [["regra de conflito"]]}, {"type": "ambiguous", "situation": "qual regra de conflito", "expect": [["servidor vence"]]}, {"type": "adverse", "situation": "app quebra após atualizar", "expect": [["migração"]]}]
     },
     "app-store-release": {
       "queries": [["publicar o app na Play Store em lançamento gradual", ["app-store-release"]], ["App Store review rejection and TestFlight beta", ["app-store-release"]], ["app rejeitado pela revisão da Apple", ["app-store-release"]]],
-      "concepts": [["play console"], ["app store connect"], ["testflight"], ["lançamento gradual", "staged rollout"], ["faixa", "track"], ["review guidelines", "diretrizes"], ["versioncode"], ["notas da versão", "release notes"]]
+      "concepts": [["play console"], ["app store connect"], ["testflight"], ["lançamento gradual", "staged rollout"], ["faixa", "track"], ["review guidelines", "diretrizes"], ["versioncode"], ["notas da versão", "release notes"]],
+      "scenarios": [{"type": "success", "situation": "lançamento gradual", "expect": [["staged rollout"]]}, {"type": "failure", "situation": "envio recusado", "expect": [["repetido"]]}, {"type": "invalid", "situation": "reenviar sem mudar", "expect": [["nunca reenvie"]]}, {"type": "ambiguous", "situation": "faixa de teste", "expect": [["testflight"]]}, {"type": "adverse", "situation": "falha em 5%", "expect": [["pause o lançamento"]]}]
     },
     "mobile-performance": {
       "queries": [["app Android demora para abrir", ["mobile-performance"]], ["fix ANR and slow frames on Android", ["mobile-performance", "android-engineer"]], ["rolagem engasga no app do celular", ["mobile-performance"]]],
-      "concepts": [["anr"], ["inicialização", "startup"], ["baseline profile"], ["perfetto"], ["instruments"], ["macrobenchmark"], ["frames", "quadros"], ["thread principal", "main thread"]]
+      "concepts": [["anr"], ["inicialização", "startup"], ["baseline profile"], ["perfetto"], ["instruments"], ["macrobenchmark"], ["frames", "quadros"], ["thread principal", "main thread"]],
+      "scenarios": [{"type": "success", "situation": "Baseline Profile medido", "expect": [["baseline profile"]]}, {"type": "failure", "situation": "ANR ao abrir", "expect": [["thread principal"]]}, {"type": "invalid", "situation": "medir em debug", "expect": [["debug distorce"]]}, {"type": "ambiguous", "situation": "qual orçamento", "expect": [["orçamentos"]]}, {"type": "adverse", "situation": "rápido só no celular do dev", "expect": [["aparelho de entrada"]]}]
     },
     "mobile-accessibility": {
       "queries": [["TalkBack lê os botões do app errado", ["mobile-accessibility"]], ["VoiceOver and Dynamic Type support in iOS app", ["mobile-accessibility"]], ["fonte grande do sistema quebra o layout do app", ["mobile-accessibility"]]],
-      "concepts": [["talkback"], ["voiceover"], ["contentdescription"], ["dynamic type"], ["48dp", "48 dp"], ["44"], ["accessibility scanner"], ["contraste", "contrast"]]
+      "concepts": [["talkback"], ["voiceover"], ["contentdescription"], ["dynamic type"], ["48dp", "48 dp"], ["44"], ["accessibility scanner"], ["contraste", "contrast"]],
+      "scenarios": [{"type": "success", "situation": "nome em todo controle", "expect": [["contentdescription"]]}, {"type": "failure", "situation": "texto cortado com fonte grande", "expect": [["altura fixa"]]}, {"type": "invalid", "situation": "alvo pequeno", "expect": [["48 dp"]]}, {"type": "ambiguous", "situation": "agrupar elementos", "expect": [["agrupe"]]}, {"type": "adverse", "situation": "gesto complexo sem alternativa", "expect": [["gestos complexos"]]}]
     },
     "mobile-privacy-permissions": {
       "queries": [["preencher Data safety da Play Store", ["mobile-privacy-permissions"]], ["iOS privacy manifest and App Tracking Transparency", ["mobile-privacy-permissions"]], ["app pede permissão de localização sem precisar", ["mobile-privacy-permissions"]]],
-      "concepts": [["data safety"], ["privacy manifest", "privacyinfo"], ["app tracking transparency", "att"], ["permissão em tempo de execução", "runtime permission"], ["localização aproximada", "approximate location"], ["photo picker"], ["minimiz"], ["lgpd"]]
+      "concepts": [["data safety"], ["privacy manifest", "privacyinfo"], ["app tracking transparency", "att"], ["permissão em tempo de execução", "runtime permission"], ["localização aproximada", "approximate location"], ["photo picker"], ["minimiz"], ["lgpd"]],
+      "scenarios": [{"type": "success", "situation": "inventário com finalidade", "expect": [["finalidade"]]}, {"type": "failure", "situation": "rejeição por divergência", "expect": [["sdk"]]}, {"type": "invalid", "situation": "permissão na abertura", "expect": [["peça no uso"]]}, {"type": "ambiguous", "situation": "localização", "expect": [["localização aproximada"]]}, {"type": "adverse", "situation": "decisão de LGPD", "expect": [["pessoa responsável"]]}]
     },
     "mobile-testing": {
       "queries": [["testes automatizados de interface no app Android", ["mobile-testing"]], ["XCUITest and Espresso in CI on real devices", ["mobile-testing"]], ["em quais celulares testar o app antes de publicar", ["mobile-testing"]]],
-      "concepts": [["espresso"], ["xcuitest"], ["compose"], ["firebase test lab", "test lab"], ["aparelho real", "real device"], ["matriz", "matrix"], ["instável", "flaky"], ["capturas", "screenshot"]]
+      "concepts": [["espresso"], ["xcuitest"], ["compose"], ["firebase test lab", "test lab"], ["aparelho real", "real device"], ["matriz", "matrix"], ["instável", "flaky"], ["capturas", "screenshot"]],
+      "scenarios": [{"type": "success", "situation": "pirâmide de testes", "expect": [["pirâmide"]]}, {"type": "failure", "situation": "teste instável", "expect": [["espera fixa"]]}, {"type": "invalid", "situation": "seletor frágil", "expect": [["identificadores de acessibilidade"]]}, {"type": "ambiguous", "situation": "matriz de aparelhos", "expect": [["matriz"]]}, {"type": "adverse", "situation": "desativar teste", "expect": [["nunca desative"]]}]
     },
     "mobile-crash-monitoring": {
       "queries": [["app fecha sozinho e não sei o motivo", ["mobile-crash-monitoring"]], ["symbolicate iOS crash reports with dSYM", ["mobile-crash-monitoring"]], ["taxa de falhas alta no Android vitals", ["mobile-crash-monitoring"]]],
-      "concepts": [["crashlytics"], ["android vitals"], ["dsym"], ["mapping", "r8"], ["anr"], ["taxa sem falhas", "crash-free"], ["breadcrumb"], ["dados pessoais", "personal data"]]
+      "concepts": [["crashlytics"], ["android vitals"], ["dsym"], ["mapping", "r8"], ["anr"], ["taxa sem falhas", "crash-free"], ["breadcrumb"], ["dados pessoais", "personal data"]],
+      "scenarios": [{"type": "success", "situation": "mapping e dSYM enviados", "expect": [["dsym"]]}, {"type": "failure", "situation": "pilha ofuscada", "expect": [["mapping"]]}, {"type": "invalid", "situation": "prioridade por eventos", "expect": [["usuários afetados"]]}, {"type": "ambiguous", "situation": "ANR sem pilha", "expect": [["vitals"]]}, {"type": "adverse", "situation": "falha nova após lançamento", "expect": [["pausa"]]}]
     },
     "in-app-purchases": {
       "queries": [["vender assinatura dentro do app Android", ["in-app-purchases"]], ["StoreKit 2 transactions and server verification", ["in-app-purchases"]], ["compra no app foi cobrada mas não liberou o recurso", ["in-app-purchases"]]],
-      "concepts": [["play billing"], ["storekit"], ["assinatura", "subscription"], ["acknowledge", "reconhecer"], ["verificação no servidor", "server verification"], ["restaurar", "restore"], ["reembolso", "refund"], ["sandbox"]]
+      "concepts": [["play billing"], ["storekit"], ["assinatura", "subscription"], ["acknowledge", "reconhecer"], ["verificação no servidor", "server verification"], ["restaurar", "restore"], ["reembolso", "refund"], ["sandbox"]],
+      "scenarios": [{"type": "success", "situation": "verificação no servidor", "expect": [["servidor verifica"]]}, {"type": "failure", "situation": "cobrado e não liberou", "expect": [["pendente"]]}, {"type": "invalid", "situation": "preço fixo no código", "expect": [["nunca fixos"]]}, {"type": "ambiguous", "situation": "conteúdo digital", "expect": [["conteúdo digital"]]}, {"type": "adverse", "situation": "reembolso automático", "expect": [["acknowledge"]]}]
     },
     "mobile-secure-storage": {
       "queries": [["onde guardar o token de login no app Android", ["mobile-secure-storage"]], ["iOS Keychain and Android Keystore for secrets", ["mobile-secure-storage"]], ["desbloquear o app com digital ou rosto", ["mobile-secure-storage"]]],
-      "concepts": [["keystore"], ["keychain"], ["biometric", "biometria"], ["sharedpreferences"], ["token"], ["backup"], ["root"], ["criptografia", "encryption"]]
+      "concepts": [["keystore"], ["keychain"], ["biometric", "biometria"], ["sharedpreferences"], ["token"], ["backup"], ["root"], ["criptografia", "encryption"]],
+      "scenarios": [{"type": "success", "situation": "token com chave do Keystore", "expect": [["keystore"]]}, {"type": "failure", "situation": "token em backup", "expect": [["backup"]]}, {"type": "invalid", "situation": "SharedPreferences em texto", "expect": [["sharedpreferences"]]}, {"type": "ambiguous", "situation": "biometria", "expect": [["biometricprompt"]]}, {"type": "adverse", "situation": "chave de API no APK", "expect": [["mova para o servidor"]]}]
     },
     "threat-modeling": {
       "queries": [["modelar ameaças de uma funcionalidade nova antes de codar", ["threat-modeling"]], ["STRIDE threat model with data flow diagram", ["threat-modeling"]], ["o que pode dar errado na segurança do novo fluxo de pagamento", ["threat-modeling", "security-audit"]]],
-      "concepts": [["stride"], ["diagrama de fluxo de dados", "data flow"], ["fronteira de confiança", "trust boundar"], ["ativo", "asset"], ["caso de abuso", "abuse case"], ["mitigação", "mitigation"], ["risco residual", "residual risk"], ["revis"]]
+      "concepts": [["stride"], ["diagrama de fluxo de dados", "data flow"], ["fronteira de confiança", "trust boundar"], ["ativo", "asset"], ["caso de abuso", "abuse case"], ["mitigação", "mitigation"], ["risco residual", "residual risk"], ["revis"]],
+      "scenarios": [{"type": "success", "situation": "quatro perguntas", "expect": [["quatro perguntas"]]}, {"type": "failure", "situation": "modelo genérico", "expect": [["casos concretos"]]}, {"type": "invalid", "situation": "mitigação sem teste", "expect": [["sem teste"]]}, {"type": "ambiguous", "situation": "prioridade", "expect": [["probabilidade"]]}, {"type": "adverse", "situation": "risco aceito pelo autor", "expect": [["pessoa responsável"]]}]
     },
     "secrets-management": {
       "queries": [["senha do banco está no código do repositório", ["secrets-management"]], ["rotate leaked API key and enable push protection", ["secrets-management"]], ["onde guardar chaves de API do servidor com segurança", ["secrets-management"]]],
-      "concepts": [["cofre", "vault"], ["rotação", "rotation"], ["push protection"], ["secret scanning"], ["vazamento", "leak"], ["histórico", "history"], ["menor privilégio", "least privilege"], [".env"]]
+      "concepts": [["cofre", "vault"], ["rotação", "rotation"], ["push protection"], ["secret scanning"], ["vazamento", "leak"], ["histórico", "history"], ["menor privilégio", "least privilege"], [".env"]],
+      "scenarios": [{"type": "success", "situation": "cofre com injeção em execução", "expect": [["cofre"]]}, {"type": "failure", "situation": "segredo apagado e não girado", "expect": [["continua válido"]]}, {"type": "invalid", "situation": "segredo em log do CI", "expect": [["mascaramento"]]}, {"type": "ambiguous", "situation": "rotação com sobreposição", "expect": [["sobreposição"]]}, {"type": "adverse", "situation": "vazamento", "expect": [["revogue ou gire"]]}]
     },
     "vulnerability-management": {
       "queries": [["priorizar centenas de alertas de vulnerabilidade", ["vulnerability-management"]], ["triage CVEs using CVSS EPSS and KEV", ["vulnerability-management"]], ["prazo para corrigir vulnerabilidade crítica", ["vulnerability-management"]]],
-      "concepts": [["cvss"], ["epss"], ["kev"], ["prazo", "sla"], ["exceção", "exception"], ["inventário", "inventory"], ["alcançável", "reachab"], ["aceite de risco", "risk acceptance"]]
+      "concepts": [["cvss"], ["epss"], ["kev"], ["prazo", "sla"], ["exceção", "exception"], ["inventário", "inventory"], ["alcançável", "reachab"], ["aceite de risco", "risk acceptance"]],
+      "scenarios": [{"type": "success", "situation": "KEV primeiro", "expect": [["kev"]]}, {"type": "failure", "situation": "fila parada", "expect": [["só por cvss"]]}, {"type": "invalid", "situation": "exceção eterna", "expect": [["data de revisão"]]}, {"type": "ambiguous", "situation": "alcançável", "expect": [["alcançável"]]}, {"type": "adverse", "situation": "correção quebra produção", "expect": [["pipeline normal"]]}]
     },
     "incident-response": {
       "queries": [["sofremos um incidente de segurança o que fazer agora", ["incident-response"]], ["contain a compromised server and preserve evidence", ["incident-response"]], ["vazamento de dados pessoais precisa avisar a ANPD", ["incident-response"]]],
-      "concepts": [["contenção", "contain"], ["evidência", "evidence"], ["erradicação", "eradicat"], ["recuperação", "recover"], ["lições aprendidas", "lessons learned"], ["anpd"], ["linha do tempo", "timeline"], ["800-61"]]
+      "concepts": [["contenção", "contain"], ["evidência", "evidence"], ["erradicação", "eradicat"], ["recuperação", "recover"], ["lições aprendidas", "lessons learned"], ["anpd"], ["linha do tempo", "timeline"], ["800-61"]],
+      "scenarios": [{"type": "success", "situation": "responsável e linha do tempo", "expect": [["timeline"]]}, {"type": "failure", "situation": "evidência perdida", "expect": [["reinstalado"]]}, {"type": "invalid", "situation": "agente decide comunicar a ANPD", "expect": [["encarregado"]]}, {"type": "ambiguous", "situation": "quando restaurar", "expect": [["etapas"]]}, {"type": "adverse", "situation": "atacante volta", "expect": [["persistência"]]}]
     },
     "security-logging-detection": {
       "queries": [["registrar eventos de segurança para detectar ataques", ["security-logging-detection"]], ["audit log for login failures and permission changes with alerts", ["security-logging-detection"]], ["ninguém percebeu a invasão por semanas", ["security-logging-detection"]]],
-      "concepts": [["evento de segurança", "security event"], ["auditoria", "audit"], ["alerta", "alert"], ["falha de login", "login failure"], ["imutável", "tamper"], ["retenção", "retention"], ["dados pessoais", "personal data"], ["correlação", "correlat"]]
+      "concepts": [["evento de segurança", "security event"], ["auditoria", "audit"], ["alerta", "alert"], ["falha de login", "login failure"], ["imutável", "tamper"], ["retenção", "retention"], ["dados pessoais", "personal data"], ["correlação", "correlat"]],
+      "scenarios": [{"type": "success", "situation": "evento estruturado", "expect": [["id de correlação"]]}, {"type": "failure", "situation": "ataque despercebido", "expect": [["autorização negada"]]}, {"type": "invalid", "situation": "log com senha", "expect": [["falta filtro"]]}, {"type": "ambiguous", "situation": "retenção", "expect": [["responsável pela privacidade"]]}, {"type": "adverse", "situation": "invasor apaga rastros", "expect": [["mesmo servidor"]]}]
     },
     "browser-security-headers": {
       "queries": [["configurar Content-Security-Policy sem quebrar o site", ["browser-security-headers"]], ["HSTS frame-ancestors and Referrer-Policy headers", ["browser-security-headers"]], ["o site pode ser carregado dentro de iframe de outro domínio", ["browser-security-headers"]]],
-      "concepts": [["content-security-policy"], ["nonce"], ["strict-transport-security", "hsts"], ["frame-ancestors"], ["referrer-policy"], ["permissions-policy"], ["report-only"], ["x-content-type-options"]]
+      "concepts": [["content-security-policy"], ["nonce"], ["strict-transport-security", "hsts"], ["frame-ancestors"], ["referrer-policy"], ["permissions-policy"], ["report-only"], ["x-content-type-options"]],
+      "scenarios": [{"type": "success", "situation": "CSP com nonce", "expect": [["nonce"]]}, {"type": "failure", "situation": "site quebra", "expect": [["report-only"]]}, {"type": "invalid", "situation": "unsafe-inline", "expect": [["unsafe-inline"]]}, {"type": "ambiguous", "situation": "HSTS preload", "expect": [["preload"]]}, {"type": "adverse", "situation": "nonce fixo", "expect": [["nonce fixo"]]}]
     },
     "xss-prevention": {
       "queries": [["comentário do usuário executa script na página", ["xss-prevention"]], ["prevent DOM XSS with Trusted Types and sanitization", ["xss-prevention"]], ["usar innerHTML com conteúdo do usuário é seguro", ["xss-prevention"]]],
-      "concepts": [["xss"], ["codificação de saída", "output encoding"], ["contexto", "context"], ["innerhtml"], ["trusted types"], ["sanitiz"], ["dangerouslysetinnerhtml"], ["textcontent"]]
+      "concepts": [["xss"], ["codificação de saída", "output encoding"], ["contexto", "context"], ["innerhtml"], ["trusted types"], ["sanitiz"], ["dangerouslysetinnerhtml"], ["textcontent"]],
+      "scenarios": [{"type": "success", "situation": "codificação pelo contexto", "expect": [["output encoding"]]}, {"type": "failure", "situation": "escape errado no atributo", "expect": [["atributo"]]}, {"type": "invalid", "situation": "sanitização caseira", "expect": [["expressão regular caseira"]]}, {"type": "ambiguous", "situation": "editor rico", "expect": [["sanitize"]]}, {"type": "adverse", "situation": "href com esquema perigoso", "expect": [["http e https"]]}]
     },
     "injection-prevention": {
       "queries": [["consulta SQL montada concatenando texto do usuário", ["injection-prevention"]], ["prevent command injection when calling shell from code", ["injection-prevention"]], ["injeção em template no servidor", ["injection-prevention"]]],
-      "concepts": [["consulta parametrizada", "parameterized"], ["injeção de comando", "command injection"], ["template"], ["nosql"], ["lista de permitidos", "allowlist"], ["shell"], ["menor privilégio", "least privilege"], ["orm"]]
+      "concepts": [["consulta parametrizada", "parameterized"], ["injeção de comando", "command injection"], ["template"], ["nosql"], ["lista de permitidos", "allowlist"], ["shell"], ["menor privilégio", "least privilege"], ["orm"]],
+      "scenarios": [{"type": "success", "situation": "consulta parametrizada", "expect": [["parametrizada"]]}, {"type": "failure", "situation": "injeção em ORDER BY", "expect": [["order by"]]}, {"type": "invalid", "situation": "operador NoSQL", "expect": [["operador"]]}, {"type": "ambiguous", "situation": "nome de coluna", "expect": [["lista de permitidos"]]}, {"type": "adverse", "situation": "comando com shell", "expect": [["shell"]]}]
     },
     "ssrf-prevention": {
       "queries": [["o servidor busca qualquer URL que o usuário informa", ["ssrf-prevention"]], ["block SSRF to cloud metadata endpoint", ["ssrf-prevention"]], ["webhook configurado pelo cliente pode atingir rede interna", ["ssrf-prevention"]]],
-      "concepts": [["ssrf"], ["metadados", "metadata"], ["169.254.169.254"], ["rede interna", "internal network"], ["dns rebinding"], ["redirecionamento", "redirect"], ["lista de permitidos", "allowlist"], ["proxy de saída", "egress"]]
+      "concepts": [["ssrf"], ["metadados", "metadata"], ["169.254.169.254"], ["rede interna", "internal network"], ["dns rebinding"], ["redirecionamento", "redirect"], ["lista de permitidos", "allowlist"], ["proxy de saída", "egress"]],
+      "scenarios": [{"type": "success", "situation": "IP resolvido conferido", "expect": [["ip resultante"]]}, {"type": "failure", "situation": "bloqueio contornado", "expect": [["só do nome"]]}, {"type": "invalid", "situation": "redirect sem revalidar", "expect": [["redirect"]]}, {"type": "ambiguous", "situation": "lista de permitidos", "expect": [["lista de permitidos"]]}, {"type": "adverse", "situation": "metadados da nuvem", "expect": [["imdsv2"]]}]
     },
     "csrf-protection": {
       "queries": [["formulário de outro site consegue mudar dados da conta", ["csrf-protection"]], ["CSRF tokens SameSite cookies and Origin check", ["csrf-protection"]], ["proteger rotas POST contra requisição forjada", ["csrf-protection"]]],
-      "concepts": [["csrf"], ["samesite"], ["token"], ["origin"], ["sec-fetch-site", "fetch metadata"], ["get"], ["cors"], ["cookie"]]
+      "concepts": [["csrf"], ["samesite"], ["token"], ["origin"], ["sec-fetch-site", "fetch metadata"], ["get"], ["cors"], ["cookie"]],
+      "scenarios": [{"type": "success", "situation": "token e SameSite", "expect": [["samesite"]]}, {"type": "failure", "situation": "token ignorado em JSON", "expect": [["rota json"]]}, {"type": "invalid", "situation": "GET muda estado", "expect": [["nunca mudam estado"]]}, {"type": "ambiguous", "situation": "API com Authorization", "expect": [["authorization"]]}, {"type": "adverse", "situation": "CORS reflete origem", "expect": [["reflita"]]}]
     },
     "supply-chain-security": {
       "queries": [["garantir que o pacote publicado veio do nosso CI", ["supply-chain-security"]], ["SLSA provenance and signing artifacts with Sigstore", ["supply-chain-security"]], ["fixar ações do GitHub por SHA e gerar SBOM", ["supply-chain-security"]]],
-      "concepts": [["slsa"], ["proveniência", "provenance"], ["assinatura", "sign"], ["sigstore"], ["sbom"], ["sha"], ["atestação", "attestation"], ["scorecard"]]
+      "concepts": [["slsa"], ["proveniência", "provenance"], ["assinatura", "sign"], ["sigstore"], ["sbom"], ["sha"], ["atestação", "attestation"], ["scorecard"]],
+      "scenarios": [{"type": "success", "situation": "proveniência SLSA", "expect": [["proveniência"]]}, {"type": "failure", "situation": "artefato sem origem", "expect": [["máquina local"]]}, {"type": "invalid", "situation": "tag móvel", "expect": [["tag móvel"]]}, {"type": "ambiguous", "situation": "assinar com o quê", "expect": [["sigstore"]]}, {"type": "adverse", "situation": "assinatura não verificada", "expect": [["ninguém confere"]]}]
     },
     "cryptography-practices": {
       "queries": [["qual algoritmo usar para criptografar dados sensíveis", ["cryptography-practices"]], ["TLS configuration and key rotation best practices", ["cryptography-practices"]], ["gerar token aleatório seguro", ["cryptography-practices"]]],
-      "concepts": [["aes-gcm", "aead"], ["tls 1.2", "tls 1.3"], ["gerenciamento de chaves", "key management"], ["rotação", "rotation"], ["aleatório seguro", "csprng"], ["criptografia própria", "roll your own"], ["kms"], ["argon2"]]
+      "concepts": [["aes-gcm", "aead"], ["tls 1.2", "tls 1.3"], ["gerenciamento de chaves", "key management"], ["rotação", "rotation"], ["aleatório seguro", "csprng"], ["criptografia própria", "roll your own"], ["kms"], ["argon2"]],
+      "scenarios": [{"type": "success", "situation": "AEAD com nonce único", "expect": [["aes-gcm"]]}, {"type": "failure", "situation": "nonce repetido", "expect": [["nonce repetido"]]}, {"type": "invalid", "situation": "criptografia própria", "expect": [["roll your own"]]}, {"type": "ambiguous", "situation": "senha", "expect": [["argon2id"]]}, {"type": "adverse", "situation": "chave no repositório", "expect": [["girar"]]}]
     },
     "abuse-rate-limiting": {
       "queries": [["robôs testando senhas vazadas no login", ["abuse-rate-limiting"]], ["rate limiting and bot protection for signup API", ["abuse-rate-limiting"]], ["limitar requisições por usuário e por IP", ["abuse-rate-limiting"]]],
-      "concepts": [["limite de taxa", "rate limit"], ["credential stuffing"], ["429"], ["retry-after"], ["captcha"], ["cota", "quota"], ["por conta", "per account"], ["bot"]]
+      "concepts": [["limite de taxa", "rate limit"], ["credential stuffing"], ["429"], ["retry-after"], ["captcha"], ["cota", "quota"], ["por conta", "per account"], ["bot"]],
+      "scenarios": [{"type": "success", "situation": "limite por várias chaves", "expect": [["por conta"], ["por ip"]]}, {"type": "failure", "situation": "robôs passam", "expect": [["muitos ips"]]}, {"type": "invalid", "situation": "bloqueio total", "expect": [["atraso e desafio"]]}, {"type": "ambiguous", "situation": "CAPTCHA quando", "expect": [["risco aumenta"]]}, {"type": "adverse", "situation": "custo de SMS", "expect": [["por número"]]}]
     },
     "secure-file-upload": {
       "queries": [["usuário pode enviar arquivo malicioso no upload", ["secure-file-upload"]], ["validate uploaded file type by content not extension", ["secure-file-upload"]], ["upload de SVG com script", ["secure-file-upload"]]],
-      "concepts": [["tipo pelo conteúdo", "magic"], ["extensão", "extension"], ["tamanho", "size"], ["antivírus", "malware"], ["fora da raiz", "outside the web root"], ["nome aleatório", "random name"], ["svg"], ["reprocess", "re-encod"]]
+      "concepts": [["tipo pelo conteúdo", "magic"], ["extensão", "extension"], ["tamanho", "size"], ["antivírus", "malware"], ["fora da raiz", "outside the web root"], ["nome aleatório", "random name"], ["svg"], ["reprocess", "re-encod"]],
+      "scenarios": [{"type": "success", "situation": "tipo pelo conteúdo", "expect": [["assinatura mágica"]]}, {"type": "failure", "situation": "script executado", "expect": [["mesmo domínio"]]}, {"type": "invalid", "situation": "nome do usuário como caminho", "expect": [["nome aleatório"]]}, {"type": "ambiguous", "situation": "exibir ou baixar", "expect": [["content-disposition"]]}, {"type": "adverse", "situation": "localização exposta", "expect": [["metadados"]]}]
     },
     "vulnerability-disclosure": {
       "queries": [["como pesquisadores devem nos reportar falhas de segurança", ["vulnerability-disclosure"]], ["security.txt and coordinated vulnerability disclosure policy", ["vulnerability-disclosure"]], ["publicar aviso de segurança e pedir CVE", ["vulnerability-disclosure"]]],
-      "concepts": [["security.txt"], ["divulgação coordenada", "coordinated"], ["porto seguro", "safe harbor"], ["prazo", "deadline"], ["cve"], ["aviso de segurança", "advisory"], ["relato privado", "private vulnerability reporting"], ["agradecimento", "acknowledg"]]
+      "concepts": [["security.txt"], ["divulgação coordenada", "coordinated"], ["porto seguro", "safe harbor"], ["prazo", "deadline"], ["cve"], ["aviso de segurança", "advisory"], ["relato privado", "private vulnerability reporting"], ["agradecimento", "acknowledg"]],
+      "scenarios": [{"type": "success", "situation": "security.txt válido", "expect": [["security.txt"]]}, {"type": "failure", "situation": "relato perdido", "expect": [["canal genérico"]]}, {"type": "invalid", "situation": "porto seguro improvisado", "expect": [["jurídico"]]}, {"type": "ambiguous", "situation": "pedir CVE", "expect": [["cve"]]}, {"type": "adverse", "situation": "pesquisador publica antes", "expect": [["prazo"]]}]
     },
     "security-testing-pipeline": {
       "queries": [["colocar testes de segurança automáticos no CI", ["security-testing-pipeline"]], ["DAST with ZAP baseline scan in the pipeline", ["security-testing-pipeline"]], ["bloquear merge quando aparece vulnerabilidade nova", ["security-testing-pipeline"]]],
-      "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]]
+      "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]],
+      "scenarios": [{"type": "success", "situation": "gate só para achados novos", "expect": [["linha de base"]]}, {"type": "failure", "situation": "equipe ignora", "expect": [["centenas de achados"]]}, {"type": "invalid", "situation": "regra desligada", "expect": [["justificativa"]]}, {"type": "ambiguous", "situation": "DAST onde", "expect": [["efêmero"]]}, {"type": "adverse", "situation": "DAST em produção", "expect": [["sem autorização"]]}]
     },
     "docker-containers": {
       "queries": [["imagem Docker do app tem 2 GB", ["docker-containers"]], ["Dockerfile multi-stage build running as non-root", ["docker-containers"]], ["contêiner roda como root em produção", ["docker-containers"]]],

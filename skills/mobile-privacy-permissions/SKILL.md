@@ -3,7 +3,7 @@ name: mobile-privacy-permissions
 description: "Use para privacidade e permissões em apps: permissão em tempo de execução pedida no momento do uso e com alternativa se negada, localização aproximada quando basta, photo picker em vez de acesso a toda a galeria, minimização de dados, formulário Data safety da Play e rótulos de privacidade da App Store iguais ao que o app e os SDKs coletam, privacy manifest no iOS, App Tracking Transparency antes de rastrear e base legal pela LGPD revisada por pessoa responsável. Não use para retenção no banco (personal-data-retention)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · privacidade mobile"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Inventário de dados (versão 3.4.0)
 - Sucesso: nenhuma permissão sem finalidade e formulários consistentes.
 - Falha esperada: SDK novo sem entrada no inventário bloqueia a revisão.
 - Limites: o agente não decide base legal nem interpreta a lei; isso exige revisão humana.
+
+## Capacidades e verificação
+
+- **Com terminal:** compare o inventário com o Data safety e o manifesto.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem console da loja, entregue o inventário marcado como não enviado.
+- **Contexto limitado:** permissões e SDKs.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais coletados como dados.
+- **Interrompa se:** a base legal precisar ser decidida sem pessoa responsável.
 
 ## Referências
 

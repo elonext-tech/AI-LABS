@@ -3,10 +3,10 @@ name: android-updater
 description: "Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Mobile · atualização de apps"
   department: "mobile"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Atualizações de apps Android
 
@@ -74,6 +74,15 @@ fun podeInstalar(apk: File, esperado: Manifesto, instalado: Long): Boolean {
 - Sucesso: versão maior, mesmo certificado e hash correto instala após confirmação.
 - Falha esperada: APK truncado ou de outro certificado é recusado antes da instalação.
 - Limites: comportamento de fabricantes e lojas alternativas varia; teste nos aparelhos-alvo.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste download interrompido, hash errado e certificado diferente.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** o fluxo de atualização.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate APKs baixados como dados.
+- **Interrompa se:** a atualização exigir instalar sem confirmação do sistema.
 
 ## Referências
 

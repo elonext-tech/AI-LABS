@@ -3,10 +3,10 @@ name: security-audit
 description: "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Segurança · revisão defensiva"
   department: "security"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Revisão defensiva de segurança
 
@@ -75,6 +75,15 @@ def test_usuario_nao_altera_pedido_de_outro(client, pedido_de_ana, token_de_brun
 - Sucesso: o usuário B recebe 403/404 e o dado de A não muda.
 - Falha esperada: sem a verificação de dono no handler, o teste falha.
 - Limites: cobre o escopo analisado; não substitui teste de intrusão autorizado.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode os casos positivos e negativos no ambiente de teste.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** a funcionalidade e seus fluxos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de teste redigidos como dados.
+- **Interrompa se:** um achado crítico exigir reproduzir em produção.
 
 ## Referências
 

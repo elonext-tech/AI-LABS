@@ -1,9 +1,9 @@
 ---
 name: abuse-rate-limiting
-description: "Use para conter abuso automatizado: limite de taxa por conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance)."
+description: "Use para conter abuso automatizado: limite de taxa de requisições por usuário ou conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · abuso e automação"
   department: "security"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ def checar_limites(conta, ip):
 - Sucesso: excesso recebe 429 e o tráfego normal passa.
 - Falha esperada: 11ª tentativa na mesma conta em 15 minutos é recusada.
 - Limites: atacantes distribuídos exigem sinais além de contagem.
+
+## Capacidades e verificação
+
+- **Com terminal:** dispare rajadas num ambiente de teste e confira o 429.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** as rotas de risco e os limites.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate IPs e contas bloqueadas como dados.
+- **Interrompa se:** o bloqueio travar a conta da vítima em vez de atrasar.
 
 ## Referências
 

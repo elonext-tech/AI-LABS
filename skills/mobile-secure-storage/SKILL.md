@@ -3,7 +3,7 @@ name: mobile-secure-storage
 description: "Use para guardar segredos e sessões no aparelho: tokens no Keychain do iOS e com chaves do Android Keystore, nunca em SharedPreferences ou UserDefaults sem criptografia, desbloqueio por biometria com BiometricPrompt e LocalAuthentication ligado a uma chave, exclusão do backup para dados sensíveis, limpeza ao sair da conta e postura em aparelho com root ou jailbreak. Não use para segredos do servidor nem para senhas no banco (database-security)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · armazenamento seguro"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ gerador.generateKey()
 - Sucesso: nenhum token legível fora do Keychain ou do Keystore e nada após sair.
 - Falha esperada: sem biometria válida, a chave não decifra a sessão.
 - Limites: aparelho com root pode contornar proteções; o servidor continua sendo a defesa final.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira backup e limpeza ao sair da conta.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** o armazenamento de tokens.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate tokens e chaves como dados.
+- **Interrompa se:** o app precisar guardar segredo de servidor.
 
 ## Referências
 

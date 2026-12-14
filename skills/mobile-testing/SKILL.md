@@ -3,7 +3,7 @@ name: mobile-testing
 description: "Use para testar apps móveis: pirâmide com testes de unidade, testes de interface com Espresso ou Compose no Android e XCUITest no iOS, matriz de aparelhos real (versões, tamanhos e fabricantes dos usuários), Firebase Test Lab ou nuvem de aparelhos no CI, testes instáveis isolados e corrigidos, capturas de tela comparadas e teste manual em aparelho real antes de publicar. Não use para testes da web (regression-testing) nem para desempenho (mobile-performance)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · testes mobile"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Não use para páginas web (`regression-testing`) nem para medir desempenho (`mo
 - Sucesso: fluxos críticos passam em toda a matriz.
 - Falha esperada: com permissão negada, o teste confirma a tela alternativa.
 - Limites: emuladores não reproduzem todos os fabricantes.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode no emulador do CI e em aparelho real antes de publicar.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** os fluxos críticos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de teste como dados.
+- **Interrompa se:** a correção exigir desativar teste instável sem registro.
 
 ## Referências
 

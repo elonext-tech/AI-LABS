@@ -3,7 +3,7 @@ name: ios-app-engineering
 description: "Use para problemas de apps iOS nativos em Swift: ciclo de vida com scenePhase no SwiftUI ou delegates no UIKit, restauração de estado ao voltar do segundo plano, trabalho pesado fora da thread principal com async/await e @MainActor, Info.plist e textos de permissão, versões mínimas do iOS, simulador e aparelho real, TestFlight antes da loja. Não use para app multiplataforma em geral (mobile-app-engineering) nem para Android (android-engineer)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · apps iOS nativos"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ struct EditorView: View {
 - Sucesso: estado preservado após o sistema encerrar o app em background.
 - Falha esperada: sem o salvamento em background, o rascunho se perde no teste de encerramento forçado.
 - Limites: comportamento muda entre versões do iOS; confira as notas da versão.
+
+## Capacidades e verificação
+
+- **Com terminal:** reproduza no aparelho real com a mesma versão do iOS.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** a cena e o ciclo de vida.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate estado salvo do usuário como dados.
+- **Interrompa se:** a correção depender só do simulador.
 
 ## Referências
 

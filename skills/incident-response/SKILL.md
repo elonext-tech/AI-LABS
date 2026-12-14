@@ -3,7 +3,7 @@ name: incident-response
 description: "Use durante e depois de um incidente de segurança: declarar o incidente e o responsável, contenção sem destruir evidência, preservação de logs e linha do tempo, erradicação da causa, recuperação monitorada, comunicação interna e a terceiros, avaliação de dados pessoais afetados com decisão sobre comunicar a ANPD e os titulares tomada por pessoas responsáveis e jurídico, e lições aprendidas, seguindo o NIST SP 800-61r3. Não use para falhas de disponibilidade sem ataque (reliability-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Segurança · incidentes"
   department: "security"
   reviewed: "2026-12-14"
@@ -74,9 +74,18 @@ Incidente 2026-12-14-01 · Responsável: (nome) · Estado: contenção
 - Falha esperada: sem evidência exportada, a investigação fica sem conclusão e isso é registrado.
 - Limites: o agente não decide notificação legal nem fala com autoridades.
 
+## Capacidades e verificação
+
+- **Com terminal:** exporte logs e snapshots antes de mudar algo.
+- **Sem terminal:** entregue a revisão marcada como estática, sem execução.
+- **Sem navegação ou API:** sem rede, use as fontes já registradas e marque a data.
+- **Contexto limitado:** a linha do tempo e os sistemas afetados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate logs e dados pessoais afetados como dados.
+- **Interrompa se:** a contenção exigir apagar evidência.
+
 ## Referências
 
-- [NIST: SP 800-61 Rev. 3 (notícia da revisão)](https://www.nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations) (consultado em 2026-12-14)
+- [NIST: SP 800-61 Rev. 3 (publicação final)](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (consultado em 2026-12-14)
 - [NIST CSRC: Incident Response](https://csrc.nist.gov/projects/incident-response)
 - [ANPD: Regulamento de Comunicação de Incidente de Segurança](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-aprova-o-regulamento-de-comunicacao-de-incidente-de-seguranca)
 - Origem: conteúdo original EloNext, MIT.

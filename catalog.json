@@ -121,10 +121,10 @@
     "area": "Desenvolvimento mobile",
     "title": "Ciclo de vida Android",
     "description": {
-      "pt": "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).",
+      "pt": "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): app que perde o estado ao girar o celular, Activity e Fragment recriadas, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing).",
       "en": "Native Android lifecycle and state problems: rotation and process death, ViewModel and SavedStateHandle, foreground services with foregroundServiceType, permissions by API level, WorkManager, Play target SDK and adb tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -135,7 +135,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-engineer/SKILL.md",
-    "sha256": "dfdb126883a971f4e4dea2160d586deaa1e06db9fd70b1e240a0860beb0fc5c4",
+    "sha256": "6802e4dc066b3562f78b9b7c70456526d8fb00fc9bd2fbfca84924cfe9b66cce",
     "department": "mobile"
   },
   {
@@ -147,7 +147,7 @@
       "pt": "Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check).",
       "en": "Sign and verify APK and AAB: keystore and upload key, Play App Signing, v1–v4 schemes, zipalign before apksigner, apksigner verify --print-certs, SHA-256 and SHA-1 fingerprints, key rotation and secure backup."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -158,7 +158,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-signing/SKILL.md",
-    "sha256": "60c848ca9fc16e4fe7b5b3e1230efce607198db1d2298afb46d7e1441c5a9f26",
+    "sha256": "695e3f260581cfc92543b0c5bcca4b6b019f9b0d47d7a8eb5bd26cf9001f3b63",
     "department": "mobile"
   },
   {
@@ -170,7 +170,7 @@
       "pt": "Use para atualizações de apps Android: In-App Updates da Play para apps distribuídos pela loja, ou atualização de APK fora da loja com versionCode crescente, minSdk, download HTTPS, SHA-256, certificado igual, PackageInstaller, REQUEST_INSTALL_PACKAGES e confirmação do usuário. Não use para assinatura (android-signing) nem para publicar na loja (release-manager).",
       "en": "Android app updates: Play In-App Updates for store apps, or out-of-store APK updates with rising versionCode, minSdk, HTTPS download, SHA-256, matching certificate, PackageInstaller and user confirmation."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -181,7 +181,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/android-updater/SKILL.md",
-    "sha256": "944d14824508e9aa30786e2d50a67cbe9acf45cea2427aa65cedd22fc23d13e9",
+    "sha256": "b8483c3400460efd298ac6af1e49f6731e6be499b340b779da62a46ee01efd14",
     "department": "mobile"
   },
   {
@@ -214,9 +214,9 @@
     "title": "Autenticação e sessão",
     "description": {
       "pt": "Use para implementar ou revisar login, cadastro, OAuth/OIDC (authorization code com PKCE, state, nonce), login social, sessões em cookie (HttpOnly, Secure, SameSite), tokens e renovação, hash de senha (Argon2id, scrypt, bcrypt), MFA e passkeys, recuperação de conta, limite de tentativas e mensagens que não revelam contas. Não use para a revisão de segurança geral (security-audit).",
-      "en": "Implement or review sign-in: OAuth/OIDC with PKCE, state and nonce, cookie sessions, token refresh, password hashing, MFA and passkeys, account recovery and rate limiting."
+      "en": "Implement or review sign-in: OAuth/OIDC with PKCE, state and nonce, cookie sessions, token refresh, password hashing, MFA and passkeys, account recovery with single-use password reset links that cannot be reused, and rate limiting."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -227,7 +227,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/authentication-security/SKILL.md",
-    "sha256": "f3a7202578adb0a81d7107f829bc1798db3c1e1b580ba3ce1857d71dd38214af",
+    "sha256": "9d716b4404eee4b180c05caf9d19c59655c23b75bb007926c6ee0770ec29d7b3",
     "department": "security"
   },
   {
@@ -1478,10 +1478,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Avaliação de dependências",
     "description": {
-      "pt": "Use para decidir adicionar, atualizar ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
-      "en": "Decide whether to add, update or remove a dependency: real need, exact origin, license, maintenance, advisories (CVE, GHSA, OSV), transitive deps, install scripts, lockfile and isolated test."
+      "pt": "Use para decidir se vale a pena adicionar uma biblioteca ao projeto, atualizar (inclusive saltos de versão maior pedidos pelo Dependabot) ou remover uma dependência: necessidade real, origem e nome exato (typosquatting), licença da versão, manutenção e changelog, avisos de segurança (CVE, GHSA, OSV, npm audit, pip-audit), dependências transitivas, scripts de instalação, lockfile, SBOM e teste isolado. Não use para auditar versões e fim de suporte do stack inteiro (technology-update-audit).",
+      "en": "Decide whether a library is worth adding, whether a Dependabot major version bump is safe, or whether to remove a dependency: real need, exact origin, license, maintenance, advisories (CVE, GHSA, OSV), transitive deps, install scripts, lockfile and isolated test."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1492,7 +1492,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/dependency-intelligence/SKILL.md",
-    "sha256": "ab956a3872cb4708fecdaa5ce18e1e6cc104f8c57746f05b5c8845eba94cddbb",
+    "sha256": "8522843e1c63d05824c5fff2cad2092770e45ebcbda67f44945b2ff822019467",
     "department": "security"
   },
   {
@@ -3019,10 +3019,10 @@
     "area": "Desenvolvimento mobile",
     "title": "Aplicativos móveis",
     "description": {
-      "pt": "Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer).",
+      "pt": "Use para desenvolver, testar e levar até a publicação apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor), do código à Play Store e à App Store: versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer) nem para faixas e lançamento gradual (app-store-release).",
       "en": "Build, test and ship native or cross-platform mobile apps (Android, iOS, Flutter, React Native, Capacitor): SDK versions, lifecycle, permissions, secure storage, offline, deep links, notifications, accessibility, real-device tests and store privacy requirements."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3033,7 +3033,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-app-engineering/SKILL.md",
-    "sha256": "ab2b881b04c09446517a0fd4433a54116338ee01bcb38eab1cb08402ffc7948e",
+    "sha256": "361e41555485939e01f912b53135a816ebfb5c076b005cfa118d049fd4a5d37e",
     "department": "mobile"
   },
   {
@@ -4241,7 +4241,7 @@
       "pt": "Use para revisar a segurança de uma aplicação ou funcionalidade durante o desenvolvimento: modelagem de ameaças, autorização, autenticação, validação, XSS, CSRF, SSRF, injeção, upload, segredos, dados pessoais, cabeçalhos e dependências, com casos positivos e negativos. Não use para revisar só o diff de uma entrega e seus workflows (security-auditor).",
       "en": "Defensive security review of an application or feature during development: threat modeling, authorization, authentication, validation, XSS, CSRF, SSRF, injection, uploads, secrets, personal data and dependencies."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4252,7 +4252,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-audit/SKILL.md",
-    "sha256": "d6c8120c1008226bc399cc718af55ce2575ac549c9ad341dda153dca7d29d38b",
+    "sha256": "62a59207f7fc4a55c347c336e5a486b95719c9bf3f07cfa11b9b1fddd110cbb0",
     "department": "security"
   },
   {
@@ -4261,10 +4261,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Auditoria de segurança de uma entrega",
     "description": {
-      "pt": "Use para auditar a segurança de uma entrega específica (PR ou diff autorizado): código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
+      "pt": "Use para auditar e revisar a segurança de uma entrega específica (PR ou diff autorizado) em busca de risco: código alterado, permissões de GitHub Actions, pull_request_target, ações sem SHA fixo, segredos em logs, origem de instaladores e dependências novas. Não use para revisar o sistema inteiro (security-audit) nem para varrer o índice ou o histórico Git (release-check).",
       "en": "Security review of one delivery (pull request, diff or package) before it is merged or published: changed code, GitHub Actions workflow permissions, pull_request_target, unpinned actions, secrets in logs, installer origin and new dependencies."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4275,7 +4275,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "087ef5d80a9dd9901424d4828ad35d8db513344c38099dc8a7601b0d248cf3fd",
+    "sha256": "0245a069268889351195bb78b322d9e9806e1f0bd8657e21ec34d717f3e7aafc",
     "department": "security"
   },
   {
@@ -4287,7 +4287,7 @@
       "pt": "Use para modelar ameaças antes ou durante o design de uma funcionalidade: o que estamos construindo (diagrama de fluxo de dados com ativos e fronteiras de confiança), o que pode dar errado (STRIDE e casos de abuso), o que faremos (mitigação com responsável e teste) e se fizemos bem (revisão e risco residual aceito por pessoa responsável). Não use para a revisão de segurança de código pronto (security-audit) nem de um diff (security-auditor).",
       "en": "Threat modeling before or during design: data flow diagram with assets and trust boundaries, STRIDE and concrete abuse cases, mitigations with owner and test, and residual risk accepted by a responsible person."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4298,7 +4298,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threat-modeling/SKILL.md",
-    "sha256": "a83f7b7b6210525a1fa99c3d7a92bf57bfeab48a716880f29049c5ccfdb243a3",
+    "sha256": "b2d3d6bb2103ad364bae361974ba2e242326c75fb082e7b5561bf0f9304e5a6a",
     "department": "security"
   },
   {
@@ -4307,10 +4307,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Gestão de segredos",
     "description": {
-      "pt": "Use para tirar segredos do código e mantê-los seguros: cofre ou gerenciador de segredos da nuvem, injeção em tempo de execução, menor privilégio por serviço, rotação programada e automática, secret scanning com push protection, arquivo .env fora do Git e resposta a vazamento (revogar primeiro, depois limpar o histórico). Não use para autenticação entre serviços (service-authentication) nem para segredos no celular (mobile-secure-storage).",
+      "pt": "Use para tirar segredos do código, como senha do banco ou chaves de API no repositório, e guardar os segredos do servidor com segurança: cofre ou gerenciador de segredos da nuvem, injeção em tempo de execução, menor privilégio por serviço, rotação programada e automática, secret scanning com push protection, arquivo .env fora do Git e resposta a vazamento (revogar primeiro, depois limpar o histórico). Não use para autenticação entre serviços (service-authentication) nem para segredos no celular (mobile-secure-storage).",
       "en": "Keep secrets out of code: vault or cloud secret manager, runtime injection, least privilege per service, scheduled rotation, secret scanning with push protection, .env outside Git and leak response that revokes first."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4321,7 +4321,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/secrets-management/SKILL.md",
-    "sha256": "ba38376aea5f3e6bf3c1cc5d8759d81974ca273368927738c5f551f72975efa9",
+    "sha256": "7287965e4e6b6207250ced56a20b63c7fde31e8399689eb2f65fdd3ef0ae8848",
     "department": "security"
   },
   {
@@ -4333,7 +4333,7 @@
       "pt": "Use para tratar vulnerabilidades conhecidas de forma contínua: inventário de componentes, entrada de alertas (scanner, Dependabot, avisos), priorização por CVSS combinado com EPSS e presença no catálogo KEV da CISA, verificação se o código vulnerável é alcançável, prazos (SLA) por prioridade, exceções com aceite de risco e data de revisão, e métricas. Não use para decidir uma dependência nova (dependency-intelligence) nem para divulgar falhas próprias (vulnerability-disclosure).",
       "en": "Continuous handling of known vulnerabilities: component inventory, alert intake, prioritization with CVSS, EPSS and CISA KEV, reachability checks, SLAs, risk-accepted exceptions with review dates and metrics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4344,7 +4344,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/vulnerability-management/SKILL.md",
-    "sha256": "59ce64f5b68359b263bb5f6aaf75c2eb5b8c863309e5ca876d8552cb241aba43",
+    "sha256": "66cf415b76f739724018bc60ba005e6e9384cdbb3e47246283968bc0410f57a2",
     "department": "security"
   },
   {
@@ -4356,7 +4356,7 @@
       "pt": "Use durante e depois de um incidente de segurança: declarar o incidente e o responsável, contenção sem destruir evidência, preservação de logs e linha do tempo, erradicação da causa, recuperação monitorada, comunicação interna e a terceiros, avaliação de dados pessoais afetados com decisão sobre comunicar a ANPD e os titulares tomada por pessoas responsáveis e jurídico, e lições aprendidas, seguindo o NIST SP 800-61r3. Não use para falhas de disponibilidade sem ataque (reliability-engineering).",
       "en": "During and after a security incident: declare and assign an owner, contain without destroying evidence, timeline, eradication, monitored recovery, personal-data assessment with notification decided by responsible people and legal, and lessons learned (NIST SP 800-61r3)."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4367,7 +4367,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/incident-response/SKILL.md",
-    "sha256": "700238af88940a7549706537bcd119e4429ac2c1a16bd4ca72416243670fab6d",
+    "sha256": "c85d7b138d8c6b3887f91d8e6dff4feed799c2415df66908355d8e9a06f191c1",
     "department": "security"
   },
   {
@@ -4376,10 +4376,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Registro e detecção de eventos de segurança",
     "description": {
-      "pt": "Use para registrar e detectar eventos de segurança: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability).",
+      "pt": "Use para registrar e detectar eventos de segurança, para que uma invasão não passe semanas sem ser percebida: lista de eventos obrigatórios (login e falha de login, MFA, mudança de permissão, acesso administrativo, exportação de dados, erros de autorização), formato estruturado com quem, o quê, quando e de onde, sem dados pessoais nem segredos, armazenamento à prova de adulteração e com retenção definida, alertas e correlação com responsável e teste. Não use para observabilidade de desempenho (backend-observability).",
       "en": "Log and detect security events: mandatory events (logins, failures, MFA, permission changes, admin actions, exports), structured format without personal data or secrets, tamper-resistant storage with retention, tested alerts and correlation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4390,7 +4390,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-logging-detection/SKILL.md",
-    "sha256": "616f6fa637bbe8f815cce73c923765095687df4295762fc6b7afa2cfdb958a03",
+    "sha256": "7b4f58bb47b7eddf6f7361a6a16d0f457649d662dd2b15322ba75f971920515e",
     "department": "security"
   },
   {
@@ -4402,7 +4402,7 @@
       "pt": "Use para configurar cabeçalhos de segurança HTTP sem quebrar o site: Content-Security-Policy estrita com nonce ou hash e implantação primeiro em report-only, Strict-Transport-Security (HSTS) com preload só depois de validar subdomínios, frame-ancestors contra clickjacking, Referrer-Policy, Permissions-Policy, X-Content-Type-Options e isolamento entre origens (COOP). Não use para corrigir a origem do XSS (xss-prevention) nem para CORS de API (api-engineering).",
       "en": "Configure HTTP security headers safely: strict Content-Security-Policy with nonces or hashes rolled out in report-only first, HSTS with preload only after validation, frame-ancestors, Referrer-Policy, Permissions-Policy, nosniff and COOP."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4413,7 +4413,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/browser-security-headers/SKILL.md",
-    "sha256": "4374205450e89127c8067a60df220cbc4ad19d2f62bbed73e64cd4eced64f550",
+    "sha256": "0259514f713442f718a43a5ddb8bbe014d7a31bb669e7d7fc28fdcdb72757d93",
     "department": "security"
   },
   {
@@ -4425,7 +4425,7 @@
       "pt": "Use para impedir cross-site scripting (XSS): codificação de saída pelo contexto (HTML, atributo, JavaScript, URL, CSS), confiar no escape automático do framework e auditar as saídas que o desligam (innerHTML, dangerouslySetInnerHTML, v-html), textContent em vez de innerHTML, sanitização com biblioteca mantida quando HTML do usuário é necessário, Trusted Types para XSS no DOM e testes com cargas maliciosas. Não use para cabeçalhos CSP (browser-security-headers).",
       "en": "Prevent cross-site scripting: context-aware output encoding, framework auto-escaping with audited escape hatches, textContent instead of innerHTML, maintained sanitizers for user HTML, Trusted Types for DOM XSS and payload tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4436,7 +4436,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/xss-prevention/SKILL.md",
-    "sha256": "5d3815b5a3fadf81e04ed4a2613086168a8c55411da23e3b05994a922a51ad07",
+    "sha256": "7c81a10e7e6689fdb85e29b5a5398800dcce6d5c31315361bca073f9d1df36e9",
     "department": "security"
   },
   {
@@ -4448,7 +4448,7 @@
       "pt": "Use para impedir injeção em interpretadores no servidor: consulta parametrizada em SQL e em bancos NoSQL, ORM sem trechos de texto concatenados, chamada de processos sem shell e com argumentos em lista, templates do servidor que nunca recebem o modelo do usuário, LDAP e XPath com escape próprio, lista de permitidos para nomes de colunas e ordenação e usuário do banco com menor privilégio. Não use para validar formatos de entrada (input-validation) nem para XSS (xss-prevention).",
       "en": "Prevent server-side injection: parameterized SQL and NoSQL queries, ORMs without concatenated fragments, processes without a shell, user data never as templates, allowlists for column names and a least-privilege database user."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4459,7 +4459,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/injection-prevention/SKILL.md",
-    "sha256": "804f2ab07dcac2ac32ca6bccc24256df3b53ade10d17c08cad26e9b8dcf6ffc3",
+    "sha256": "b48e191013e6382738d7e2636b6e626d9389b0e402157fc3a421b482ed678d6b",
     "department": "security"
   },
   {
@@ -4471,7 +4471,7 @@
       "pt": "Use para impedir server-side request forgery (SSRF) quando o servidor busca URLs informadas por usuários (webhooks, prévia de links, importação por URL, imagens remotas): lista de permitidos de destinos, resolução de DNS e checagem do IP final contra redes internas e o endereço de metadados da nuvem (169.254.169.254), proteção contra DNS rebinding, redirecionamentos desligados ou revalidados, proxy de saída isolado e metadados da nuvem protegidos (IMDSv2). Não use para assinar webhooks (webhook-delivery).",
       "en": "Prevent SSRF when the server fetches user-supplied URLs: destination allowlists, resolved-IP checks against internal ranges and the cloud metadata address, DNS rebinding protection, controlled redirects, isolated egress proxy and IMDSv2."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4482,7 +4482,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ssrf-prevention/SKILL.md",
-    "sha256": "df9ea530d12c4a8451d53fade71cd0ec08aeea2acba146105c7f45114ee8cfaa",
+    "sha256": "35feccaff8aba1b3ed1c62ba32a574d06ddd691a1b51e907843e36e9a014c94b",
     "department": "security"
   },
   {
@@ -4494,7 +4494,7 @@
       "pt": "Use para impedir cross-site request forgery (CSRF) em aplicações com sessão por cookie: GET nunca muda estado, cookies com SameSite (Lax ou Strict), token anti-CSRF sincronizado ou duplo assinado em formulários e requisições que mudam estado, checagem de Origin e dos cabeçalhos Fetch Metadata (Sec-Fetch-Site), CORS restrito e teste com formulário de outra origem. Não use para login e sessão em geral (authentication-security).",
       "en": "Prevent CSRF for cookie-based sessions: safe GET, SameSite cookies, synchronizer or signed double-submit tokens, Origin and Fetch Metadata checks, restricted CORS, re-authentication for critical actions and cross-origin tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4505,7 +4505,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/csrf-protection/SKILL.md",
-    "sha256": "e6e2a53ded423d2278a1379b2b5961374d9a8789de7eb6b51bb2a8eddbb7caf0",
+    "sha256": "028a3e1e4a1793f4402ab2daa6ece130788a7bc3a8cc02595ab8395b52b10438",
     "department": "security"
   },
   {
@@ -4514,10 +4514,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Segurança da cadeia de suprimentos de software",
     "description": {
-      "pt": "Use para proteger como o software é construído e distribuído: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor).",
+      "pt": "Use para proteger como o software é construído e distribuído e provar que o pacote publicado veio do nosso CI: build no CI isolado e reproduzível, proveniência SLSA e atestação dos artefatos, assinatura com Sigstore e verificação antes de implantar, ações do GitHub fixadas por SHA com permissões mínimas, SBOM por release, dependências com lockfile e revisão e avaliação de projetos com OpenSSF Scorecard. Não use para decidir uma dependência específica (dependency-intelligence) nem para revisar um diff (security-auditor).",
       "en": "Protect how software is built and shipped: isolated CI builds, SLSA provenance and attestations, Sigstore signing verified before deploy, SHA-pinned actions with minimal permissions, SBOM per release and OpenSSF Scorecard reviews."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4528,7 +4528,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/supply-chain-security/SKILL.md",
-    "sha256": "e72d9f51fd8c4d1035d08f82e75a136d731e6ef4481b212a2906775c064873a8",
+    "sha256": "df709edd824b8c90173ae33d40746c9061cde37d677e5a0ce7f43c49d694af9e",
     "department": "security"
   },
   {
@@ -4540,7 +4540,7 @@
       "pt": "Use para aplicar criptografia sem criar fraquezas: nunca criptografia própria, algoritmos com autenticação (AES-GCM, ChaCha20-Poly1305 ou AEAD da biblioteca), hash de senha com Argon2id, TLS 1.2 ou 1.3 com configuração atual, gerador aleatório seguro (CSPRNG) para tokens, chaves em KMS ou cofre com rotação, separação de chaves por finalidade e criptografia de envelope. Não use para login e senhas em si (authentication-security) nem para criptografia do banco (database-security).",
       "en": "Use cryptography without creating weaknesses: no home-made crypto, AEAD such as AES-GCM with unique nonces, Argon2id for passwords, current TLS 1.2/1.3, CSPRNG tokens, keys in KMS with rotation and per-purpose separation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4551,7 +4551,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cryptography-practices/SKILL.md",
-    "sha256": "af7f620891542b6b2ad6cb7f210be964f46d0540cca33fb43a59a86e0547fb78",
+    "sha256": "075707ba30fa3a6df4a2538e393e00f1a40f2f5e2ea2722f1be8d82ee8942df8",
     "department": "security"
   },
   {
@@ -4560,10 +4560,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Limites de taxa e defesa contra abuso",
     "description": {
-      "pt": "Use para conter abuso automatizado: limite de taxa por conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance).",
+      "pt": "Use para conter abuso automatizado: limite de taxa de requisições por usuário ou conta, por IP e por recurso caro, credential stuffing e tentativas de senha (limites por conta e por origem, senhas vazadas, MFA), cadastro e envio em massa, resposta 429 com Retry-After, cotas por cliente de API, CAPTCHA ou desafio só sob suspeita e métricas de bloqueio. Não use para o desenho do login (authentication-security) nem para capacidade e escala (backend-performance).",
       "en": "Contain automated abuse: rate limits per account, IP and costly resource, credential stuffing defenses, signup and SMS abuse limits, 429 with Retry-After, API quotas, risk-based CAPTCHA and blocking metrics."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4574,7 +4574,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/abuse-rate-limiting/SKILL.md",
-    "sha256": "105559b8dc1019d63ac44eab022cf16bd3d28c8b6b1e23f35055c348181b0f41",
+    "sha256": "e2a578253cdbc65d2a11589774bce856d14f77d9d1c311827c7dee37f8f0db0d",
     "department": "security"
   },
   {
@@ -4584,9 +4584,9 @@
     "title": "Upload de arquivos seguro",
     "description": {
       "pt": "Use para receber arquivos de usuários sem riscos: lista de permitidos de tipos conferidos pelo conteúdo (assinatura mágica) e não só pela extensão, limite de tamanho e de quantidade, nome aleatório gerado pelo servidor, armazenamento fora da raiz da web ou em bucket privado, entrega com Content-Disposition e tipo fixo, varredura de malware, reprocessamento de imagens para remover conteúdo ativo e metadados, e SVG tratado como código. Não use para a interface do upload (file-upload-ui) nem para o armazenamento em si (object-storage).",
-      "en": "Accept user files safely: content-based type allowlists, size limits, server-generated random names, storage outside the web root or in private buckets, safe delivery headers, malware scanning, image re-encoding and SVG treated as code."
+      "en": "Accept user files safely: validate the file type by content (magic bytes), not by extension, size limits, server-generated random names, storage outside the web root or in private buckets, safe delivery headers, malware scanning, image re-encoding and SVG treated as code."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4597,7 +4597,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/secure-file-upload/SKILL.md",
-    "sha256": "7854157f0edee0a0f8ff0cebd4d78f4042e6eb34b021a73754fd7b118f5ab509",
+    "sha256": "85d8dcaf17a6809f76a4a905b3867ffb07ee28021f41f69da69c035a33d49a02",
     "department": "security"
   },
   {
@@ -4606,10 +4606,10 @@
     "area": "Cibersegurança defensiva",
     "title": "Divulgação coordenada de vulnerabilidades",
     "description": {
-      "pt": "Use para receber e divulgar falhas de segurança no próprio produto: política de divulgação coordenada com escopo, canal de relato e porto seguro revisado pelo jurídico, arquivo security.txt (RFC 9116), relato privado de vulnerabilidades no GitHub, prazos de resposta e correção, triagem, aviso de segurança (advisory) com CVE quando aplicável e agradecimento a quem relatou. Não use para vulnerabilidades de dependências de terceiros (vulnerability-management).",
+      "pt": "Use para receber e divulgar falhas de segurança no próprio produto, com um canal para pesquisadores reportarem o que encontraram: política de divulgação coordenada com escopo, canal de relato e porto seguro revisado pelo jurídico, arquivo security.txt (RFC 9116), relato privado de vulnerabilidades no GitHub, prazos de resposta e correção, triagem, aviso de segurança (advisory) com CVE quando aplicável e agradecimento a quem relatou. Não use para vulnerabilidades de dependências de terceiros (vulnerability-management).",
       "en": "Receive and disclose vulnerabilities in your own product: coordinated disclosure policy with legal-reviewed safe harbor, security.txt (RFC 9116), GitHub private vulnerability reporting, response deadlines, advisories with CVEs and acknowledgements."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4620,7 +4620,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/vulnerability-disclosure/SKILL.md",
-    "sha256": "7bcff07a192075e63f4e0b3e24b1f273a0c3ca283f9f77f07af88e1a88a23554",
+    "sha256": "d3d39f58cbc3c4bb3e37122c0dce7bd218d9b18318b579f9f1b12de01e12d2b2",
     "department": "security"
   },
   {
@@ -4632,7 +4632,7 @@
       "pt": "Use para automatizar testes de segurança no CI sem paralisar a equipe: varredura de segredos, análise estática de segurança (SAST), análise de dependências, DAST com varredura de linha de base do ZAP contra ambiente de teste, regras ajustadas a partir de uma linha de base, bloqueio (gate) só para achados novos e graves, triagem de falso positivo com registro e relatório SARIF. Não use para adotar linters em geral (static-analysis) nem para revisar um diff (security-auditor).",
       "en": "Automate security testing in CI without blocking the team: secret scanning, SAST, dependency scanning, ZAP baseline DAST against test environments, baselines, gates only for new severe findings, recorded false positives and SARIF."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4643,7 +4643,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-testing-pipeline/SKILL.md",
-    "sha256": "1c276c21dbd731f73b32547eec24a864fdcc5634b8e697b77e44dd851770b398",
+    "sha256": "a5f482e4d766934f83549f4cbb7163c1dd9a25a916ec7baec5aa5af6947a8ac7",
     "department": "security"
   },
   {
@@ -5690,7 +5690,7 @@
       "pt": "Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing).",
       "en": "Fix Google sign-in on Android (DEVELOPER_ERROR 10, NoCredentialException, Play-only failures): extract package and SHA-1 from the installed APK, match OAuth Android clients, account for Play App Signing, use the Web client as serverClientId and Credential Manager."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5701,7 +5701,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/udp-android-oauth-check/SKILL.md",
-    "sha256": "a423750ef13479f555f8620b134bb454f1f3c24bed08fcf8d34c1e7a8787777a",
+    "sha256": "b91728bf55b21a9822d20f90736a35d12a179b74606d85b0d67a88b9fdaf6396",
     "department": "mobile"
   },
   {
@@ -5713,7 +5713,7 @@
       "pt": "Use para problemas de apps iOS nativos em Swift: ciclo de vida com scenePhase no SwiftUI ou delegates no UIKit, restauração de estado ao voltar do segundo plano, trabalho pesado fora da thread principal com async/await e @MainActor, Info.plist e textos de permissão, versões mínimas do iOS, simulador e aparelho real, TestFlight antes da loja. Não use para app multiplataforma em geral (mobile-app-engineering) nem para Android (android-engineer).",
       "en": "Native iOS apps in Swift: scenePhase and UIKit lifecycle, state restoration after background termination, async/await with @MainActor, Info.plist permission strings, minimum iOS versions, real-device testing and TestFlight."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5724,7 +5724,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/ios-app-engineering/SKILL.md",
-    "sha256": "d8527520ba4f2733f2ae543ae379f868fcb42f1e61e810096880c97b7b6b3975",
+    "sha256": "a6c171240e354184364b79388261883d7359315d20b6285fdfdd0cf28c4671b3",
     "department": "mobile"
   },
   {
@@ -5736,7 +5736,7 @@
       "pt": "Use para apps Flutter: widgets que reconstroem demais (const, divisão em widgets menores, estado no nível certo), escolha da gestão de estado pelas necessidades do app, listas com builder, platform channel para código nativo, atualização do SDK e de pacotes do pubspec com changelog lido, DevTools para medir quadros, flutter test e testes de integração em aparelho. Não use para app nativo iOS ou Android (ios-app-engineering, android-engineer) nem para a escolha geral de tecnologia (mobile-app-engineering).",
       "en": "Flutter apps: fewer widget rebuilds with const and smaller widgets, state management chosen by need, builder lists, platform channels, careful SDK and pub package upgrades, DevTools profiling and flutter test."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5747,7 +5747,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/flutter-engineering/SKILL.md",
-    "sha256": "41c36ec25698228b3cfecaf3446d9197576812559f9df91a702720f4835cac02",
+    "sha256": "488ede6bd5335e772470901786a579c88e139664f0246069f8799f03b410c043",
     "department": "mobile"
   },
   {
@@ -5759,7 +5759,7 @@
       "pt": "Use para apps React Native: listas lentas (FlatList com keyExtractor, getItemLayout e itens memorizados), renderizações a mais, motor Hermes, nova arquitetura (Fabric e Turbo Module) e bibliotecas compatíveis, bundler Metro, Expo ou projeto nativo, atualização de versão com Upgrade Helper em passos pequenos e medição em build de release no aparelho. Não use para React na web (frontend) nem para a escolha geral de tecnologia (mobile-app-engineering).",
       "en": "React Native apps: fast FlatList configuration, fewer re-renders, Hermes, New Architecture (Fabric, Turbo Modules) compatibility, Metro, Expo or bare projects, and step-by-step upgrades with the Upgrade Helper."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5770,7 +5770,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/react-native-engineering/SKILL.md",
-    "sha256": "1279a4c9447fdcaaab2bad5a535eabde8321a8960bac974e840d6bcd000408c8",
+    "sha256": "5582a72e0c30371d3b731d04a811c0a61261bcec5bc850eec07b82d52569f573",
     "department": "mobile"
   },
   {
@@ -5782,7 +5782,7 @@
       "pt": "Use para levar um site ou PWA às lojas: escolher entre Trusted Web Activity (TWA, site verificado por assetlinks) e Capacitor (WebView com plugins nativos), cap sync após cada build web, configuração de allowNavigation restrita, Content Security Policy, plugins oficiais ou revisados, ícones e splash, versão do WebView e teste no APK de release. Não use para PWA sem loja (progressive-web-app) nem para assinatura (android-signing).",
       "en": "Ship a website or PWA to app stores: Trusted Web Activity with assetlinks versus Capacitor with native plugins, cap sync, restricted allowNavigation, Content Security Policy and release APK testing."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5793,7 +5793,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/capacitor-hybrid-apps/SKILL.md",
-    "sha256": "4e5e0becba4b9155c82c9bc21dd7bd57ae2a544308aceff2f0888cd9a2f66ea0",
+    "sha256": "fa8d68ff7d644c40fe4672efc8255c3d378b925653e9910af6a3b73018b7fc59",
     "department": "mobile"
   },
   {
@@ -5805,7 +5805,7 @@
       "pt": "Use para push no lado do app: pedir permissão no momento certo (POST_NOTIFICATIONS no Android 13+, autorização no iOS), registrar e renovar o token FCM ou APNs e enviá-lo ao servidor, canais de notificação por tipo no Android, notificação silenciosa para dados, abrir a tela certa por deep link ao tocar e testar com app fechado, em segundo plano e aberto. Não use para o envio pelo servidor, preferências e frequência (notification-delivery).",
       "en": "App-side push: permission at the right moment (POST_NOTIFICATIONS, iOS authorization), FCM/APNs token registration and refresh, Android channels, silent pushes, deep-linked taps and tests in every app state."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5816,7 +5816,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-push-notifications/SKILL.md",
-    "sha256": "7341cc7c96d1cc5cd2a8b7ae2e4cace9db134465b4b3a4d8fa1ef41fb898ca9c",
+    "sha256": "f64a83bd5e4c73bd400de70578c2118423847b49f658f2106a566bd92c6c4d38",
     "department": "mobile"
   },
   {
@@ -5828,7 +5828,7 @@
       "pt": "Use para links que abrem o app na tela certa: Android App Links verificados com assetlinks.json e autoVerify no intent-filter, Universal Links no iOS com apple-app-site-association e associated domains, esquemas próprios só como último recurso, fallback para o site quando o app não está instalado, validação dos parâmetros recebidos e teste de cada rota. Não use para notificações (mobile-push-notifications) nem para rotas da web (client-routing).",
       "en": "Links that open the right app screen: verified Android App Links with assetlinks.json and autoVerify, iOS Universal Links with apple-app-site-association, website fallback and validated parameters."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5839,7 +5839,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-deep-links/SKILL.md",
-    "sha256": "409c345f64a68815450200f396c26187e4eb1edd109b387ada753b583c24647c",
+    "sha256": "1032054b7a792de179fb184b5b237582b263ecc1619cf33b673f4ccb1394da97",
     "department": "mobile"
   },
   {
@@ -5851,7 +5851,7 @@
       "pt": "Use para apps móveis que funcionam sem internet e sincronizam depois: banco local como fonte da tela (Room ou SQLite), fila de alterações com id único para envio idempotente, envio em segundo plano com WorkManager quando há rede, resolução de conflito por regra explícita, migração do banco local, marca da última sincronização visível e testes em modo avião. Não use para armazenamento no navegador (client-side-storage) nem para SQLite embarcado em geral (embedded-sqlite).",
       "en": "Offline-first mobile apps: local database as source of truth, change queue with device-generated ids for idempotent sync, WorkManager background upload, explicit conflict rules, migrations and airplane-mode tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5862,7 +5862,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-offline-sync/SKILL.md",
-    "sha256": "e791cd4463653ce8c2660a2f5c91e96b9677a6bb9a2404e79a11c785dae9860f",
+    "sha256": "123c74de307cd73a94f5e723c846b6948b60e7209648a0ad753f7d39fd70b43b",
     "department": "mobile"
   },
   {
@@ -5874,7 +5874,7 @@
       "pt": "Use para publicar apps na Play Store e na App Store: faixas de teste da Play Console (interno, fechado, aberto) e TestFlight, lançamento gradual com porcentagem e pausa, versionCode e número do build crescentes, notas da versão, diretrizes de revisão da Apple e políticas da Play, resposta a rejeição e monitoramento depois de publicar. Não use para assinatura (android-signing) nem para a promoção genérica de artefatos (release-manager).",
       "en": "Publishing to Google Play and the App Store: test tracks and TestFlight, staged rollouts with pause criteria, increasing versionCode and build numbers, review guidelines, rejection handling and post-launch monitoring."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5885,7 +5885,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/app-store-release/SKILL.md",
-    "sha256": "7e7ca614052dd892c8e7652ff205073aeffc308d9efbfb1997f028dc6d65c182",
+    "sha256": "aa2a3ece35a7436c1410891aa86e9801cfc154b576756318b39f074ba928b57b",
     "department": "mobile"
   },
   {
@@ -5897,7 +5897,7 @@
       "pt": "Use para medir e corrigir desempenho de apps: tempo de inicialização (frio, morno e quente), ANR e thread principal bloqueada, quadros lentos na rolagem, memória e bateria, com Macrobenchmark e Baseline Profile no Android, Perfetto para rastros e Instruments no iOS, sempre em build de release em aparelho de entrada. Não use para desempenho da web (performance-engineering) nem para animações (motion-performance).",
       "en": "Measure and fix mobile performance: cold, warm and hot startup, ANRs and blocked main thread, slow frames, memory and battery, using Macrobenchmark, Baseline Profiles, Perfetto and Instruments on release builds."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5908,7 +5908,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-performance/SKILL.md",
-    "sha256": "d6a1866b0419f4940fa1e89fc09450f553d52e2785902699acbee5d425a077e5",
+    "sha256": "83fe5cae45db73958121b0180c54062daba8eda91ca93af75e4e0e681197db86",
     "department": "mobile"
   },
   {
@@ -5920,7 +5920,7 @@
       "pt": "Use para apps acessíveis no Android e iOS: nomes para leitores de tela (contentDescription, accessibilityLabel), ordem de foco do TalkBack e do VoiceOver, alvos de toque de 48 dp no Android e 44 pontos no iOS, texto que cresce com Dynamic Type e escala de fonte do sistema sem quebrar o layout, contraste, movimento reduzido e teste com Accessibility Scanner e leitor de tela ligado. Não use para acessibilidade web (accessibility-engineering).",
       "en": "Accessible Android and iOS apps: labels for TalkBack and VoiceOver, focus order, 48 dp and 44 pt touch targets, Dynamic Type and system font scaling, contrast, reduced motion and screen-reader testing."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5931,7 +5931,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-accessibility/SKILL.md",
-    "sha256": "dd536ba03cf70149662406a2feeaddd1732a9fa99e4d0073c6589a71fcdf51bd",
+    "sha256": "92d4e92784de31fcc6c3f69d74adeeb514e2da600f1d6eb671d7d024f4fedc8e",
     "department": "mobile"
   },
   {
@@ -5943,7 +5943,7 @@
       "pt": "Use para privacidade e permissões em apps: permissão em tempo de execução pedida no momento do uso e com alternativa se negada, localização aproximada quando basta, photo picker em vez de acesso a toda a galeria, minimização de dados, formulário Data safety da Play e rótulos de privacidade da App Store iguais ao que o app e os SDKs coletam, privacy manifest no iOS, App Tracking Transparency antes de rastrear e base legal pela LGPD revisada por pessoa responsável. Não use para retenção no banco (personal-data-retention).",
       "en": "Mobile privacy and permissions: runtime permissions at point of use, approximate location and photo picker, data minimization, Play Data safety and App Store privacy labels matching app and SDKs, privacy manifest, ATT and human legal review."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5954,7 +5954,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-privacy-permissions/SKILL.md",
-    "sha256": "33959ed34f4480a1fd181c9f409e11b73627da54c29ab5fa05b277b33ced49c3",
+    "sha256": "ab205b777d973f810e497831f497b1d88dd2b972ce4b822790bb24d137a802fd",
     "department": "mobile"
   },
   {
@@ -5966,7 +5966,7 @@
       "pt": "Use para testar apps móveis: pirâmide com testes de unidade, testes de interface com Espresso ou Compose no Android e XCUITest no iOS, matriz de aparelhos real (versões, tamanhos e fabricantes dos usuários), Firebase Test Lab ou nuvem de aparelhos no CI, testes instáveis isolados e corrigidos, capturas de tela comparadas e teste manual em aparelho real antes de publicar. Não use para testes da web (regression-testing) nem para desempenho (mobile-performance).",
       "en": "Testing mobile apps: unit tests, Espresso, Compose and XCUITest UI tests, a device matrix from real user data, Firebase Test Lab or device clouds in CI, flaky test handling, screenshots and a manual pre-release pass."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5977,7 +5977,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-testing/SKILL.md",
-    "sha256": "a44ddf981a2aa8a9e0bd2dc9597bf52697fca6026961b1f536d38ac94657296c",
+    "sha256": "f7196dbe113c13c3d8926dcb1805b5a07b58d6b6f16857e9f05f2aad2d34a2ec",
     "department": "mobile"
   },
   {
@@ -5989,7 +5989,7 @@
       "pt": "Use para entender por que o app fecha ou trava em produção: coleta de falhas com Crashlytics ou ferramenta equivalente, Android vitals (taxa de falhas e de ANR), envio de arquivos mapping do R8 e dSYM para pilhas legíveis, breadcrumbs sem dados pessoais, taxa sem falhas (crash-free) por versão, priorização por usuários afetados e alertas de regressão. Não use para medir desempenho em laboratório (mobile-performance).",
       "en": "Understand production crashes: Crashlytics or equivalent, Android vitals crash and ANR rates, R8 mapping and dSYM uploads, breadcrumbs without personal data, crash-free rate per version and regression alerts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6000,7 +6000,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-crash-monitoring/SKILL.md",
-    "sha256": "6878eb172cc48a308148e89bcfb213e2bdd790a1ec9d24b71f55d3e1340adc2a",
+    "sha256": "6300ea0c76f7414c01bac8910b221d4f446c53de10d35d05a8224e7641a18fec",
     "department": "mobile"
   },
   {
@@ -6012,7 +6012,7 @@
       "pt": "Use para vender produtos e assinaturas dentro do app: Google Play Billing e StoreKit 2, catálogo configurado nas lojas, verificação da compra no servidor antes de liberar o recurso, acknowledge da compra na Play em até 3 dias, restaurar compras, renovação, cancelamento, reembolso e notificações do servidor da loja, testes em sandbox e regras das lojas para conteúdo digital. Não use para pagamentos fora das lojas (payment-integration).",
       "en": "In-app products and subscriptions: Google Play Billing and StoreKit 2, server-side verification before granting access, acknowledging Play purchases within 3 days, restore, renewals, refunds, store server notifications and sandbox tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6023,7 +6023,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/in-app-purchases/SKILL.md",
-    "sha256": "ce5273d443a9d2b97f311398f1813d8bd6d54459577fd409f24ff5a194237237",
+    "sha256": "8a5d47ab48253d2fbe77afa8fbd6d34bcfb97470b2cd4d96a61a508572e162f9",
     "department": "mobile"
   },
   {
@@ -6035,7 +6035,7 @@
       "pt": "Use para guardar segredos e sessões no aparelho: tokens no Keychain do iOS e com chaves do Android Keystore, nunca em SharedPreferences ou UserDefaults sem criptografia, desbloqueio por biometria com BiometricPrompt e LocalAuthentication ligado a uma chave, exclusão do backup para dados sensíveis, limpeza ao sair da conta e postura em aparelho com root ou jailbreak. Não use para segredos do servidor nem para senhas no banco (database-security).",
       "en": "Secrets and sessions on device: Keychain on iOS and Android Keystore keys, never plaintext SharedPreferences, biometric unlock bound to a key, backup exclusion, full cleanup on sign-out and rooted-device posture."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6046,7 +6046,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mobile-secure-storage/SKILL.md",
-    "sha256": "88a0e9aa6ca4f7d77c624bb9fd05c684982e2a52d4f50f284a6af017b57618bf",
+    "sha256": "d4ad3a8cf5230cb7e48e0c665a09cceaed0f29311d04fafe39502c08d1a1e7d5",
     "department": "mobile"
   },
   {

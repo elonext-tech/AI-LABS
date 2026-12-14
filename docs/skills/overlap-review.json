@@ -2820,6 +2820,15 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "human-in-the-loop-approvals|security-auditor": {
+   "decision": "distinct",
+   "reason": "distintas: security-auditor revisa permissões de workflows do GitHub Actions num PR; human-in-the-loop-approvals desenha aprovações humanas em automações. security-auditor fica no top-3.",
+   "signals": {
+    "selection": "o workflow novo pede permissão de escrita sem motivo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

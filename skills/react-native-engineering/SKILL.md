@@ -3,7 +3,7 @@ name: react-native-engineering
 description: "Use para apps React Native: listas lentas (FlatList com keyExtractor, getItemLayout e itens memorizados), renderizações a mais, motor Hermes, nova arquitetura (Fabric e Turbo Module) e bibliotecas compatíveis, bundler Metro, Expo ou projeto nativo, atualização de versão com Upgrade Helper em passos pequenos e medição em build de release no aparelho. Não use para React na web (frontend) nem para a escolha geral de tecnologia (mobile-app-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · apps React Native"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ export function Lista({ produtos }) {
 - Sucesso: rolagem sem quadros perdidos no aparelho de entrada.
 - Falha esperada: com chave por índice, a reordenação mostra itens trocados no teste.
 - Limites: comportamento depende da versão do React Native e das bibliotecas.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça em build de release no aparelho.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** a tela e a lista.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a melhoria só aparecer em desenvolvimento.
 
 ## Referências
 

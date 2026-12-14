@@ -3,7 +3,7 @@ name: mobile-performance
 description: "Use para medir e corrigir desempenho de apps: tempo de inicialização (frio, morno e quente), ANR e thread principal bloqueada, quadros lentos na rolagem, memória e bateria, com Macrobenchmark e Baseline Profile no Android, Perfetto para rastros e Instruments no iOS, sempre em build de release em aparelho de entrada. Não use para desempenho da web (performance-engineering) nem para animações (motion-performance)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · desempenho mobile"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -80,6 +80,15 @@ class InicioBenchmark {
 - Sucesso: mediana dentro do orçamento e sem ANR novo.
 - Falha esperada: com leitura de disco na thread principal, o StrictMode acusa.
 - Limites: resultados variam com temperatura e bateria do aparelho.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça em build de release no aparelho de entrada.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** a inicialização e a tela lenta.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a medição vier só de debug.
 
 ## Referências
 
