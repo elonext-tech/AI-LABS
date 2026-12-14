@@ -3,7 +3,7 @@ name: mutation-testing
 description: "Use para medir se os testes realmente pegam bugs, além da cobertura: testes de mutação com Stryker, mutmut ou PIT, mutantes que alteram operadores e condições, pontuação de mutação, mutantes sobreviventes analisados um a um, asserções fortalecidas, mutantes equivalentes marcados, execução incremental só no código alterado e meta realista por módulo. Não use para medir cobertura de linhas (code-coverage-analysis) nem para escrever a primeira bateria de testes (automated-testing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · testes de mutação"
   department: "quality"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Não use para relatório de cobertura (`code-coverage-analysis`) nem para criar 
 - Sucesso: pontuação sobe após fortalecer asserções.
 - Falha esperada: teste sem asserção deixa mutante vivo.
 - Limites: custo alto; use em código crítico.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a mutação só nos arquivos alterados.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os módulos e a suíte.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a meta for 100% de mutantes mortos.
 
 ## Referências
 

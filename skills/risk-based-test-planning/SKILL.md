@@ -1,9 +1,9 @@
 ---
 name: risk-based-test-planning
-description: "Use para decidir o que testar primeiro quando o tempo é curto: plano de testes por risco, matriz de impacto e probabilidade por funcionalidade, prioridade pelos riscos altos, pirâmide de testes para escolher a camada, matriz de cobertura entre requisito e teste, critério de saída (exit criteria) combinado antes, riscos aceitos registrados e revisão depois do lançamento. Não use para escrever os testes (automated-testing) nem para testes exploratórios em sessão (exploratory-testing)."
+description: "Use para decidir o que testar primeiro quando o tempo é curto: plano de testes por risco para uma nova versão, matriz de impacto e probabilidade por funcionalidade, prioridade pelos riscos altos, pirâmide de testes para escolher a camada, matriz de cobertura entre requisito e teste, critério de saída (exit criteria) combinado antes, riscos aceitos registrados e revisão depois do lançamento. Não use para escrever os testes (automated-testing) nem para testes exploratórios em sessão (exploratory-testing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · plano de testes"
   department: "quality"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Critério de saída: 0 críticos abertos; todos os riscos ≥ 6 testados.
 - Sucesso: defeitos graves aparecem nos riscos previstos.
 - Falha esperada: risco alto sem teste bloqueia a saída.
 - Limites: avaliação de risco é julgamento; revise com a equipe.
+
+## Capacidades e verificação
+
+- **Com terminal:** monte a matriz de risco com o time e o critério de saída.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as funcionalidades e os riscos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o lançamento não tiver critério de saída combinado.
 
 ## Referências
 

@@ -1,9 +1,9 @@
 ---
 name: test-data-management
-description: "Use para que os testes tenham dados previsíveis e seguros: fábrica (factory) de dados com padrões válidos, fixture mínima por teste, isolamento por transação ou banco descartável, semente fixa para dados aleatórios, limpeza (cleanup) garantida, nenhum dado pessoal real e anonimização irreversível quando cópia da produção for inevitável. Não use para testes do banco e migrações em si (database-testing) nem para retenção de dados pessoais em produção (personal-data-retention)."
+description: "Use para que os testes tenham dados previsíveis e seguros: fábrica (factory) de dados com padrões válidos, fixture mínima por teste, isolamento (testes que não dependem de dados compartilhados que mudam) por transação ou banco descartável, semente fixa para dados aleatórios, limpeza (cleanup) garantida, nenhum dado pessoal real e anonimização irreversível quando cópia da produção for inevitável. Não use para testes do banco e migrações em si (database-testing) nem para retenção de dados pessoais em produção (personal-data-retention)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · dados de teste"
   department: "quality"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ def test_cliente_inativo_nao_compra(db_transacao):  # isolamento por transação
 - Sucesso: testes passam em qualquer ordem.
 - Falha esperada: dado pessoal real encontrado bloqueia o uso.
 - Limites: anonimização mal feita pode ser revertida; revise com quem cuida da privacidade.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode cada teste isolado e em ordem aleatória.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os dados e as fábricas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais como dados.
+- **Interrompa se:** a cópia da produção não estiver anonimizada.
 
 ## Referências
 

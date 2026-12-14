@@ -3,10 +3,10 @@ name: regression-testing
 description: "Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Testes · regressão de código"
   department: "quality"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Testes de regressão
 
@@ -74,6 +74,15 @@ Mudança de formato de data: inclua dados antigos já gravados, meia-noite em fu
 - Sucesso: na base com defeito o teste falha; na correção passa; a suíte não tem falhas novas.
 - Falha esperada: reverter só a correção faz o teste de regressão falhar de novo.
 - Limites: cobertura mede linhas executadas, não comportamentos verificados.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o teste que reproduz o defeito antes e depois da correção.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a mudança e seus consumidores.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** não houver revisão boa conhecida para comparar.
 
 ## Referências
 

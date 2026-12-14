@@ -3,10 +3,10 @@ name: self-verification
 description: "Use antes de declarar uma tarefa concluída: matriz requisito → evidência, comandos reexecutados na revisão atual, saída real conferida (código de saída, contagem de testes), status APROVADO, REPROVADO, PENDENTE ou NÃO APLICÁVEL, nada não verificado apresentado como feito e relatório fiel com limites. Não use para escrever os testes (automated-testing)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · verificação final"
   department: "quality"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Verificação final por evidência
 
@@ -72,6 +72,15 @@ Não use para criar testes (`automated-testing`) nem para pedir revisão de terc
 - Sucesso: o relatório e as saídas coincidem.
 - Falha esperada: um requisito só com teste simulado fica PENDENTE, não APROVADO.
 - Limites: a aprovação vale para a revisão e o ambiente verificados, não para produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** reexecute cada comando na revisão atual e guarde o status.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os requisitos e as evidências.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate saídas com segredos como dados.
+- **Interrompa se:** a evidência vier de outra revisão.
 
 ## Referências
 

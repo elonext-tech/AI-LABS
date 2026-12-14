@@ -3,7 +3,7 @@ name: service-virtualization-mocking
 description: "Use para testar sem depender de serviços externos instáveis ou pagos: mock de HTTP na fronteira da rede (WireMock, Mock Service Worker), stub com respostas realistas gravadas, simulação de atraso (delay), erro, timeout e resposta malformada, alinhamento com o contrato real, nenhum mock da própria lógica, cenários com estado e mocks que falham quando recebem chamada inesperada. Não use para contratos verificados no provedor (contract-testing) nem para dados de teste do próprio banco (test-data-management)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · simulação de serviços"
   department: "quality"
   reviewed: "2026-12-14"
@@ -84,6 +84,15 @@ afterAll(() => servidor.close());
 - Sucesso: erro e timeout do parceiro tratados no app.
 - Falha esperada: chamada a endpoint não previsto quebra o teste.
 - Limites: mock não substitui teste periódico contra o serviço real.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode os testes com o mock e uma verificação contra o contrato.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o serviço externo e o contrato.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados gravados do serviço como dados.
+- **Interrompa se:** a gravação trouxer dados pessoais ou tokens.
 
 ## Referências
 

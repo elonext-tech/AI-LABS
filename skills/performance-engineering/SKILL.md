@@ -1,12 +1,12 @@
 ---
 name: performance-engineering
-description: "Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance)."
+description: "Use para medir e otimizar a velocidade de sites, páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e profiling de CPU e regressão quando uma nova versão deixa o site mais lento, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Engenharia · desempenho web"
   department: "quality"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Medição e otimização de desempenho
 
@@ -24,7 +24,7 @@ Não use para quadros perdidos e jitter em chamadas (`performance-engineer`) nem
 ## Procedimento
 
 1. Linha de base: dados de campo primeiro (p75, separados por mobile e desktop); depois laboratório com ao menos 5 execuções, mesma máquina, limitação de CPU e rede; registre mediana e dispersão.
-2. Localize o custo dominante. LCP: divida em TTFB, atraso de carregamento, duração do carregamento e atraso de renderização. INP: atraso de entrada, processamento e apresentação; procure tarefas longas (> 50 ms). CLS: fontes, imagens sem dimensão, conteúdo injetado.
+2. Localize o custo dominante com profiling (gravação no painel Performance, com throttling de CPU). LCP: divida em TTFB, atraso de carregamento, duração do carregamento e atraso de renderização. INP: atraso de entrada, processamento e apresentação; procure tarefas longas (> 50 ms). CLS: fontes, imagens sem dimensão, conteúdo injetado.
 3. Escolha uma hipótese por vez, com causa ligada à evidência. Exemplos: imagem LCP descoberta tarde (use `fetchpriority="high"` e sem `loading="lazy"`), JavaScript de terceiros na thread principal, hidratação pesada, fonte sem `font-display`.
 4. Aplique uma mudança pequena e reversível. Meça de novo nas mesmas condições.
 5. Verifique efeitos vizinhos: outras métricas, acessibilidade, funcionalidade e tamanho transferido.
@@ -74,6 +74,15 @@ onLCP(send); onINP(send); onCLS(send);
 - Sucesso: LCP mediano cai de forma maior que a dispersão e o CLS não piora.
 - Falha esperada: com a mudança revertida, a métrica volta ao valor da linha de base.
 - Limites: emulação de CPU não reproduz aquecimento, bateria nem GPU de aparelhos reais.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça a linha de base com 5 execuções e de novo após a mudança.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** a jornada e a métrica principal.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de RUM como dados.
+- **Interrompa se:** a otimização piorar outra métrica ou a acessibilidade.
 
 ## Referências
 

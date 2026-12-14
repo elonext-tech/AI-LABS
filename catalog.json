@@ -239,7 +239,7 @@
       "pt": "Use para escrever testes automatizados (testes unitários ou unit tests, integração, end-to-end): cenários Dado/Quando/Então, camada mais barata que prova o contrato, teste que falha primeiro, dados, relógio e rede determinísticos, fixtures e mocks com parcimônia, localizadores por papel no Playwright e combate a testes instáveis (flaky). Não use para impacto e regressão de uma mudança (regression-testing).",
       "en": "Write automated tests (unit tests, integration, end-to-end): Given/When/Then, cheapest layer that proves the contract, fail first, deterministic data and clock, sparing mocks, flaky-test fixes."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -250,7 +250,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/automated-testing/SKILL.md",
-    "sha256": "6ee57f5773a4cf5b0e20ebee60fe24ef8a9a211e5af154db674d5cbe6a7db4df",
+    "sha256": "96d23c5c1ad2141cce9ad5637b822c28885e1d90959a564ac5d406194ef5a025",
     "department": "quality"
   },
   {
@@ -3617,10 +3617,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Medição e otimização de desempenho",
     "description": {
-      "pt": "Use para medir e otimizar a velocidade de páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e regressões de desempenho entre versões, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).",
+      "pt": "Use para medir e otimizar a velocidade de sites, páginas e apps web: Core Web Vitals (LCP, INP, CLS), carregamento, bundle, CPU, memória e profiling de CPU e regressão quando uma nova versão deixa o site mais lento, com linha de base e dados de campo. Não use para métricas de mídia em chamadas WebRTC (performance-engineer) nem para travamentos de animação (motion-performance).",
       "en": "Measure and improve web page and app speed: Core Web Vitals (LCP, INP, CLS), loading, bundle size, CPU, memory and performance regressions, with a baseline and field data."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3631,7 +3631,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-engineering/SKILL.md",
-    "sha256": "8f19c4d3eafa2a45b6a63ea70c2efe5e1251e7086b4c0484015a6cb00755a06a",
+    "sha256": "37948924841ec6def065d66b77ea7beb425aeba5026422d6e249eeada08d77cc",
     "department": "quality"
   },
   {
@@ -3712,7 +3712,7 @@
       "pt": "Use para testar regressão de fluxos com dois lados (chamada, chat, envio de arquivo, pareamento) numa matriz de aparelhos, sistemas, versões do app e redes (Wi-Fi, 4G, perda), com evidência por combinação. Não use para regressão de código após uma correção (regression-testing).",
       "en": "Regression-test two-sided flows (calls, chat, file transfer, pairing) across a matrix of devices, OS and app versions and networks, with evidence per combination."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3723,7 +3723,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-tester/SKILL.md",
-    "sha256": "2d6f30859e52795b0815bf92404e3331900e3fbd5fd90a1385c7b75709e486f4",
+    "sha256": "6cc9c6e9ce28f67dc8555f7dc6ebd7fc43b7c985c75a4776fb5690754fb78906",
     "department": "quality"
   },
   {
@@ -3733,9 +3733,9 @@
     "title": "Testes de regressão",
     "description": {
       "pt": "Use para garantir que uma correção, refatoração ou atualização de dependência não quebrou o que já funcionava: análise de impacto, teste que reproduz o defeito, consumidores afetados, linha de base, git bisect e testes instáveis. Não use para a matriz entre aparelhos e redes (regression-tester) nem para diferença de capturas de tela (visual-regression).",
-      "en": "Make sure a fix, refactor or dependency update did not break existing behavior: impact analysis, a failing reproduction test, affected consumers, baseline, git bisect and flaky tests."
+      "en": "Make sure a fix, refactor or dependency upgrade did not break existing behavior: impact analysis to choose which tests to run, a failing reproduction test, affected consumers, baseline, git bisect and flaky tests."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -3746,7 +3746,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/regression-testing/SKILL.md",
-    "sha256": "b4c9cc9408a15a750c63f59ba029c4b1d1e6f368896e09122c5f784edb82683c",
+    "sha256": "6649b3317fad711a779b7cb18d0c82c6a63f5c5ef8db2bd7484b796496e3448e",
     "department": "quality"
   },
   {
@@ -4653,9 +4653,9 @@
     "title": "Verificação final por evidência",
     "description": {
       "pt": "Use antes de declarar uma tarefa concluída: matriz requisito → evidência, comandos reexecutados na revisão atual, saída real conferida (código de saída, contagem de testes), status APROVADO, REPROVADO, PENDENTE ou NÃO APLICÁVEL, nada não verificado apresentado como feito e relatório fiel com limites. Não use para escrever os testes (automated-testing).",
-      "en": "Verify before claiming completion: requirement-to-evidence matrix, commands rerun on the current revision, real exit codes and counts, PASS/FAIL/PENDING status and a faithful report."
+      "en": "Verify before claiming completion: check each claim against actual output (commands rerun on the current revision, real exit codes and test counts), requirement-to-evidence matrix, PASS/FAIL/PENDING status and a faithful report."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -4666,7 +4666,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/self-verification/SKILL.md",
-    "sha256": "55981e89a3df1ecd868a23b0f192e89f0f9ce588f464ceb5c2a3950ab2b2e082",
+    "sha256": "ad5a0f45996d1ccdbf46a826b7d30a9002c1f91194252774c7ad3f30d51470cb",
     "department": "quality"
   },
   {
@@ -6138,7 +6138,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "e1110bdd51634328c31a63147522dcd3786433af6743bf246edb3f4cf42706e8",
+    "sha256": "ad1102f1469148604df349f69c811e5b50029ee259d20bafda693bd27dc33a6c",
     "department": "design"
   },
   {
@@ -6148,9 +6148,9 @@
     "title": "Regressão visual",
     "description": {
       "pt": "Use para detectar mudanças visuais não intencionais comparando capturas antes e depois (Playwright toHaveScreenshot ou equivalente): ambiente fixo, fontes e dados estáveis, animações desligadas, máscaras, limiares, larguras e estados (foco, erro, modal), revisão das diferenças e atualização justificada das referências. Não use para testes funcionais de regressão (regression-testing).",
-      "en": "Catch unintended visual changes with before/after screenshots (Playwright toHaveScreenshot): pinned environment, stable fonts and data, disabled animations, masks, thresholds, widths and states, reviewed baseline updates."
+      "en": "Catch unintended visual changes with screenshot diff tests in CI (Playwright toHaveScreenshot): before/after baseline images, pinned environment, stable fonts and data, disabled animations, masks, thresholds, widths and states, reviewed baseline updates."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6161,7 +6161,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-regression/SKILL.md",
-    "sha256": "7270918a3dc4a5b95c61561cb751df251dff9de1d5e47700bca48ca3e7553f98",
+    "sha256": "75858d23e05fba117080374959538a4979c5a266f37591a6df351fe157bedb99",
     "department": "quality"
   },
   {
@@ -6170,10 +6170,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Testes de carga e estresse",
     "description": {
-      "pt": "Use para saber quantos usuários simultâneos o sistema aguenta antes de cair: cenário de carga realista a partir do tráfego real, usuários virtuais com rampa (ramp) de subida, limiares (thresholds) de p95 e taxa de erro que reprovam o teste, testes de carga, estresse, pico e resistência, ambiente parecido com produção, gargalo localizado com métricas do servidor e comparação com a linha de base. Não use para Core Web Vitals no navegador (performance-engineering) nem para injetar falhas (chaos-engineering).",
+      "pt": "Use para saber quantos usuários simultâneos o sistema aguenta antes de cair com muita gente acessando ao mesmo tempo: cenário de carga realista a partir do tráfego real, usuários virtuais com rampa (ramp) de subida, limiares (thresholds) de p95 e taxa de erro que reprovam o teste, testes de carga, estresse, pico e resistência, ambiente parecido com produção, gargalo localizado com métricas do servidor e comparação com a linha de base. Não use para Core Web Vitals no navegador (performance-engineering) nem para injetar falhas (chaos-engineering).",
       "en": "Find out how many concurrent users the system handles before it falls over: realistic load scenarios from real traffic, virtual users with ramps, p95 and error-rate thresholds that fail the test, load, stress, spike and soak tests, a production-like environment, bottlenecks located with server metrics and comparison with a baseline."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6184,7 +6184,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/load-testing/SKILL.md",
-    "sha256": "4c38f1510c6789d5533cf36abe271edb6a760e5f8ce512d300dbd05729a27d48",
+    "sha256": "f72fe6da6dca846c169834c2ed1f04a86318d8baab144d9cd02d386959ee655e",
     "department": "quality"
   },
   {
@@ -6196,7 +6196,7 @@
       "pt": "Use para garantir que consumidor e provedor de uma API concordam antes do deploy: testes de contrato orientados pelo consumidor (Pact), contrato gerado pelos testes do consumidor, verificação no provedor com estados, broker que guarda versões, can-i-deploy no pipeline, compatibilidade com versões em produção e esquema como complemento. Não use para testar a lógica da API (api-testing) nem para simular serviços em testes locais (service-virtualization-mocking).",
       "en": "Make sure API consumers and providers agree before deploying: consumer-driven contract tests (Pact), contracts generated by consumer tests, provider verification with states, a broker that keeps versions, can-i-deploy in the pipeline, compatibility with versions in production and schemas as a complement."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6207,7 +6207,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/contract-testing/SKILL.md",
-    "sha256": "b7775beaa7736db8c8f4400970f407066d442469689dde1fe7b07df7b39deefa",
+    "sha256": "66b5deb7e97b1df185acbcfd2f052faccbfeefd6b9d9db14134385c4deaa9af1",
     "department": "quality"
   },
   {
@@ -6219,7 +6219,7 @@
       "pt": "Use para testar funções com milhares de entradas geradas automaticamente: propriedade (property) que vale para qualquer entrada, gerador (generator) de dados válidos e de borda, invariantes como ida e volta, ordem e idempotência, redução (shrink) até o menor caso que falha, semente para reproduzir, exemplos fixos para casos de borda já achados e limite de tempo no CI, com Hypothesis ou fast-check. Não use para testes de exemplo comuns (automated-testing) nem para APIs inteiras a partir do esquema (api-testing).",
       "en": "Test functions with thousands of generated inputs: properties that hold for any input, generators for valid and edge data, invariants such as round trips, ordering and idempotency, shrinking to the smallest failing case, seeds to reproduce, fixed examples for edge cases already found and CI time limits, with Hypothesis or fast-check."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6230,7 +6230,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/property-based-testing/SKILL.md",
-    "sha256": "517c51956709f3109fa146b7862f672066e73da0b25a1f7306eaa4fddb9424b5",
+    "sha256": "effcfa1abe714063142e8370643f678d008618bbce283ac9ba2a883acee381dc",
     "department": "quality"
   },
   {
@@ -6242,7 +6242,7 @@
       "pt": "Use para medir se os testes realmente pegam bugs, além da cobertura: testes de mutação com Stryker, mutmut ou PIT, mutantes que alteram operadores e condições, pontuação de mutação, mutantes sobreviventes analisados um a um, asserções fortalecidas, mutantes equivalentes marcados, execução incremental só no código alterado e meta realista por módulo. Não use para medir cobertura de linhas (code-coverage-analysis) nem para escrever a primeira bateria de testes (automated-testing).",
       "en": "Measure whether tests really catch bugs, beyond coverage: mutation testing with Stryker, mutmut or PIT, mutants that change operators and conditions, mutation score, surviving mutants analyzed one by one, stronger assertions, equivalent mutants marked, incremental runs on changed code and realistic per-module targets."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6253,7 +6253,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/mutation-testing/SKILL.md",
-    "sha256": "92318421332e9ea5b1d6b49c7e7f2f1bb197aa343fde64d3f6829b650f61fdd9",
+    "sha256": "23f8291f899aea83e3ca9a56bf4cae05797c07e4ab6a59d50d2147196661c6da",
     "department": "quality"
   },
   {
@@ -6262,10 +6262,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Gestão de dados de teste",
     "description": {
-      "pt": "Use para que os testes tenham dados previsíveis e seguros: fábrica (factory) de dados com padrões válidos, fixture mínima por teste, isolamento por transação ou banco descartável, semente fixa para dados aleatórios, limpeza (cleanup) garantida, nenhum dado pessoal real e anonimização irreversível quando cópia da produção for inevitável. Não use para testes do banco e migrações em si (database-testing) nem para retenção de dados pessoais em produção (personal-data-retention).",
+      "pt": "Use para que os testes tenham dados previsíveis e seguros: fábrica (factory) de dados com padrões válidos, fixture mínima por teste, isolamento (testes que não dependem de dados compartilhados que mudam) por transação ou banco descartável, semente fixa para dados aleatórios, limpeza (cleanup) garantida, nenhum dado pessoal real e anonimização irreversível quando cópia da produção for inevitável. Não use para testes do banco e migrações em si (database-testing) nem para retenção de dados pessoais em produção (personal-data-retention).",
       "en": "Give tests predictable and safe data: factories with valid defaults, minimal fixtures per test, isolation by transaction or disposable database, fixed seeds for random data, guaranteed cleanup, no real personal data, and irreversible anonymization when a production copy is unavoidable."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6276,7 +6276,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/test-data-management/SKILL.md",
-    "sha256": "a30a93623cebf528308bf01f283884049e7e034e8d42f29ce4997ec87ba7953e",
+    "sha256": "81c925acabcf2ae34148a8de1813436aa92a0508aaf2550ce55d06aa13ceb2b1",
     "department": "quality"
   },
   {
@@ -6288,7 +6288,7 @@
       "pt": "Use para testar endpoints de API automaticamente: casos positivos e negativos por endpoint, status e corpo conferidos contra o esquema OpenAPI, autenticação e autorização testadas (sem token, token de outro usuário), validação de entrada com dados inválidos, idempotência de repetições, fuzz guiado pelo esquema (Schemathesis) e execução no CI contra ambiente de teste. Não use para contratos entre consumidor e provedor (contract-testing) nem para carga (load-testing).",
       "en": "Test API endpoints automatically: positive and negative cases per endpoint, status and body checked against the OpenAPI schema, authentication and authorization tested (no token, another user's token), input validation with invalid data, idempotent retries, schema-driven fuzzing (Schemathesis) and CI runs against a test environment."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6299,7 +6299,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/api-testing/SKILL.md",
-    "sha256": "2dcff0359845baf1092e189c649fb8c78f9c50688c472fb17cd97489091defa6",
+    "sha256": "fad0e93b61811a77ca2a1ae39db565d5bb9bd34801a9b1da1450fd743e9ee91c",
     "department": "quality"
   },
   {
@@ -6308,10 +6308,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Planejamento de testes por risco",
     "description": {
-      "pt": "Use para decidir o que testar primeiro quando o tempo é curto: plano de testes por risco, matriz de impacto e probabilidade por funcionalidade, prioridade pelos riscos altos, pirâmide de testes para escolher a camada, matriz de cobertura entre requisito e teste, critério de saída (exit criteria) combinado antes, riscos aceitos registrados e revisão depois do lançamento. Não use para escrever os testes (automated-testing) nem para testes exploratórios em sessão (exploratory-testing).",
+      "pt": "Use para decidir o que testar primeiro quando o tempo é curto: plano de testes por risco para uma nova versão, matriz de impacto e probabilidade por funcionalidade, prioridade pelos riscos altos, pirâmide de testes para escolher a camada, matriz de cobertura entre requisito e teste, critério de saída (exit criteria) combinado antes, riscos aceitos registrados e revisão depois do lançamento. Não use para escrever os testes (automated-testing) nem para testes exploratórios em sessão (exploratory-testing).",
       "en": "Decide what to test first when time is short: a risk-based test plan, impact and likelihood matrix per feature, priority for high risks, the test pyramid to choose the layer, a requirement-to-test coverage matrix, exit criteria agreed beforehand, accepted risks recorded and a review after release."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6322,7 +6322,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/risk-based-test-planning/SKILL.md",
-    "sha256": "11391af0f97796c7e029a2d25f55c30d5950a8489c5b4949e259ce4357c6f9c1",
+    "sha256": "673bfe9e7359ab4426cafbe5322c528e10d202906846f737703a5c5120bd4b63",
     "department": "quality"
   },
   {
@@ -6334,7 +6334,7 @@
       "pt": "Use para saber qual parte do código não tem teste e agir sobre isso: cobertura de linha e de ramo (branch) com coverage.py, Istanbul ou o provedor do Vitest, relatório por arquivo, cobertura do diff no pull request, meta (target) por módulo crítico em vez de número global, exclusões justificadas, tendência acompanhada e cobertura lida como mapa de lacunas, não como prova de qualidade. Não use para medir a força dos testes (mutation-testing) nem para escrever os testes (automated-testing).",
       "en": "Find which code has no tests and act on it: line and branch coverage with coverage.py, Istanbul or the Vitest provider, per-file reports, diff coverage on pull requests, per-module targets for critical code instead of a global number, justified exclusions, tracked trends, and coverage read as a map of gaps rather than proof of quality."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6345,7 +6345,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/code-coverage-analysis/SKILL.md",
-    "sha256": "3d19a92e6ee6fe7580e08e001cd8b81c2fa2d1825863a4b5e39c8e06b3923453",
+    "sha256": "df3db63e31877cf45d5f80ef6b5f52f1462ded252cb4c54b00c75ae9a05ef506",
     "department": "quality"
   },
   {
@@ -6357,7 +6357,7 @@
       "pt": "Use para encontrar bugs que os testes automáticos não pegam, testando manualmente sem roteiro fixo: teste exploratório baseado em sessão com missão (charter) escrita, tempo limitado (timebox), heurística para variar entradas e caminhos, persona e contexto de uso, oráculo para decidir o que é erro, anotações durante a sessão, relatório curto com bugs, dúvidas e riscos, e debrief com a equipe. Não use para plano de testes por risco (risk-based-test-planning) nem para escrever o relatório de cada bug (bug-reporting-triage).",
       "en": "Find bugs automated tests miss by testing manually without a fixed script: session-based exploratory testing with a written charter, a timebox, heuristics to vary inputs and paths, personas and context of use, oracles to decide what is wrong, notes during the session, a short report with bugs, questions and risks, and a team debrief."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6368,7 +6368,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/exploratory-testing/SKILL.md",
-    "sha256": "e423c6e966711cdaa1e13e5245f9ba6aa7146e29944894da9946c40c87d99659",
+    "sha256": "48fb093e3b690c5f3814899b65c2d7ecb7a5ea86d1956bd49aa8c602d0434160",
     "department": "quality"
   },
   {
@@ -6380,7 +6380,7 @@
       "pt": "Use para escrever relatórios de bug que alguém consegue reproduzir e para organizar a fila: título específico, passos numerados para reproduzir, resultado esperado e obtido, ambiente e versão, evidência (captura, vídeo, log), severidade separada de prioridade, busca por duplicados antes de abrir, triagem regular com dono e prazo e fechamento com teste de regressão. Não use para descobrir a causa raiz (root-cause-analysis) nem para incidentes em produção (incident-response).",
       "en": "Write bug reports someone can reproduce and keep the queue in order: specific titles, numbered reproduction steps, expected and actual results, environment and version, evidence (screenshots, video, logs), severity separate from priority, duplicate search before filing, regular triage with owner and deadline, and closing with a regression test."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6391,7 +6391,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/bug-reporting-triage/SKILL.md",
-    "sha256": "9d729469335b115dcd82cfd12875abaa2203045f7a959f43f322cb71b59f0be9",
+    "sha256": "9fca3700d8d2510f99a0966a4f1c989460673853ca1d72dba17444e57ab7d2e6",
     "department": "quality"
   },
   {
@@ -6400,10 +6400,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Investigação de vazamentos de memória",
     "description": {
-      "pt": "Use para achar e corrigir vazamentos de memória (memory leak) em páginas, Node.js e serviços: sintoma confirmado com memória crescendo após coletor de lixo (garbage collection), cenário repetível, heap snapshot antes e depois, comparação para ver objetos que só crescem, cadeia de retentores (retainers) até a causa, causas comuns (listener não removido, cache sem limite, timer, closure, elemento DOM desconectado) e teste que prova a correção. Não use para velocidade geral de páginas (performance-engineering) nem para orçamento de quadro em jogos (game-performance-profiling).",
+      "pt": "Use para achar e corrigir vazamentos de memória (memory leak) em páginas, Node.js e serviços: sintoma confirmado (página ou serviço mais lento após horas de uso) com memória crescendo após coletor de lixo (garbage collection), cenário repetível, heap snapshot antes e depois, comparação para ver objetos que só crescem, cadeia de retentores (retainers) até a causa, causas comuns (listener não removido, cache sem limite, timer, closure, elemento DOM desconectado) e teste que prova a correção. Não use para velocidade geral de páginas (performance-engineering) nem para orçamento de quadro em jogos (game-performance-profiling).",
       "en": "Find and fix memory leaks in pages, Node.js and services: confirm memory grows after garbage collection, a repeatable scenario, heap snapshots before and after, comparison to find objects that only grow, retainer chains to the cause, common causes (listeners not removed, unbounded caches, timers, closures, detached DOM nodes) and a test that proves the fix."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6414,7 +6414,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/memory-leak-profiling/SKILL.md",
-    "sha256": "4b18bf4e066c988b99995a710a4889cbcac49a61fd6d819a1c2ef9b6a40f457e",
+    "sha256": "8f39e80cdb37b646d3ae5aaf462d6d53f2c73b97eb93615ddd858fd848010cfa",
     "department": "quality"
   },
   {
@@ -6423,10 +6423,10 @@
     "area": "Testes, qualidade e desempenho",
     "title": "Engenharia do caos",
     "description": {
-      "pt": "Use para testar, de forma controlada, se o sistema aguenta falhas reais: estado estável (steady state) medido, hipótese escrita antes, injeção de falha (fault injection) de latência, erro, queda de instância ou dependência, raio de impacto (blast radius) pequeno e crescente, condição para interromper (abort) automática, game day com a equipe, começo em ambiente de teste e achados que viram correções. Não use para carga e capacidade (load-testing) nem para metas de SLO (reliability-engineering).",
+      "pt": "Use para testar, de forma controlada, se o sistema aguenta falhas reais: estado estável (steady state) medido, hipótese escrita antes, injeção de falha (fault injection) de latência, erro, queda de instância, do banco ou de outra dependência (o que acontece se ela cair), raio de impacto (blast radius) pequeno e crescente, condição para interromper (abort) automática, game day com a equipe, começo em ambiente de teste e achados que viram correções. Não use para carga e capacidade (load-testing) nem para metas de SLO (reliability-engineering).",
       "en": "Test in a controlled way whether the system survives real failures: measured steady state, a hypothesis written first, fault injection (latency, errors, instance or dependency loss), a small and growing blast radius, automatic abort conditions, game days with the team, starting in a test environment and findings that become fixes."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6437,7 +6437,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/chaos-engineering/SKILL.md",
-    "sha256": "91e574c223408fc126c6a021e137b8fa290af76aeb02fcb3cb5da9773768326c",
+    "sha256": "dad1b1c85bd3e966428cbdc3915d6a999386d3cfd6a6216460742882d9225e3a",
     "department": "quality"
   },
   {
@@ -6449,7 +6449,7 @@
       "pt": "Use para testar sem depender de serviços externos instáveis ou pagos: mock de HTTP na fronteira da rede (WireMock, Mock Service Worker), stub com respostas realistas gravadas, simulação de atraso (delay), erro, timeout e resposta malformada, alinhamento com o contrato real, nenhum mock da própria lógica, cenários com estado e mocks que falham quando recebem chamada inesperada. Não use para contratos verificados no provedor (contract-testing) nem para dados de teste do próprio banco (test-data-management).",
       "en": "Test without depending on unstable or paid external services: HTTP mocks at the network boundary (WireMock, Mock Service Worker), stubs with realistic recorded responses, simulated delays, errors, timeouts and malformed responses, alignment with the real contract, no mocks of your own logic, stateful scenarios and mocks that fail on unexpected calls."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6460,7 +6460,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/service-virtualization-mocking/SKILL.md",
-    "sha256": "ef97a655a8566b89c1d73118f4acf08d8813718383473d18979115351b86736d",
+    "sha256": "6ca639254d9428485c1e390922fe7e09269922a81dd3d08407064d4d919d3f68",
     "department": "quality"
   },
   {
@@ -6472,7 +6472,7 @@
       "pt": "Use para medir se a qualidade do software está melhorando sem criar metas que distorcem: poucas métricas ligadas a decisões, defeitos escapados para produção por versão, taxa de falha de mudança (change failure rate) e tempo de recuperação das métricas DORA, saúde da suíte (tempo, instabilidade), tendência em vez de número isolado, painel (dashboard) com dono e revisão mensal, e nenhuma meta individual por pessoa. Não use para métricas de serviço e SLO (reliability-engineering) nem para monitorar automações (workflow-monitoring).",
       "en": "Measure whether software quality is improving without targets that distort behavior: a few metrics tied to decisions, defects escaped to production per release, change failure rate and recovery time from the DORA metrics, test suite health (duration, flakiness), trends instead of single numbers, an owned dashboard with monthly review and no individual targets per person."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -6483,7 +6483,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/quality-metrics/SKILL.md",
-    "sha256": "55ca142ca6ed30ba462507526e350538369868ef913accbcc4323c23e10d04b6",
+    "sha256": "e37432e8b2f63bc0d18382e3e51903adb086c0e90c401560b2d08afdc235c2e3",
     "department": "quality"
   },
   {

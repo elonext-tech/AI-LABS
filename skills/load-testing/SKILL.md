@@ -1,9 +1,9 @@
 ---
 name: load-testing
-description: "Use para saber quantos usuários simultâneos o sistema aguenta antes de cair: cenário de carga realista a partir do tráfego real, usuários virtuais com rampa (ramp) de subida, limiares (thresholds) de p95 e taxa de erro que reprovam o teste, testes de carga, estresse, pico e resistência, ambiente parecido com produção, gargalo localizado com métricas do servidor e comparação com a linha de base. Não use para Core Web Vitals no navegador (performance-engineering) nem para injetar falhas (chaos-engineering)."
+description: "Use para saber quantos usuários simultâneos o sistema aguenta antes de cair com muita gente acessando ao mesmo tempo: cenário de carga realista a partir do tráfego real, usuários virtuais com rampa (ramp) de subida, limiares (thresholds) de p95 e taxa de erro que reprovam o teste, testes de carga, estresse, pico e resistência, ambiente parecido com produção, gargalo localizado com métricas do servidor e comparação com a linha de base. Não use para Core Web Vitals no navegador (performance-engineering) nem para injetar falhas (chaos-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Qualidade · testes de carga"
   department: "quality"
   reviewed: "2026-12-14"
@@ -88,6 +88,15 @@ export default function () {
 - Sucesso: limiares atendidos na carga esperada.
 - Falha esperada: estresse mostra o ponto de quebra e o gargalo.
 - Limites: ambiente de teste nunca é idêntico à produção.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o teste de carga em ambiente parecido com produção.
+- **Sem terminal:** entregue os testes e o plano marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o cenário e os limiares.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de carga sintéticos como dados.
+- **Interrompa se:** o teste precisar rodar contra produção sem autorização.
 
 ## Referências
 
