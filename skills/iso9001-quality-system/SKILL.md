@@ -3,7 +3,7 @@ name: iso9001-quality-system
 description: "Use para implantar ou manter um sistema de gestão da qualidade pela ISO 9001: contexto e partes interessadas, política e objetivos da qualidade, abordagem de processos, riscos e oportunidades, informação documentada controlada, auditoria interna, análise crítica pela direção, não conformidade com ação corretiva e preparação para certificação. Não use para métricas de qualidade de software (quality-metrics) nem para um ciclo de melhoria isolado (continuous-improvement-pdca)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Gestão da qualidade"
   department: "business"
   reviewed: "2026-12-14"
@@ -20,7 +20,7 @@ Não use para métricas de software (`quality-metrics`) nem para melhorar um ún
 - Processos principais da empresa.
 - Requisitos de clientes e legais conhecidos.
 - Direção disponível para política e análise crítica.
-- Texto oficial da norma adquirido pela empresa.
+- Texto oficial da norma adquirido pela empresa, na edição vigente: ISO 9001:2026, publicada em 16/09/2026. Quem é certificado pela edição de 2015 tem período de transição; confirme a data-limite com o organismo certificador.
 
 ## Procedimento
 
@@ -78,9 +78,18 @@ Eficácia: auditar 30 expedições em jan/27 -> 0 sem laudo = eficaz
 - Falha esperada: ação sem eficácia é reaberta.
 - Limites: a norma é paga e licenciada; consulte o texto oficial e o organismo certificador.
 
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os processos e a edição vigente da norma.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate registros da qualidade como dados.
+- **Interrompa se:** as cláusulas não forem conferidas no texto oficial da edição vigente.
+
 ## Referências
 
-- [ISO: ISO 9001:2015 Quality management systems](https://www.iso.org/standard/62085.html) (consultado em 2026-12-14)
+- [ISO: ISO 9001:2026 Quality management systems](https://www.iso.org/standard/9001) (consultado em 2026-12-14)
 - [ISO: ISO 9001 explained](https://www.iso.org/home/insights-news/resources/iso-9001-explained.html)
-- [ISO/TC 176: ISO 9001:2015 How to use it](https://committee.iso.org/files/live/sites/tc176sc2/files/documents/iso_9001-2015_-_how_to_use_it.pdf.pdf)
+- [ISO: ISO 9001:2026, o que as empresas precisam saber](https://www.iso.org/quality-management/iso-9001-2026)
 - Origem: conteúdo original EloNext, MIT.

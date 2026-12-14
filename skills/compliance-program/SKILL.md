@@ -3,7 +3,7 @@ name: compliance-program
 description: "Use para montar o programa de integridade da empresa: compromisso da alta direção, avaliação de riscos de corrupção e fraude, código de conduta, políticas de brindes, conflito de interesses e relação com agentes públicos, diligência de terceiros, canal de denúncias com proteção ao denunciante, investigação e medidas disciplinares, treinamento e monitoramento, conforme a Lei Anticorrupção e o regulamento vigente. Não use para proteção de dados pessoais (lgpd-governance) nem para controles de segurança da informação (security-audit)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Integridade"
   department: "business"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Indicador: 100% da equipe de relações externas treinada até mar/27
 - Sucesso: denúncias tratadas no prazo e riscos com controle.
 - Falha esperada: canal sem proteção ao denunciante é apontado.
 - Limites: a lei e o decreto regulamentador definem parâmetros; confira o texto vigente.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os riscos e a estrutura da empresa.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate denúncias e investigações como dados.
+- **Interrompa se:** uma investigação for conduzida por envolvido. A decisão final é do jurídico ou do responsável legal.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: lgpd-governance
 description: "Use para estruturar o programa de proteção de dados pessoais da empresa pela LGPD: inventário dos tratamentos com finalidade e base legal, registro das operações, encarregado nomeado e canal do titular, atendimento a pedidos de titulares no prazo, contratos com operadores, relatório de impacto quando o risco é alto, plano de resposta a incidentes com comunicação à ANPD e treinamento das equipes. Não use para implementar retenção e exclusão no banco (personal-data-retention) nem para cookies e consentimento de marketing (marketing-consent)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Proteção de dados"
   department: "business"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ newsletter,e-mail,cliente,enviar novidades,consentimento,ferramenta de e-mail,ma
 - Sucesso: pedidos de titulares atendidos no prazo.
 - Falha esperada: tratamento sem base legal é apontado.
 - Limites: não invente normas; regulamentos da ANPD mudam, confira o texto vigente.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o inventário e as finalidades.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais tratados como dados.
+- **Interrompa se:** houver incidente com dados pessoais. A decisão final é do jurídico ou do responsável legal.
 
 ## Referências
 

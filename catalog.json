@@ -745,7 +745,7 @@
       "pt": "Use para desenhar ou revisar o modelo de negócio em uma página com o Business Model Canvas: segmentos de clientes, proposta de valor, canais, relacionamento, fontes de receita, recursos, atividades e parcerias principais e estrutura de custos, com hipóteses marcadas para testar com clientes reais. Não use para o plano de negócios completo com projeções (business-plan) nem para análise de forças e fraquezas (strategic-planning-swot).",
       "en": "Design or review the business model on a single canvas with the Business Model Canvas: customer segments, value proposition, channels, customer relationships, revenue streams, key resources, activities and partners and cost structure, with assumptions flagged for testing with real customers."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -756,7 +756,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/business-model-canvas/SKILL.md",
-    "sha256": "4aee4d9115ab6336b20d4e1e6b212993996712fffdf767d791196bd023b0a13e",
+    "sha256": "d663e06df1f7d3ccd6f730a695cfde40fb8fa008e15de0655c12051a6ce9bfee",
     "department": "business"
   },
   {
@@ -768,7 +768,7 @@
       "pt": "Use para elaborar o plano de negócios de uma empresa nova ou de uma expansão: sumário executivo, análise de mercado com fontes, plano de marketing e operacional, investimento inicial, capital de giro, projeção de receitas e despesas em cenários, ponto de equilíbrio e prazo de retorno, seguindo o roteiro do Sebrae. Não use para o resumo do modelo em uma página (business-model-canvas) nem para o orçamento anual de uma empresa que já opera.",
       "en": "Write the business plan for a new company or an expansion: executive summary, market analysis with sources, marketing and operations plans, initial investment, working capital, revenue and expense projections in scenarios, break-even point and payback period, following the Sebrae outline."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -779,7 +779,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/business-plan/SKILL.md",
-    "sha256": "5f0b89d3cf35df119ffc9261a04737bc83f757bd8c7861356458863aeae88179",
+    "sha256": "759e0d791071bd577edcf51b090f51760b377ff53084fdb500565b014db9ceb6",
     "department": "business"
   },
   {
@@ -791,7 +791,7 @@
       "pt": "Use para o planejamento estratégico anual da empresa: missão e visão revisadas, análise SWOT (matriz FOFA) com forças e fraquezas internas e oportunidades e ameaças externas baseadas em fatos, cruzamento das quatro áreas para gerar estratégias, poucas prioridades do ano com dono e prazo e revisão trimestral. Não use para indicadores em quatro perspectivas (balanced-scorecard) nem para metas trimestrais de equipe (okr-goal-setting).",
       "en": "Run the company's annual strategic planning: reviewed mission and vision, a SWOT analysis with internal strengths and weaknesses and external opportunities and threats based on facts, crossing the four areas into strategies, a few yearly priorities with an owner and deadline and quarterly review."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -802,7 +802,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/strategic-planning-swot/SKILL.md",
-    "sha256": "dd8922ecab6d2f83adda76a1f426302b930cb31388c5846520a695ceb9e66bcc",
+    "sha256": "328393bef211ca9d1e5d83f873a7673c08c6933454f4085951cffef5e28692ed",
     "department": "business"
   },
   {
@@ -814,7 +814,7 @@
       "pt": "Use para traduzir a estratégia em indicadores equilibrados com o Balanced Scorecard: quatro perspectivas (financeira, clientes, processos internos, aprendizado e crescimento), mapa estratégico com relações de causa e efeito, poucos indicadores com fórmula, fonte, meta e dono, iniciativas ligadas a cada objetivo e reunião mensal de acompanhamento. Não use para a análise SWOT (strategic-planning-swot) nem para métricas de qualidade de software (quality-metrics).",
       "en": "Turn strategy into balanced indicators with the Balanced Scorecard: four perspectives (financial, customer, internal processes, learning and growth), a strategy map with cause and effect, few indicators with formula, source, target and owner, initiatives tied to each objective and a monthly review meeting."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -825,7 +825,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/balanced-scorecard/SKILL.md",
-    "sha256": "caf5cef7ec5b935b7afbedb9e085f56f193a7653806a7788784aca76be5dcaf3",
+    "sha256": "2d3d608b7c3275341212b9c24b79728e5c51ad02055474528e89fe5b08314d67",
     "department": "business"
   },
   {
@@ -837,7 +837,7 @@
       "pt": "Use para documentar o procedimento operacional padrão (POP) de uma tarefa que precisa sair igual com qualquer pessoa: objetivo, responsável, materiais, passo a passo com verbo no imperativo, pontos críticos e o que fazer quando dá errado, registro de execução, versão com data e aprovação, treinamento e revisão periódica. Não use para mapear o processo inteiro antes de automatizar (process-discovery) nem para documentação técnica de software.",
       "en": "Document the standard operating procedure (SOP) for a recurring task so any employee performs it identically: purpose, owner, materials, numbered imperative steps, critical points with limits and the response to deviations, an execution log, a dated and approved version, training and periodic review."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -848,7 +848,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/standard-operating-procedures/SKILL.md",
-    "sha256": "909e1a67c4685358233d49d44cdad683f91ce8e849de78f2eb9d3bb7357cf1ff",
+    "sha256": "76688e0aad4946f161bad426fb78ad7bb93d5d733d8b0efa05385d1f9826edf3",
     "department": "business"
   },
   {
@@ -860,7 +860,7 @@
       "pt": "Use para melhorar um processo da empresa com o ciclo PDCA (planejar, fazer, checar, agir): problema descrito com dado, meta, causa encontrada com 5 porquês ou diagrama de Ishikawa, mudança testada em pequena escala, resultado comparado com a linha de base, padronização do que funcionou e novo ciclo. Não use para escrever o POP do zero (standard-operating-procedures) nem para causa raiz de falhas de software (root-cause-analysis).",
       "en": "Improve a company process with the PDCA cycle (plan, do, check, act): the problem stated with figures, a target, the cause found by repeated questioning or an Ishikawa diagram, a small-scale pilot, results compared with the baseline, standardizing the successful change and starting a new cycle."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -871,7 +871,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/continuous-improvement-pdca/SKILL.md",
-    "sha256": "011cc233f39274065c44a2a11ef8a06a602e961f2b835a43c99f92c86e843a0e",
+    "sha256": "934278861534ff961c70a19a4d345b6e06d18556dfd837e282d8bbe794c5187d",
     "department": "business"
   },
   {
@@ -883,7 +883,7 @@
       "pt": "Use para implantar ou manter um sistema de gestão da qualidade pela ISO 9001: contexto e partes interessadas, política e objetivos da qualidade, abordagem de processos, riscos e oportunidades, informação documentada controlada, auditoria interna, análise crítica pela direção, não conformidade com ação corretiva e preparação para certificação. Não use para métricas de qualidade de software (quality-metrics) nem para um ciclo de melhoria isolado (continuous-improvement-pdca).",
       "en": "Implement or maintain an ISO 9001 quality management system: context and interested parties, quality policy and objectives, the process approach, risks and opportunities, controlled documented information, internal audit, management review, nonconformity with corrective action and readiness for certification."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -894,7 +894,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/iso9001-quality-system/SKILL.md",
-    "sha256": "826a4e3344ea182f247c1b64b39623612327c3d9aefae61546999ab49ac33a24",
+    "sha256": "df7ba5bdc733fbfbeee363bdc378911e32088416895e54f62a4a120fe14c05ba",
     "department": "business"
   },
   {
@@ -906,7 +906,7 @@
       "pt": "Use para escolher, avaliar e acompanhar fornecedores: critérios de seleção (qualidade, prazo, preço total, situação fiscal e capacidade), homologação com documentos, acordo de nível de serviço, avaliação periódica com nota, plano de ação para quem cai, segundo fornecedor para itens críticos e registro de ocorrências. Não use para o fluxo de cotação e pedido de compra (purchasing-procurement) nem para integrações técnicas com APIs de terceiros (saas-api-integrations).",
       "en": "Select, evaluate and monitor suppliers: weighted selection criteria (quality, lead time, total cost, tax standing and capacity), qualification with documents, a service level agreement, periodic scoring, action plans for low scorers, a second supplier for critical items and an incident log."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -917,7 +917,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/supplier-management/SKILL.md",
-    "sha256": "14f8eaa1aa99e86093acd78fb8921a905d5e397de285f6fd3e6ee74f3e07f71c",
+    "sha256": "772d67a2dd7df3c82e785f4ae06fd8a8cb7916519d3c2608c199bac63da7f902",
     "department": "business"
   },
   {
@@ -929,7 +929,7 @@
       "pt": "Use para organizar as compras da empresa: requisição com necessidade e orçamento, alçadas de aprovação por valor, cotação com pelo menos três fornecedores comparados pelo custo total, pedido de compra formal, recebimento conferido contra pedido e nota fiscal, separação entre quem pede, aprova e recebe e registro de tudo. Não use para avaliar e homologar fornecedores (supplier-management) nem para controlar níveis de estoque (inventory-control).",
       "en": "Organize company purchasing: requisitions with need and budget, approval limits by amount, at least three quotes compared on total cost, a formal purchase order, receiving checked against order and invoice, separation between requester, approver and receiver, and a full audit trail."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -940,7 +940,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/purchasing-procurement/SKILL.md",
-    "sha256": "95daf7973fbc9d5a34966c520e559270d9f2c01e32a2665564affc9f87214850",
+    "sha256": "61d151b2b851244c6f91fc6cc615aa1bac742c48c2f4f3d1d9e21254cd1d472d",
     "department": "business"
   },
   {
@@ -952,7 +952,7 @@
       "pt": "Use para controlar o estoque de mercadorias e insumos: cadastro com código único, curva ABC por valor, estoque mínimo e ponto de pedido calculados com consumo médio e prazo do fornecedor, entradas e saídas registradas na hora, inventário rotativo, primeiro que vence primeiro que sai e giro e cobertura acompanhados. Não use para o fluxo de cotação e compra (purchasing-procurement) nem para estoque de recursos de nuvem.",
       "en": "Control stock of goods and supplies: a catalogue with unique codes, ABC analysis by value, minimum stock and reorder point from average usage and supplier lead time, receipts and issues logged immediately, cycle counting, first-expired-first-out, and turnover and coverage tracking."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -963,7 +963,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/inventory-control/SKILL.md",
-    "sha256": "56d33d72463a04a79b79348787163e0adddef11d6be8d75d2f4393df4d453045",
+    "sha256": "a0dbf6fd8071a9e1e592d70e4d03f62c7523f8b15b730d7b70c7d05008a706ca",
     "department": "business"
   },
   {
@@ -975,7 +975,7 @@
       "pt": "Use para organizar a venda consultiva com funil e CRM: etapas do funil com critério de passagem, cadastro de oportunidades com valor, próxima ação e data, cadência de contato, taxa de conversão por etapa, previsão de vendas ponderada, motivo de perda registrado e reunião semanal do funil. Não use para campanhas de anúncios (search-ads) nem para sequências automáticas de e-mail (lifecycle-email).",
       "en": "Run consultative sales with a pipeline and a CRM: pipeline stages with exit criteria, opportunities with value, next step and date, a follow-up cadence, conversion by stage, a weighted sales forecast, logged loss reasons and a weekly pipeline meeting."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -986,7 +986,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sales-pipeline-crm/SKILL.md",
-    "sha256": "350d6e064beb16a0ef13a7d32f639852661ab951add5f9bff4c91022ac208241",
+    "sha256": "f217bfae983ce536e6daa5e05e49a0aca923c7508af5272b9d188d94bc23cc54",
     "department": "business"
   },
   {
@@ -998,7 +998,7 @@
       "pt": "Use para organizar o atendimento ao cliente e o SAC: canais com horário publicado, número de protocolo em todo contato, prazos de primeira resposta e de solução, roteiro com escalonamento, base de respostas aprovadas, acesso a atendente humano, registro do histórico e indicadores de fila, seguindo o decreto federal de SAC vigente quando a empresa é obrigada. Não use para direitos de troca e garantia em si (consumer-rights-cdc) nem para medir satisfação com NPS (customer-satisfaction-nps).",
       "en": "Organize customer service and the Brazilian SAC: channels with published hours, a ticket number for every contact, deadlines for first response and resolution, a script with escalation, approved answers, access to a human agent, a single history and queue indicators, following the federal SAC decree in force when it applies."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1009,7 +1009,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/customer-service-sac/SKILL.md",
-    "sha256": "ee372259b0c9a3039ae3b47557be1549b84f46e82ec598f3233d89be9c493d8a",
+    "sha256": "fe86368cfeb8168e9d8a4ebc66ba0746f19b8809b6df1b7576e276270442805e",
     "department": "business"
   },
   {
@@ -1021,7 +1021,7 @@
       "pt": "Use para aplicar o Código de Defesa do Consumidor no dia a dia da empresa: informação clara de preço e condições, direito de arrependimento em compras fora do estabelecimento, garantia legal e prazos para reclamar de vício, oferta que vincula, cobrança sem constrangimento, política de troca escrita e casos duvidosos levados ao jurídico. Não use para montar o canal de atendimento (customer-service-sac) nem para consentimento de marketing (marketing-consent).",
       "en": "Apply the Brazilian Consumer Protection Code day to day: clear price and terms, the right of withdrawal for purchases made outside the store, the legal warranty and deadlines for defects, binding offers, collections without embarrassment, a written returns policy and doubtful cases sent to counsel."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1032,7 +1032,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/consumer-rights-cdc/SKILL.md",
-    "sha256": "d37f8b58be3731d563ec87b06a590552c9602ba0de6d510d7e3815d4974a2808",
+    "sha256": "67bc304d82b44255c25e9a76698a611acfa109bae2fdeb35de5bff0e76103b57",
     "department": "business"
   },
   {
@@ -1044,7 +1044,7 @@
       "pt": "Use para medir e agir sobre a satisfação e a lealdade dos clientes com Net Promoter Score (NPS) e CSAT: pergunta de 0 a 10 sobre recomendar, cálculo de promotores menos detratores, pergunta aberta sobre o motivo, momento certo de envio, amostra e margem de erro, retorno ao detrator (fechar o ciclo) e temas mais citados levados às áreas. Não use para responder avaliações públicas na internet (online-reviews) nem para entrevistas de pesquisa de produto (user-interviews).",
       "en": "Measure and act on customer satisfaction and loyalty with Net Promoter Score and CSAT: the 0 to 10 recommendation question, promoters minus detractors, an open question on the reason, timing, sample and margin of error, calling back detractors (closing the loop) and top themes routed to teams."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1055,7 +1055,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/customer-satisfaction-nps/SKILL.md",
-    "sha256": "fc7de33c63b5767cad01c0a7b33542841e5daad63c643f2a06cefa0e5da80e7b",
+    "sha256": "37ad689329a51f828b48a470d8bd0e867b21aa970582162918f4e742fab781ee",
     "department": "business"
   },
   {
@@ -1067,7 +1067,7 @@
       "pt": "Use para contratar pessoas com processo justo e documentado: descrição da vaga com requisitos essenciais separados dos desejáveis, anúncio sem critérios discriminatórios, triagem por critérios definidos antes, entrevista estruturada com as mesmas perguntas e escala de notas, teste prático ligado ao trabalho, decisão por mais de uma pessoa, retorno a todos os candidatos e dados dos candidatos tratados conforme a LGPD. Não use para o primeiro dia e a integração (employee-onboarding) nem para entrevistas de pesquisa com usuários (user-interviews).",
       "en": "Hire people with a fair, documented process: a job description listing essential and desirable requirements apart, postings without discriminatory criteria, screening against criteria set beforehand, structured interviews with identical questions and a rating scale, a job-related practical test, decisions by at least two people, feedback to every candidate and candidate data handled under LGPD."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1078,7 +1078,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/recruitment-selection/SKILL.md",
-    "sha256": "443f00a01efc71cb3a0f59c2886ce4671980494fbe3ead6132b91e69fcd5af9c",
+    "sha256": "2dacb507e001b24cbc5520f06e9c5424f37fca15ef6bff3d85582fe7b41dbaa9",
     "department": "business"
   },
   {
@@ -1090,7 +1090,7 @@
       "pt": "Use para receber e integrar novos funcionários: admissão com documentos e registro no eSocial no prazo feito pelo contador ou departamento pessoal, acessos e equipamentos prontos no primeiro dia, plano de 30, 60 e 90 dias, padrinho ou madrinha, treinamentos obrigatórios, conversas de acompanhamento e avaliação ao fim do período de experiência. Não use para o processo seletivo (recruitment-selection) nem para treinamentos de cursos e LMS (lms-course-setup).",
       "en": "Welcome and integrate new employees: hiring paperwork and the eSocial registration done within the deadline by the accountant or payroll team, access and equipment ready on the first day, a 30-60-90 day plan, a buddy, mandatory training, check-in conversations and an evaluation before the probation period ends."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1101,7 +1101,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/employee-onboarding/SKILL.md",
-    "sha256": "d7a9455ecdc1a1c76b67e6c597344635317815eecc7af0e94a5ff8b4d01b17c9",
+    "sha256": "f2fbb98e6c693d7add53d174e1daf67816d9b13a8930c27ed72f583fe3a1894b",
     "department": "business"
   },
   {
@@ -1113,7 +1113,7 @@
       "pt": "Use para avaliar o desempenho dos funcionários de forma justa: expectativas combinadas no início do ciclo, critérios observáveis de resultado e comportamento, registros ao longo do período, autoavaliação, conversa de feedback com exemplos, calibração entre gestores, plano de desenvolvimento individual e decisões de mérito documentadas. Não use para metas da empresa (okr-goal-setting) nem para feedback em atividades de alunos (formative-feedback).",
       "en": "Assess employee performance fairly: expectations agreed at the start of the cycle, observable results and behaviour criteria, notes kept through the period, self-assessment, a feedback conversation with examples, calibration across managers, an individual development plan and documented merit decisions."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1124,7 +1124,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/performance-review/SKILL.md",
-    "sha256": "ce6742b6429dab85e37a399eb8507b59fa6a02777244c4a2d63249c19e477448",
+    "sha256": "78325b2b76874d366225dd530c722240bfe277d8661340326b73dd3bb5201015",
     "department": "business"
   },
   {
@@ -1136,7 +1136,7 @@
       "pt": "Use para controlar os contratos da empresa com clientes, fornecedores e parceiros: repositório único com versão assinada, ficha-resumo com partes, objeto, valor, reajuste, vigência, renovação automática, aviso prévio, multas e obrigações, alertas de vencimento com antecedência, dono interno de cada contrato e revisão jurídica antes de assinar ou renovar. Não use para escolher e avaliar fornecedores (supplier-management) nem para direitos do consumidor (consumer-rights-cdc).",
       "en": "Keep track of company contracts with customers, suppliers and partners: a single repository with the signed version, a summary sheet with parties, scope, value, price adjustment, term, auto-renewal, notice period, penalties and obligations, expiry alerts well ahead, an internal owner per contract and legal review before signing or renewing."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1147,7 +1147,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/contract-management/SKILL.md",
-    "sha256": "d26f8e583ac6a0cdf55d4086630e0dd32fd0930fa9613524c2413443a01712da",
+    "sha256": "28bba9d0a244879741da1e9cc4132ca3fd999e9d180f4275d7da3761d493ee70",
     "department": "business"
   },
   {
@@ -1159,7 +1159,7 @@
       "pt": "Use para estruturar o programa de proteção de dados pessoais da empresa pela LGPD: inventário dos tratamentos com finalidade e base legal, registro das operações, encarregado nomeado e canal do titular, atendimento a pedidos de titulares no prazo, contratos com operadores, relatório de impacto quando o risco é alto, plano de resposta a incidentes com comunicação à ANPD e treinamento das equipes. Não use para implementar retenção e exclusão no banco (personal-data-retention) nem para cookies e consentimento de marketing (marketing-consent).",
       "en": "Set up the company's personal data protection program under Brazil's LGPD: an inventory of processing with purpose and legal basis, a processing register, a named data protection officer and data subject channel, data subject rights answered within legal deadlines, processor contracts, impact reports for high risk, an incident plan including notice to the ANPD and staff training."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1170,7 +1170,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/lgpd-governance/SKILL.md",
-    "sha256": "570f25f2bc8f0b9dacb9988364fd22f0165b976d58932e08781a184e7ecc3ac4",
+    "sha256": "3be26cef37ba0b595847eaa2a7e39efd91532ec524b4e8482cd03e68a27c1294",
     "department": "business"
   },
   {
@@ -1182,7 +1182,7 @@
       "pt": "Use para montar o programa de integridade da empresa: compromisso da alta direção, avaliação de riscos de corrupção e fraude, código de conduta, políticas de brindes, conflito de interesses e relação com agentes públicos, diligência de terceiros, canal de denúncias com proteção ao denunciante, investigação e medidas disciplinares, treinamento e monitoramento, conforme a Lei Anticorrupção e o regulamento vigente. Não use para proteção de dados pessoais (lgpd-governance) nem para controles de segurança da informação (security-audit).",
       "en": "Build the company's integrity (compliance) program: senior management commitment, corruption and fraud risk assessment, a code of conduct, policies on gifts, conflicts of interest and dealings with public officials, third-party due diligence, a whistleblowing channel protecting reporters, investigation and discipline, training and monitoring under the Anti-Corruption Law and its regulation."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1193,7 +1193,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/compliance-program/SKILL.md",
-    "sha256": "affdfc30d2f546cf5fbbb57bae38a306b000565acbb1895f98ca465db74b46f0",
+    "sha256": "9fe92eb4ef10d62ffe39701360f70857b6d1b97f603dd7627f62ee13a1e28c5a",
     "department": "business"
   },
   {
@@ -1364,7 +1364,7 @@
     "title": "Pesquisa competitiva",
     "description": {
       "pt": "Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking).",
-      "en": "Market and feature research: compare competitors by user task, dated sources, observation separated from vendor claims, same journey with fake data, feature and pricing matrix."
+      "en": "Compare our product features with rival products (competitor research): by user task, dated sources, observation separated from vendor claims, same journey with fake data, feature and pricing matrix, gaps and priorities."
     },
     "version": "5.0.0",
     "author": "EloNext",
