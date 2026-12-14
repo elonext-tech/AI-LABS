@@ -3,7 +3,7 @@ name: scrum-practices
 description: "Use para organizar uma equipe em sprints com Scrum sem burocracia: sprint curta com objetivo da sprint (sprint goal) único, product owner que ordena o backlog, eventos com tempo limitado (planejamento, daily de 15 minutos sobre o objetivo, revisão com o incremento funcionando e retrospectiva), definição de pronto (definition of done) explícita, incremento utilizável ao fim de cada sprint e impedimentos removidos rapidamente. Não use para fluxo contínuo sem sprints (kanban-flow) nem para conduzir a retrospectiva em si (retrospectives)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · Scrum"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Daily: 15 min · o que nos aproxima do objetivo? algum impedimento?
 - Sucesso: objetivo atingido com incremento utilizável.
 - Falha esperada: item sem pronto não é contado.
 - Limites: Scrum não resolve falta de prioridade do negócio.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o backlog e o objetivo do ciclo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a sprint não tiver objetivo.
 
 ## Referências
 

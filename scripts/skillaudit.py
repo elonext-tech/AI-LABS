@@ -23,7 +23,7 @@ from orchestration.skillparts import CORE, plain, sections  # noqa: E402
 CASES = ROOT/'orchestration'/'skill_cases.json'
 EVIDENCE = ROOT/'docs'/'skills'/'evidence.json'
 NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|web\.dev|owasp\.org|'
+OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|cmu\.edu|developer\.mozilla\.org|web\.dev|owasp\.org|'
                       r'developer\.android\.com|source\.android\.com|support\.google\.com|'
                       r'firebase\.google\.com|cloud\.google\.com|developers\.google\.com|'
                       r'developers\.cloudflare\.com|threejs\.org|gsap\.com|docs\.github\.com|'

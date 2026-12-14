@@ -3,7 +3,7 @@ name: capacity-planning-teams
 description: "Use para não sobrecarregar a equipe com projetos demais: capacidade (capacity) real descontando férias, feriados, reuniões e plantão, fator de foco (focus factor) medido, reserva para trabalho não planejado (unplanned) e manutenção, alocação (allocation) por prioridade e não por pressão, limite de projetos simultâneos por pessoa, sinais de sobrecarga (overload) acompanhados e replanejamento a cada trimestre (quarter). Não use para capacidade de servidores (autoscaling-capacity) nem para previsão de prazos (estimation-forecasting)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · capacidade da equipe"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Alocação por prioridade:
 - Sucesso: horas extras caem e entregas ficam previsíveis.
 - Falha esperada: projeto além da capacidade aparece como não alocado.
 - Limites: fator de foco muda com a equipe; recalcule.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as pessoas e os projetos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de férias e saúde como dados.
+- **Interrompa se:** o plano usar 100% da capacidade.
 
 ## Referências
 

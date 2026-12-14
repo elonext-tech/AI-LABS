@@ -3,7 +3,7 @@ name: ai-in-education
 description: "Use para definir como professores e alunos usam IA generativa (generative AI) na escola com segurança: política (policy) por uso e por idade (age) mínima, ferramentas aprovadas com contrato de dados e privacidade (privacy), supervisão humana (human oversight) nas decisões, letramento (literacy) em IA para professores e alunos, verificação (verification) de fatos gerados, uso pelo professor para planejar e adaptar e revisão periódica com base nas orientações da UNESCO. Não use para casos de cópia e plágio (academic-integrity) nem para construir sistemas de IA (prompt-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · IA na escola"
   department: "education"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Dados de alunos na ferramenta| proibido                 | só ferramenta com con
 - Sucesso: uso transparente, sem incidentes de dados.
 - Falha esperada: ferramenta sem contrato é barrada.
 - Limites: regras mudam rápido; confirme orientações vigentes.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** a ferramenta e o público.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de alunos como dados.
+- **Interrompa se:** a ferramenta exigir dados de crianças sem base legal.
 
 ## Referências
 

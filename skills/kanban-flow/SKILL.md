@@ -1,9 +1,9 @@
 ---
 name: kanban-flow
-description: "Use para melhorar o fluxo de trabalho com Kanban quando há trabalho demais começado e pouco terminado: quadro (board) com etapas reais, limite de trabalho em andamento (WIP) por etapa, políticas explícitas de entrada e saída, métricas de fluxo (tempo de ciclo, vazão, idade do item, WIP), gargalo atacado em vez de mais gente, classes de serviço para urgências e revisão regular do sistema. Não use para sprints com objetivo fixo (scrum-practices) nem para previsão de datas (estimation-forecasting)."
+description: "Use para melhorar o fluxo de trabalho com Kanban quando há trabalho demais começado e pouco terminado ou o time (suporte, operação) trabalha em fluxo contínuo sem sprints: quadro (board) com etapas reais, limite de trabalho em andamento (WIP) por etapa, políticas explícitas de entrada e saída, métricas de fluxo (tempo de ciclo, vazão, idade do item, WIP), gargalo atacado em vez de mais gente, classes de serviço para urgências e revisão regular do sistema. Não use para sprints com objetivo fixo (scrum-practices) nem para previsão de datas (estimation-forecasting)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · Kanban"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Métricas: tempo de ciclo p85 = 8 dias · vazão = 9 itens/semana
 - Sucesso: tempo de ciclo cai após limitar WIP.
 - Falha esperada: puxar além do limite aparece no quadro.
 - Limites: Kanban não define prioridade; isso vem do negócio.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o quadro e as políticas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** não houver limite de WIP combinado.
 
 ## Referências
 

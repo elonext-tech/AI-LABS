@@ -3,7 +3,7 @@ name: cross-team-dependencies
 description: "Use quando uma entrega depende de outra equipe: mapa de dependências (dependency) com quem entrega o quê e quando, quadro (board) visível entre equipes, contrato (contract) de interface combinado cedo, data de necessidade em vez de data de entrega desejada, sincronização (sync) curta e regular, escalonamento (escalation) com regra clara, e redução de dependências futuras desacoplando (decoupling) equipes e sistemas. Não use para dependências de código e pacotes (dependency-intelligence) nem para arquitetura de módulos (modular-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · dependências entre equipes"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Sync: terças 15 min · Escalonamento: bloqueio > 3 dias vai à liderança técn
 - Sucesso: entregas dependentes chegam até a data de necessidade.
 - Falha esperada: dependência sem dono é escalada.
 - Limites: dependências fortes pedem mudança de estrutura, não só gestão.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** as dependências e as equipes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a dependência não tiver dono nem data.
 
 ## Referências
 

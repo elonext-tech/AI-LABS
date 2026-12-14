@@ -3,7 +3,7 @@ name: training-needs-analysis
 description: "Use para descobrir que treinamento a equipe realmente precisa antes de contratar um curso: lacuna de desempenho (performance gap) descrita em comportamento, análise nos níveis organização (organization), tarefa (task) e indivíduo (individual), causa (cause) separando falta de conhecimento de problema de processo, ferramenta ou incentivo, entrevista (interview) e dados de desempenho, prioridade (priority) por impacto e necessidade de treinamento (training need) registrada com indicador. Não use para avaliar um treinamento já feito (training-evaluation) nem para currículo escolar (curriculum-mapping)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Educação corporativa"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Necessidade: oficina de 2 h para novatos; indicador: reabertura < 10% em 60 dias
 - Sucesso: só necessidades reais viram treinamento.
 - Falha esperada: problema de processo é encaminhado ao dono.
 - Limites: não substitui diagnóstico organizacional amplo.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o problema e o público.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de desempenho de pessoas como dados.
+- **Interrompa se:** o problema for de processo e não de treinamento.
 
 ## Referências
 

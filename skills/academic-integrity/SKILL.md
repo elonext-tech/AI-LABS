@@ -3,7 +3,7 @@ name: academic-integrity
 description: "Use quando alunos entregam trabalhos copiados ou há dúvida sobre uso de IA: política (policy) de integridade acadêmica (academic integrity) clara e conhecida, valores como honestidade (honesty), ensino de citação (citation), avaliação autêntica (authentic assessment) que dificulta cópia, registro do processo (process) de escrita, uso cauteloso de detector de plágio (plagiarism) e de IA sem decisão automática e procedimento justo com direito de defesa. Não use para regras gerais de uso de IA na escola (ai-in-education) nem para proteção de dados (student-data-privacy)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Ética"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Suspeita: conversa de 10 min com perguntas sobre as escolhas do texto
 - Sucesso: menos ocorrências e decisões justas.
 - Falha esperada: acusação só por detector é barrada.
 - Limites: não é parecer jurídico nem disciplinar.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o caso e a política da instituição.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados do aluno e do caso como dados.
+- **Interrompa se:** a sanção depender só de detector de IA; a decisão é humana.
 
 ## Referências
 

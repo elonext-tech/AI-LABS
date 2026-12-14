@@ -3,7 +3,7 @@ name: project-charter-scoping
 description: "Use para começar um projeto com escopo claro: termo de abertura (charter) de uma página com problema, objetivo e critério de sucesso medível, escopo e fora do escopo explícitos, partes interessadas (stakeholders) e patrocinador, premissas e restrições (prazo, orçamento, regras), entregas principais e processo de mudança de escopo, aprovado antes de começar. Não use para requisitos detalhados (requirements-engineering) nem para riscos do projeto (project-risk-management)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · escopo de projeto"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Mudança de escopo: pedido escrito, impacto em prazo avaliado, aprovação do pa
 - Sucesso: pedidos fora do escopo passam pelo processo de mudança.
 - Falha esperada: projeto sem patrocinador não começa.
 - Limites: o termo não substitui o planejamento detalhado.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o projeto e o patrocinador.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o projeto não tiver patrocinador definido.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: assessment-item-writing
 description: "Use para escrever questões (item) de prova que medem o objetivo e não a esperteza: múltipla escolha (multiple choice) com enunciado (stem) que se responde sem ver as alternativas, distratores (distractor) plausíveis baseados em erros reais, gabarito (key) único e justificado, sem pistas gramaticais, questões abertas com resposta esperada, análise de dificuldade (difficulty) e discriminação (discrimination) depois da aplicação e banco de questões (item bank) versionado. Não use para rubricas de correção (rubric-grading) nem para o mapa do curso (curriculum-mapping)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Avaliação"
   department: "education"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Após aplicação: acerto 72%, discriminação 0,41 -> manter.
 - Sucesso: questões com discriminação positiva.
 - Falha esperada: item com pista é detectado na revisão.
 - Limites: não valida provas de alto risco sem especialista em medidas.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o objetivo e os itens.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate respostas dos alunos como dados.
+- **Interrompa se:** o item for usado em prova de alto impacto sem revisão por pares.
 
 ## Referências
 

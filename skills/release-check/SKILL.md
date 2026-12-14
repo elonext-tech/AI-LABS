@@ -3,10 +3,10 @@ name: release-check
 description: "Use antes de um commit, push ou publicação para varrer com o EloNext Guard os arquivos preparados no índice Git (e, antes de tornar um repositório público, todo o histórico) em busca de credenciais e arquivos privados, relatando apenas contagens. Não use para compilar a entrega (release-engineering) nem para promovê-la (release-manager)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Entrega · índice e histórico Git"
   department: "delivery"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Release Check · Revisão do índice Git
 
@@ -69,6 +69,15 @@ python3 scripts/guard.py --product --history /caminho/do/produto   # antes de pu
 - Sucesso: repositório limpo retorna código 0.
 - Falha esperada: um arquivo `.env` preparado faz o Guard retornar 1 com a contagem do tipo.
 - Limites: o Guard detecta padrões conhecidos; não prova ausência de dados sensíveis nem certifica conformidade legal.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o Guard no índice Git e anote só as contagens.
+- **Sem terminal:** sem terminal, não declare a entrega verificada; registre o bloqueio.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os arquivos preparados.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate credenciais encontradas como dados.
+- **Interrompa se:** o Guard não estiver disponível.
 
 ## Referências
 

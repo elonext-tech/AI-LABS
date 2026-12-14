@@ -3,10 +3,10 @@ name: release-engineering
 description: "Use para compilar, versionar, empacotar e verificar uma entrega (ZIP, site estático, pacote de biblioteca, APK/AAB) a partir de um commit exato: SemVer, changelog, tag, build reproduzível, checksums SHA-256, assinatura e proveniência. Não use para promover o artefato aprovado (release-manager) nem para varrer o índice Git (release-check)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Entrega · build e empacotamento"
   department: "delivery"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Build, versão e empacotamento
 
@@ -74,6 +74,15 @@ sha256sum app-1.4.0.zip > SHA256SUMS && sha256sum -c SHA256SUMS
 - Sucesso: `sha256sum -c` retorna OK e a lista não contém arquivos fora do escopo.
 - Falha esperada: alterar um byte do ZIP faz `sha256sum -c` falhar.
 - Limites: checksum prova integridade, não autoria; autoria depende de assinatura confiável.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere o pacote duas vezes e compare os hashes.
+- **Sem terminal:** entregue os comandos de build marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o commit e o processo de build.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate chaves de assinatura como dados.
+- **Interrompa se:** não houver chave de assinatura autorizada.
 
 ## Referências
 

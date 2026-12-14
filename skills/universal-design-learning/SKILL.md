@@ -3,7 +3,7 @@ name: universal-design-learning
 description: "Use para planejar aulas e materiais que funcionem para alunos com necessidades diferentes desde o início, com o Desenho Universal para a Aprendizagem (Universal Design for Learning, UDL): múltiplas formas de engajamento (engagement), representação (representation) e ação e expressão (action and expression), barreiras (barrier) identificadas antes, alternativas (alternative) de formato, material acessível (accessible) e escolha do aluno sem baixar a exigência do objetivo. Não use para auditoria técnica de acessibilidade de sites (accessibility-engineering) nem para uma aula comum sem foco em inclusão (lesson-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Inclusão"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Barreira restante: vocabulário técnico -> glossário ilustrado na próxima aul
 - Sucesso: todos atingem o objetivo por caminhos diferentes.
 - Falha esperada: material sem legenda é apontado.
 - Limites: não substitui atendimento educacional especializado.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** a aula e os alunos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate necessidades de alunos como dados.
+- **Interrompa se:** a adaptação mudar o objetivo da aula.
 
 ## Referências
 

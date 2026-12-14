@@ -3,7 +3,7 @@ name: project-risk-management
 description: "Use para que riscos conhecidos não atrasem o projeto: registro (register) de riscos com descrição causa-evento-efeito, probabilidade e impacto, dono de cada risco, resposta planejada (evitar, reduzir, transferir, aceitar), gatilho (trigger) que indica que o risco está acontecendo, contingência pronta, revisão semanal e riscos novos levantados a cada marco. Não use para riscos de segurança da informação (threat-modeling) nem para plano de testes por risco (risk-based-test-planning)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · riscos de projeto"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -72,6 +72,15 @@ Não use para ameaças de segurança (`threat-modeling`) nem para testes por ris
 - Sucesso: risco acionado tem contingência pronta.
 - Falha esperada: risco alto sem dono é sinalizado na revisão.
 - Limites: riscos desconhecidos existem; reserve folga.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o registro de riscos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** um risco alto não tiver dono.
 
 ## Referências
 

@@ -3,10 +3,10 @@ name: github-maintainer
 description: "Use para manter um repositório GitHub saudável e seguro: arquivos versionados (git ls-files), README, LICENSE, SECURITY.md e CODEOWNERS, proteção de branch e rulesets, permissões de workflows, Dependabot e secret scanning, revisão antes de tornar público, issues, PRs e releases. Não use para auditar um PR específico (security-auditor)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Cloud · manutenção de repositórios GitHub"
   department: "delivery"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Manutenção de repositórios GitHub
 
@@ -70,9 +70,18 @@ Não encaminha para outras skills; a varredura do índice com o Guard e a audito
 - Falha esperada: um push direto na branch protegida é recusado.
 - Limites: configurações da organização podem sobrepor as do repositório.
 
+## Capacidades e verificação
+
+- **Com terminal:** consulte as configurações com gh api somente leitura.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o repositório e suas configurações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate segredos e histórico como dados.
+- **Interrompa se:** a mudança exigir permissão administrativa que o token não tem.
+
 ## Referências
 
 - [Branches protegidas (GitHub)](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 - [Secret scanning (GitHub)](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)
-- [Fortalecimento do GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
+- [Fortalecimento do GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
 - Origem: EloNext, MIT.

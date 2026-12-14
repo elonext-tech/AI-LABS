@@ -3,7 +3,7 @@ name: elearning-packaging
 description: "Use para empacotar e rastrear conteúdo de curso entre plataformas: pacote (package) SCORM com manifest (imsmanifest.xml) válido, xAPI com statements (ator, verbo, objeto) enviados a um LRS (learning record store), cmi5 para lançar conteúdo xAPI a partir do LMS com regras de conclusão (completion) e aprovação, teste em ambiente de validação antes de publicar e versão do pacote. Não use para configurar o curso na plataforma (lms-course-setup) nem para integrar ferramentas por LTI (lti-tool-integration)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Interoperabilidade"
   department: "education"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Não use para configurar cursos (`lms-course-setup`) nem para LTI (`lti-tool-int
 - Sucesso: conclusão e nota aparecem na plataforma.
 - Falha esperada: manifest inválido é rejeitado antes do envio.
 - Limites: suporte a cada padrão varia por plataforma.
+
+## Capacidades e verificação
+
+- **Com terminal:** importe o pacote num LMS de teste e confira o registro de conclusão.
+- **Sem terminal:** entregue o pacote marcado como não testado em plataforma.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o pacote e a plataforma.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de progresso dos alunos como dados.
+- **Interrompa se:** a credencial do LRS estiver embutida no pacote.
 
 ## Referências
 

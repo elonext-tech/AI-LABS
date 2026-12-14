@@ -3,10 +3,10 @@ name: lesson-design
 description: "Use para montar o plano de aula, de cursos e de tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Conteúdo · design instrucional"
   department: "education"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Plano de aula
 
@@ -72,6 +72,15 @@ Não encaminha para outras skills; entrega o plano e a rubrica.
 - Sucesso: a rubrica separa as três respostas sem ambiguidade.
 - Falha esperada: uma resposta que decora o exemplo sem resolver o caso novo não recebe nota máxima.
 - Limites: eficácia real depende de testar com alunos.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o objetivo e o tempo da aula.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o objetivo não for observável.
 
 ## Referências
 

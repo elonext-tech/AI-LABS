@@ -3,7 +3,7 @@ name: okr-goal-setting
 description: "Use para definir metas trimestrais claras com OKR: poucos objetivos (objective) qualitativos e inspiradores, três a cinco resultados-chave (key result) mensuráveis com linha de base e alvo, resultados e não tarefas, alinhamento (alignment) com a estratégia e entre equipes, acompanhamento (check-in) semanal com confiança, nota no fim do trimestre e OKR separado de avaliação individual. Não use para roadmap de produto (roadmap-planning) nem para métricas de qualidade de software (quality-metrics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · OKRs"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -59,7 +59,7 @@ Check-in: segundas, progresso + confiança (alta, média, baixa)
 ## Aprovação
 
 - [ ] Objetivos ligados à estratégia.
-- [ ] KRs mensuráveis com linha de base.
+- [ ] Cada KR mensurável, com linha de base.
 - [ ] Check-in semanal.
 - [ ] Nota e aprendizados no fim.
 
@@ -74,6 +74,15 @@ Check-in: segundas, progresso + confiança (alta, média, baixa)
 - Sucesso: decisões do trimestre guiadas pelos KRs.
 - Falha esperada: KR sem linha de base volta para reescrita.
 - Limites: OKR não substitui estratégia.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** os objetivos e a estratégia.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate avaliações individuais como dados.
+- **Interrompa se:** o OKR for usado em avaliação individual.
 
 ## Referências
 

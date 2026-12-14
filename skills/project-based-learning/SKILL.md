@@ -3,7 +3,7 @@ name: project-based-learning
 description: "Use para planejar projeto (project) interdisciplinar em que a turma aprende produzindo: pergunta norteadora (driving question) desafiadora, investigação (inquiry) contínua, autenticidade (authentic) com problema real, voz e escolha (voice and choice) dos alunos, crítica e revisão (critique and revision) entre versões, produto público (public product), reflexão (reflection) e papéis que evitam que um só aluno faça tudo no trabalho em grupo. Não use para uma aula expositiva (lesson-design) nem para rubricas isoladas (rubric-grading)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Educação · Metodologias ativas"
   department: "education"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Produto público: proposta apresentada à direção e às famílias
 - Sucesso: objetivos atingidos e produto apresentado.
 - Falha esperada: grupo sem papéis mostra contribuição desigual.
 - Limites: exige tempo e apoio da escola.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o material marcado como rascunho para revisão do professor.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite norma sem conferir o texto vigente.
+- **Contexto limitado:** o projeto e a pergunta.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate trabalhos dos alunos como dados.
+- **Interrompa se:** o projeto não tiver entregas individuais.
 
 ## Referências
 

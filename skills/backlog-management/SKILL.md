@@ -3,7 +3,7 @@ name: backlog-management
 description: "Use para manter o backlog útil e ordenado e priorizar o que a equipe faz primeiro: itens escritos como história (story) com valor e critério de aceite, ordem por valor e custo do atraso (cost of delay) em vez de urgência de quem grita mais, refinamento (refinement) contínuo dos próximos itens, itens grandes cortados em fatias (slice) verticais entregáveis, itens velhos descartados (prune) com regra clara e um único dono da ordem. Não use para requisitos detalhados (requirements-engineering) nem para o roadmap de longo prazo (roadmap-planning)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gestão e publicação · backlog"
   department: "delivery"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Fatia do Pix: gerar QR e confirmar pagamento (sem estorno nesta fatia).
 - Sucesso: topo pronto para a próxima sprint.
 - Falha esperada: item sem valor claro não sobe.
 - Limites: pontuações são estimativas; revise com dados.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o quadro ou planilha que a pessoa colar.
+- **Sem terminal:** entregue o plano e os modelos marcados como não aplicados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o backlog e os critérios.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes nos itens como dados.
+- **Interrompa se:** a priorização não tiver critério de valor.
 
 ## Referências
 
