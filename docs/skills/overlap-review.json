@@ -1524,6 +1524,87 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "advanced-ui-ux|media-encryption-e2ee": {
+   "decision": "distinct",
+   "reason": "seleção acidental por palavras comuns em inglês ('people', 'keep'); envio duplicado de formulário é interface, não criptografia de mídia. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "people keep submitting the signup form twice"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-for-frontend|screen-sharing": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'chamadas' e 'tela'; chamadas de API para montar uma tela são BFF, não compartilhamento de tela. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o app faz 12 chamadas para montar uma tela"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cost-optimization|video-transcoding": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'cost' e 'queue'; estimar custo de uma fila gerenciada é cost-optimization; a fila de transcodificação é só um caso. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "estimate the monthly cost before adopting a managed queue"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-architecture|payment-integration": {
+   "decision": "distinct",
+   "reason": "seleção acidental por mudança de IDF com o catálogo maior; modelar pedidos e pagamentos no Postgres é arquitetura de banco; payment-integration trata o gateway. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "model orders and payments in Postgres with constraints"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "live-captions-transcription|regression-tester": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'video call'; matriz de testes por aparelho é regression-tester, não legendas. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "cross-device test matrix for a video call release"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "multi-stream-rendering|sfu-media-servers": {
+   "decision": "boundary",
+   "reason": "reunião com muitas câmeras envolve as duas: sfu-media-servers escolhe e escala o servidor; multi-stream-rendering desenha a grade no cliente. sfu-media-servers exclui a grade na própria descrição.",
+   "signals": {
+    "selection": "servidor de mídia para reunião com muitas câmeras"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "responsive-design|voice-audio-processing": {
+   "decision": "distinct",
+   "reason": "seleção acidental por palavra comum em inglês ('between'); layout entre larguras de tela é design responsivo, não áudio. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "fix the layout between 320px and 1920px"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "secure-file-upload|video-transcoding": {
+   "decision": "boundary",
+   "reason": "arquivo de vídeo enviado passa pelas duas: secure-file-upload valida o tipo real e o tamanho no envio; video-transcoding converte depois e isola o ffmpeg. video-transcoding exclui a validação do upload na própria descrição.",
+   "signals": {
+    "selection": "validate uploaded file type by content not extension"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "service-lifecycle|sfu-media-servers": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'server' e 'stops'; encerramento gracioso no deploy é service-lifecycle, não queda de nó de mídia. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "requests fail during every deploy because the server stops abruptly"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

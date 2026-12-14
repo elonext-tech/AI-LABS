@@ -105,6 +105,13 @@ class Routing(unittest.TestCase):
         self.assertGreaterEqual(recall, 0.8)  # 0.85 on 2026-12-14
         self.assertTrue(route(CASES['multi'][0][0])['multi'])
 
+    def test_route_precision(self):
+        # A longer route list would raise recall for free; keep it short.
+        # 2026-12-14, limit 5: 3.26 departments on average (2.92 with limit 4).
+        from orchestration.benchmark import CASES as BENCH
+        sizes = [len(route(q)['departments']) for q, _ in BENCH]
+        self.assertLessEqual(sum(sizes) / len(sizes), 3.5)
+
     def test_route_shape(self):
         result = route('montar um pipeline de RAG com citações para a base de conhecimento')
         first = result['departments'][0]

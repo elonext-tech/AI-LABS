@@ -390,7 +390,8 @@
       "frames dropped during screen share",
       [
         "performance-engineer",
-        "webrtc-engineer"
+        "webrtc-engineer",
+        "screen-sharing"
       ]
     ],
     [
@@ -1947,6 +1948,279 @@
       "mover o sistema do servidor próprio para a nuvem",
       [
         "cloud-migration-planning"
+      ]
+    ]
+  ],
+  "about8": "Escrito em 2026-12-14 durante o lote 11, antes de qualquer mudança no roteamento ou na busca e sem executar a busca nessas consultas. Quatro consultas por departamento concluído (1 a 11). Valida a correção do roteamento quando a entrada de um departamento novo tira o departamento certo da lista. Written during batch 11, before any routing change, without running retrieval on these queries.",
+  "holdout8": [
+    [
+      "the chatbot invents facts that are not in our documents",
+      [
+        "rag-engineering",
+        "llm-evaluation"
+      ]
+    ],
+    [
+      "dividir a tarefa entre vários agentes de IA",
+      [
+        "multi-ai-orchestration",
+        "agent-workflow-design"
+      ]
+    ],
+    [
+      "o modelo precisa chamar a API de clima corretamente",
+      [
+        "agent-tool-design"
+      ]
+    ],
+    [
+      "log every prompt and response to debug the assistant",
+      [
+        "llm-observability"
+      ]
+    ],
+    [
+      "ninguém entende como os módulos do sistema conversam",
+      [
+        "software-architecture",
+        "modular-design"
+      ]
+    ],
+    [
+      "write down the requirements before building the feature",
+      [
+        "requirements-engineering"
+      ]
+    ],
+    [
+      "linter acusa centenas de avisos no projeto",
+      [
+        "static-analysis"
+      ]
+    ],
+    [
+      "the service keeps failing and we need an availability target",
+      [
+        "reliability-engineering"
+      ]
+    ],
+    [
+      "a página pisca sem estilo antes de carregar",
+      [
+        "css-architecture",
+        "rendering-strategies"
+      ]
+    ],
+    [
+      "the site breaks on an old Safari version",
+      [
+        "browser-compatibility"
+      ]
+    ],
+    [
+      "salvar o rascunho do formulário no navegador",
+      [
+        "client-side-storage"
+      ]
+    ],
+    [
+      "upload de arquivos grandes com barra de progresso",
+      [
+        "file-upload-ui"
+      ]
+    ],
+    [
+      "design a GraphQL schema for the mobile app",
+      [
+        "graphql-api-design"
+      ]
+    ],
+    [
+      "process events in order from a Kafka topic",
+      [
+        "event-streaming"
+      ]
+    ],
+    [
+      "o webhook do parceiro chega repetido",
+      [
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "serviços internos precisam se autenticar entre si",
+      [
+        "service-authentication"
+      ]
+    ],
+    [
+      "store user sessions and leaderboards in Redis",
+      [
+        "redis-data-structures"
+      ]
+    ],
+    [
+      "busca semântica por similaridade de embeddings",
+      [
+        "vector-search"
+      ]
+    ],
+    [
+      "testar as migrações do banco antes de produção",
+      [
+        "database-testing"
+      ]
+    ],
+    [
+      "capture row changes and send them to another system",
+      [
+        "change-data-capture"
+      ]
+    ],
+    [
+      "entrevistar clientes para entender o problema",
+      [
+        "user-interviews"
+      ]
+    ],
+    [
+      "create a clickable prototype before coding",
+      [
+        "wireframing-prototyping"
+      ]
+    ],
+    [
+      "avaliar a interface com heurísticas de usabilidade",
+      [
+        "heuristic-evaluation"
+      ]
+    ],
+    [
+      "choose fonts and line height for long articles",
+      [
+        "typography-engineering"
+      ]
+    ],
+    [
+      "animação de lottie pesada no site",
+      [
+        "lottie-animation"
+      ]
+    ],
+    [
+      "realidade virtual no navegador com óculos",
+      [
+        "webxr-experiences"
+      ]
+    ],
+    [
+      "desenhar gráficos em canvas 2d com muitos pontos",
+      [
+        "canvas-2d-graphics"
+      ]
+    ],
+    [
+      "scroll-driven storytelling page with pinned sections",
+      [
+        "cinematic-scroll",
+        "gsap-motion"
+      ]
+    ],
+    [
+      "notificação push não chega no android",
+      [
+        "mobile-push-notifications"
+      ]
+    ],
+    [
+      "app must keep working offline and sync later",
+      [
+        "mobile-offline-sync"
+      ]
+    ],
+    [
+      "testes automatizados em aparelhos reais",
+      [
+        "mobile-testing"
+      ]
+    ],
+    [
+      "build the app once with Flutter for both platforms",
+      [
+        "flutter-engineering"
+      ]
+    ],
+    [
+      "mapear ameaças antes de lançar a funcionalidade",
+      [
+        "threat-modeling"
+      ]
+    ],
+    [
+      "we were hacked, what do we do in the first hour",
+      [
+        "incident-response"
+      ]
+    ],
+    [
+      "cookies de sessão sem proteção contra requisição forjada",
+      [
+        "csrf-protection"
+      ]
+    ],
+    [
+      "encrypt sensitive fields with the right algorithm",
+      [
+        "cryptography-practices"
+      ]
+    ],
+    [
+      "funções serverless com cold start alto",
+      [
+        "serverless-functions"
+      ]
+    ],
+    [
+      "balanceador retorna 502 durante o deploy",
+      [
+        "load-balancing"
+      ]
+    ],
+    [
+      "ssh with root password on the production server",
+      [
+        "linux-server-operations"
+      ]
+    ],
+    [
+      "autoscale pods when traffic spikes",
+      [
+        "autoscaling-capacity",
+        "kubernetes-workloads"
+      ]
+    ],
+    [
+      "chamada de vídeo não conecta na rede da empresa",
+      [
+        "webrtc-engineer"
+      ]
+    ],
+    [
+      "players see the live stream 30 seconds late",
+      [
+        "adaptive-bitrate-streaming"
+      ]
+    ],
+    [
+      "mensagens do chat aparecem duplicadas",
+      [
+        "chat-messaging-systems"
+      ]
+    ],
+    [
+      "microfone errado selecionado na reunião",
+      [
+        "media-device-management"
       ]
     ]
   ]

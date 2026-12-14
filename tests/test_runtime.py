@@ -79,7 +79,8 @@ class Runtime(unittest.TestCase):
             # holdout6 MRR 0.78 -> 0.77 (maintainer's decision, 2026-12-14, batch 10): a
             # graphics near-tie flipped with catalog growth; same 0.02 margin as the
             # other floors. holdout7 floor added at the same time.
-            'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 47)}
+            'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 47),
+            'holdout8': (39, 0.84, 38)}
         for split, (top3, mrr, routed) in floors.items():
             measured = report[split]['bm25_department']
             self.assertGreaterEqual(measured['top3'], top3, split)

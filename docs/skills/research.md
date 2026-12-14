@@ -293,3 +293,30 @@ Consulted 2026-12-14. Official cloud documentation cited by title and URL; no te
 | `cloud-migration-planning` | AWS Prescriptive Guidance, *Migration strategies*, *Portfolio discovery*, *Migration pattern validation* (2026-12-14) | estratégias por aplicação, ondas | corte ensaiado com critério de volta e desligamento com prazo |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 11: Comunicação e transmissão digital
+
+Consultado em 2026-12-14. Especificações e documentação oficiais do IETF, W3C, MDN, Apple, FFmpeg, LiveKit, mediasoup, coturn, XMPP Standards Foundation e ITU-T, localizadas por busca e citadas por título e endereço, sem cópia de texto. As 4 skills existentes (`webrtc-engineer`, `performance-engineer`, `multi-stream-rendering`, `competitive-benchmarking`) foram mantidas e as novas ficam fora do escopo delas. Problemas reais priorizados: chamadas em grupo travando, custo de relay, lives atrasadas ou caindo, filas de vídeo lentas, players que não começam, eco e ruído, quem tem internet ruim derrubando todos, qualidade sem medição, texto borrado na tela compartilhada, gravação sem aviso, chat duplicado, legendas, telefonia e fraude, criptografia de ponta a ponta e troca de microfone. Gravação, transcrição e telefonia exigem revisão humana de consentimento e regras locais.
+
+Consulted 2026-12-14. Official specifications and documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `sfu-media-servers` | LiveKit, *LiveKit SFU*; mediasoup, *Scalability*; IETF RFC 7667 (2026-12-14) | mesh contra SFU, cascata | capacidade medida em teste de carga, não números de marketing |
+| `turn-server-operations` | IETF draft-uberti-behave-turn-rest; coturn Wiki, *turnserver*; IETF RFC 8656 (2026-12-14) | credenciais temporárias, TLS na 443 | relay bloqueado para redes internas e custo de banda medido |
+| `adaptive-bitrate-streaming` | Apple, *HLS authoring specification*, *CMAF with HLS*; IETF RFC 8216 (2026-12-14) | renditions, segmentos, CMAF | cache diferente para segmento e playlist ao vivo |
+| `video-transcoding` | FFmpeg Wiki, *Encode/H.264*, *Encode/AV1*; FFmpeg, *Codecs Documentation* (2026-12-14) | escada de bitrate, GOP alinhado | ffmpeg isolado porque o arquivo enviado é entrada não confiável |
+| `live-ingest-protocols` | IETF RFC 9725 (WHIP); IETF draft-sharabayko-srt; LiveKit, *Ingress overview* (2026-12-14) | RTMP, SRT e WHIP | chave de transmissão tratada como segredo revogável |
+| `video-player-engineering` | MDN, *Media Source API*, *WebVTT*; Apple, *HTTP Live Streaming* (2026-12-14) | HLS nativo e MSE, tratamento de erro | métricas de início e travamento sem dados pessoais |
+| `voice-audio-processing` | MDN, *MediaTrackConstraints*; IETF RFC 7874, RFC 7587 (2026-12-14) | eco, ruído, ganho, FEC e DTX | processamento duplicado testado e modo música |
+| `simulcast-bandwidth` | W3C, *SVC Extension for WebRTC*; IETF RFC 8853, RFC 8836 (2026-12-14) | simulcast, SVC, controle de congestionamento | preferência de degradação por conteúdo |
+| `call-quality-telemetry` | MDN, *getStats()*; W3C, *webrtc-stats*; ITU-T, *E-model G.107.1* (2026-12-14) | deltas, percentis, MOS estimado | MOS estimado não substitui avaliação com pessoas |
+| `screen-sharing` | MDN, *Using the Screen Capture API*, *contentHint*, *Screen Capture API* (2026-12-14) | getDisplayMedia por gesto, contentHint | orientação sobre dados sensíveis na tela |
+| `call-recording` | LiveKit, *Egress overview*, *Record audio and video*; MDN, *MediaStream Recording API* (2026-12-14) | gravação no servidor, composição ou faixas | aviso, consentimento e retenção com revisão jurídica |
+| `chat-messaging-systems` | XMPP Standards Foundation, *XEP-0184*, *Specifications*; IETF RFC 9420 (MLS) (2026-12-14) | recibos, presença, histórico | id do cliente e sequência por conversa |
+| `live-captions-transcription` | MDN, *Web Speech API*, *SpeechRecognition*, *WebVTT* (2026-12-14) | legenda ao vivo, WebVTT | revisão humana para atas e uso oficial |
+| `sip-telephony` | IETF RFC 3261 (SIP), RFC 4733 (DTMF), RFC 8825 (2026-12-14) | tronco SIP, E.164, DTMF | proteção contra fraude de tarifa e regras locais com revisão humana |
+| `media-encryption-e2ee` | IETF RFC 9605 (SFrame), RFC 5764 (DTLS-SRTP); MDN, *Using WebRTC Encoded Transforms* (2026-12-14) | SFrame e encoded transform | chaves fora do servidor e limites declarados |
+| `media-device-management` | MDN, *getUserMedia()*, *devicechange event*, *Permissions-Policy camera* (2026-12-14) | enumerateDevices, devicechange, replaceTrack | pedido com contexto e permissão negada tratada |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.
