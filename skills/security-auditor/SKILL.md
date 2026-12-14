@@ -36,11 +36,13 @@ Não use para revisar o sistema como um todo (`security-audit`) nem para procura
 
 ```yaml
 # Antes: título do PR interpolado no shell (injeção)
-- run: echo "Título: ${{ github.event.pull_request.title }}"
+- run: |
+    echo "Título: ${{ github.event.pull_request.title }}"
 # Depois: valor passa por variável de ambiente
 - env:
     TITLE: ${{ github.event.pull_request.title }}
-  run: echo "Título: $TITLE"
+  run: |
+    echo "Título: $TITLE"
 ```
 
 ## Erros e alternativas

@@ -1,3 +1,10 @@
+## AI-LABS 7.0 · Excelência das skills
+
+- Linha de base antes de qualquer mudança: `holdout13` (60 consultas, 3 por departamento) gravado primeiro; `docs/skills/quality/baseline-7.0.json` com a nota 6.0 e a nota 7.0 inicial de cada uma das 400 skills (média 7.0: 54,8 de 100, máximo automático 79).
+- `scripts/quality7.py`: nota 7.0 de 100 pontos separada da auditoria 6.0, inventário `docs/skills/quality/inventory.json` e painel `docs/quality.md`. O teto de 83 da nota 6.0 não mudou.
+- `scripts/examplelab.py`: laboratório que valida os blocos de código dos exemplos. Achou 6 exemplos quebrados, corrigidos: CSV com vírgula decimal (`balanced-scorecard`, `tax-regime-planning`), texto solto dentro do CSV (`cost-accounting`), YAML inválido do GitHub Actions (`deployment-engineering`, `security-auditor`) e JSX marcado como JavaScript (`react-native-engineering`).
+- Pisos recuperados: MRR do holdout6 volta a 0,78 e encaminhamento do holdout7 volta a 47. Phase 7.0 baseline, separate 100-point score, example lab and two restored floors.
+
 ## AI-LABS 6.0 · Departamentos
 
 - 20 departamentos em `orchestration/departments.json`. Cada skill própria declara `metadata.department` no `SKILL.md` e conta em um só departamento; o catálogo traz o campo `department` e a área com o nome do departamento. Inventário das 74 skills existentes: IA 8, design 10, 3D e animação 7, frontend 6, cloud 6, qualidade 6, mobile 5, software 4, segurança 4, comunicação 4, publicação 4, backend 3, dados 2, banco de dados 1, jogos 1, automação 1, educação 1, marketing 1, administração 0, finanças 0.

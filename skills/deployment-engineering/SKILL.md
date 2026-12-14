@@ -41,7 +41,8 @@ jobs:
     permissions: { contents: read, id-token: write }
     steps:
       - uses: actions/download-artifact@<sha-fixado>
-        with: { name: site-${{ github.sha }} }
+        with:
+          name: site-${{ github.sha }}
       - run: sha256sum -c SHA256SUMS
       - run: ./scripts/publicar.sh && curl -fsS https://exemplo.com/version | grep "${{ github.sha }}"
 ```

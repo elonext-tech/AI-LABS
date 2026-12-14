@@ -13,6 +13,7 @@ SECTIONS = {  # canonical key -> accepted heading words (accents removed)
     'collaboration': ('colaboracao',),
     'validation': ('validacao',),
     'limits': ('limites', 'limitacoes'),
+    'capabilities': ('capacidades', 'capabilities'),
     'references': ('referencias',),
 }
 CORE = ('activation', 'procedure', 'security', 'approval')

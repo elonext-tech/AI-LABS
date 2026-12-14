@@ -39,8 +39,9 @@ produto,preco,custo_variavel,margem_contrib,mc_pct,volume,mc_total
 Bolo inteiro,90,38,52,57.8%,300,15.600
 Fatia,12,6.50,5.50,45.8%,2.400,13.200
 Encomenda festa,450,260,190,42.2%,25,4.750
-Despesas fixas do mês: R$ 27.000 -> ponto de equilíbrio com mix atual atingido (MC total R$ 33.550)
 ```
+
+Despesas fixas do mês: R$ 27.000. Com o mix atual, a margem de contribuição total (R$ 33.550) passa do ponto de equilíbrio.
 
 ## Erros e alternativas
 

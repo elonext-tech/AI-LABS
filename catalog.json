@@ -825,7 +825,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/balanced-scorecard/SKILL.md",
-    "sha256": "97e358b5af5b58977bda1ef7396eaf7dbd4aac33b34f35c0ec98611405fc76be",
+    "sha256": "caf5cef7ec5b935b7afbedb9e085f56f193a7653806a7788784aca76be5dcaf3",
     "department": "business"
   },
   {
@@ -1515,7 +1515,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "02898ecfd4c3d42c07fcfff1b33613178a45ad2ee5e69761b6c8901493f8df62",
+    "sha256": "4e9051f5348741b14b09265b4fae80e165d84221af50ebeca48055b79b90ebf8",
     "department": "cloud"
   },
   {
@@ -4275,7 +4275,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/security-auditor/SKILL.md",
-    "sha256": "2e9e6e72b904a22931cda97371a1184e442ef5c22f70d92498e232867dc7110f",
+    "sha256": "087ef5d80a9dd9901424d4828ad35d8db513344c38099dc8a7601b0d248cf3fd",
     "department": "security"
   },
   {
@@ -5379,7 +5379,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-accounting/SKILL.md",
-    "sha256": "c881b4b1399b56db235e2f5f8ffbc61639083951608a71beec6f57ea42c40c75",
+    "sha256": "eb90413b7096033ccf825d2a11e613b1bbf668dac94905209ec80d8fbd9f8ecc",
     "department": "finance"
   },
   {
@@ -5425,7 +5425,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/tax-regime-planning/SKILL.md",
-    "sha256": "3532325112da7933632a937f7165fcb812dee36e08386fabde13191c21f0c187",
+    "sha256": "01a861a7a93d65381143dcf84ae973f6e9a9ecee53a38972925b118c99b2d30d",
     "department": "finance"
   },
   {
@@ -5770,7 +5770,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/react-native-engineering/SKILL.md",
-    "sha256": "5fa08473a8cfc494dd9a3b6fb3d1198037539f7b5c581810ee13c019ba7aed42",
+    "sha256": "1279a4c9447fdcaaab2bad5a535eabde8321a8960bac974e840d6bcd000408c8",
     "department": "mobile"
   },
   {
