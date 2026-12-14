@@ -268,3 +268,28 @@ Consulted 2026-12-14. Defensive-only content from OWASP, NIST, FIRST, CISA, SLSA
 | `security-testing-pipeline` | ZAP *Baseline Scan*; OWASP *CI CD Security*; GitHub Docs *Secret scanning* (2026-12-14) | SAST, DAST, linha de base | bloqueio só para achados novos e graves, sem desligar regras |
 
 Licenças: documentação consultada como referência (OWASP sob CC BY-SA, citada sem reprodução), sem cópia de texto ou código.
+
+## Lote 6.0 · 10: Cloud e infraestrutura
+
+Consultado em 2026-12-14. Documentação oficial de Docker, Kubernetes, HashiCorp, OpenTofu, AWS, Google Cloud, Microsoft Learn, Let's Encrypt, Argo CD, OpenGitOps, Ubuntu, GitHub e Twelve-Factor, localizada por busca e citada por título e endereço, sem cópia de texto. O conteúdo é neutro entre provedores, com exemplos de um provedor quando necessário. Gastos e contratos ficam com pessoas responsáveis. Problemas reais priorizados: imagens enormes e rodando como root, pods reiniciando, infraestrutura criada no console, permissões de administrador, bancos expostos, funções lentas ou duplicadas, falta de plano para desastre, certificados expirados, quedas em picos, staging diferente da produção, servidores sem atualização, versões desconhecidas no cluster, erros 502 no deploy e migrações sem corte ensaiado.
+
+Consulted 2026-12-14. Official cloud documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `docker-containers` | Docker Docs, *Building best practices*, *Multi-stage builds*, *Docker Hardened Images* (2026-12-14) | multi-stage, base mínima, usuário não root | base fixada por digest e varredura no CI |
+| `kubernetes-workloads` | Kubernetes, *Probes* (conceito e tarefa), *Pod Lifecycle* (2026-12-14) | probes, rolling update, encerramento gracioso | liveness nunca depende do banco; requests pelo uso medido |
+| `infrastructure-as-code` | HashiCorp, *State remote storage*, *terraform plan*, *Backend s3*; OpenTofu, *Documentation* (2026-12-14) | estado remoto com bloqueio, plan revisado | proteção contra destruição e drift verificado |
+| `cloud-iam-least-privilege` | AWS IAM, *Prepare for least-privilege permissions*, *Policies and permissions*; Google Cloud, *Use IAM securely* (2026-12-14) | menor privilégio, credenciais temporárias | revisão de acesso com dados de uso |
+| `cloud-networking` | Google Cloud, *Best practices for VPC design*, *VPC firewall rules*, *Use VPC firewall rules* (2026-12-14) | sub-redes privadas, regras por origem | testes de conexão permitida e negada |
+| `serverless-functions` | AWS Lambda, *Best practices*, *Idempotency*; Google Cloud Run, *Security design overview* (2026-12-14) | inicialização fora do handler, idempotência | concorrência limitada para proteger o banco |
+| `disaster-recovery-planning` | AWS Well-Architected, *REL13-BP01*, *REL13-BP02*, *REL09-BP04* (2026-12-14) | RTO, RPO, estratégias de recuperação, testes | cópias em outra conta e exercício com tempo medido |
+| `dns-tls-certificates` | Let's Encrypt, *Integration Guide*, *CAA*, *Decreasing Certificate Lifetimes* (2026-12-14) | ACME com renovação automática, CAA | TTL planejado e remoção de registros órfãos |
+| `autoscaling-capacity` | Kubernetes, *Horizontal Pod Autoscaling*, *Autoscaling Workloads*; AWS Well-Architected, *Failure management* (2026-12-14) | escalonamento horizontal por métrica | capacidade por réplica medida e dependências que não escalam |
+| `environment-management` | Azure Well-Architected, *Operational Excellence checklist*; Twelve-Factor, *Dev/prod parity*; GitHub Docs, *Deployment environments* (2026-12-14) | paridade, ambientes separados | previews efêmeros e nada de dados reais fora da produção |
+| `linux-server-operations` | Ubuntu Server, *Security suggestions*, *Security updates*, *Server documentation* (2026-12-14) | SSH por chave, atualizações automáticas | serviços systemd sem root e monitoramento de disco |
+| `gitops-deployments` | Argo CD, *Documentation*, *Declarative Setup*; OpenGitOps, *Principles* (2026-12-14) | estado declarativo, sincronização, drift | promoção por commit e reversão por revert |
+| `load-balancing` | AWS ELB, *Health checks*, *Target group attributes*, *Register targets* (2026-12-14) | health check, drenagem, timeouts | timeouts coerentes entre balanceador e aplicação |
+| `cloud-migration-planning` | AWS Prescriptive Guidance, *Migration strategies*, *Portfolio discovery*, *Migration pattern validation* (2026-12-14) | estratégias por aplicação, ondas | corte ensaiado com critério de volta e desligamento com prazo |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.

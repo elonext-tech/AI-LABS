@@ -1452,6 +1452,78 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "api-authorization|cloud-iam-least-privilege": {
+   "decision": "distinct",
+   "reason": "cloud-iam-least-privilege trata papéis de contas e serviços da nuvem; api-authorization trata permissões de usuários dentro da API. A consulta em inglês ('role', 'access control') puxa a skill de nuvem. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "implement role and attribute based access control in the API"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloud-networking|mobile-offline-sync": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'banco de dados' e 'internet'; banco exposto na internet é rede da nuvem (cloud-networking), não sincronização offline do app. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "banco de dados está acessível pela internet"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloud-iam-least-privilege|cost-optimization": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'conta da nuvem'; conta como fatura é cost-optimization, conta como identidade é cloud-iam-least-privilege. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "a conta da nuvem dobrou este mês"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-upgrade|linux-server-operations": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'upgrade' e 'downtime'; linux-server-operations atualiza pacotes do sistema, database-upgrade troca a versão do banco. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "pg_upgrade with minimal downtime"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloud-iam-least-privilege|environment-management": {
+   "decision": "boundary",
+   "reason": "separar contas por ambiente aparece nas duas: environment-management decide quais ambientes existem e como ficam separados; cloud-iam-least-privilege define quem acessa cada conta. environment-management aponta para secrets-management, não para a outra.",
+   "signals": {
+    "selection": "separar contas da nuvem por ambiente"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "information-architecture|progressive-web-app": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'configurações' e 'página'; achar páginas é arquitetura de informação, não instalação de PWA. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "usuários não acham a página de configurações"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "kubernetes-workloads|replication-failover": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'derruba' e 'serviço'; queda em deploy no cluster é kubernetes-workloads (probes, rolling update), não failover de banco. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "deploy no cluster derruba o serviço por alguns segundos"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "load-balancing|service-lifecycle": {
+   "decision": "boundary",
+   "reason": "health check aparece nas duas: service-lifecycle define o endpoint de prontidão e o encerramento no serviço; load-balancing configura como o balanceador usa esse sinal e drena conexões. load-balancing aponta para service-lifecycle.",
+   "signals": {
+    "selection": "configurar health check e readiness do serviço"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

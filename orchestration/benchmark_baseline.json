@@ -1,6 +1,6 @@
 {
- "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. Global BM25 MRR measured on main before the batch under review; per-batch drop budget.",
- "commit": "7f74451",
+ "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. O holdout7 não existia no main 4f558a3; seu valor foi medido neste branch antes de qualquer mudança no mecanismo. Global BM25 MRR measured on main before the batch under review; per-batch drop budget.",
+ "commit": "4f558a3",
  "budget": 0.05,
  "mrr": {
   "dev": 0.918,
@@ -9,6 +9,7 @@
   "holdout3": 0.746,
   "holdout4": 0.457,
   "holdout5": 0.49,
-  "holdout6": 0.647
+  "holdout6": 0.647,
+  "holdout7": 0.754
  }
 }

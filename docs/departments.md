@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **206 de 400 skills próprias**, **33 de 60 agentes** associados a um papel, **9 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **220 de 400 skills próprias**, **35 de 60 agentes** associados a um papel, **10 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 206/400 first-party skills, 33/60 agents with a role, 9/20 complete departments.
+Real progress: 220/400 first-party skills, 35/60 agents with a role, 10/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -23,7 +23,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 7 | Gráficos 3D e animações | 20 | 20 | `udp_motion` | `udp_graphics` | `graphics_auditor` | `asset-pipeline-3d`, `canvas-2d-graphics`, `cinematic-scroll`, `css-animation`, `gsap-motion`, `interaction-3d`, `lottie-animation`, `motion-design`, `motion-performance`, `parallax-engineering`, `particle-systems`, `pbr-materials`, `postprocessing-effects`, `procedural-graphics`, `shader-development`, `skeletal-animation`, `svg-animation`, `threejs-engineering`, `webgl-webgpu`, `webxr-experiences` |
 | 8 | Desenvolvimento mobile | 20 | 20 | `mobile_architect` | `mobile_engineer` | `mobile_auditor` | `android-engineer`, `android-signing`, `android-updater`, `app-store-release`, `capacitor-hybrid-apps`, `flutter-engineering`, `in-app-purchases`, `ios-app-engineering`, `mobile-accessibility`, `mobile-app-engineering`, `mobile-crash-monitoring`, `mobile-deep-links`, `mobile-offline-sync`, `mobile-performance`, `mobile-privacy-permissions`, `mobile-push-notifications`, `mobile-secure-storage`, `mobile-testing`, `react-native-engineering`, `udp-android-oauth-check` |
 | 9 | Cibersegurança defensiva | 20 | 20 | `security_architect` | `security_engineer` | `udp_security` | `abuse-rate-limiting`, `authentication-security`, `browser-security-headers`, `cryptography-practices`, `csrf-protection`, `dependency-intelligence`, `incident-response`, `injection-prevention`, `secrets-management`, `secure-file-upload`, `security-audit`, `security-auditor`, `security-logging-detection`, `security-testing-pipeline`, `ssrf-prevention`, `supply-chain-security`, `threat-modeling`, `vulnerability-disclosure`, `vulnerability-management`, `xss-prevention` |
-| 10 | Cloud e infraestrutura | 6 | 20 | — | — | `udp_infrastructure` | `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `firebase-engineering`, `firebase-zero-cost` |
+| 10 | Cloud e infraestrutura | 20 | 20 | `cloud_architect` | `udp_infrastructure` | `cloud_auditor` | `autoscaling-capacity`, `cloud-iam-least-privilege`, `cloud-migration-planning`, `cloud-networking`, `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `disaster-recovery-planning`, `dns-tls-certificates`, `docker-containers`, `environment-management`, `firebase-engineering`, `firebase-zero-cost`, `gitops-deployments`, `infrastructure-as-code`, `kubernetes-workloads`, `linux-server-operations`, `load-balancing`, `serverless-functions` |
 | 11 | Comunicação e transmissão digital | 4 | 20 | — | — | — | `competitive-benchmarking`, `multi-stream-rendering`, `performance-engineer`, `webrtc-engineer` |
 | 12 | Jogos e experiências interativas | 1 | 20 | — | — | — | `game-loop` |
 | 13 | Automação e produtividade | 1 | 20 | — | — | — | `pdf-ocr` |
@@ -54,9 +54,11 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Backend e APIs → Frontend e desenvolvimento web | 3 |
 | Backend e APIs → Cibersegurança defensiva | 7 |
 | Backend e APIs → Engenharia de software | 4 |
-| Cloud e infraestrutura → Backend e APIs | 1 |
+| Cloud e infraestrutura → Backend e APIs | 6 |
+| Cloud e infraestrutura → Banco de dados | 1 |
 | Cloud e infraestrutura → Gestão de projetos e publicação | 2 |
-| Cloud e infraestrutura → Cibersegurança defensiva | 2 |
+| Cloud e infraestrutura → Cibersegurança defensiva | 9 |
+| Cloud e infraestrutura → Engenharia de software | 2 |
 | Análise de dados e pesquisa de mercado → Comunicação e transmissão digital | 1 |
 | Banco de dados → Inteligência artificial e orquestração | 1 |
 | Banco de dados → Backend e APIs | 8 |
