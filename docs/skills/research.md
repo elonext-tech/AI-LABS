@@ -462,3 +462,33 @@ Consulted 2026-12-14. Regulated department: no invented rules; human review for 
 | `digital-credentials` | 1EdTech, *Open Badges* e *Open Badges 3.0*; W3C, *Verifiable Credentials Data Model v2.0* (2026-12-14) | credencial assinada, revogação, verificação pública | dados mínimos do titular e chave em cofre |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 17: Marketing e produção de conteúdo
+
+Consultado em 2026-12-14. Fontes: Google Search Central, Google Analytics Help, Google Ads Help, Google Business Profile Help, Gmail Help, Schema.org, Meta Business Help, Mailchimp Content Style Guide, GOV.UK, ANPD, Planalto, CONAR e FTC, localizadas por busca e citadas por título e endereço, sem cópia de texto. A skill existente `blog-editor` foi mantida; `landing-page-builder` (frontend) e `competitive-research` (dados) ficam nos seus departamentos. As skills não prometem posição no Google nem resultado garantido; consentimento, publicidade identificada e avaliações exigem revisão jurídica quando há dúvida. Problemas reais priorizados: páginas fora do índice, textos sem busca, resultados sem destaque, loja fora do mapa, vendas duplicadas no analytics, campanhas como tráfego direto, e-mail no spam, cliente que não volta, redes sem constância, cliques que não vendem, anúncios reprovados, visitas sem compra, banner de cookies irregular, marca com várias vozes, blog abandonado, publicidade escondida, imprensa, custo por cliente e avaliações.
+
+Consulted 2026-12-14. Official platform and regulator documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `technical-seo` | Google Search Central, *SEO Starter Guide*, *Crawling and Indexing*, *Consolidate duplicate URLs* (2026-12-14) | robots.txt, canonical, sitemap, status HTTP | inspeção de URL e mapa de redirecionamentos versionado |
+| `keyword-search-intent` | Google Ads Help, *Use Keyword Planner*; Google Search Central, *SEO Starter Guide*, *How Search Works* (2026-12-14) | intenção de busca e agrupamento | termos tirados de clientes e conferência do resultado real |
+| `structured-data-markup` | Google Search Central, *Intro to structured data*, *Search Essentials*; Schema.org, *Product* (2026-12-14) | JSON-LD com propriedades obrigatórias | dados iguais aos visíveis e sem autoavaliação |
+| `local-seo` | Google Business Profile Help, *Guidelines for representing your business*, *Tips to improve your local ranking*, *Manage your business category* (2026-12-14) | nome real, categoria, horário | dados iguais no site e nos diretórios |
+| `ga4-analytics` | Google Analytics Help, *Recommended events*, *Conversions vs. key events*; Google for Developers, *Recommended events reference* (2026-12-14) | eventos recomendados e eventos principais | plano de medição antes, transaction_id e consentimento |
+| `utm-campaign-tracking` | Google Analytics Help, *URL builders*, *Traffic-source dimensions*, *About traffic-source dimensions* (2026-12-14) | parâmetros UTM | lista fechada de valores e nada de UTM interno |
+| `email-deliverability` | Gmail Help, *Email sender guidelines*, *Sender guidelines FAQ*, *Postmaster Tools dashboards* (2026-12-14) | SPF, DKIM, DMARC, descadastro de um clique | DMARC em etapas e separação transacional e marketing |
+| `lifecycle-email` | Mailchimp Content Style Guide, *Writing Email Newsletters*, *Voice and Tone*; Gmail Help, *Email sender guidelines* (2026-12-14) | fluxos por gatilho | regra de saída, frequência máxima e grupo de controle |
+| `social-media-calendar` | Mailchimp Content Style Guide, *Writing for Social Media*; GOV.UK, *Plan and manage content*; Meta Business Help, *Choose the right ad objective* (2026-12-14) | pilares e calendário | frequência sustentável e aprovação antes de publicar |
+| `search-ads` | Google Ads Help, *About keyword matching options*, *About Quality Score*, *Optimize your keyword list* (2026-12-14) | correspondência, negativas, anúncio responsivo | meta de custo antes e teto de orçamento aprovado |
+| `social-ads` | Meta Business Help, *Choose the right ad objective*, *Advantage+ creative*; Meta for Business, *Advantage+ audience* (2026-12-14) | objetivo, público, criativo | política lida antes e listas só com consentimento |
+| `conversion-rate-optimization` | Google Search Central, *A/B Testing Best Practices for Search*; Google Ads Help, *Optimize your ads and landing pages*; GOV.UK, *Measuring completion rate* (2026-12-14) | funil e teste A/B | amostra calculada antes e aprendizado registrado |
+| `marketing-consent` | ANPD, *Guia orientativo Cookies e proteção de dados pessoais*; Lei 13.709/2018 (Planalto); Google Analytics Help, *Recommended events* (2026-12-14) | categorias por finalidade, opt-in | escolha equilibrada, registro e base legal confirmada por jurídico |
+| `brand-voice` | Mailchimp Content Style Guide, *Voice and Tone*, *Writing Goals and Principles*; GOV.UK, *Writing guidelines* (2026-12-14) | princípios de voz com exemplos | tom por situação e glossário |
+| `content-strategy` | GOV.UK, *Plan and manage content*, *Understand content design*; Google Search Central, *Search Essentials* (2026-12-14) | auditoria e pilares | dono e métrica por peça |
+| `influencer-marketing` | CONAR, *Guia de Publicidade por Influenciadores Digitais*; FTC, *Endorsements, Influencers, and Reviews*, *Endorsement Guides* (2026-12-14) | identificação de publicidade | contrato com regras e cupom próprio por criador |
+| `press-relations` | GOV.UK, *Content types: press release*, *News articles*, *Writing guidelines* (2026-12-14) | lide e citação | fato verificável e porta-voz preparado |
+| `marketing-attribution` | Google Analytics Help, *Select attribution settings*, *How to attribute credit for key events*, *Key event attribution models report* (2026-12-14) | modelos de atribuição | CAC com todos os custos, LTV com margem e teste incremental |
+| `online-reviews` | FTC, *Consumer Reviews and Testimonials Rule Q&A*; Google Business Profile Help, *Prohibited and restricted content*, *Tips to get more reviews* (2026-12-14) | resposta a avaliações e denúncia | pedido sem filtro e sem incentivo condicionado |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.

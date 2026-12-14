@@ -226,6 +226,8 @@
    "references": "Google Search Central, Google Analytics, Meta, HubSpot",
    "regulated": false,
    "agents": {
+    "marketing_strategist": "planner",
+    "marketing_specialist": "executor",
     "udp_seo": "auditor"
    }
   },
@@ -275,6 +277,7 @@
   "automation",
   "quality",
   "delivery",
-  "education"
+  "education",
+  "marketing"
  ]
 }

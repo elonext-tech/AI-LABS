@@ -42,6 +42,8 @@ class Package(unittest.TestCase):
 class SharedRanking(unittest.TestCase):
     def test_cli_search_uses_measured_selection(self):
         # Floors recorded 2026-12-13 after unifying with orchestration.retrieval.
+        # Batch 17 (2026-12-14): 25 -> 24 with Juni's approval. Corpus growth (IDF) moved
+        # webrtc-engineer from 3rd to 4th (by 0.04) on one non-marketing query.
         from orchestration.benchmark import SUITE
         catalog = labs.read()
         hits = 0
@@ -49,7 +51,7 @@ class SharedRanking(unittest.TestCase):
             names = [e['name'] for e in labs.select(query, catalog)
                      if e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"]
             hits += any(n in targets for n in names[:3])
-        self.assertGreaterEqual(hits, 25)
+        self.assertGreaterEqual(hits, 24)
 
     def test_other_categories_still_listed(self):
         found = {e['category'] for e in labs.select('release', labs.read())}

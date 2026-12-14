@@ -2343,6 +2343,168 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "advanced-ui-ux|conversion-rate-optimization": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `advanced-ui-ux` e `conversion-rate-optimization` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "usuários desistem no meio do checkout"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "advanced-ui-ux|email-deliverability": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `advanced-ui-ux` e `email-deliverability` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "people keep submitting the signup form twice"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "authentication-security|social-media-calendar": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `authentication-security` e `social-media-calendar` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "password reset link can be reused"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "brand-voice|domain-driven-design": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `brand-voice` e `domain-driven-design` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "a palavra cliente significa coisas diferentes para vendas e suporte no código"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "brand-voice|lifecycle-email": {
+   "decision": "boundary",
+   "reason": "Guia de voz versus sequências automáticas de e-mail; os fluxos usam a voz, sem repetir o guia.",
+   "signals": {
+    "selection": "cada pessoa escreve os posts de um jeito diferente"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "brand-voice|ux-writing": {
+   "decision": "boundary",
+   "reason": "Voz da marca em marketing versus microtextos da interface do produto; brand-voice delega textos de interface a ux-writing.",
+   "signals": {
+    "selection": "define voice and tone for product copy"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "change-data-capture|media-device-management": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `change-data-capture` e `media-device-management` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "publicar evento sempre que a tabela de pedidos muda"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "competitive-research|keyword-search-intent": {
+   "decision": "boundary",
+   "reason": "Pesquisa de concorrentes e mercado versus termos de busca; a segunda consulta páginas concorrentes pela primeira.",
+   "signals": {
+    "selection": "fazer uma pesquisa de concorrentes antes do roadmap"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "content-strategy|vulnerability-disclosure": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `content-strategy` e `vulnerability-disclosure` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "como pesquisadores devem nos reportar falhas de segurança"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "conversion-rate-optimization|landing-page-builder": {
+   "decision": "boundary",
+   "reason": "Teste e otimização da conversão versus construção da página; CRO usa landing-page-builder para implementar a variante.",
+   "signals": {
+    "selection": "A/B test a landing page to improve conversion rate"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-handoff|large-list-rendering": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `design-handoff` e `large-list-rendering` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "virtualize a long list without breaking accessibility"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "disaster-recovery-planning|marketing-attribution": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `disaster-recovery-planning` e `marketing-attribution` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "quanto tempo ficamos fora do ar se perdermos o datacenter"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "email-deliverability|notification-delivery": {
+   "decision": "boundary",
+   "reason": "Autenticação e reputação de e-mail versus entrega de notificações do sistema em vários canais; a primeira cuida do domínio e da caixa de entrada.",
+   "signals": {
+    "selection": "enviar e-mails transacionais sem cair no spam"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "ga4-analytics|utm-campaign-tracking": {
+   "decision": "boundary",
+   "reason": "Eventos e conversões no GA4 versus marcação de links de campanha; utm delega relatórios ao GA4.",
+   "signals": {
+    "activation": 0.561
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "google-apps-script|utm-campaign-tracking": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `google-apps-script` e `utm-campaign-tracking` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "enviar e-mails a partir de linhas da planilha Google"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "keyword-search-intent|search-ads": {
+   "decision": "boundary",
+   "reason": "Pesquisa de palavras e intenção para conteúdo versus compra de cliques no Google Ads; anúncios consultam a intenção.",
+   "signals": {
+    "selection": "qual palavra-chave usar no título da página do produto"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "keyword-search-intent|technical-seo": {
+   "decision": "boundary",
+   "reason": "Escolha de termos e intenção versus indexação e canonical; problemas diferentes de SEO.",
+   "signals": {
+    "selection": "páginas duplicadas competindo na busca"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "supply-chain-security|utm-campaign-tracking": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de marketing: `supply-chain-security` e `utm-campaign-tracking` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "garantir que o pacote publicado veio do nosso CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
