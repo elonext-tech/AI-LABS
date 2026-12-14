@@ -2586,6 +2586,78 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "browser-compatibility|reproducible-notebooks": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (versões, produção); compatibilidade de APIs do navegador e reprodutibilidade de notebooks não compartilham procedimento.",
+   "signals": {
+    "selection": "posso usar essa API nova do navegador em produção?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "data-cleaning-pandas|form-design": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em CEP: máscara de formulário e leitura de CEP como texto em pandas são problemas diferentes.",
+   "signals": {
+    "selection": "CEP perdeu o zero à esquerda ao abrir o arquivo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "data_analyst|data_auditor": {
+   "decision": "distinct",
+   "reason": "Papéis diferentes no mesmo departamento: o executor aplica 13 skills de análise e o auditor, somente leitura, revisa as 20 do departamento sem aprovar trabalho do qual participou.",
+   "signals": {
+    "skills": 0.65
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "full-text-search|sql-analytics-queries": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em ranking: ranqueamento de busca textual e ranking de vendas com funções de janela são procedimentos diferentes.",
+   "signals": {
+    "selection": "ranking dos produtos mais vendidos em SQL"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-design-fundamentals|survey-questionnaire-design": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical em \"não sei\" (opção do questionário); design de jogos não tem relação com questionários.",
+   "signals": {
+    "selection": "ideia de jogo e não sei por onde começar o projeto"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "procedural-graphics|threejs-engineering": {
+   "decision": "distinct",
+   "reason": "Variação de pontuação com o catálogo maior (semente aleatória mencionada nas skills de dados); geração procedural e engenharia Three.js já eram distintas.",
+   "signals": {
+    "selection": "seeded random generation of 3D scenes"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "reproducible-notebooks|udp-learn": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (reutilizável, módulo); captura de procedimentos para a biblioteca e reprodutibilidade de análises são tarefas diferentes.",
+   "signals": {
+    "selection": "add a new reusable procedure to the library"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cohort-retention-analysis|keyword-search-intent": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (período, primeira compra, busca); retenção por coortes e intenção de busca de palavras-chave não compartilham procedimento.",
+   "signals": {
+    "selection": "clientes novos voltam a comprar depois do primeiro mês"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

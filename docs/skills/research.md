@@ -520,4 +520,31 @@ Consulted 2026-12-14. Official law texts, regulators and standard bodies cited b
 | `lgpd-governance` | Planalto, *LGPD*; ANPD, *Guia de agentes de tratamento*, *Guia do encarregado* (2026-12-14) | inventário, base legal e encarregado | decisões com jurídico e encarregado |
 | `compliance-program` | Planalto, *Lei 12.846/2013*, *Decreto 11.129/2022*; CGU, *Programa de Integridade Privada* (2026-12-14) | pilares do programa de integridade | canal independente e investigação por não envolvidos |
 
+## Lote 6.0 · 19: Análise de dados e pesquisa de mercado
+
+Consultado em 2026-12-14. Fontes: documentação oficial de pandas, SciPy, statsmodels, scikit-learn, Python, PostgreSQL e Project Jupyter; NIST/SEMATECH e-Handbook; IBGE; AAPOR; Sebrae; W3C; Google Analytics Help, localizadas por busca e citadas por título e endereço, sem cópia de texto. As skills existentes `competitive-research` e `spreadsheet-report` foram mantidas; `udp_research` foi reescrito no contrato 6.0 como planejador sem perder a pesquisa de tecnologias.
+
+Consulted 2026-12-14. Official library documentation, statistical agencies and survey research standards cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `data-cleaning-pandas` | pandas, *Working with missing data*, *DataFrame.drop_duplicates*, *IO tools* (2026-12-14) | tipos na leitura, ausentes e duplicatas | log de cada passo e original preservado |
+| `exploratory-data-analysis` | NIST/SEMATECH e-Handbook, *Exploratory Data Analysis*; pandas, *Group by* (2026-12-14) | distribuições e extremos | achados registrados como hipóteses |
+| `descriptive-statistics` | NIST/SEMATECH e-Handbook, *Quantitative Techniques*; Python, *statistics*; pandas, *describe* (2026-12-14) | medidas centrais e de dispersão | média ponderada e pontos percentuais |
+| `hypothesis-testing` | SciPy, *ttest_ind*; NIST/SEMATECH e-Handbook, *Two-Sample t-Test*, *Chi-Square* (2026-12-14) | escolha do teste e premissas | efeito com intervalo e múltiplas comparações |
+| `regression-analysis` | statsmodels, *Regression and Linear Models*; NIST, *Process Modeling*; scikit-learn, *Linear Models* (2026-12-14) | ajuste e diagnóstico de resíduos | associação não é causa |
+| `survey-questionnaire-design` | AAPOR, *Best Practices for Survey Research*, *Standards and Ethics*; Sebrae, *Guia prático de pesquisa de mercado* (2026-12-14) | perguntas neutras e escalas balanceadas | piloto e consentimento LGPD |
+| `sampling-design` | AAPOR, *Best Practices*, *Evaluating Survey Quality*; NIST, *Confidence Limits for the Mean* (2026-12-14) | tamanho de amostra e margem de erro | taxa de resposta e limitações de amostra não probabilística |
+| `market-sizing` | IBGE, *API de dados agregados*; Sebrae, *Guia prático de pesquisa de mercado*, *Segmentação de mercado* (2026-12-14) | TAM, SAM e SOM | dois métodos e premissas com fonte |
+| `ibge-public-data` | IBGE, *API de dados agregados v3*, *SIDRA ajuda*, *Programa de APIs* (2026-12-14) | consulta por tabela e variável | citação com data de acesso e arquivo bruto guardado |
+| `data-quality-checks` | pandas, *Indexing and selecting data*; NIST, *EDA*; PostgreSQL, *Constraints* (2026-12-14) | regras por coluna | bloqueio antes de publicar e dono por regra |
+| `time-series-forecasting` | statsmodels, *tsa*, *ExponentialSmoothing*; scikit-learn, *TimeSeriesSplit* (2026-12-14) | suavização exponencial e validação temporal | comparação com referência ingênua sazonal |
+| `customer-segmentation` | scikit-learn, *Clustering*, *Preprocessing data*; Sebrae, *Segmentação de mercado* (2026-12-14) | RFM e k-means | ação e estabilidade por segmento |
+| `cohort-retention-analysis` | Google Analytics Help, *Cohort exploration*, *Cohort*; pandas, *Group by* (2026-12-14) | tabela de coortes | coortes incompletas marcadas |
+| `sql-analytics-queries` | PostgreSQL, *Window Functions* (tutorial e referência), *WITH Queries* (2026-12-14) | funções de janela e CTEs | grão e contagem após joins |
+| `reproducible-notebooks` | Project Jupyter Documentation; JupyterLab Documentation; Python, *venv* (2026-12-14) | ambiente e execução do zero | checksum dos dados e saídas limpas |
+| `predictive-model-evaluation` | scikit-learn, *Metrics and scoring*, *Cross-validation*, *Common pitfalls* (2026-12-14) | validação cruzada e métricas | limiar pelo custo e revisão humana em decisões sobre pessoas |
+| `data-dictionary` | W3C, *DCAT 3*, *Data on the Web Best Practices*; PostgreSQL, *COMMENT* (2026-12-14) | metadados de colunas | métricas oficiais e sensibilidade |
+| `qualitative-market-research` | AAPOR, *Standards and Ethics*; Sebrae, *Guia prático*, *Pesquisa de mercado* (2026-12-14) | grupo focal e codificação por temas | citações anonimizadas e conclusões como hipóteses |
+
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
