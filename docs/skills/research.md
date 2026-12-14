@@ -60,3 +60,30 @@ Consulted 2026-12-14, pages read only. No text copied; examples are original.
 | `agent-workflow-design` | Anthropic, *Building effective agents* (2026-12-14); Google Cloud, *Choose a design pattern for agentic AI*; OpenAI, *Agents* | começar simples, padrões de fluxo, agentes só quando os passos são imprevisíveis, limites de iteração | condições de parada por objetivo, passos, tempo e custo; estado salvo por etapa; medição contra a versão simples |
 
 Licenças: páginas de documentação consultadas como referência, sem reprodução. Artigos do arXiv citados pelo identificador. Repositório de convenções do OpenTelemetry sob Apache-2.0.
+
+## Lote 6.0 · 2: Engenharia de software
+
+Consultado em 2026-12-14, só leitura das páginas, sem executar código. Nenhum texto foi copiado; os exemplos são originais. Problemas reais priorizados: refatoração que muda comportamento, reescrita total de legado que nunca termina, requisitos sem critério de aceite, decisões esquecidas, ciclos entre módulos, tempestade de novas tentativas, alertas que acordam sem impacto, dívida técnica sem prioridade, avisos de lint ignorados, `any` espalhado, erros engolidos, condições de corrida, CLIs que quebram scripts e APIs de biblioteca quebradas sem aviso.
+
+Consulted 2026-12-14, pages read only. No text copied; examples are original.
+
+| Skill EloNext | Referência lida (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `safe-refactoring` | refactoring.com, *Catalog*; Fowler, *ParallelChange* e *BranchByAbstraction*; Microsoft Learn, refatoração no Visual Studio (2026-12-14) | refatorações nomeadas, expandir-migrar-contrair, abstração intermediária | testes de caracterização antes do primeiro passo e um commit reversível por refatoração |
+| `legacy-migration` | Fowler, *StranglerFigApplication*; Microsoft Learn, *Strangler Fig pattern* (2026-12-14) | fachada que roteia por fatia, substituição incremental | reconciliação de dados por fatia, critério de corte e retorno medido |
+| `requirements-engineering` | ISO/IEC/IEEE 29148:2018 (página do padrão); Cucumber, *Gherkin reference*; Microsoft Learn, *Identify and rate flows* (2026-12-14) | características de bom requisito, Dado/Quando/Então, criticidade de fluxos | rastreabilidade requisito → teste e lista de perguntas abertas no próprio documento |
+| `architecture-decision-records` | adr.github.io; Fowler, *ArchitectureDecisionRecord*; Microsoft Learn, *Architecture decision record* (2026-12-14) | contexto, decisão, consequências, status e substituição | gatilho objetivo para registrar e revisão na data marcada |
+| `software-architecture` | c4model.com; Microsoft Learn, *Architecture styles*; Fowler, *MonolithFirst* e *MicroservicePremium* (2026-12-14) | visões C4, estilos com prós e contras, custo dos microsserviços | opção mínima contra alternativa com atributos de qualidade medidos |
+| `modular-design` | import-linter; dependency-cruiser (MIT); ArchUnit (2026-12-14) | regras de dependência verificadas em teste | direção de dependência explícita, linha de base de violações sem crescimento |
+| `distributed-systems-design` | AWS Builders' Library, *Timeouts, retries and backoff with jitter*; Microsoft Learn, *Circuit Breaker* e *Saga* (2026-12-14) | tempo limite, novas tentativas com jitter, disjuntor, compensação | orçamento de tentativas por camada e chave de idempotência obrigatória |
+| `reliability-engineering` | Google SRE, *Service level objectives*, *Alerting on SLOs* e *Postmortem culture* (2026-12-14) | SLI, SLO, orçamento de erro, alerta por taxa de consumo (14,4), pós-incidente sem culpa | SLO ligado a fluxo crítico do usuário e política escrita do orçamento |
+| `technical-debt-management` | Fowler, *TechnicalDebt* e *TechnicalDebtQuadrant* (2026-12-14) | juros da dívida, quadrante deliberada/imprudente | custo de atraso estimado com evidência e trava contra dívida nova |
+| `domain-driven-design` | Fowler, *BoundedContext* e *DDD_Aggregate*; Microsoft Learn, *Domain analysis* (2026-12-14) | linguagem ubíqua, contextos, agregados como fronteira de consistência | testes nomeados em termos do domínio e mapa de contextos versionado |
+| `static-analysis` | Semgrep docs; ESLint, *Configure*; Ruff; GitHub, *SARIF support for code scanning* (2026-12-14) | regras configuráveis, saída SARIF, alertas no PR | linha de base e porta só para achados novos; supressão com motivo |
+| `type-system-adoption` | mypy, *Using mypy with an existing codebase*; TypeScript, *Migrating from JavaScript*; Python `typing` (2026-12-14) | adoção gradual, rigor por módulo | tipos primeiro nas fronteiras e contagem de erros que só pode cair |
+| `error-handling-design` | RFC 9457 (Problem Details); Google AIP-193; Python, *Errors and exceptions* (2026-12-14) | formato de erro de API, códigos canônicos, exceções encadeadas | classificação esperado × inesperado e mensagem sem segredo |
+| `concurrency-engineering` | Go, *Data race detector*; Clang, *ThreadSanitizer*; Python, `asyncio` tasks (2026-12-14) | detectores de corrida, cancelamento e tempo limite em tarefas | teste determinístico com barreira e repetição antes de declarar corrigido |
+| `cli-tool-design` | clig.dev; no-color.org; Python `argparse` (2026-12-14) | ajuda, códigos de saída, stdout × stderr, `NO_COLOR` | saída legível por máquina estável e padrão seguro para ação destrutiva |
+| `library-api-design` | semver.org; Keep a Changelog; API Extractor; Python `warnings` (2026-12-14) | versão maior para quebra, changelog, relatório de API, aviso de descontinuação | período de descontinuação com nota de migração e teste da API pública |
+
+Licenças: páginas de documentação consultadas como referência, sem reprodução. dependency-cruiser sob MIT, citado sem uso de código. ISO 29148 consultada só na página pública do padrão; o texto do padrão é pago e não foi lido.
