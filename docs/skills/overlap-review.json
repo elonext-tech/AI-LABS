@@ -2226,6 +2226,123 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "ai-in-education|student-data-privacy": {
+   "decision": "boundary",
+   "reason": "Política de uso de IA na escola versus proteção de dados de alunos em qualquer sistema; a IA cita a privacidade e delega contrato e base legal.",
+   "signals": {
+    "selection": "proteger os dados dos alunos menores de idade no app da escola"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "android-engineer|game-ui-hud": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `android-engineer` e `game-ui-hud` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "o app perde o estado quando giro o celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "assessment-item-writing|user-interviews": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `assessment-item-writing` e `user-interviews` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "write a discussion guide without leading questions"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-preservation|digital-credentials": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `code-preservation` e `digital-credentials` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "refactor without breaking the public function signatures"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "digital-credentials|document-generation": {
+   "decision": "boundary",
+   "reason": "Credencial verificável assinada versus geração de documentos como PDF; certificado em PDF sem assinatura é o problema que a primeira resolve.",
+   "signals": {
+    "selection": "certificados em PDF falsificados circulando"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "elearning-packaging|lms-course-setup": {
+   "decision": "boundary",
+   "reason": "Empacotar e rastrear conteúdo (SCORM, xAPI, cmi5) versus configurar o curso na plataforma; o pacote é publicado no curso configurado.",
+   "signals": {
+    "activation": 0.531
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "formative-feedback|universal-design-learning": {
+   "decision": "boundary",
+   "reason": "Devolutiva durante o curso versus alternativas de formato para turmas diversas; ambas citam engajamento, com escopos distintos.",
+   "signals": {
+    "selection": "turma com aluno surdo e aluno com dislexia"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "incident-response|roadmap-planning": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `incident-response` e `roadmap-planning` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "sofremos um incidente de segurança o que fazer agora"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "lesson-design|universal-design-learning": {
+   "decision": "boundary",
+   "reason": "Plano de uma aula versus planejamento inclusivo com UDL; a aula pode aplicar UDL, que delega o plano a lesson-design.",
+   "signals": {
+    "selection": "planejar uma aula sobre frações"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "personal-data-retention|student-data-privacy": {
+   "decision": "boundary",
+   "reason": "Retenção e exclusão técnica em banco versus inventário, consentimento e contrato de dados de alunos; a segunda delega prazos técnicos à primeira.",
+   "signals": {
+    "selection": "apagar os dados do cliente que pediu exclusão pela LGPD"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "software-architecture|tutoring-mentoring": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `software-architecture` e `tutoring-mentoring` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "which architecture style fits a small team with one product"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "student-data-privacy|third-party-scripts": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical na consulta de seleção depois da entrada do departamento de educação: `student-data-privacy` e `third-party-scripts` tratam problemas diferentes; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "a vendor script could steal form data, how do we limit it"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "motion-performance|training-needs-analysis": {
+   "decision": "distinct",
+   "reason": "Coincidência lexical (\"find what causes\") na consulta de seleção: `motion-performance` trata desempenho de animação e `training-needs-analysis` trata necessidades de treinamento; nenhuma copia procedimento da outra.",
+   "signals": {
+    "selection": "find what causes jank during the hero animation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

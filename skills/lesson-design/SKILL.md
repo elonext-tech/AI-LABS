@@ -1,6 +1,6 @@
 ---
 name: lesson-design
-description: "Use para montar aulas, cursos e tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor)."
+description: "Use para montar o plano de aula, de cursos e de tutoriais: objetivo observável (o aluno será capaz de...), pré-requisitos, exemplo resolvido, prática guiada e independente, tempo por etapa, erros comuns esperados, avaliação alinhada ao objetivo com rubrica e acessibilidade do material. Não use para artigos de blog (blog-editor)."
 license: MIT
 metadata:
   version: "5.0.0"
