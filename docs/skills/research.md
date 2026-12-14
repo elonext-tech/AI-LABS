@@ -320,3 +320,33 @@ Consulted 2026-12-14. Official specifications and documentation cited by title a
 | `media-device-management` | MDN, *getUserMedia()*, *devicechange event*, *Permissions-Policy camera* (2026-12-14) | enumerateDevices, devicechange, replaceTrack | pedido com contexto e permissão negada tratada |
 
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
+
+## Lote 6.0 · 12: Jogos e experiências interativas
+
+Consultado em 2026-12-14. Documentação oficial de Unity, Godot, Unreal Engine, Phaser, PixiJS, Bevy, MDN, Valve Developer Community, Steamworks, IARC, Ministério da Justiça (classificação indicativa), Microsoft (Xbox Accessibility Guidelines) e Game Accessibility Guidelines, localizada por busca e citada por título e endereço, sem cópia de texto. A skill existente `game-loop` foi mantida. Classificação etária, preços, compras e caixas de recompensa exigem revisão humana e das regras locais; as skills não definem regras legais. Problemas reais priorizados: jogos sem graça ou sem escopo, projetos de motor desorganizados, jogos web travando, herança impossível, personagem atravessando paredes, lag e trapaça online, controles ruins, inimigos burros, fases impossíveis, economia inflacionada, saves perdidos, som estourando, HUD ilegível, quedas de FPS, jogos inacessíveis, desistência sem dados e lançamento sem classificação.
+
+Consulted 2026-12-14. Official engine, platform and rating documentation cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `game-design-fundamentals` | Unity Learn, *Fill out a game design document*, *Planning a game*; MDN, *Anatomy of a video game* (2026-12-14) | pilares, loop principal, protótipo | escopo cortado ao que a equipe entrega e validação por playtest |
+| `unity-engineering` | Unity Manual, *ScriptableObject*, *Assembly definitions*, *Garbage collector overview* (2026-12-14) | dados em ScriptableObject, assemblies | Profiler no aparelho-alvo antes de otimizar |
+| `godot-engineering` | Godot Docs, *Scene organization*, *Autoloads versus regular nodes*, *Physics introduction* (2026-12-14) | cenas independentes, sinais | autoload só para estado global |
+| `unreal-engineering` | Unreal Engine, *Balancing Blueprint and C++*, *Blueprint Best Practices*, *Packaging Your Project* (2026-12-14) | gameplay framework, divisão C++ e Blueprint | empacotamento no CI e Tick sob controle |
+| `web-game-engines` | Phaser, *Textures*, *Loader*; PixiJS, *Performance Tips* (2026-12-14) | atlas, carregamento com progresso | escolha entre Phaser, PixiJS e canvas pelo tipo de jogo |
+| `ecs-architecture` | Bevy, *bevy_ecs*, *Query*, *ecs::system* (2026-12-14) | componentes só com dados, consultas | confirmar a necessidade antes de adotar ECS |
+| `game-physics-collision` | Godot Docs, *Physics introduction*, *Troubleshooting physics issues*; Unity Manual, *Continuous collision detection* (2026-12-14) | passo fixo, colisão contínua, camadas | formas simples e escala realista |
+| `multiplayer-netcode` | Valve Developer Community, *Lag Compensation*, *Latency Compensating Methods*, *Prediction* (2026-12-14) | servidor autoritativo, predição, reconciliação | validação de todo comando no servidor |
+| `game-input-controls` | MDN, *Using the Gamepad API*, *Implementing controls using the Gamepad API*; Godot Docs, *Using InputEvent* (2026-12-14) | ações, zona morta, remapeamento | buffer de entrada e coyote time |
+| `game-ai-behavior` | Unreal Engine, *Behavior Tree Overview*, *Navigation System*; Godot Docs, *Using NavigationAgents* (2026-12-14) | máquina de estados, árvore de comportamento, navmesh | percepção limitada e custo por quadro |
+| `procedural-content-generation` | Godot Docs, *Random number generation*, *RandomNumberGenerator*; MDN, *Anatomy of a video game* (2026-12-14) | semente, determinismo | validação de jogabilidade com limite de tentativas |
+| `game-balancing-economy` | Unity Gaming Services, *Economy resources*, *Add a currency*; Unity Analytics, *Funnels* (2026-12-14) | fontes e drenos, configuração remota | simulação antes de lançar e revisão humana de compras |
+| `game-save-systems` | Godot Docs, *Saving games*, *FileAccess*; Steamworks, *Steam Cloud* (2026-12-14) | versão, migração, nuvem | escrita atômica, checksum e backup |
+| `game-audio-design` | MDN, *Web audio spatialization basics*, *Basic concepts behind Web Audio API*; Unity Manual, *Audio* (2026-12-14) | barramentos, espacialização | limite de vozes e compressor no barramento principal |
+| `game-ui-hud` | Godot Docs, *Keyboard/Controller Navigation and Focus*; Xbox Accessibility Guidelines; Game Accessibility Guidelines (2026-12-14) | foco por gamepad, área segura | HUD mínimo e escala ajustável |
+| `game-performance-profiling` | Unity Manual, *Garbage collector overview*, *Garbage collection best practices*; PixiJS, *Performance Tips* (2026-12-14) | orçamento de quadro, pool | medição no aparelho mínimo e CPU contra GPU |
+| `game-accessibility` | Game Accessibility Guidelines, *Full list*; Xbox Accessibility Guidelines (2026-12-14) | legendas, daltonismo, remapeamento | teste com pessoas com deficiência |
+| `playtesting-analytics` | Unity Analytics, *Funnels*, *Create a custom event*, *Events* (2026-12-14) | funil, eventos, retenção | hipótese por sessão e anonimização |
+| `game-release-ratings` | IARC, *How IARC Works*; Steamworks, *Release Process*; Ministério da Justiça, *Classificação Indicativa: Guia Prático* (2026-12-14) | classificação etária, revisão da loja | revisão humana para classificação, preços e regras locais |
+
+Licenças: documentação consultada como referência, sem reprodução de texto ou código.

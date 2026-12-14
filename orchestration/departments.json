@@ -160,7 +160,11 @@
    "en": "Games and interactive experiences",
    "references": "Unity, Unreal Engine, Godot",
    "regulated": false,
-   "agents": {}
+   "agents": {
+    "game_designer": "planner",
+    "game_engineer": "executor",
+    "game_auditor": "auditor"
+   }
   },
   {
    "id": "automation",
@@ -255,6 +259,7 @@
   "mobile",
   "security",
   "cloud",
-  "communication"
+  "communication",
+  "games"
  ]
 }
