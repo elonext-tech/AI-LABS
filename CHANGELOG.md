@@ -11,7 +11,7 @@
 - Grupo 8 (qualidade, preservação, pesquisa e conteúdo): `automated-testing`, `self-verification`, `root-cause-analysis`, `code-preservation`, `project-preservation`, `competitive-research`, `dependency-intelligence`, `technology-update-audit`, `blog-editor`, `lesson-design`. Pares sobrepostos separados por escopo (código × aplicativo, passagem × retomada, contexto × tokens, testes × verificação final).
 - Seleção BM25: além das notas `> `, ficam fora do índice a cláusula "Não use…" da descrição, as linhas "Não use…" e a seção `## Colaboração`, porque apontam para outras skills. Descrições em inglês de `webrtc-engineer` e `security-auditor` corrigidas para traduzir fielmente o texto em português (essa correção foi feita depois de ver falhas do holdout2, então esse conjunto deixou de ser totalmente cego).
 - Os 16 agentes `udp_*` indicam as skills de procedimento da sua área e pedem só o núcleo via `skill_procedure`. Permissões e `sandbox_mode` inalterados.
-- Todas as 74 skills no padrão 5.0: Professional 34, Approved 40, nenhuma Rejected (antes: Experimental 1, Rejected 73). Nota máxima possível sem revisão independente: 83.
+- Todas as 74 skills no padrão 5.0: Professional 49, Approved 25, nenhuma Rejected, média 80,1 (antes: Experimental 1, Rejected 73). Nota máxima possível sem revisão independente: 83.
 - Structural audit of the 74 first-party skills with per-criterion evidence scored by `scripts/review.py`. Baseline recorded before the rewrite: mean 34.3. Per-skill cases in `orchestration/skill_cases.json`. MCP `skill_procedure` returns the core sections by default and the rest on request.
 
 ## Runtime
