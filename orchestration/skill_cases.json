@@ -700,6 +700,66 @@
     "motion-design": {
       "queries": [["definir duração e easing das animações do produto", ["motion-design"]], ["motion principles for UI transitions", ["motion-design"]], ["animações exageradas distraem o usuário", ["motion-design"]]],
       "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]]
+    },
+    "ios-app-engineering": {
+      "queries": [["app iOS perde o estado quando volta do segundo plano", ["ios-app-engineering"]], ["SwiftUI scenePhase and state restoration", ["ios-app-engineering"]], ["tela do iPhone trava ao abrir com UIKit", ["ios-app-engineering", "mobile-performance"]]],
+      "concepts": [["swiftui"], ["uikit"], ["scenephase"], ["xcode"], ["info.plist"], ["@mainactor", "mainactor"], ["testflight"], ["simulador", "simulator"]]
+    },
+    "flutter-engineering": {
+      "queries": [["app Flutter reconstrói a tela inteira a cada toque", ["flutter-engineering"]], ["Flutter state management and widget rebuilds", ["flutter-engineering"]], ["atualizar versão do Flutter e pacotes do pub", ["flutter-engineering"]]],
+      "concepts": [["flutter"], ["widget"], ["dart"], ["const"], ["pubspec"], ["platform channel", "method channel"], ["devtools"], ["flutter test"]]
+    },
+    "react-native-engineering": {
+      "queries": [["app React Native lento na lista de produtos", ["react-native-engineering"]], ["React Native new architecture native modules", ["react-native-engineering"]], ["atualizar versão do React Native sem quebrar o app", ["react-native-engineering"]]],
+      "concepts": [["react native"], ["hermes"], ["flatlist"], ["turbo module", "turbomodule"], ["fabric"], ["metro"], ["expo"], ["upgrade helper"]]
+    },
+    "capacitor-hybrid-apps": {
+      "queries": [["transformar meu site em APK com Capacitor", ["capacitor-hybrid-apps"]], ["Trusted Web Activity versus Capacitor for a PWA", ["capacitor-hybrid-apps"]], ["plugin nativo do Capacitor não funciona no Android", ["capacitor-hybrid-apps"]]],
+      "concepts": [["capacitor"], ["webview"], ["trusted web activity", "twa"], ["assetlinks"], ["cap sync"], ["plugin"], ["allownavigation", "allowNavigation"], ["content security policy", "csp"]]
+    },
+    "mobile-push-notifications": {
+      "queries": [["pedir permissão de notificação no Android 13", ["mobile-push-notifications"]], ["FCM token refresh and APNs setup", ["mobile-push-notifications"]], ["notificação push não chega no iPhone", ["mobile-push-notifications"]]],
+      "concepts": [["post_notifications"], ["fcm"], ["apns"], ["token"], ["canal", "channel"], ["permissão", "permission"], ["silenciosa", "silent"], ["deep link"]]
+    },
+    "mobile-deep-links": {
+      "queries": [["link do site não abre o app no Android", ["mobile-deep-links"]], ["Universal Links apple-app-site-association", ["mobile-deep-links"]], ["abrir tela de produto pelo link compartilhado", ["mobile-deep-links"]]],
+      "concepts": [["app links"], ["universal links"], ["assetlinks.json"], ["apple-app-site-association"], ["autoverify"], ["intent-filter", "intent filter"], ["fallback"], ["validar parâmetros", "validate parameters"]]
+    },
+    "mobile-offline-sync": {
+      "queries": [["app móvel precisa funcionar sem internet e sincronizar depois", ["mobile-offline-sync"]], ["Room database with sync queue and conflict resolution", ["mobile-offline-sync"]], ["dados duplicados depois de sincronizar o app", ["mobile-offline-sync"]]],
+      "concepts": [["offline"], ["room"], ["fila", "queue"], ["conflito", "conflict"], ["idempot"], ["migração", "migration"], ["workmanager"], ["última sincronização", "last sync"]]
+    },
+    "app-store-release": {
+      "queries": [["publicar o app na Play Store em lançamento gradual", ["app-store-release"]], ["App Store review rejection and TestFlight beta", ["app-store-release"]], ["app rejeitado pela revisão da Apple", ["app-store-release"]]],
+      "concepts": [["play console"], ["app store connect"], ["testflight"], ["lançamento gradual", "staged rollout"], ["faixa", "track"], ["review guidelines", "diretrizes"], ["versioncode"], ["notas da versão", "release notes"]]
+    },
+    "mobile-performance": {
+      "queries": [["app Android demora para abrir", ["mobile-performance"]], ["fix ANR and slow frames on Android", ["mobile-performance", "android-engineer"]], ["rolagem engasga no app do celular", ["mobile-performance"]]],
+      "concepts": [["anr"], ["inicialização", "startup"], ["baseline profile"], ["perfetto"], ["instruments"], ["macrobenchmark"], ["frames", "quadros"], ["thread principal", "main thread"]]
+    },
+    "mobile-accessibility": {
+      "queries": [["TalkBack lê os botões do app errado", ["mobile-accessibility"]], ["VoiceOver and Dynamic Type support in iOS app", ["mobile-accessibility"]], ["fonte grande do sistema quebra o layout do app", ["mobile-accessibility"]]],
+      "concepts": [["talkback"], ["voiceover"], ["contentdescription"], ["dynamic type"], ["48dp", "48 dp"], ["44"], ["accessibility scanner"], ["contraste", "contrast"]]
+    },
+    "mobile-privacy-permissions": {
+      "queries": [["preencher Data safety da Play Store", ["mobile-privacy-permissions"]], ["iOS privacy manifest and App Tracking Transparency", ["mobile-privacy-permissions"]], ["app pede permissão de localização sem precisar", ["mobile-privacy-permissions"]]],
+      "concepts": [["data safety"], ["privacy manifest", "privacyinfo"], ["app tracking transparency", "att"], ["permissão em tempo de execução", "runtime permission"], ["localização aproximada", "approximate location"], ["photo picker"], ["minimiz"], ["lgpd"]]
+    },
+    "mobile-testing": {
+      "queries": [["testes automatizados de interface no app Android", ["mobile-testing"]], ["XCUITest and Espresso in CI on real devices", ["mobile-testing"]], ["em quais celulares testar o app antes de publicar", ["mobile-testing"]]],
+      "concepts": [["espresso"], ["xcuitest"], ["compose"], ["firebase test lab", "test lab"], ["aparelho real", "real device"], ["matriz", "matrix"], ["instável", "flaky"], ["capturas", "screenshot"]]
+    },
+    "mobile-crash-monitoring": {
+      "queries": [["app fecha sozinho e não sei o motivo", ["mobile-crash-monitoring"]], ["symbolicate iOS crash reports with dSYM", ["mobile-crash-monitoring"]], ["taxa de falhas alta no Android vitals", ["mobile-crash-monitoring"]]],
+      "concepts": [["crashlytics"], ["android vitals"], ["dsym"], ["mapping", "r8"], ["anr"], ["taxa sem falhas", "crash-free"], ["breadcrumb"], ["dados pessoais", "personal data"]]
+    },
+    "in-app-purchases": {
+      "queries": [["vender assinatura dentro do app Android", ["in-app-purchases"]], ["StoreKit 2 transactions and server verification", ["in-app-purchases"]], ["compra no app foi cobrada mas não liberou o recurso", ["in-app-purchases"]]],
+      "concepts": [["play billing"], ["storekit"], ["assinatura", "subscription"], ["acknowledge", "reconhecer"], ["verificação no servidor", "server verification"], ["restaurar", "restore"], ["reembolso", "refund"], ["sandbox"]]
+    },
+    "mobile-secure-storage": {
+      "queries": [["onde guardar o token de login no app Android", ["mobile-secure-storage"]], ["iOS Keychain and Android Keystore for secrets", ["mobile-secure-storage"]], ["desbloquear o app com digital ou rosto", ["mobile-secure-storage"]]],
+      "concepts": [["keystore"], ["keychain"], ["biometric", "biometria"], ["sharedpreferences"], ["token"], ["backup"], ["root"], ["criptografia", "encryption"]]
     }
   }
 }

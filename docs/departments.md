@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **175 de 400 skills próprias**, **28 de 60 agentes** associados a um papel, **7 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **190 de 400 skills próprias**, **31 de 60 agentes** associados a um papel, **8 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 175/400 first-party skills, 28/60 agents with a role, 7/20 complete departments.
+Real progress: 190/400 first-party skills, 31/60 agents with a role, 8/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -21,7 +21,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 5 | Banco de dados | 20 | 20 | `database_architect` | `udp_database` | `database_auditor` | `backup-and-recovery`, `change-data-capture`, `database-architecture`, `database-security`, `database-sharding`, `database-testing`, `database-upgrade`, `document-database-modeling`, `embedded-sqlite`, `full-text-search`, `locking-and-deadlocks`, `orm-data-access`, `personal-data-retention`, `postgres-maintenance`, `redis-data-structures`, `replication-failover`, `sql-query-tuning`, `table-partitioning`, `time-series-data`, `vector-search` |
 | 6 | Design e experiência do usuário | 20 | 20 | `udp_ux` | `product_designer` | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `data-visualization-design`, `design-handoff`, `design-system`, `form-design`, `heuristic-evaluation`, `iconography`, `image-brief`, `information-architecture`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `usability-testing`, `user-interviews`, `ux-writing`, `visual-benchmarking`, `wireframing-prototyping` |
 | 7 | Gráficos 3D e animações | 20 | 20 | `udp_motion` | `udp_graphics` | `graphics_auditor` | `asset-pipeline-3d`, `canvas-2d-graphics`, `cinematic-scroll`, `css-animation`, `gsap-motion`, `interaction-3d`, `lottie-animation`, `motion-design`, `motion-performance`, `parallax-engineering`, `particle-systems`, `pbr-materials`, `postprocessing-effects`, `procedural-graphics`, `shader-development`, `skeletal-animation`, `svg-animation`, `threejs-engineering`, `webgl-webgpu`, `webxr-experiences` |
-| 8 | Desenvolvimento mobile | 5 | 20 | — | — | — | `android-engineer`, `android-signing`, `android-updater`, `mobile-app-engineering`, `udp-android-oauth-check` |
+| 8 | Desenvolvimento mobile | 20 | 20 | `mobile_architect` | `mobile_engineer` | `mobile_auditor` | `android-engineer`, `android-signing`, `android-updater`, `app-store-release`, `capacitor-hybrid-apps`, `flutter-engineering`, `in-app-purchases`, `ios-app-engineering`, `mobile-accessibility`, `mobile-app-engineering`, `mobile-crash-monitoring`, `mobile-deep-links`, `mobile-offline-sync`, `mobile-performance`, `mobile-privacy-permissions`, `mobile-push-notifications`, `mobile-secure-storage`, `mobile-testing`, `react-native-engineering`, `udp-android-oauth-check` |
 | 9 | Cibersegurança defensiva | 4 | 20 | — | — | `udp_security` | `authentication-security`, `dependency-intelligence`, `security-audit`, `security-auditor` |
 | 10 | Cloud e infraestrutura | 6 | 20 | — | — | `udp_infrastructure` | `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `firebase-engineering`, `firebase-zero-cost` |
 | 11 | Comunicação e transmissão digital | 4 | 20 | — | — | — | `competitive-benchmarking`, `multi-stream-rendering`, `performance-engineer`, `webrtc-engineer` |
@@ -87,9 +87,13 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Jogos e experiências interativas → Gráficos 3D e animações | 1 |
 | Gráficos 3D e animações → Design e experiência do usuário | 6 |
 | Gráficos 3D e animações → Testes, qualidade e desempenho | 1 |
+| Desenvolvimento mobile → Backend e APIs | 4 |
 | Desenvolvimento mobile → Comunicação e transmissão digital | 1 |
+| Desenvolvimento mobile → Banco de dados | 3 |
 | Desenvolvimento mobile → Gestão de projetos e publicação | 1 |
-| Desenvolvimento mobile → Design e experiência do usuário | 1 |
+| Desenvolvimento mobile → Design e experiência do usuário | 3 |
+| Desenvolvimento mobile → Frontend e desenvolvimento web | 1 |
+| Desenvolvimento mobile → Testes, qualidade e desempenho | 1 |
 | Desenvolvimento mobile → Cibersegurança defensiva | 1 |
 | Testes, qualidade e desempenho → Comunicação e transmissão digital | 3 |
 | Testes, qualidade e desempenho → Design e experiência do usuário | 2 |

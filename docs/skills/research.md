@@ -215,3 +215,29 @@ Consulted 2026-12-14. Khronos, W3C and WHATWG specifications plus three.js, MDN 
 | `motion-design` | Material Design 3, *Motion*; W3C, WCAG 2.3.3 *Animation from Interactions*; NN/g, *The Role of Animation and Motion in UX* (2026-12-14) | propósito do movimento, tokens de duração e easing | critérios de aceite comuns a design e engenharia |
 
 Licenças: especificações e documentação consultadas como referência, sem reprodução de texto, imagens ou código.
+
+## Lote 6.0 · 8: Desenvolvimento mobile
+
+Consultado em 2026-12-14. Documentação oficial do Android Developers, Apple Developer, Play Console Help, Firebase, Flutter, React Native e Capacitor. As páginas do Android e da Apple foram abertas diretamente; as do Flutter, React Native, Capacitor, Firebase e Play Console Help foram localizadas por busca, porque o ambiente do agente não abre esses hosts. Tudo é citado por título e endereço, sem cópia de texto. Problemas reais priorizados: app que perde dados em segundo plano, listas lentas, site levado à loja com falhas, push que não chega, links que não abrem o app, dados duplicados ao sincronizar, rejeição na loja, ANR, leitores de tela, permissões demais, testes instáveis, falhas ilegíveis, compras não liberadas e tokens em texto puro.
+
+Consulted 2026-12-14. Official Android, Apple, Play Console, Firebase, Flutter, React Native and Capacitor documentation, cited by title and URL; no text copied.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `ios-app-engineering` | Apple Developer, *scenePhase*, *Restoring your app's state with SwiftUI*, *Managing your app's life cycle*, *TestFlight* (2026-12-14) | salvar ao entrar em background, restauração de estado | reprodução obrigatória em aparelho real e teste contra a volta do problema |
+| `flutter-engineering` | Flutter, *Performance best practices*, *Approaches to state management*, *Platform channels*, *Performance profiling* (2026-12-14) | widgets const, medição em profile, method channel | atualização de pacotes em passos com changelog lido |
+| `react-native-engineering` | React Native, *Performance Overview*, *Optimizing FlatList Configuration*, *New Architecture is here* (2026-12-14) | configuração da FlatList, medição em release, nova arquitetura | compatibilidade de cada biblioteca conferida antes de atualizar |
+| `capacitor-hybrid-apps` | Android Developers, *Trusted Web Activities*, *Verify Android App Links*; Capacitor, *Configuration*, *Android Plugin Guide* (2026-12-14) | assetlinks, cap sync, allowNavigation | critério explícito para escolher TWA ou Capacitor |
+| `mobile-push-notifications` | Android Developers, *Notification runtime permission*, *Notification channels*; Firebase, *FCM registration management*; Apple, *Registering your app with APNs* (2026-12-14) | permissão no contexto, renovação de token, canais | teste nos três estados do app e nada sensível no texto |
+| `mobile-deep-links` | Android Developers, *App Links*, *Verify Android App Links*; Apple, *Supporting universal links*, *Supporting associated domains* (2026-12-14) | links verificados, arquivos de associação | parâmetros tratados como entrada externa e ação nunca executada só pelo link |
+| `mobile-offline-sync` | Android Developers, *Build an offline-first app*, *Room*; Apple, *Managing model data in your app* (2026-12-14) | banco local como fonte, envio em segundo plano | fila com id do aparelho para envio idempotente e regra de conflito por entidade |
+| `app-store-release` | Play Console Help, *Staged rollouts*, *Prepare and roll out a release*; Apple, *App Review Guidelines*, *TestFlight* (2026-12-14) | faixas de teste, lançamento gradual | critérios numéricos de avanço e pausa definidos antes |
+| `mobile-performance` | Android Developers, *App startup time*, *ANRs*, *Baseline Profiles*; Apple, *Reducing your app's launch time* (2026-12-14) | Macrobenchmark, Perfetto, Instruments | aparelho de entrada como referência e orçamento com teste |
+| `mobile-accessibility` | Android Developers, *Make apps more accessible*; Apple, *Accessibility*, *Scaling fonts automatically* (2026-12-14) | rótulos, alvos de toque, fonte do sistema | teste por pessoa com leitor de tela nos fluxos principais |
+| `mobile-privacy-permissions` | Play Console Help, *Data safety section*; Apple, *Privacy manifest files*, *App Tracking Transparency*; Android Developers, *Request runtime permissions* (2026-12-14) | permissão no uso, formulários das lojas, privacy manifest | inventário único que alimenta os formulários e base legal com revisão humana |
+| `mobile-testing` | Android Developers, *Espresso*, *Testing your Compose layout*, *Instrumented tests*; Apple, *XCUIApplication* (2026-12-14) | testes de interface com seletores estáveis | matriz de aparelhos tirada dos dados reais e quarentena registrada |
+| `mobile-crash-monitoring` | Android Developers, *Android vitals*; Firebase, *Readable crash reports* (Android e Apple); Apple, *Diagnosing issues using crash reports* (2026-12-14) | mapping e dSYM, taxa sem falhas | prioridade por usuários afetados e breadcrumbs sem dados pessoais |
+| `in-app-purchases` | Android Developers, *Integrate the Google Play Billing Library*, *Fight fraud and abuse*; Apple, *StoreKit*, *In-App Purchase* (2026-12-14) | verificação no servidor, acknowledge, restaurar | direito de acesso no servidor ligado à transação de origem |
+| `mobile-secure-storage` | Android Developers, *Android Keystore system*, *Biometric authentication*; Apple, *Keychain services*, *Local Authentication* (2026-12-14) | Keystore, Keychain, biometria ligada a chave | limpeza total ao sair e servidor como defesa final |
+
+Licenças: documentação consultada como referência, sem reprodução de texto, imagens ou código. Decisões de privacidade e base legal exigem revisão humana.
