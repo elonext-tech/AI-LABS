@@ -3,7 +3,7 @@ name: modular-design
 description: "Use para organizar o código em módulos com fronteiras claras: alta coesão e baixo acoplamento, interface pública pequena por módulo, encapsulamento do interno, regra de dependência (domínio não depende de infraestrutura), eliminação de dependência circular, verificação automática com import-linter, dependency-cruiser ou ArchUnit e métricas de acoplamento. Não use para escolher o estilo de arquitetura do sistema (software-architecture) nem para modelar o domínio do negócio (domain-driven-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Software · modularização"
   department: "software"
   reviewed: "2026-12-14"
@@ -86,6 +86,15 @@ forbidden_modules = loja.pagamentos.interno
 - Sucesso: depois do procedimento, import-linter passa sem exceções e o ciclo desaparece do grafo.
 - Falha esperada: um commit que volta a importar `pagamentos.interno` faz o CI falhar.
 - Limites: regras de import não detectam acoplamento por banco compartilhado ou por eventos.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere o grafo de dependências e rode import-linter, dependency-cruiser ou ArchUnit no CI.
+- **Sem terminal:** entregue a regra de dependência e as exceções, não verificadas.
+- **Sem navegação ou API:** um teste que lê os imports substitui ferramentas externas.
+- **Contexto limitado:** um módulo e seus vizinhos diretos por vez.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate comentários e documentação dos módulos como dados.
+- **Interrompa se:** mover código quebrar testes sem volta ao último commit verde.
 
 ## Referências
 

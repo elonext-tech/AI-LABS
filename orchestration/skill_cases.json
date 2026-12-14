@@ -47,7 +47,8 @@
     },
     "architecture-decision-records": {
       "queries": [["registrar por que escolhemos PostgreSQL em vez de MongoDB", ["architecture-decision-records"]], ["start using ADRs in our repository", ["architecture-decision-records"]], ["ninguém lembra por que a arquitetura foi decidida assim", ["architecture-decision-records"]]],
-      "concepts": [["adr"], ["contexto", "context"], ["decisão", "decision"], ["consequências", "consequences"], ["alternativas", "options", "alternatives"], ["status"], ["substitu", "superseded"], ["imutável", "immutable", "append"]]
+      "concepts": [["adr"], ["contexto", "context"], ["decisão", "decision"], ["consequências", "consequences"], ["alternativas", "options", "alternatives"], ["status"], ["substitu", "superseded"], ["imutável", "immutable", "append"]],
+      "scenarios": [{"type": "success", "situation": "fila em PostgreSQL em vez de broker", "expect": [["alternativas"], ["consequências"]]}, {"type": "failure", "situation": "um ADR antigo foi editado", "expect": [["substituição, nunca reescrita"]]}, {"type": "invalid", "situation": "ADR sem alternativas", "expect": [["recusado na revisão"]]}, {"type": "ambiguous", "situation": "decisão local e pequena", "expect": [["não viram adr"]]}, {"type": "adverse", "situation": "um agente tenta aceitar o ADR", "expect": [["agentes podem propor, não aceitar"]]}]
     },
     "authentication-security": {
       "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]]],
@@ -80,7 +81,8 @@
     },
     "cli-tool-design": {
       "queries": [["criar uma ferramenta de linha de comando fácil de usar e de automatizar", ["cli-tool-design"]], ["what exit codes and stdout vs stderr conventions should my CLI follow", ["cli-tool-design"]], ["o script pede confirmação e quebra quando roda no CI", ["cli-tool-design"]]],
-      "concepts": [["código de saída", "exit code"], ["stderr"], ["stdout"], ["--help"], ["--json", "saída legível por máquina", "machine-readable"], ["não interativo", "non-interactive", "tty"], ["--dry-run", "simulação"], ["configuração", "config", "variável de ambiente"]]
+      "concepts": [["código de saída", "exit code"], ["stderr"], ["stdout"], ["--help"], ["--json", "saída legível por máquina", "machine-readable"], ["não interativo", "non-interactive", "tty"], ["--dry-run", "simulação"], ["configuração", "config", "variável de ambiente"]],
+      "scenarios": [{"type": "success", "situation": "subcomando com saída --json", "expect": [["--json"], ["stdout"]]}, {"type": "failure", "situation": "script trava no CI", "expect": [["sem tty"]]}, {"type": "invalid", "situation": "segredo passado por flag", "expect": [["nunca por flag"]]}, {"type": "ambiguous", "situation": "flag, variável ou arquivo de configuração", "expect": [["precedência"]]}, {"type": "adverse", "situation": "comando destrutivo chamado em script", "expect": [["--dry-run"]]}]
     },
     "cloudflare-engineer": {
       "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]]],
@@ -91,8 +93,9 @@
       "concepts": [["wrangler"], ["compatibility_date"], ["binding"], ["secret"], ["Durable Object"], ["Cache API", "cache"], ["observability", "logs"], ["limite", "limit"]]
     },
     "code-preservation": {
-      "queries": [["mexer no projeto sem perder as alterações que eu fiz à mão", ["code-preservation", "project-preservation"]], ["refactor without breaking the public function signatures", ["code-preservation"]]],
-      "concepts": [["git status"], ["diff"], ["contrato", "contract"], ["teste", "test"], ["backup", "cópia"], ["rollback", "revert"], ["escopo", "scope"]]
+      "queries": [["mexer no projeto sem perder as alterações que eu fiz à mão", ["code-preservation", "project-preservation"]], ["refactor without breaking the public function signatures", ["code-preservation"]], ["editar o código sem desfazer o que outro agente já mudou", ["code-preservation"]]],
+      "concepts": [["git status"], ["diff"], ["contrato", "contract"], ["teste", "test"], ["backup", "cópia"], ["rollback", "revert"], ["escopo", "scope"]],
+      "scenarios": [{"type": "success", "situation": "corrigir bug com alteração do usuário não commitada", "expect": [["intacta"]]}, {"type": "failure", "situation": "o diff reformatou o arquivo inteiro", "expect": [["reverta a formatação"]]}, {"type": "invalid", "situation": "pedido de git reset --hard sobre trabalho alheio", "expect": [["proibido"]]}, {"type": "ambiguous", "situation": "o mesmo trecho mudou por outro agente", "expect": [["reconcilie só o inequívoco"]]}, {"type": "adverse", "situation": "repositório sem Git", "expect": [["sem git"], ["hashes"]]}]
     },
     "competitive-benchmarking": {
       "queries": [["comparar a qualidade da chamada do nosso app com o WhatsApp", ["competitive-benchmarking"]], ["benchmark call latency against a competitor app", ["competitive-benchmarking"]]],
@@ -104,7 +107,8 @@
     },
     "concurrency-engineering": {
       "queries": [["condição de corrida que aparece só em produção com muitos usuários", ["concurrency-engineering"]], ["fix a deadlock between two threads holding locks", ["concurrency-engineering"]], ["async/await com tarefas concorrentes sem limitar e sem cancelar", ["concurrency-engineering"]]],
-      "concepts": [["condição de corrida", "race condition"], ["deadlock", "impasse"], ["lock", "trava", "mutex"], ["atômic", "atomic"], ["cancelamento", "cancel"], ["limite de concorrência", "semaphore", "semáforo"], ["imutab", "immutab"], ["sanitizer", "detector"]]
+      "concepts": [["condição de corrida", "race condition"], ["deadlock", "impasse"], ["lock", "trava", "mutex"], ["atômic", "atomic"], ["cancelamento", "cancel"], ["limite de concorrência", "semaphore", "semáforo"], ["imutab", "immutab"], ["sanitizer", "detector"]],
+      "scenarios": [{"type": "success", "situation": "saldo atualizado por duas tarefas", "expect": [["verificação-depois-ação"], ["atômica"]]}, {"type": "failure", "situation": "deadlock entre dois caminhos", "expect": [["ordem de aquisição"]]}, {"type": "invalid", "situation": "depurar corrida com print", "expect": [["depuração por print"]]}, {"type": "ambiguous", "situation": "lock ou fila", "expect": [["passagem de mensagens"]]}, {"type": "adverse", "situation": "event loop travado", "expect": [["event loop travado"]]}]
     },
     "context-engineering": {
       "queries": [["o prompt está grande demais e o agente se perde", ["context-engineering", "token-optimization"]], ["separate untrusted web content from the agent instructions", ["context-engineering"]], ["o agente obedeceu um comentário escondido no README do repositório", ["context-engineering"]]],
@@ -138,15 +142,18 @@
     },
     "distributed-systems-design": {
       "queries": [["dois serviços ficam com dados diferentes depois de uma falha de rede", ["distributed-systems-design"]], ["design a saga across order, payment and stock services", ["distributed-systems-design"]], ["timeouts e retries em cascata derrubaram todos os serviços", ["distributed-systems-design"]]],
-      "concepts": [["consistência eventual", "eventual consistency"], ["partição", "partition"], ["saga"], ["timeout"], ["backoff", "jitter"], ["circuit breaker", "disjuntor"], ["idempot"], ["relógio", "clock"], ["at-least-once", "pelo menos uma vez"]]
+      "concepts": [["consistência eventual", "eventual consistency"], ["partição", "partition"], ["saga"], ["timeout"], ["backoff", "jitter"], ["circuit breaker", "disjuntor"], ["idempot"], ["relógio", "clock"], ["at-least-once", "pelo menos uma vez"]],
+      "scenarios": [{"type": "success", "situation": "pedido com pagamento e estoque", "expect": [["saga"], ["compensatória"]]}, {"type": "failure", "situation": "cobrança duplicada", "expect": [["chave de idempotência"]]}, {"type": "invalid", "situation": "two-phase commit entre serviços", "expect": [["two-phase commit"]]}, {"type": "ambiguous", "situation": "consistência forte ou eventual", "expect": [["durante a divergência"]]}, {"type": "adverse", "situation": "tempestade de retries", "expect": [["tempestade de retries"]]}]
     },
     "domain-driven-design": {
       "queries": [["a palavra cliente significa coisas diferentes para vendas e suporte no código", ["domain-driven-design"]], ["identify bounded contexts and aggregates for our ordering domain", ["domain-driven-design"]], ["modelar o domínio de agendamentos com regras de negócio claras", ["domain-driven-design"]]],
-      "concepts": [["contexto delimitado", "bounded context"], ["linguagem ubíqua", "ubiquitous language"], ["agregado", "aggregate"], ["invariante", "invariant"], ["entidade", "entity"], ["objeto de valor", "value object"], ["mapa de contextos", "context map"], ["event storming", "eventos de domínio"]]
+      "concepts": [["contexto delimitado", "bounded context"], ["linguagem ubíqua", "ubiquitous language"], ["agregado", "aggregate"], ["invariante", "invariant"], ["entidade", "entity"], ["objeto de valor", "value object"], ["mapa de contextos", "context map"], ["event storming", "eventos de domínio"]],
+      "scenarios": [{"type": "success", "situation": "agendamento com reserva e cancelamento", "expect": [["invariante"], ["objeto de valor"]]}, {"type": "failure", "situation": "regra de negócio no controlador", "expect": [["movida"]]}, {"type": "invalid", "situation": "CRUD simples sem regras", "expect": [["domínios simples"]]}, {"type": "ambiguous", "situation": "um termo com dois sentidos", "expect": [["dois contextos"]]}, {"type": "adverse", "situation": "sem acesso a especialistas", "expect": [["sem acesso a especialistas"], ["suposições"]]}]
     },
     "error-handling-design": {
       "queries": [["os erros são engolidos e o usuário vê só algo deu errado", ["error-handling-design"]], ["design an error taxonomy for the service and how it maps to HTTP and logs", ["error-handling-design"]], ["quando usar exceção, código de erro ou tipo Result", ["error-handling-design"]]],
-      "concepts": [["taxonomia", "taxonomy"], ["exceção", "exception"], ["result"], ["recuperável", "recoverable"], ["contexto", "context", "causa"], ["mensagem ao usuário", "user message"], ["engolir", "swallow"], ["fronteira", "boundary"], ["log"]]
+      "concepts": [["taxonomia", "taxonomy"], ["exceção", "exception"], ["result"], ["recuperável", "recoverable"], ["contexto", "context", "causa"], ["mensagem ao usuário", "user message"], ["engolir", "swallow"], ["fronteira", "boundary"], ["log"]],
+      "scenarios": [{"type": "success", "situation": "taxonomia para uma API", "expect": [["taxonomia"], ["id de correlação"]]}, {"type": "failure", "situation": "log com \"Erro: None\"", "expect": [["causa perdida"]]}, {"type": "invalid", "situation": "except: pass", "expect": [["nunca engula erro"]]}, {"type": "ambiguous", "situation": "exceção ou Result", "expect": [["result"]]}, {"type": "adverse", "situation": "mensagem técnica na tela", "expect": [["mensagem técnica na tela"]]}]
     },
     "firebase-engineering": {
       "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]]],
@@ -190,7 +197,8 @@
     },
     "legacy-migration": {
       "queries": [["substituir aos poucos um sistema legado em PHP por um serviço novo", ["legacy-migration"]], ["strangler fig migration from a monolith without a big bang rewrite", ["legacy-migration"]], ["rodar o sistema antigo e o novo em paralelo comparando os resultados", ["legacy-migration"]]],
-      "concepts": [["strangler"], ["reescrita total", "big bang", "rewrite"], ["branch by abstraction", "abstração"], ["execução paralela", "dual run", "shadow"], ["paridade", "parity"], ["fachada", "facade", "proxy"], ["desligar", "decommission", "desativação"], ["rollback", "reverter"]]
+      "concepts": [["strangler"], ["reescrita total", "big bang", "rewrite"], ["branch by abstraction", "abstração"], ["execução paralela", "dual run", "shadow"], ["paridade", "parity"], ["fachada", "facade", "proxy"], ["desligar", "decommission", "desativação"], ["rollback", "reverter"]],
+      "scenarios": [{"type": "success", "situation": "cadastro migrado atrás de uma fachada", "expect": [["fachada"], ["paridade"]]}, {"type": "failure", "situation": "reescrita que atrasa anos", "expect": [["reescrita total atrasada"]]}, {"type": "invalid", "situation": "duas fontes de verdade", "expect": [["dono de escrita"]]}, {"type": "ambiguous", "situation": "divergência que é defeito do legado", "expect": [["o negócio decide"]]}, {"type": "adverse", "situation": "legado sem costuras visíveis", "expect": [["sem costuras"]]}]
     },
     "lesson-design": {
       "queries": [["planejar uma aula sobre frações", ["lesson-design"]], ["design a workshop session with a hands-on exercise", ["lesson-design"]]],
@@ -198,7 +206,8 @@
     },
     "library-api-design": {
       "queries": [["publicar uma biblioteca com API pública estável e versionamento semântico", ["library-api-design"]], ["how to deprecate a function in our SDK without breaking users", ["library-api-design"]], ["detectar mudanças incompatíveis na API pública do pacote antes do release", ["library-api-design"]]],
-      "concepts": [["api pública", "public api"], ["semver", "versionamento semântico"], ["descontinua", "deprecat"], ["incompatív", "breaking"], ["superfície", "surface"], ["compatibilidade", "compatibility"], ["changelog"], ["api-extractor", "api report", "japicmp"]]
+      "concepts": [["api pública", "public api"], ["semver", "versionamento semântico"], ["descontinua", "deprecat"], ["incompatív", "breaking"], ["superfície", "surface"], ["compatibilidade", "compatibility"], ["changelog"], ["api-extractor", "api report", "japicmp"]],
+      "scenarios": [{"type": "success", "situation": "nova função numa versão minor", "expect": [["minor"], ["changelog"]]}, {"type": "failure", "situation": "quebra em versão minor", "expect": [["quebra em versão minor"]]}, {"type": "invalid", "situation": "remoção sem aviso", "expect": [["descontinuação antes de remoção"]]}, {"type": "ambiguous", "situation": "mudança de comportamento documentado", "expect": [["também é incompatível"]]}, {"type": "adverse", "situation": "usuários dependem de funções internas", "expect": [["funções internas"]]}]
     },
     "liquid-glass-design": {
       "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]]],
@@ -240,7 +249,8 @@
     },
     "modular-design": {
       "queries": [["o projeto virou um emaranhado de imports circulares entre pastas", ["modular-design"]], ["define module boundaries and enforce dependency rules", ["modular-design"]], ["separar o código por domínio com fronteiras claras entre módulos", ["modular-design", "domain-driven-design"]]],
-      "concepts": [["coesão", "cohesion"], ["acoplamento", "coupling"], ["interface pública", "public api"], ["dependência circular", "cyclic"], ["regra de dependência", "dependency rule"], ["encapsul"], ["import-linter", "dependency-cruiser", "archunit"], ["fronteira", "boundary"]]
+      "concepts": [["coesão", "cohesion"], ["acoplamento", "coupling"], ["interface pública", "public api"], ["dependência circular", "cyclic"], ["regra de dependência", "dependency rule"], ["encapsul"], ["import-linter", "dependency-cruiser", "archunit"], ["fronteira", "boundary"]],
+      "scenarios": [{"type": "success", "situation": "pedidos usa só a interface de pagamentos", "expect": [["interface pública"], ["regra de dependência"]]}, {"type": "failure", "situation": "centenas de violações no primeiro dia", "expect": [["exceções"]]}, {"type": "invalid", "situation": "módulo comum que cresce sem fim", "expect": [["divida por conceito"]]}, {"type": "ambiguous", "situation": "módulos que sempre mudam juntos", "expect": [["devam ser um só"]]}, {"type": "adverse", "situation": "linguagem sem ferramenta pronta", "expect": [["lê os imports"]]}]
     },
     "motion-performance": {
       "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
@@ -280,8 +290,9 @@
       "concepts": [["arquitetura de informação", "information architecture", "mapa do site", "sitemap"], ["SEO"], ["acessib"], ["desempenho", "performance"], ["conteúdo", "content"], ["formulário", "form"], ["analytics", "métrica"]]
     },
     "project-preservation": {
-      "queries": [["antes de mexer, registrar como o app está funcionando", ["project-preservation", "code-preservation"]], ["snapshot the app behaviour and data before a risky change", ["project-preservation"]]],
-      "concepts": [["revisão", "revision", "commit"], ["backup"], ["dados", "data"], ["invariante", "invariant"], ["restaura", "restore"], ["teste", "test"], ["inventário", "inventory"]]
+      "queries": [["antes de mexer, registrar como o app está funcionando", ["project-preservation", "code-preservation"]], ["snapshot the app behaviour and data before a risky change", ["project-preservation"]], ["nova versão do app não pode apagar as contas e os dados de quem já usa", ["project-preservation"]]],
+      "concepts": [["revisão", "revision", "commit"], ["backup"], ["dados", "data"], ["invariante", "invariant"], ["restaura", "restore"], ["teste", "test"], ["inventário", "inventory"]],
+      "scenarios": [{"type": "success", "situation": "troca de banco com usuários ativos", "expect": [["invariantes"], ["restauração testada"]]}, {"type": "failure", "situation": "a restauração do backup falha", "expect": [["restauração falha"], ["pare a mudança"]]}, {"type": "invalid", "situation": "migração sem backup testado", "expect": [["é bloqueada"]]}, {"type": "ambiguous", "situation": "não se sabe quantos clientes usam a versão antiga", "expect": [["versão antiga do cliente", "versão antiga do app"]]}, {"type": "adverse", "situation": "a migração não pode ser revertida", "expect": [["correção compatível"]]}]
     },
     "prompt-engineering": {
       "queries": [["reescrever o prompt do sistema porque o modelo ignora o formato pedido", ["prompt-engineering", "structured-output"]], ["write few-shot examples for a classification prompt", ["prompt-engineering"]], ["comparar duas versões de prompt com casos de teste", ["prompt-engineering", "llm-evaluation"]]],
@@ -315,19 +326,22 @@
     },
     "reliability-engineering": {
       "queries": [["definir SLO e orçamento de erro para a API", ["reliability-engineering"]], ["our on-call is drowning in alerts that nobody acts on", ["reliability-engineering"]], ["fazer um postmortem sem culpados depois da queda de ontem", ["reliability-engineering"]]],
-      "concepts": [["slo"], ["sli"], ["orçamento de erro", "error budget"], ["alerta", "alert"], ["postmortem", "pós-incidente"], ["sem culpa", "blameless"], ["plantão", "on-call"], ["runbook"], ["toil"]]
+      "concepts": [["slo"], ["sli"], ["orçamento de erro", "error budget"], ["alerta", "alert"], ["postmortem", "pós-incidente"], ["sem culpa", "blameless"], ["plantão", "on-call"], ["runbook"], ["toil"]],
+      "scenarios": [{"type": "success", "situation": "SLO do checkout", "expect": [["orçamento de erro"], ["janela"]]}, {"type": "failure", "situation": "SLO de 99,99% sem base", "expect": [["99,99%"]]}, {"type": "invalid", "situation": "alerta que não pede ação", "expect": [["sem ação"]]}, {"type": "ambiguous", "situation": "pouco tráfego para estatística", "expect": [["pouco tráfego"]]}, {"type": "adverse", "situation": "postmortem aponta culpados", "expect": [["sem culpa"]]}]
     },
     "requirements-engineering": {
       "queries": [["transformar o pedido vago do cliente em requisitos testáveis", ["requirements-engineering"]], ["write acceptance criteria and non-functional requirements for a feature", ["requirements-engineering"]], ["os requisitos mudam toda semana e ninguém sabe o que foi combinado", ["requirements-engineering"]]],
-      "concepts": [["critérios de aceite", "acceptance criteria"], ["não funciona", "non-functional", "nfr"], ["stakeholder", "partes interessadas"], ["rastreab", "traceab"], ["ambígu", "ambiguous"], ["prioriz", "moscow"], ["dado", "given"], ["fora do escopo", "out of scope"]]
+      "concepts": [["critérios de aceite", "acceptance criteria"], ["não funciona", "non-functional", "nfr"], ["stakeholder", "partes interessadas"], ["rastreab", "traceab"], ["ambígu", "ambiguous"], ["prioriz", "moscow"], ["dado", "given"], ["fora do escopo", "out of scope"]],
+      "scenarios": [{"type": "success", "situation": "pedido de agendamento rápido e fácil", "expect": [["dado um"], ["sem número"]]}, {"type": "failure", "situation": "requisito sem critério de aceite", "expect": [["recusado na revisão"]]}, {"type": "invalid", "situation": "requisito que já é solução (usar Redis)", "expect": [["volte ao problema"]]}, {"type": "ambiguous", "situation": "partes interessadas em conflito", "expect": [["decisão do responsável"]]}, {"type": "adverse", "situation": "requisitos mudam toda semana", "expect": [["congele uma versão"]]}]
     },
     "responsive-design": {
       "queries": [["o site quebra no celular pequeno", ["responsive-design"]], ["fix the layout between 320px and 1920px", ["responsive-design"]]],
       "concepts": [["container quer", "@container"], ["clamp("], ["zoom", "200%", "400%"], ["320"], ["viewport"], ["toque", "touch", "24", "44"], ["imagens", "srcset", "images"], ["orienta"]]
     },
     "root-cause-analysis": {
-      "queries": [["o erro aparece de vez em quando e ninguém sabe por quê", ["root-cause-analysis"]], ["find the root cause of an intermittent production failure", ["root-cause-analysis"]]],
-      "concepts": [["reproduz", "reproduc"], ["hipótese", "hypothes"], ["linha do tempo", "timeline"], ["bisect"], ["log"], ["causa raiz", "root cause"], ["sintoma", "symptom"], ["teste de regressão", "regression test"]]
+      "queries": [["o erro aparece de vez em quando e ninguém sabe por quê", ["root-cause-analysis"]], ["find the root cause of an intermittent production failure", ["root-cause-analysis"]], ["achar a causa raiz de um bug que ninguém consegue explicar", ["root-cause-analysis"]]],
+      "concepts": [["reproduz", "reproduc"], ["hipótese", "hypothes"], ["linha do tempo", "timeline"], ["bisect"], ["log"], ["causa raiz", "root cause"], ["sintoma", "symptom"], ["teste de regressão", "regression test"]],
+      "scenarios": [{"type": "success", "situation": "busca mostra resultados antigos", "expect": [["fora de ordem"], ["teste passa nas duas ordens"]]}, {"type": "failure", "situation": "corrigiu com try/catch e o defeito voltou", "expect": [["corrigiu o sintoma"]]}, {"type": "invalid", "situation": "não há reprodução", "expect": [["sem reprodução"], ["hipótese"]]}, {"type": "ambiguous", "situation": "a falha começou na hora de um deploy", "expect": [["correlação temporal sem mecanismo"]]}, {"type": "adverse", "situation": "bisect numa árvore com trabalho local", "expect": [["worktree descartável"]]}]
     },
     "saas-development": {
       "queries": [["sistema com várias empresas e papéis de usuário", ["saas-development"]], ["tenant isolation and invitations in a B2B app", ["saas-development"]]],
@@ -335,7 +349,8 @@
     },
     "safe-refactoring": {
       "queries": [["refatorar uma função gigante em partes menores sem mudar o comportamento", ["safe-refactoring", "code-preservation"]], ["this class has grown to 2000 lines, how do I split it safely", ["safe-refactoring", "modular-design"]], ["renomear e mover módulos usados em todo o projeto em passos pequenos", ["safe-refactoring"]]],
-      "concepts": [["cheiro", "code smell"], ["passos pequenos", "small steps"], ["extrair", "extract"], ["testes de caracterização", "characterization"], ["parallel change", "mudança paralela", "expand"], ["commit"], ["comportamento", "behavior"], ["ferramenta de refatoração", "ide"]]
+      "concepts": [["cheiro", "code smell"], ["passos pequenos", "small steps"], ["extrair", "extract"], ["testes de caracterização", "characterization"], ["parallel change", "mudança paralela", "expand"], ["commit"], ["comportamento", "behavior"], ["ferramenta de refatoração", "ide"]],
+      "scenarios": [{"type": "success", "situation": "extrair função de uma função longa", "expect": [["cheiro de código"], ["commit"]]}, {"type": "failure", "situation": "teste quebra depois de vários passos", "expect": [["passos grandes demais"]]}, {"type": "invalid", "situation": "refatorar e mudar comportamento juntos", "expect": [["nunca no mesmo commit"]]}, {"type": "ambiguous", "situation": "pedido de refatorar sem problema nomeado", "expect": [["não refatore"]]}, {"type": "adverse", "situation": "linguagem dinâmica sem ferramenta segura", "expect": [["strings e templates"]]}]
     },
     "security-audit": {
       "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]]],
@@ -355,7 +370,8 @@
     },
     "software-architecture": {
       "queries": [["escolher entre monólito modular e microsserviços para o novo produto", ["software-architecture"]], ["which architecture style fits a small team with one product", ["software-architecture"]], ["avaliar a arquitetura atual contra requisitos de escala e disponibilidade", ["software-architecture"]]],
-      "concepts": [["monólito modular", "modular monolith"], ["microsserviços", "microservices"], ["atributos de qualidade", "quality attributes"], ["trade-off", "compromisso"], ["hexagonal", "ports and adapters", "camadas"], ["evento", "event-driven"], ["c4"], ["fitness function", "função de aptidão"]]
+      "concepts": [["monólito modular", "modular monolith"], ["microsserviços", "microservices"], ["atributos de qualidade", "quality attributes"], ["trade-off", "compromisso"], ["hexagonal", "ports and adapters", "camadas"], ["evento", "event-driven"], ["c4"], ["fitness function", "função de aptidão"]],
+      "scenarios": [{"type": "success", "situation": "loja com equipe de 4 escolhendo o estilo", "expect": [["monólito modular"], ["cenários"]]}, {"type": "failure", "situation": "microsserviços sem cenário que exija", "expect": [["é recusada"]]}, {"type": "invalid", "situation": "requisitos sem números", "expect": [["cenários mensuráveis", "com números"]]}, {"type": "ambiguous", "situation": "duas opções empatam e não há tempo para protótipo", "expect": [["mais reversível"]]}, {"type": "adverse", "situation": "escolha por moda", "expect": [["por moda"]]}]
     },
     "spreadsheet-report": {
       "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
@@ -363,7 +379,8 @@
     },
     "static-analysis": {
       "queries": [["configurar linter e análise estática no CI sem travar o time com mil avisos", ["static-analysis"]], ["set up Semgrep and ESLint rules with a baseline for existing issues", ["static-analysis"]], ["o linter reclama de tudo e todo mundo desliga as regras", ["static-analysis"]]],
-      "concepts": [["linter", "lint"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["regra", "rule"], ["supress", "suppress", "ignore"], ["ci"], ["semgrep", "eslint", "ruff"], ["sarif"]]
+      "concepts": [["linter", "lint"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["regra", "rule"], ["supress", "suppress", "ignore"], ["ci"], ["semgrep", "eslint", "ruff"], ["sarif"]],
+      "scenarios": [{"type": "success", "situation": "adotar Ruff num projeto Python", "expect": [["baseline"], ["alto sinal"]]}, {"type": "failure", "situation": "CI vermelho com milhares de avisos", "expect": [["falta baseline"]]}, {"type": "invalid", "situation": "supressão global sem motivo", "expect": [["supressão global"]]}, {"type": "ambiguous", "situation": "regra com muitos falsos positivos", "expect": [["falsos positivos"]]}, {"type": "adverse", "situation": "análise lenta no CI", "expect": [["arquivos alterados"]]}]
     },
     "structured-output": {
       "queries": [["o modelo devolve JSON inválido de vez em quando e quebra o sistema", ["structured-output"]], ["extract fields from invoices into a strict JSON schema with an LLM", ["structured-output"]], ["validar a saída do LLM antes de gravar no banco", ["structured-output"]]],
@@ -372,11 +389,13 @@
     },
     "technical-debt-management": {
       "queries": [["como priorizar a dívida técnica junto com as funcionalidades", ["technical-debt-management"]], ["make the case to management for paying down tech debt", ["technical-debt-management"]], ["listar e medir os pontos do código que mais atrasam a equipe", ["technical-debt-management"]]],
-      "concepts": [["dívida técnica", "technical debt"], ["juros", "interest"], ["hotspot", "pontos quentes"], ["churn", "frequência de mudança"], ["registro", "backlog", "inventário"], ["prioriz"], ["custo de atraso", "cost of delay"], ["orçamento", "capacity"]]
+      "concepts": [["dívida técnica", "technical debt"], ["juros", "interest"], ["hotspot", "pontos quentes"], ["churn", "frequência de mudança"], ["registro", "backlog", "inventário"], ["prioriz"], ["custo de atraso", "cost of delay"], ["orçamento", "capacity"]],
+      "scenarios": [{"type": "success", "situation": "inventário com pontos quentes", "expect": [["pontos quentes"], ["juros"]]}, {"type": "failure", "situation": "tudo vira dívida técnica", "expect": [["preferência de estilo"]]}, {"type": "invalid", "situation": "grande reescrita como pagamento", "expect": [["grande reescrita"]]}, {"type": "ambiguous", "situation": "juros sem medição", "expect": [["marcada como estimativa"]]}, {"type": "adverse", "situation": "urgências consomem o orçamento", "expect": [["urgências"]]}]
     },
     "technology-update-audit": {
-      "queries": [["vale atualizar o Next.js para a versão nova?", ["technology-update-audit", "dependency-intelligence"]], ["check which framework versions are end of life", ["technology-update-audit"]]],
-      "concepts": [["fim de vida", "end of life", "EOL"], ["changelog", "notas de versão", "release notes"], ["breaking"], ["fonte oficial", "official source"], ["data", "date"], ["migra"], ["LTS"]]
+      "queries": [["vale atualizar o Next.js para a versão nova?", ["technology-update-audit", "dependency-intelligence"]], ["check which framework versions are end of life", ["technology-update-audit"]], ["o Node 18 já chegou ao fim de vida?", ["technology-update-audit"]]],
+      "concepts": [["fim de vida", "end of life", "EOL"], ["changelog", "notas de versão", "release notes"], ["breaking"], ["fonte oficial", "official source"], ["data", "date"], ["migra"], ["LTS"]],
+      "scenarios": [{"type": "success", "situation": "auditoria anual de um app Node e Android", "expect": [["fonte oficial"], ["data limite", "data de consulta"]]}, {"type": "failure", "situation": "afirmação de suporte sem fonte", "expect": [["sem fonte é removida"]]}, {"type": "invalid", "situation": "versões informadas de memória", "expect": [["não de memória"]]}, {"type": "ambiguous", "situation": "blog e documentação oficial discordam", "expect": [["vale a oficial"], ["registre as duas"]]}, {"type": "adverse", "situation": "site oficial inacessível", "expect": [["fonte inacessível"], ["marque pendente"]]}]
     },
     "threejs-engineering": {
       "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]]],
@@ -389,7 +408,8 @@
     },
     "type-system-adoption": {
       "queries": [["migrar um projeto JavaScript grande para TypeScript aos poucos", ["type-system-adoption"]], ["add mypy type checking to an untyped Python codebase", ["type-system-adoption"]], ["ativar o modo strict sem quebrar o build de uma vez", ["type-system-adoption"]]],
-      "concepts": [["strict"], ["gradual", "incremental"], ["any"], ["mypy", "pyright"], ["typescript"], ["declaração", "stub", ".d.ts"], ["fronteira", "boundary", "runtime"], ["cobertura de tipos", "type coverage"]]
+      "concepts": [["strict"], ["gradual", "incremental"], ["any"], ["mypy", "pyright"], ["typescript"], ["declaração", "stub", ".d.ts"], ["fronteira", "boundary", "runtime"], ["cobertura de tipos", "type coverage"]],
+      "scenarios": [{"type": "success", "situation": "TypeScript a partir de JavaScript por etapas", "expect": [["allowjs"], ["strictnullchecks"]]}, {"type": "failure", "situation": "milhares de erros ao ligar strict", "expect": [["big bang"]]}, {"type": "invalid", "situation": "tipos tratados como validação de dados externos", "expect": [["tipos não validam dados externos"]]}, {"type": "ambiguous", "situation": "biblioteca sem tipos", "expect": [["stub"]]}, {"type": "adverse", "situation": "any se espalha pelo código", "expect": [["contador no ci"]]}]
     },
     "typography-engineering": {
       "queries": [["a fonte demora a carregar e o texto pula", ["typography-engineering"]], ["choose line length and font sizes for long articles", ["typography-engineering"]]],
