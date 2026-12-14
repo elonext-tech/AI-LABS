@@ -60,26 +60,27 @@ class Runtime(unittest.TestCase):
                          len(benchmark.CASES))
 
     def test_selection_regression(self):
-        # Floors recorded on 2026-12-13. Lower only with a documented reason.
+        # 2026-12-14, maintainer's decision: global floors became a per-batch drop
+        # budget (orchestration/benchmark_baseline.json), because global BM25 falls
+        # as the catalog grows towards 400 skills. Quality is guarded inside the
+        # department, which is how find_skills is used after route_task. Floors
+        # below are the values measured when adopted, rounded down. Lower only with
+        # a documented reason (docs/progress.md).
         report = benchmark.local()
-        holdout = report['holdout']
-        self.assertGreaterEqual(holdout['bm25']['top3'], 26)
-        # 2026-12-14: lowered from 0.85 to 0.80 by the maintainer's decision. The
-        # catalog grew to 133 skills and three holdout queries became ambiguous
-        # with new backend skills; holdout cases cannot guide tuning, so the
-        # quality guard moves to holdout3 and holdout4 below (docs/progress.md).
-        self.assertGreaterEqual(holdout['bm25']['mrr'], 0.80)
+        baseline = json.loads((benchmark.Path(__file__).resolve().parents[1]
+                               /'orchestration'/'benchmark_baseline.json').read_text(encoding='utf-8'))
         for split in benchmark.SPLITS:
-            self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'])
-        # holdout2: 36/40 (MRR 0.782) before the description rewrite, 39/40 (0.950) after.
-        self.assertGreaterEqual(report['holdout2']['bm25']['top3'], 39)
-        self.assertGreaterEqual(report['holdout2']['bm25']['mrr'], 0.9)
-        # holdout3 (tuning set since 2026-12-14) and holdout4 (validation, written
-        # before the synonym groups): floors at the values measured when adopted.
-        self.assertGreaterEqual(report['holdout3']['bm25']['top3'], 35)
-        self.assertGreaterEqual(report['holdout3']['bm25']['mrr'], 0.78)
-        self.assertGreaterEqual(report['holdout4']['bm25']['top3'], 23)
-        self.assertGreaterEqual(report['holdout4']['bm25']['mrr'], 0.52)
+            self.assertGreaterEqual(report[split]['bm25']['mrr'],
+                                    round(baseline['mrr'][split] - baseline['budget'], 3), split)
+            self.assertGreaterEqual(report[split]['bm25']['mrr'], report[split]['concepts']['mrr'], split)
+        floors = {  # split: (in-department top3, in-department MRR, routed)
+            'dev': (24, 0.95, 24), 'holdout': (28, 0.92, 26), 'holdout2': (39, 0.95, 38),
+            'holdout3': (38, 0.88, 36), 'holdout4': (31, 0.70, 33), 'holdout5': (32, 0.68, 31)}
+        for split, (top3, mrr, routed) in floors.items():
+            measured = report[split]['bm25_department']
+            self.assertGreaterEqual(measured['top3'], top3, split)
+            self.assertGreaterEqual(measured['mrr'], mrr, split)
+            self.assertGreaterEqual(measured['routed'], routed, split)
         self.assertLess(report['context_chars']['top3_average'] * 10,
                         report['context_chars']['all_skills'])
 

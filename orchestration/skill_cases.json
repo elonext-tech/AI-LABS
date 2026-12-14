@@ -532,6 +532,82 @@
     "service-authentication": {
       "queries": [["autenticar chamadas entre serviços sem chave fixa no código", ["service-authentication"]], ["use OAuth client credentials between our backend services", ["service-authentication"]], ["configurar mTLS entre os microsserviços", ["service-authentication"]]],
       "concepts": [["client credentials"], ["mtls"], ["workload identity", "identidade de carga"], ["jwt"], ["audience", "aud"], ["rotação", "rotation"], ["escopo", "scope"], ["curta duração", "short-lived"]]
+    },
+    "sql-query-tuning": {
+      "queries": [["essa consulta SQL ficou lenta, como ler o EXPLAIN", ["sql-query-tuning"]], ["find the slowest queries with pg_stat_statements", ["sql-query-tuning"]], ["o planner ignora o índice e faz seq scan", ["sql-query-tuning"]]],
+      "concepts": [["explain"], ["analyze"], ["pg_stat_statements"], ["seq scan", "varredura sequencial"], ["índice", "index"], ["estatísticas", "statistics"], ["buffers"], ["reescrever", "rewrite"]]
+    },
+    "postgres-maintenance": {
+      "queries": [["tabela do Postgres inchada e autovacuum atrasado", ["postgres-maintenance"]], ["transaction id wraparound warning", ["postgres-maintenance"]], ["ajustar autovacuum para tabela com muita atualização", ["postgres-maintenance"]]],
+      "concepts": [["vacuum"], ["autovacuum"], ["bloat", "inchaço"], ["wraparound"], ["analyze"], ["reindex"], ["dead tuples", "tuplas mortas"], ["fillfactor"]]
+    },
+    "backup-and-recovery": {
+      "queries": [["restaurar o banco para o minuto antes do erro", ["backup-and-recovery"]], ["define RPO and RTO and test database restores", ["backup-and-recovery"]], ["nosso backup do banco nunca foi testado", ["backup-and-recovery"]]],
+      "concepts": [["rpo"], ["rto"], ["pitr", "point-in-time"], ["wal"], ["restauração", "restore"], ["criptograf", "encrypt"], ["ensaio", "drill"], ["retenção", "retention"]]
+    },
+    "replication-failover": {
+      "queries": [["réplica de leitura atrasada mostra dado velho", ["replication-failover"]], ["automatic failover for the primary database", ["replication-failover"]], ["o primário caiu e precisamos promover a réplica", ["replication-failover"]]],
+      "concepts": [["réplica", "replica"], ["lag", "atraso"], ["failover"], ["síncron", "synchronous"], ["split-brain"], ["promo"], ["read-your-writes", "ler o que escreveu"], ["patroni"]]
+    },
+    "table-partitioning": {
+      "queries": [["particionar tabela de eventos por mês no Postgres", ["table-partitioning"]], ["drop old data fast by detaching partitions", ["table-partitioning"]], ["a consulta não usa partition pruning", ["table-partitioning"]]],
+      "concepts": [["partição", "partition"], ["range"], ["pruning"], ["detach"], ["chave de partição", "partition key"], ["default"], ["list", "hash"], ["retenção", "retention"]]
+    },
+    "database-sharding": {
+      "queries": [["um banco só não aguenta mais, precisamos de sharding", ["database-sharding"]], ["choose a shard key without hotspots", ["database-sharding"]], ["consulta entre shards ficou lenta", ["database-sharding"]]],
+      "concepts": [["shard"], ["chave de shard", "shard key"], ["hotspot", "ponto quente"], ["resharding", "rebalance"], ["cross-shard", "entre shards"], ["citus", "vitess"], ["roteamento", "routing"], ["tenant"]]
+    },
+    "database-security": {
+      "queries": [["a aplicação conecta no banco como superusuário", ["database-security"]], ["row level security policies in Postgres", ["database-security"]], ["auditar quem leu dados sensíveis no banco", ["database-security"]]],
+      "concepts": [["menor privilégio", "least privilege"], ["papel", "role"], ["row level security", "rls"], ["tls"], ["criptografia", "encryption"], ["auditoria", "audit"], ["grant", "revoke"], ["superusuário", "superuser"]]
+    },
+    "database-upgrade": {
+      "queries": [["atualizar o Postgres da versão 14 para a 18", ["database-upgrade"]], ["pg_upgrade with minimal downtime", ["database-upgrade"]], ["upgrade de versão maior do MySQL sem perder dados", ["database-upgrade"]]],
+      "concepts": [["pg_upgrade"], ["versão maior", "major version"], ["--check"], ["replicação lógica", "logical replication"], ["extens", "extension"], ["estatísticas", "statistics"], ["ensaio", "rehearsal"], ["notas da versão", "release notes"]]
+    },
+    "document-database-modeling": {
+      "queries": [["modelar coleções no MongoDB: embutir ou referenciar", ["document-database-modeling"]], ["MongoDB document keeps growing past the size limit", ["document-database-modeling"]], ["validação de esquema em banco de documentos", ["document-database-modeling"]]],
+      "concepts": [["embutir", "embed"], ["referenciar", "reference"], ["16 mb", "16mb"], ["$jsonschema", "schema validation"], ["padrão de acesso", "access pattern"], ["mongodb"], ["array"], ["índice", "index"]]
+    },
+    "redis-data-structures": {
+      "queries": [["ranking de jogadores em tempo real com Redis", ["redis-data-structures"]], ["rate limiting with Redis counters", ["redis-data-structures"]], ["Redis como banco principal perde dados ao reiniciar", ["redis-data-structures"]]],
+      "concepts": [["sorted set", "zset"], ["incr"], ["expire", "ttl"], ["persistência", "persistence"], ["aof", "rdb"], ["maxmemory"], ["lua", "atômic"], ["stream"]]
+    },
+    "full-text-search": {
+      "queries": [["busca por texto no site que entende acentos", ["full-text-search"]], ["Postgres full text search with tsvector and GIN", ["full-text-search"]], ["quando usar OpenSearch em vez do banco para busca", ["full-text-search"]]],
+      "concepts": [["tsvector"], ["gin"], ["unaccent", "acento"], ["ranking", "ts_rank"], ["opensearch", "elasticsearch"], ["stemming", "radical"], ["websearch_to_tsquery"], ["sinônimo", "synonym"]]
+    },
+    "vector-search": {
+      "queries": [["guardar embeddings no Postgres com pgvector", ["vector-search"]], ["HNSW index returns too few rows with a filter", ["vector-search"]], ["escolher índice vetorial e medir recall", ["vector-search"]]],
+      "concepts": [["pgvector"], ["hnsw"], ["ivfflat"], ["recall"], ["distância", "distance"], ["ef_search"], ["filtro", "filter"], ["dimensão", "dimension"]]
+    },
+    "time-series-data": {
+      "queries": [["guardar leituras de sensores por minuto por anos", ["time-series-data"]], ["downsample old metrics and keep raw data for 30 days", ["time-series-data"]], ["tabela de séries temporais cresce sem parar", ["time-series-data"]]],
+      "concepts": [["série temporal", "time series"], ["brin"], ["downsampl", "agrega"], ["retenção", "retention"], ["timestamptz"], ["partição", "partition"], ["timescaledb"], ["janela", "window"]]
+    },
+    "embedded-sqlite": {
+      "queries": [["SQLite dá database is locked no app", ["embedded-sqlite"]], ["use SQLite safely in a desktop app", ["embedded-sqlite"]], ["migração de esquema do SQLite no celular", ["embedded-sqlite"]]],
+      "concepts": [["sqlite"], ["wal"], ["busy_timeout"], ["foreign_keys"], ["strict"], ["user_version"], ["vacuum into"], ["um escritor", "single writer"]]
+    },
+    "orm-data-access": {
+      "queries": [["o ORM gera centenas de consultas por página", ["orm-data-access"]], ["when to drop down to raw SQL from the ORM", ["orm-data-access"]], ["prefetch_related e select_related no Django", ["orm-data-access"]]],
+      "concepts": [["orm"], ["n+1"], ["eager"], ["select_related", "selectinload"], ["sql bruto", "raw sql"], ["transação", "transaction"], ["parametriz"], ["lazy"]]
+    },
+    "personal-data-retention": {
+      "queries": [["apagar os dados do cliente que pediu exclusão pela LGPD", ["personal-data-retention"]], ["data retention policy and automatic deletion of personal data", ["personal-data-retention"]], ["anonimizar dados antigos para manter estatísticas", ["personal-data-retention"]]],
+      "concepts": [["lgpd"], ["retenção", "retention"], ["eliminação", "deletion"], ["anonimiza", "anonymi"], ["pseudonimiza", "pseudonym"], ["titular"], ["backup"], ["revisão jurídica", "legal review"]]
+    },
+    "change-data-capture": {
+      "queries": [["publicar evento sempre que a tabela de pedidos muda", ["change-data-capture"]], ["transactional outbox to avoid dual writes", ["change-data-capture"]], ["Debezium lendo o WAL do Postgres", ["change-data-capture"]]],
+      "concepts": [["cdc", "change data capture"], ["outbox"], ["debezium"], ["replicação lógica", "logical replication"], ["slot"], ["dual write", "escrita dupla"], ["idempot"], ["snapshot"]]
+    },
+    "database-testing": {
+      "queries": [["testes do repositório usando banco real em contêiner", ["database-testing"]], ["test database migrations before production", ["database-testing"]], ["isolar os testes que mexem no banco", ["database-testing"]]],
+      "concepts": [["testcontainers"], ["contêiner", "container"], ["migração", "migration"], ["rollback"], ["fixture", "dados de teste"], ["isolamento", "isolation"], ["mock"], ["paralel"]]
+    },
+    "locking-and-deadlocks": {
+      "queries": [["deadlock detected no Postgres em horário de pico", ["locking-and-deadlocks"]], ["migration waits for a lock and blocks the whole table", ["locking-and-deadlocks"]], ["fila de jobs no banco com SELECT FOR UPDATE SKIP LOCKED", ["locking-and-deadlocks"]]],
+      "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]]
     }
   }
 }

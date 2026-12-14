@@ -867,6 +867,150 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "api-authorization|database-security": {
+   "decision": "boundary",
+   "reason": "fronteira em camadas: api-authorization decide quem pode agir na rota; database-security restringe papéis e RLS no banco. A consulta pede controle de acesso na API, então api-authorization continua a resposta certa; database-security a exclui na descrição.",
+   "signals": {
+    "selection": "implement role and attribute based access control in the API"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "architecture-decision-records|document-database-modeling": {
+   "decision": "distinct",
+   "reason": "distintas: a consulta cita MongoDB, por isso a skill de documentos sobe no BM25; registrar a decisão é de architecture-decision-records. Coincidência lexical, sem ajuste.",
+   "signals": {
+    "selection": "registrar por que escolhemos PostgreSQL em vez de MongoDB"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-observability|personal-data-retention": {
+   "decision": "boundary",
+   "reason": "fronteira: backend-observability remove dados pessoais dos logs; personal-data-retention define prazos e eliminação. A consulta sobre vazamento em logs pertence a backend-observability; registrado sem ajuste.",
+   "signals": {
+    "selection": "os logs estão vazando dados pessoais"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-performance|sql-query-tuning": {
+   "decision": "boundary",
+   "reason": "fronteira: backend-performance mede o endpoint e acha o gargalo; sql-query-tuning atua quando o gargalo é uma consulta. Exclusão explícita na descrição de sql-query-tuning.",
+   "signals": {
+    "selection": "profile the slow endpoint and find the bottleneck"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backup-and-recovery|database-architecture": {
+   "decision": "boundary",
+   "reason": "fronteira: database-architecture menciona backup como passo da migração; backup-and-recovery é a skill dedicada (RPO, RTO, PITR, ensaio). A consulta fica no top-3 de backup-and-recovery; caso não alterado.",
+   "signals": {
+    "selection": "nosso backup do banco nunca foi testado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "blog-editor|responsive-design": {
+   "decision": "distinct",
+   "reason": "distintas: \"celular\" e \"pequeno\" aparecem muito no texto do blog-editor; mudança de IDF com o lote. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o site quebra no celular pequeno"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "browser-compatibility|embedded-sqlite": {
+   "decision": "distinct",
+   "reason": "distintas: vocabulário comum (navegador, API); sem relação de responsabilidade.",
+   "signals": {
+    "selection": "posso usar essa API nova do navegador em produção?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "change-data-capture|project-preservation": {
+   "decision": "distinct",
+   "reason": "distintas: \"snapshot\" de CDC × instantâneo de preservação; coincidência lexical.",
+   "signals": {
+    "selection": "snapshot the app behaviour and data before a risky change"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-architecture|embedded-sqlite": {
+   "decision": "boundary",
+   "reason": "fronteira: database-architecture cobre migrações em bancos de servidor; embedded-sqlite cobre user_version e limites do SQLite no aparelho. Consulta segue no top-3 da skill certa; sem ajuste.",
+   "signals": {
+    "selection": "migração de esquema do SQLite no celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-testing|udp-learn": {
+   "decision": "distinct",
+   "reason": "distintas: vocabulário de testes isolados; udp-learn não trata banco. Registrado sem ajuste; a consulta segue no top-3 de database-testing.",
+   "signals": {
+    "selection": "isolar os testes que mexem no banco"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-upgrade|postgres-maintenance": {
+   "decision": "boundary",
+   "reason": "fronteira: postgres-maintenance é rotina (vacuum, reindex); database-upgrade é troca de versão maior. Exclusão mútua nas descrições; a consulta segue no top-3 de database-upgrade.",
+   "signals": {
+    "selection": "atualizar o Postgres da versão 14 para a 18"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "embedded-sqlite|type-system-adoption": {
+   "decision": "distinct",
+   "reason": "distintas: STRICT do SQLite × modo strict do compilador; coincidência lexical.",
+   "signals": {
+    "selection": "ativar o modo strict sem quebrar o build de uma vez"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-engineering|sql-query-tuning": {
+   "decision": "distinct",
+   "reason": "distintas: \"filter\" e \"state\" coincidem com filtros de consulta; sem relação.",
+   "signals": {
+    "selection": "sync the filter state with the URL in a single-page app"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "performance-engineering|sql-query-tuning": {
+   "decision": "distinct",
+   "reason": "distintas: \"lento\" sem contexto; performance-engineering é do navegador. Exclusão nas descrições.",
+   "signals": {
+    "selection": "o site ficou lento depois da última versão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "personal-data-retention|postgres-maintenance": {
+   "decision": "distinct",
+   "reason": "distintas: \"dados antigos\" coincide com limpeza de tuplas; a consulta segue no top-3 de personal-data-retention. Sem ajuste.",
+   "signals": {
+    "selection": "anonimizar dados antigos para manter estatísticas"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "personal-data-retention|service-lifecycle": {
+   "decision": "distinct",
+   "reason": "distintas: coincidência lexical; nenhuma responsabilidade comum.",
+   "signals": {
+    "selection": "requests fail during every deploy because the server stops abruptly"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

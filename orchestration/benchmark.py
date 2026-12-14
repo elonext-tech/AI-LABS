@@ -13,7 +13,7 @@ from .policies import skills
 from .retrieval import _catalog, _entries, rank
 
 SUITE = json.loads((Path(__file__).with_name('benchmark_cases.json')).read_text(encoding='utf-8'))
-SPLITS = ('dev', 'holdout', 'holdout2', 'holdout3', 'holdout4')
+SPLITS = ('dev', 'holdout', 'holdout2', 'holdout3', 'holdout4', 'holdout5')
 CASES = [(query, targets) for split in SPLITS for query, targets in SUITE[split]]
 METHODS = ('literal', 'concepts', 'bm25')
 
@@ -30,10 +30,31 @@ def measure(method, cases):
                 mrr=round(sum(1/(p+1) for p in positions if p is not None)/len(cases), 3))
 
 
+def measure_department(cases):
+    """Ranking inside the department of the first accepted skill, plus how often
+    route() selects that department. This is how find_skills is used after
+    route_task; the global BM25 numbers keep falling as the catalog grows."""
+    from .departments import department_of, route
+    start = perf_counter()
+    positions, routed = [], 0
+    for query, targets in cases:
+        department = department_of(targets[0])
+        rows = rank(query, department=department)
+        positions.append(next((i for i, name in enumerate(rows) if name in targets), None))
+        routed += department in [d['id'] for d in route(query)['departments']]
+    return dict(cases=len(cases), elapsed_ms=round(1000*(perf_counter()-start), 2),
+                top1=sum(p == 0 for p in positions),
+                top3=sum(p is not None and p < 3 for p in positions),
+                mrr=round(sum(1/(p+1) for p in positions if p is not None)/len(cases), 3),
+                routed=routed)
+
+
 def local():
     rank('warm-up', method='bm25')  # build the cached index outside the timing
     report = {split: {method: measure(method, SUITE[split]) for method in METHODS}
               for split in SPLITS}
+    for split in SPLITS:
+        report[split]['bm25_department'] = measure_department(SUITE[split])
     # Context an agent would send when loading every skill versus the top three.
     everything = skills([item['name'] for item in _entries(_catalog()[0])])
     top3 = [sum(len(everything[n]) for n in rank(q, method='bm25')[:3]) for q, _ in CASES]

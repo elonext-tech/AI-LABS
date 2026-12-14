@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **133 de 400 skills próprias**, **24 de 60 agentes** associados a um papel, **4 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **152 de 400 skills próprias**, **26 de 60 agentes** associados a um papel, **5 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 133/400 first-party skills, 24/60 agents with a role, 4/20 complete departments.
+Real progress: 152/400 first-party skills, 26/60 agents with a role, 5/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -18,7 +18,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 2 | Engenharia de software | 20 | 20 | `udp_architecture` | `software_engineer` | `udp_review` | `architecture-decision-records`, `cli-tool-design`, `code-preservation`, `concurrency-engineering`, `distributed-systems-design`, `domain-driven-design`, `error-handling-design`, `legacy-migration`, `library-api-design`, `modular-design`, `project-preservation`, `reliability-engineering`, `requirements-engineering`, `root-cause-analysis`, `safe-refactoring`, `software-architecture`, `static-analysis`, `technical-debt-management`, `technology-update-audit`, `type-system-adoption` |
 | 3 | Frontend e desenvolvimento web | 20 | 20 | `frontend_architect` | `udp_frontend` | `frontend_auditor` | `browser-compatibility`, `client-routing`, `client-side-storage`, `css-architecture`, `file-upload-ui`, `frontend-build-tooling`, `frontend-engineering`, `frontend-observability`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `large-list-rendering`, `professional-web-builder`, `progressive-web-app`, `realtime-web-ui`, `rendering-strategies`, `responsive-design`, `third-party-scripts`, `web-components`, `web-internationalization` |
 | 4 | Backend e APIs | 20 | 20 | `backend_architect` | `udp_backend` | `backend_auditor` | `api-authorization`, `api-engineering`, `backend-engineering`, `backend-for-frontend`, `backend-observability`, `backend-performance`, `data-import-export`, `event-streaming`, `graphql-api-design`, `grpc-services`, `input-validation`, `notification-delivery`, `object-storage`, `payment-integration`, `realtime-backend`, `saas-development`, `server-caching`, `service-authentication`, `service-lifecycle`, `webhook-delivery` |
-| 5 | Banco de dados | 1 | 20 | — | `udp_database` | — | `database-architecture` |
+| 5 | Banco de dados | 20 | 20 | `database_architect` | `udp_database` | `database_auditor` | `backup-and-recovery`, `change-data-capture`, `database-architecture`, `database-security`, `database-sharding`, `database-testing`, `database-upgrade`, `document-database-modeling`, `embedded-sqlite`, `full-text-search`, `locking-and-deadlocks`, `orm-data-access`, `personal-data-retention`, `postgres-maintenance`, `redis-data-structures`, `replication-failover`, `sql-query-tuning`, `table-partitioning`, `time-series-data`, `vector-search` |
 | 6 | Design e experiência do usuário | 10 | 20 | `udp_ux` | — | `udp_accessibility` | `accessibility-engineering`, `advanced-ui-ux`, `chat-design`, `design-system`, `image-brief`, `liquid-glass-design`, `premium-web-design`, `typography-engineering`, `ui-ux-designer`, `visual-benchmarking` |
 | 7 | Gráficos 3D e animações | 7 | 20 | `udp_motion` | `udp_graphics` | — | `cinematic-scroll`, `gsap-motion`, `motion-performance`, `parallax-engineering`, `shader-development`, `threejs-engineering`, `webgl-webgpu` |
 | 8 | Desenvolvimento mobile | 5 | 20 | — | — | — | `android-engineer`, `android-signing`, `android-updater`, `mobile-app-engineering`, `udp-android-oauth-check` |
@@ -58,6 +58,12 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Cloud e infraestrutura → Gestão de projetos e publicação | 2 |
 | Cloud e infraestrutura → Cibersegurança defensiva | 2 |
 | Análise de dados e pesquisa de mercado → Comunicação e transmissão digital | 1 |
+| Banco de dados → Inteligência artificial e orquestração | 1 |
+| Banco de dados → Backend e APIs | 8 |
+| Banco de dados → Frontend e desenvolvimento web | 2 |
+| Banco de dados → Testes, qualidade e desempenho | 1 |
+| Banco de dados → Cibersegurança defensiva | 1 |
+| Banco de dados → Engenharia de software | 4 |
 | Gestão de projetos e publicação → Desenvolvimento mobile | 1 |
 | Gestão de projetos e publicação → Testes, qualidade e desempenho | 1 |
 | Gestão de projetos e publicação → Cibersegurança defensiva | 1 |

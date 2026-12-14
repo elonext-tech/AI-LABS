@@ -1079,5 +1079,256 @@
         "concurrency-engineering"
       ]
     ]
+  ],
+  "about5": "Escrito em 2026-12-14 durante o lote 5, antes de excluir blocos de código e palavras vazias do índice BM25, sem executar a busca nessas consultas. Valida essa mudança. Written before excluding code blocks and stopwords from the BM25 index, without running retrieval on these queries.",
+  "holdout5": [
+    [
+      "the report query takes forty seconds",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "consulta do relatório demora quarenta segundos",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "disk keeps growing even though we delete rows",
+      [
+        "postgres-maintenance"
+      ]
+    ],
+    [
+      "someone dropped a table by mistake yesterday",
+      [
+        "backup-and-recovery"
+      ]
+    ],
+    [
+      "the read replica is minutes behind",
+      [
+        "replication-failover"
+      ]
+    ],
+    [
+      "the logs table has two billion rows",
+      [
+        "table-partitioning",
+        "time-series-data"
+      ]
+    ],
+    [
+      "one customer generates half of all writes",
+      [
+        "database-sharding"
+      ]
+    ],
+    [
+      "the app user can drop tables",
+      [
+        "database-security"
+      ]
+    ],
+    [
+      "our postgres version reaches end of life",
+      [
+        "database-upgrade"
+      ]
+    ],
+    [
+      "each order has thousands of comments inside the document",
+      [
+        "document-database-modeling"
+      ]
+    ],
+    [
+      "leaderboard of the season with scores",
+      [
+        "redis-data-structures"
+      ]
+    ],
+    [
+      "search for products ignoring accents",
+      [
+        "full-text-search"
+      ]
+    ],
+    [
+      "find similar documents by embedding",
+      [
+        "vector-search",
+        "rag-engineering"
+      ]
+    ],
+    [
+      "temperatura de sensores a cada segundo",
+      [
+        "time-series-data"
+      ]
+    ],
+    [
+      "offline database inside the desktop app",
+      [
+        "embedded-sqlite"
+      ]
+    ],
+    [
+      "hundreds of queries to render one page with the ORM",
+      [
+        "orm-data-access"
+      ]
+    ],
+    [
+      "cliente pediu para apagar todos os dados dele",
+      [
+        "personal-data-retention"
+      ]
+    ],
+    [
+      "send an event every time an order changes without losing any",
+      [
+        "change-data-capture"
+      ]
+    ],
+    [
+      "os testes usam mock do banco e não pegam erros reais",
+      [
+        "database-testing"
+      ]
+    ],
+    [
+      "two workers update the same rows and one of them fails",
+      [
+        "locking-and-deadlocks",
+        "concurrency-engineering"
+      ]
+    ],
+    [
+      "texto pequeno e sem contraste no celular",
+      [
+        "typography-engineering",
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "the app should keep working on the subway without signal",
+      [
+        "progressive-web-app",
+        "client-side-storage"
+      ]
+    ],
+    [
+      "charge the customer and confirm with the provider",
+      [
+        "payment-integration"
+      ]
+    ],
+    [
+      "user changes the id in the URL and sees another invoice",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "webhook signature check fails",
+      [
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "the email never reaches the inbox",
+      [
+        "notification-delivery"
+      ]
+    ],
+    [
+      "presigned link to download a private file",
+      [
+        "object-storage"
+      ]
+    ],
+    [
+      "upload with resume after the network drops",
+      [
+        "file-upload-ui"
+      ]
+    ],
+    [
+      "the server keeps accepting traffic while shutting down",
+      [
+        "service-lifecycle"
+      ]
+    ],
+    [
+      "LLM answers do not follow the JSON schema",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "prompt is too long and expensive",
+      [
+        "token-optimization",
+        "llm-cost-control"
+      ]
+    ],
+    [
+      "model gives different quality between versions, measure it",
+      [
+        "llm-evaluation"
+      ]
+    ],
+    [
+      "layout breaks between phone and desktop",
+      [
+        "responsive-design"
+      ]
+    ],
+    [
+      "tab order skips the submit button",
+      [
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "animation janky on scroll",
+      [
+        "motion-performance",
+        "gsap-motion",
+        "cinematic-scroll"
+      ]
+    ],
+    [
+      "refactor without changing behavior",
+      [
+        "safe-refactoring"
+      ]
+    ],
+    [
+      "write down the architecture decision and its trade-offs",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "unit tests for a pure function",
+      [
+        "automated-testing"
+      ]
+    ],
+    [
+      "sign the APK before publishing",
+      [
+        "android-signing"
+      ]
+    ],
+    [
+      "translate the interface into English and Spanish",
+      [
+        "web-internationalization"
+      ]
+    ]
   ]
 }

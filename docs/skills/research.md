@@ -140,3 +140,33 @@ Consulted 2026-12-14, pages read only. No text copied; examples are original.
 | `service-authentication` | RFC 9700; RFC 8705; SPIFFE (2026-12-14) | tokens com público restrito, vinculados ao remetente por mTLS ou DPoP, SVIDs de curta duração | inventário de credenciais de máquina e asserção de cliente sem segredo compartilhado |
 
 Licenças: páginas de documentação consultadas como referência, sem reprodução. DataLoader sob MIT, citado sem uso de código. RFC 7489 (DMARC) foi substituída pela RFC 9989 em 2026; a skill cita a nova.
+
+## Lote 6.0 · 5: Banco de dados
+
+Consultado em 2026-12-14, só leitura das páginas, sem executar código de terceiros. Nenhum texto foi copiado; os exemplos são originais. Problemas reais priorizados: consulta lenta sem saber por quê, tabelas inchadas e risco de wraparound, backup nunca restaurado, réplica atrasada e failover sem fencing, tabelas de eventos enormes, banco que não escala, aplicação como superusuário, upgrade de versão maior, documentos que crescem sem limite, Redis que perde dados, busca que não entende acentos, busca vetorial com filtro que devolve pouco, séries temporais sem retenção, `database is locked` no SQLite, N+1 no ORM, exclusão de dados pessoais, escrita dupla em banco e fila, testes com mock do banco e deadlocks.
+
+Consulted 2026-12-14, pages read only. No text copied; examples are original.
+
+| Skill EloNext | Referência lida (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `sql-query-tuning` | PostgreSQL, *Using EXPLAIN* e *pg_stat_statements*; MySQL, *Slow Query Log* (2026-12-14) | ANALYZE executa a consulta, BUFFERS, estimativa × real | priorizar pelo tempo total e paginação por chave no lugar de OFFSET |
+| `postgres-maintenance` | PostgreSQL, *Routine Vacuuming*, *Automatic Vacuuming*, *REINDEX* (2026-12-14) | autovacuum por tabela, congelamento contra wraparound, REINDEX CONCURRENTLY | diagnóstico começa por transações longas e slots parados |
+| `backup-and-recovery` | PostgreSQL, *Continuous Archiving and PITR*, *pg_basebackup*, *Backup and Restore* (2026-12-14) | arquivamento do WAL, `recovery_target_time` | restaurar ao lado e copiar só o perdido; ensaio cronometrado contra o RTO |
+| `replication-failover` | PostgreSQL, *High Availability* e *Synchronous Replication*; Patroni (MIT) (2026-12-14) | modos síncrono e assíncrono, `pg_stat_replication` | read-your-writes pela posição do WAL e fencing antes de promover |
+| `table-partitioning` | PostgreSQL, *Table Partitioning* e *ALTER TABLE* (2026-12-14) | range, list, hash, default, pruning, DETACH CONCURRENTLY | alerta na partição default e migração com a tabela antiga preservada |
+| `database-sharding` | Citus (documentação); Vitess, *Sharding* (2026-12-14) | chave de distribuição, tabelas de referência, resharding | provar antes que alternativas não bastam e roteador central único |
+| `database-security` | PostgreSQL, *Row Security Policies* e *Database Roles*; OWASP, *Database Security Cheat Sheet* (2026-12-14) | FORCE ROW LEVEL SECURITY, dono e BYPASSRLS ignoram políticas, TLS e menor privilégio | `SET LOCAL` do tenant com pool de conexões |
+| `database-upgrade` | PostgreSQL, *pg_upgrade* e notas da versão 18; MySQL, *Upgrading MySQL* (2026-12-14) | `--check`, `--link`; PG 18 preserva estatísticas do otimizador, exceto as estendidas | ensaio completo cronometrado e plano de volta antes de começar |
+| `document-database-modeling` | MongoDB, *Data Modeling* e *Schema Validation*; OWASP, *Injection Prevention* (2026-12-14) | embutir × referenciar, limite de 16 MB, `$jsonSchema` | campo de versão do esquema e migração gradual |
+| `redis-data-structures` | Redis, *Data types*, *Persistence*, *Key eviction* (2026-12-14) | sorted sets, RDB × AOF, políticas de remoção | instâncias separadas para dados e cache e conferência da licença da versão |
+| `full-text-search` | PostgreSQL, *Full Text Search*, *unaccent*, *pg_trgm*; OpenSearch (2026-12-14) | tsvector com pesos, GIN, websearch_to_tsquery | conjunto de buscas rotuladas antes de mudar e filtro de permissão na consulta |
+| `vector-search` | pgvector README (licença PostgreSQL); anúncio do pgvector 0.8.0; PostgreSQL, *Index Types* (2026-12-14) | HNSW × IVFFlat, `hnsw.ef_search`, iterative index scans contra overfiltering | gabarito de recall por busca exata e versão do modelo em cada vetor |
+| `time-series-data` | PostgreSQL, *BRIN Indexes* e *Date/Time Types*; TimescaleDB (2026-12-14) | BRIN para inserção em ordem, timestamptz | resumo recalculado pela janela de dados atrasados |
+| `embedded-sqlite` | SQLite, *WAL*, *PRAGMA*, *STRICT tables*, *Appropriate uses* (2026-12-14) | WAL, `busy_timeout`, `foreign_keys` desligado por padrão, `user_version` | migrações testadas a partir de cada versão publicada do app |
+| `orm-data-access` | Django, *Database access optimization*; SQLAlchemy, *Relationship Loading*; OWASP, *Query Parameterization* (2026-12-14) | select_related, prefetch_related, selectinload, `lazy="raise"` | limite de consultas por requisição como teste |
+| `personal-data-retention` | Lei 13.709/2018 (LGPD), texto compilado (arts. 5, 12, 13, 15, 16, 18); ANPD; OWASP, *User Privacy Protection* (2026-12-14) | término do tratamento e eliminação com exceções, anonimização × pseudonimização | prazos só com revisão jurídica, inventário de cópias e reaplicação de exclusões após restaurar |
+| `change-data-capture` | Debezium, *Outbox Event Router* (Apache 2.0); PostgreSQL, *Logical Replication*; Microservices.io, *Transactional outbox* (2026-12-14) | outbox na mesma transação, CDC pelo log | alerta e limite de WAL retido por slot |
+| `database-testing` | Testcontainers, *Getting started* (MIT); PostgreSQL, *Non-Durable Settings*; Django, *Testing tools* (2026-12-14) | banco real em contêiner, configurações não duráveis só em teste | migrações testadas com dados representativos e testes de concorrência |
+| `locking-and-deadlocks` | PostgreSQL, *Explicit Locking*, *SELECT* e *Client Connection Defaults* (2026-12-14) | níveis de lock, FOR UPDATE SKIP LOCKED, lock_timeout | ordem fixa de bloqueio documentada e migração que desiste em vez de travar |
+
+Licenças: documentação consultada como referência, sem reprodução. Patroni (MIT), pgvector (licença PostgreSQL), Debezium (Apache 2.0) e Testcontainers (MIT) citados sem uso de código. A licença do Redis mudou entre versões; a skill manda conferir a da versão usada. A skill de dados pessoais não é parecer jurídico e exige revisão humana.

@@ -70,7 +70,9 @@
    "references": "PostgreSQL, MySQL, MongoDB, Redis, SQLite",
    "regulated": false,
    "agents": {
-    "udp_database": "executor"
+    "database_architect": "planner",
+    "udp_database": "executor",
+    "database_auditor": "auditor"
    }
   },
   {
@@ -232,6 +234,7 @@
   "ai",
   "software",
   "frontend",
-  "backend"
+  "backend",
+  "database"
  ]
 }
