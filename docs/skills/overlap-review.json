@@ -1182,6 +1182,132 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "app-store-release|landing-page-builder": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'lançamento'; página de vendas é landing-page-builder, publicação na loja é app-store-release. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "criar uma página de vendas para o lançamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "app-store-release|mobile-app-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: mobile-app-engineering é a entrada geral do app (inclui requisitos de loja); app-store-release detalha faixas, lançamento gradual, revisão e pausa. O caso 'publicar na Play Store e na App Store' agora traz app-store-release primeiro; falha de seleção de mobile-app-engineering registrada, sem ajuste.",
+   "signals": {
+    "selection": "publicar o app na Play Store e na App Store"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "client-side-storage|mobile-crash-monitoring": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'crashes'; cota do localStorage no navegador é client-side-storage; monitoramento de falhas em produção é mobile-crash-monitoring.",
+   "signals": {
+    "selection": "localStorage is full and the app crashes"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "database-upgrade|react-native-engineering": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'upgrade'; pg_upgrade é banco de dados, sem relação com atualizar React Native. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "pg_upgrade with minimal downtime"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "flutter-engineering|react-native-engineering": {
+   "decision": "distinct",
+   "reason": "tecnologias diferentes com procedimento paralelo (medir em build otimizado, reduzir renderizações, atualizar em passos); cada skill traz ferramentas e erros próprios e aponta a outra no 'Não use'.",
+   "signals": {
+    "activation": 0.727
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "flutter-engineering|technical-debt-management": {
+   "decision": "distinct",
+   "reason": "seleção acidental; medir pontos do código que atrasam a equipe é technical-debt-management. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "listar e medir os pontos do código que mais atrasam a equipe"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "fullstack-development|mobile-offline-sync": {
+   "decision": "distinct",
+   "reason": "seleção acidental; funcionalidade do banco à tela é fullstack-development; mobile-offline-sync trata de fila e conflito no aparelho. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "criar a funcionalidade de comentários do banco até a tela"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-app-engineering|react-native-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: permissão negada que derruba o app é tema geral do app (mobile-app-engineering) e de permissões (mobile-privacy-permissions); react-native-engineering cobre listas, nova arquitetura e atualização. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "React Native app crashes when the camera permission is denied"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-deep-links|mobile-push-notifications": {
+   "decision": "boundary",
+   "reason": "fronteira: o toque na notificação usa deep link; mobile-push-notifications colabora com mobile-deep-links, que cuida das rotas, da verificação do domínio e da validação.",
+   "signals": {
+    "selection": "abrir tela de produto pelo link compartilhado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-deep-links|project-preservation": {
+   "decision": "distinct",
+   "reason": "seleção acidental; registrar o estado antes de mexer é project-preservation. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "antes de mexer, registrar como o app está funcionando"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-performance|motion-performance": {
+   "decision": "boundary",
+   "reason": "fronteira: motion-performance mede animações na web; mobile-performance mede inicialização, ANR e quadros de apps nativos e multiplataforma e aponta motion-performance no 'Não use'.",
+   "signals": {
+    "activation": 0.536
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-performance|performance-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: performance-engineering é o método geral e a web; mobile-performance aplica ao app com Macrobenchmark, Perfetto e Instruments e colabora com performance-engineering.",
+   "signals": {
+    "activation": 0.621
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "mobile-performance|postprocessing-effects": {
+   "decision": "boundary",
+   "reason": "fronteira: pós-processamento lento no celular é custo de efeito 3D (postprocessing-effects) medido no navegador; mobile-performance é para apps. O caso espera postprocessing-effects; falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "post-processing pipeline is too slow on mobile"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "reliability-engineering|root-cause-analysis": {
+   "decision": "boundary",
+   "reason": "fronteira: candidato novo por mudança de IDF neste lote. Erro intermitente sem causa conhecida é root-cause-analysis; reliability-engineering define metas e proteções. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "o erro aparece de vez em quando e ninguém sabe por quê"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

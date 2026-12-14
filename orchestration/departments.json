@@ -108,7 +108,11 @@
    "en": "Mobile development",
    "references": "Android Developers, Apple Developer, Flutter, React Native",
    "regulated": false,
-   "agents": {}
+   "agents": {
+    "mobile_architect": "planner",
+    "mobile_engineer": "executor",
+    "mobile_auditor": "auditor"
+   }
   },
   {
    "id": "security",
@@ -239,6 +243,7 @@
   "backend",
   "database",
   "design",
-  "graphics"
+  "graphics",
+  "mobile"
  ]
 }

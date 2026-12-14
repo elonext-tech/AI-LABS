@@ -12,19 +12,19 @@ Start with a task. A *skill* is an instruction file you can read or supply to a 
 
 ## Components and capabilities
 
-The [catalog](catalog.json) contains **330 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
+The [catalog](catalog.json) contains **348 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
 
-- **212 EloNext entries** include 175 skills, 28 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
+- **230 EloNext entries** include 190 skills, 31 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
 
 ## Departments (AI-LABS 6.0)
 
-The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **175 of 400 skills** and **7 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development; backend and APIs; databases; design and user experience; 3D graphics and animation). See the [responsibility matrix](docs/departments.md). The target is not complete.
+The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **190 of 400 skills** and **8 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development; backend and APIs; databases; design and user experience; 3D graphics and animation; mobile development). See the [responsibility matrix](docs/departments.md). The target is not complete.
 
 ## Platforms
 
-- **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 175 first-party skills. Review and configure the [28 agent profiles](agents/) separately.
+- **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 190 first-party skills. Review and configure the [31 agent profiles](agents/) separately.
 - **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode and Codex CLI** — the controller has experimental adapters tested with simulated responses. Check the client version before authorizing a run.
 - **Cursor and other assistants** — hand off context manually. To use a skill in Claude Code, review the Portuguese text and adapt it to your environment. Codex TOML profiles are platform-specific.
 
