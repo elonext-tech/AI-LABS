@@ -489,6 +489,132 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "agent-tool-design|cli-tool-design": {
+   "decision": "distinct",
+   "reason": "distintas: CLI para pessoas e scripts × ferramentas chamadas por LLM; vocabulário comum (ferramenta, argumentos). A descrição de cli-tool-design já exclui ferramentas de agentes. Sem fusão.",
+   "signals": {
+    "selection": "the agent keeps calling the wrong tool with bad arguments"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "architecture-decision-records|database-architecture": {
+   "decision": "boundary",
+   "reason": "colaboração, não duplicidade: database-architecture decide o modelo e o banco; architecture-decision-records registra a decisão. A consulta cita os bancos, por isso database-architecture vence no BM25. Fronteira explicitada na descrição do ADR; caso mantido sem ajuste.",
+   "signals": {
+    "selection": "registrar por que escolhemos PostgreSQL em vez de MongoDB"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "automated-testing|safe-refactoring": {
+   "decision": "distinct",
+   "reason": "distintas: safe-refactoring usa testes de caracterização como rede antes de reestruturar; automated-testing cria a suíte. Erro de ordenação lexical, sem fusão.",
+   "signals": {
+    "selection": "escrever testes para a função de cálculo de pontos"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "blog-editor|motion-performance": {
+   "decision": "distinct",
+   "reason": "distintas: nenhuma das duas mudou neste lote; candidato surgiu pela mudança de IDF do corpus com 16 skills novas. Sem fusão.",
+   "signals": {
+    "selection": "a animação engasga no celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloudflare-engineering|cost-optimization": {
+   "decision": "distinct",
+   "reason": "distintas: mudança de IDF do corpus com o lote 2; responsabilidades inalteradas. Sem fusão.",
+   "signals": {
+    "selection": "estimate the monthly cost before adopting a managed queue"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-preservation|safe-refactoring": {
+   "decision": "boundary",
+   "reason": "fronteira: code-preservation protege trabalho existente e contratos em qualquer edição; safe-refactoring é o método de reestruturar sem mudar comportamento e colabora com code-preservation. A consulta já falhava antes do lote (main c8ca8f2); safe-refactoring também é resposta plausível, mas o caso não foi alterado depois do resultado.",
+   "signals": {
+    "selection": "refactor without breaking the public function signatures"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "deployment-engineering|software-architecture": {
+   "decision": "distinct",
+   "reason": "distintas: escolha de estilo arquitetural × implantação; erro de ordenação lexical. Sem fusão.",
+   "signals": {
+    "selection": "which architecture style fits a small team with one product"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "domain-driven-design|llm-observability": {
+   "decision": "distinct",
+   "reason": "distintas: vocabulário genérico (falha, produção); domínios sem relação. Sem fusão.",
+   "signals": {
+    "selection": "descobrir por que o agente demora e onde ele falha em produção"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "project-preservation|safe-refactoring": {
+   "decision": "boundary",
+   "reason": "fronteira: project-preservation cuida de dados, contas e versões instaladas; safe-refactoring só de estrutura de código. Exclusão adicionada à descrição de safe-refactoring. A consulta já falhava antes do lote.",
+   "signals": {
+    "selection": "snapshot the app behaviour and data before a risky change"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "regression-tester|requirements-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: requisitos instáveis × escolha de testes de regressão; vocabulário comum (mudam, combinado). Sem fusão.",
+   "signals": {
+    "selection": "os requisitos mudam toda semana e ninguém sabe o que foi combinado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "responsive-design|safe-refactoring": {
+   "decision": "distinct",
+   "reason": "distintas: coincidência lexical (\"quebra\", \"pequeno\"); nova falha de seleção registrada no relatório do lote, sem ajuste de texto para o caso.",
+   "signals": {
+    "selection": "o site quebra no celular pequeno"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "safe-refactoring|typography-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: falha de seleção de caso do próprio lote (\"class\" e \"lines\" coincidem com CSS e linhas de texto); registrada, sem ajuste para o caso.",
+   "signals": {
+    "selection": "this class has grown to 2000 lines, how do I split it safely"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "software-architecture|visual-benchmarking": {
+   "decision": "distinct",
+   "reason": "distintas: \"estilo\" arquitetural × estilo visual; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "analisar o visual dos sites de referência para escolher um estilo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "structured-output|type-system-adoption": {
+   "decision": "distinct",
+   "reason": "distintas: modo strict de schema de LLM × strict do compilador; coincidência lexical. Sem fusão.",
+   "signals": {
+    "selection": "ativar o modo strict sem quebrar o build de uma vez"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

@@ -32,6 +32,7 @@
    "regulated": false,
    "agents": {
     "udp_architecture": "planner",
+    "software_engineer": "executor",
     "udp_review": "auditor"
    }
   },
@@ -224,6 +225,7 @@
   }
  ],
  "standard_6": [
-  "ai"
+  "ai",
+  "software"
  ]
 }

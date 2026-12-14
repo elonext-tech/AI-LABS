@@ -41,6 +41,10 @@
       "queries": [["mudar o formato da resposta da API sem quebrar o app antigo", ["api-engineering"]], ["design pagination and error codes for a public REST endpoint", ["api-engineering"]]],
       "concepts": [["OpenAPI"], ["cursor"], ["idempot"], ["versionamento", "versioning"], ["problem+json", "RFC 9457", "formato de erro"], ["429", "rate limit", "limite de taxa"], ["contrato", "contract"], ["deprecat", "descontinua"]]
     },
+    "architecture-decision-records": {
+      "queries": [["registrar por que escolhemos PostgreSQL em vez de MongoDB", ["architecture-decision-records"]], ["start using ADRs in our repository", ["architecture-decision-records"]], ["ninguém lembra por que a arquitetura foi decidida assim", ["architecture-decision-records"]]],
+      "concepts": [["adr"], ["contexto", "context"], ["decisão", "decision"], ["consequências", "consequences"], ["alternativas", "options", "alternatives"], ["status"], ["substitu", "superseded"], ["imutável", "immutable", "append"]]
+    },
     "authentication-security": {
       "queries": [["implementar login com Google e sessão por cookie", ["authentication-security"]], ["password reset link can be reused", ["authentication-security"]]],
       "concepts": [["PKCE"], ["state"], ["HttpOnly"], ["SameSite"], ["Argon2", "bcrypt", "scrypt"], ["MFA", "dois fatores", "two-factor"], ["sessão", "session"], ["enumera"]]
@@ -69,6 +73,10 @@
       "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]]],
       "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]]
     },
+    "cli-tool-design": {
+      "queries": [["criar uma ferramenta de linha de comando fácil de usar e de automatizar", ["cli-tool-design"]], ["what exit codes and stdout vs stderr conventions should my CLI follow", ["cli-tool-design"]], ["o script pede confirmação e quebra quando roda no CI", ["cli-tool-design"]]],
+      "concepts": [["código de saída", "exit code"], ["stderr"], ["stdout"], ["--help"], ["--json", "saída legível por máquina", "machine-readable"], ["não interativo", "non-interactive", "tty"], ["--dry-run", "simulação"], ["configuração", "config", "variável de ambiente"]]
+    },
     "cloudflare-engineer": {
       "queries": [["o app e o painel chamam o mesmo Worker e um deles recebe erro de CORS", ["cloudflare-engineer"]], ["check that the Worker routes match what the mobile client calls", ["cloudflare-engineer"]]],
       "concepts": [["CORS"], ["preflight", "OPTIONS"], ["rota", "route"], ["autoriza", "authoriz"], ["contrato", "contract"], ["status"], ["wrangler dev"]]
@@ -88,6 +96,10 @@
     "competitive-research": {
       "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
       "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]]
+    },
+    "concurrency-engineering": {
+      "queries": [["condição de corrida que aparece só em produção com muitos usuários", ["concurrency-engineering"]], ["fix a deadlock between two threads holding locks", ["concurrency-engineering"]], ["async/await com tarefas concorrentes sem limitar e sem cancelar", ["concurrency-engineering"]]],
+      "concepts": [["condição de corrida", "race condition"], ["deadlock", "impasse"], ["lock", "trava", "mutex"], ["atômic", "atomic"], ["cancelamento", "cancel"], ["limite de concorrência", "semaphore", "semáforo"], ["imutab", "immutab"], ["sanitizer", "detector"]]
     },
     "context-engineering": {
       "queries": [["o prompt está grande demais e o agente se perde", ["context-engineering", "token-optimization"]], ["separate untrusted web content from the agent instructions", ["context-engineering"]]],
@@ -116,6 +128,18 @@
     "design-system": {
       "queries": [["os botões estão com cores e tamanhos diferentes em cada tela", ["design-system"]], ["create design tokens for spacing and color", ["design-system"]]],
       "concepts": [["token"], ["componente", "component"], ["variante", "variant"], ["estado", "state"], ["contraste", "contrast"], ["documenta"], ["CSS custom propert", "variáveis CSS", "--"]]
+    },
+    "distributed-systems-design": {
+      "queries": [["dois serviços ficam com dados diferentes depois de uma falha de rede", ["distributed-systems-design"]], ["design a saga across order, payment and stock services", ["distributed-systems-design"]], ["timeouts e retries em cascata derrubaram todos os serviços", ["distributed-systems-design"]]],
+      "concepts": [["consistência eventual", "eventual consistency"], ["partição", "partition"], ["saga"], ["timeout"], ["backoff", "jitter"], ["circuit breaker", "disjuntor"], ["idempot"], ["relógio", "clock"], ["at-least-once", "pelo menos uma vez"]]
+    },
+    "domain-driven-design": {
+      "queries": [["a palavra cliente significa coisas diferentes para vendas e suporte no código", ["domain-driven-design"]], ["identify bounded contexts and aggregates for our ordering domain", ["domain-driven-design"]], ["modelar o domínio de agendamentos com regras de negócio claras", ["domain-driven-design"]]],
+      "concepts": [["contexto delimitado", "bounded context"], ["linguagem ubíqua", "ubiquitous language"], ["agregado", "aggregate"], ["invariante", "invariant"], ["entidade", "entity"], ["objeto de valor", "value object"], ["mapa de contextos", "context map"], ["event storming", "eventos de domínio"]]
+    },
+    "error-handling-design": {
+      "queries": [["os erros são engolidos e o usuário vê só algo deu errado", ["error-handling-design"]], ["design an error taxonomy for the service and how it maps to HTTP and logs", ["error-handling-design"]], ["quando usar exceção, código de erro ou tipo Result", ["error-handling-design"]]],
+      "concepts": [["taxonomia", "taxonomy"], ["exceção", "exception"], ["result"], ["recuperável", "recoverable"], ["contexto", "context", "causa"], ["mensagem ao usuário", "user message"], ["engolir", "swallow"], ["fronteira", "boundary"], ["log"]]
     },
     "firebase-engineering": {
       "queries": [["escrever regras do Firestore para cada usuário só ler os próprios dados", ["firebase-engineering"]], ["test Firestore security rules with the emulator", ["firebase-engineering"]]],
@@ -157,9 +181,17 @@
       "queries": [["criar uma página de vendas para o lançamento", ["landing-page-builder"]], ["landing page with one call to action and lead form", ["landing-page-builder"]]],
       "concepts": [["conversão", "conversion"], ["CTA", "chamada"], ["LCP"], ["formulário", "form"], ["consentimento", "consent", "LGPD"], ["Open Graph"], ["prova", "proof", "depoimento"]]
     },
+    "legacy-migration": {
+      "queries": [["substituir aos poucos um sistema legado em PHP por um serviço novo", ["legacy-migration"]], ["strangler fig migration from a monolith without a big bang rewrite", ["legacy-migration"]], ["rodar o sistema antigo e o novo em paralelo comparando os resultados", ["legacy-migration"]]],
+      "concepts": [["strangler"], ["reescrita total", "big bang", "rewrite"], ["branch by abstraction", "abstração"], ["execução paralela", "dual run", "shadow"], ["paridade", "parity"], ["fachada", "facade", "proxy"], ["desligar", "decommission", "desativação"], ["rollback", "reverter"]]
+    },
     "lesson-design": {
       "queries": [["planejar uma aula sobre frações", ["lesson-design"]], ["design a workshop session with a hands-on exercise", ["lesson-design"]]],
       "concepts": [["objetivo", "objective"], ["observável", "observable"], ["avalia", "assessment"], ["exemplo", "example"], ["prática", "practice"], ["tempo", "time"], ["pré-requisito", "prerequisite"]]
+    },
+    "library-api-design": {
+      "queries": [["publicar uma biblioteca com API pública estável e versionamento semântico", ["library-api-design"]], ["how to deprecate a function in our SDK without breaking users", ["library-api-design"]], ["detectar mudanças incompatíveis na API pública do pacote antes do release", ["library-api-design"]]],
+      "concepts": [["api pública", "public api"], ["semver", "versionamento semântico"], ["descontinua", "deprecat"], ["incompatív", "breaking"], ["superfície", "surface"], ["compatibilidade", "compatibility"], ["changelog"], ["api-extractor", "api report", "japicmp"]]
     },
     "liquid-glass-design": {
       "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]]],
@@ -192,6 +224,10 @@
     "model-routing": {
       "queries": [["mandar perguntas simples para um modelo barato e as difíceis para o modelo maior", ["model-routing"]], ["fallback to another LLM provider when the main one is down", ["model-routing"]], ["qual modelo usar para cada tarefa do produto considerando custo e latência", ["model-routing"]]],
       "concepts": [["roteador", "router", "roteamento"], ["cascata", "cascade"], ["fallback", "contingência"], ["latência", "latency"], ["custo", "cost"], ["limiar", "threshold"], ["classificador", "classifier"], ["matriz de capacidade", "capability"]]
+    },
+    "modular-design": {
+      "queries": [["o projeto virou um emaranhado de imports circulares entre pastas", ["modular-design"]], ["define module boundaries and enforce dependency rules", ["modular-design"]], ["separar o código por domínio com fronteiras claras entre módulos", ["modular-design", "domain-driven-design"]]],
+      "concepts": [["coesão", "cohesion"], ["acoplamento", "coupling"], ["interface pública", "public api"], ["dependência circular", "cyclic"], ["regra de dependência", "dependency rule"], ["encapsul"], ["import-linter", "dependency-cruiser", "archunit"], ["fronteira", "boundary"]]
     },
     "motion-performance": {
       "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
@@ -261,6 +297,14 @@
       "queries": [["publicar exatamente o build que passou nos testes", ["release-manager"]], ["promote the approved artifact to production", ["release-manager"]]],
       "concepts": [["promo"], ["hash"], ["CI"], ["aprova", "approval"], ["rollback"], ["notas", "release notes"], ["gradual", "staged rollout", "porcentagem"], ["monitor"]]
     },
+    "reliability-engineering": {
+      "queries": [["definir SLO e orçamento de erro para a API", ["reliability-engineering"]], ["our on-call is drowning in alerts that nobody acts on", ["reliability-engineering"]], ["fazer um postmortem sem culpados depois da queda de ontem", ["reliability-engineering"]]],
+      "concepts": [["slo"], ["sli"], ["orçamento de erro", "error budget"], ["alerta", "alert"], ["postmortem", "pós-incidente"], ["sem culpa", "blameless"], ["plantão", "on-call"], ["runbook"], ["toil"]]
+    },
+    "requirements-engineering": {
+      "queries": [["transformar o pedido vago do cliente em requisitos testáveis", ["requirements-engineering"]], ["write acceptance criteria and non-functional requirements for a feature", ["requirements-engineering"]], ["os requisitos mudam toda semana e ninguém sabe o que foi combinado", ["requirements-engineering"]]],
+      "concepts": [["critérios de aceite", "acceptance criteria"], ["não funciona", "non-functional", "nfr"], ["stakeholder", "partes interessadas"], ["rastreab", "traceab"], ["ambígu", "ambiguous"], ["prioriz", "moscow"], ["dado", "given"], ["fora do escopo", "out of scope"]]
+    },
     "responsive-design": {
       "queries": [["o site quebra no celular pequeno", ["responsive-design"]], ["fix the layout between 320px and 1920px", ["responsive-design"]]],
       "concepts": [["container quer", "@container"], ["clamp("], ["zoom", "200%", "400%"], ["320"], ["viewport"], ["toque", "touch", "24", "44"], ["imagens", "srcset", "images"], ["orienta"]]
@@ -272,6 +316,10 @@
     "saas-development": {
       "queries": [["sistema com várias empresas e papéis de usuário", ["saas-development"]], ["tenant isolation and invitations in a B2B app", ["saas-development"]]],
       "concepts": [["tenant", "inquilino"], ["isolamento", "isolation"], ["papel", "role"], ["convite", "invitation"], ["cobrança", "billing"], ["limite de uso", "usage limit", "quota"], ["auditoria", "audit"], ["row-level", "RLS"]]
+    },
+    "safe-refactoring": {
+      "queries": [["refatorar uma função gigante em partes menores sem mudar o comportamento", ["safe-refactoring", "code-preservation"]], ["this class has grown to 2000 lines, how do I split it safely", ["safe-refactoring", "modular-design"]], ["renomear e mover módulos usados em todo o projeto em passos pequenos", ["safe-refactoring"]]],
+      "concepts": [["cheiro", "code smell"], ["passos pequenos", "small steps"], ["extrair", "extract"], ["testes de caracterização", "characterization"], ["parallel change", "mudança paralela", "expand"], ["commit"], ["comportamento", "behavior"], ["ferramenta de refatoração", "ide"]]
     },
     "security-audit": {
       "queries": [["revisar a segurança do app antes de lançar", ["security-audit"]], ["threat model the new file upload feature", ["security-audit"]]],
@@ -289,13 +337,25 @@
       "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]]],
       "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]]
     },
+    "software-architecture": {
+      "queries": [["escolher entre monólito modular e microsserviços para o novo produto", ["software-architecture"]], ["which architecture style fits a small team with one product", ["software-architecture"]], ["avaliar a arquitetura atual contra requisitos de escala e disponibilidade", ["software-architecture"]]],
+      "concepts": [["monólito modular", "modular monolith"], ["microsserviços", "microservices"], ["atributos de qualidade", "quality attributes"], ["trade-off", "compromisso"], ["hexagonal", "ports and adapters", "camadas"], ["evento", "event-driven"], ["c4"], ["fitness function", "função de aptidão"]]
+    },
     "spreadsheet-report": {
       "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
       "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]]
     },
+    "static-analysis": {
+      "queries": [["configurar linter e análise estática no CI sem travar o time com mil avisos", ["static-analysis"]], ["set up Semgrep and ESLint rules with a baseline for existing issues", ["static-analysis"]], ["o linter reclama de tudo e todo mundo desliga as regras", ["static-analysis"]]],
+      "concepts": [["linter", "lint"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["regra", "rule"], ["supress", "suppress", "ignore"], ["ci"], ["semgrep", "eslint", "ruff"], ["sarif"]]
+    },
     "structured-output": {
       "queries": [["o modelo devolve JSON inválido de vez em quando e quebra o sistema", ["structured-output"]], ["extract fields from invoices into a strict JSON schema with an LLM", ["structured-output"]], ["validar a saída do LLM antes de gravar no banco", ["structured-output"]]],
       "concepts": [["json schema"], ["strict", "estrito"], ["validação", "validate"], ["enum"], ["recusa", "refusal"], ["reparo", "repair", "retry", "nova tentativa"], ["campos obrigatórios", "required"], ["nulo", "null"]]
+    },
+    "technical-debt-management": {
+      "queries": [["como priorizar a dívida técnica junto com as funcionalidades", ["technical-debt-management"]], ["make the case to management for paying down tech debt", ["technical-debt-management"]], ["listar e medir os pontos do código que mais atrasam a equipe", ["technical-debt-management"]]],
+      "concepts": [["dívida técnica", "technical debt"], ["juros", "interest"], ["hotspot", "pontos quentes"], ["churn", "frequência de mudança"], ["registro", "backlog", "inventário"], ["prioriz"], ["custo de atraso", "cost of delay"], ["orçamento", "capacity"]]
     },
     "technology-update-audit": {
       "queries": [["vale atualizar o Next.js para a versão nova?", ["technology-update-audit", "dependency-intelligence"]], ["check which framework versions are end of life", ["technology-update-audit"]]],
@@ -308,6 +368,10 @@
     "token-optimization": {
       "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]]],
       "concepts": [["BM25"], ["descrição", "description"], ["carregamento progressivo", "progressive"], ["cache"], ["resumo", "summary"], ["medi", "measure"], ["contexto", "context"]]
+    },
+    "type-system-adoption": {
+      "queries": [["migrar um projeto JavaScript grande para TypeScript aos poucos", ["type-system-adoption"]], ["add mypy type checking to an untyped Python codebase", ["type-system-adoption"]], ["ativar o modo strict sem quebrar o build de uma vez", ["type-system-adoption"]]],
+      "concepts": [["strict"], ["gradual", "incremental"], ["any"], ["mypy", "pyright"], ["typescript"], ["declaração", "stub", ".d.ts"], ["fronteira", "boundary", "runtime"], ["cobertura de tipos", "type coverage"]]
     },
     "typography-engineering": {
       "queries": [["a fonte demora a carregar e o texto pula", ["typography-engineering"]], ["choose line length and font sizes for long articles", ["typography-engineering"]]],

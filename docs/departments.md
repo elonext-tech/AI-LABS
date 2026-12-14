@@ -2,20 +2,20 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **86 de 400 skills próprias**, **19 de 60 agentes** associados a um papel, **1 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **102 de 400 skills próprias**, **20 de 60 agentes** associados a um papel, **2 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 86/400 first-party skills, 19/60 agents with a role, 1/20 complete departments.
+Real progress: 102/400 first-party skills, 20/60 agents with a role, 2/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
 | # | Departamento | Skills | Meta | Planejador | Executor | Auditor | Skills próprias |
 |---:|---|---:|---:|---|---|---|---|
 | 1 | Inteligência artificial e orquestração | 20 | 20 | `ai_solution_architect` | `ai_systems_engineer` | `ai_evaluation_auditor` | `agent-handoff`, `agent-memory`, `agent-tool-design`, `agent-workflow-design`, `checkpoint-recovery`, `context-engineering`, `cross-agent-review`, `llm-cost-control`, `llm-evaluation`, `llm-observability`, `mlops-lifecycle`, `model-fine-tuning`, `model-routing`, `multi-ai-orchestration`, `prompt-engineering`, `rag-engineering`, `structured-output`, `token-optimization`, `udp-learn`, `udp-universal-v6` |
-| 2 | Engenharia de software | 4 | 20 | `udp_architecture` | — | `udp_review` | `code-preservation`, `project-preservation`, `root-cause-analysis`, `technology-update-audit` |
+| 2 | Engenharia de software | 20 | 20 | `udp_architecture` | `software_engineer` | `udp_review` | `architecture-decision-records`, `cli-tool-design`, `code-preservation`, `concurrency-engineering`, `distributed-systems-design`, `domain-driven-design`, `error-handling-design`, `legacy-migration`, `library-api-design`, `modular-design`, `project-preservation`, `reliability-engineering`, `requirements-engineering`, `root-cause-analysis`, `safe-refactoring`, `software-architecture`, `static-analysis`, `technical-debt-management`, `technology-update-audit`, `type-system-adoption` |
 | 3 | Frontend e desenvolvimento web | 6 | 20 | — | `udp_frontend` | — | `frontend-engineering`, `fullstack-development`, `interactive-portfolio`, `landing-page-builder`, `professional-web-builder`, `responsive-design` |
 | 4 | Backend e APIs | 3 | 20 | — | `udp_backend` | — | `api-engineering`, `backend-engineering`, `saas-development` |
 | 5 | Banco de dados | 1 | 20 | — | `udp_database` | — | `database-architecture` |
@@ -84,4 +84,10 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Cibersegurança defensiva → Cloud e infraestrutura | 1 |
 | Cibersegurança defensiva → Gestão de projetos e publicação | 1 |
 | Cibersegurança defensiva → Engenharia de software | 1 |
-| Engenharia de software → Banco de dados | 1 |
+| Engenharia de software → Backend e APIs | 4 |
+| Engenharia de software → Cloud e infraestrutura | 2 |
+| Engenharia de software → Banco de dados | 2 |
+| Engenharia de software → Gestão de projetos e publicação | 2 |
+| Engenharia de software → Design e experiência do usuário | 1 |
+| Engenharia de software → Testes, qualidade e desempenho | 6 |
+| Engenharia de software → Cibersegurança defensiva | 1 |
