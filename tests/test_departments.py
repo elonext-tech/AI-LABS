@@ -91,7 +91,8 @@ class Routing(unittest.TestCase):
         self.assertTrue(rows)
         self.assertTrue(set(rows) <= set(registry()['ai']['skills']))
         with self.assertRaises(ValueError):
-            rank('x', department='finance')  # no skills yet: refused, never invented
+            # All 20 departments have skills since batch 20; an unknown one is refused.
+            rank('x', department='unknown')
 
     def test_cases(self):
         # Cases written before routing existed. Departments without skills

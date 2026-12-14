@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **380 de 400 skills próprias**, **57 de 60 agentes** associados a um papel, **19 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **400 de 400 skills próprias**, **60 de 60 agentes** associados a um papel, **20 de 20 departamentos completos** (20 skills e os três papéis). A meta de quantidade foi atingida; revisão humana independente continua pendente.
 
-Real progress: 380/400 first-party skills, 57/60 agents with a role, 19/20 complete departments.
+Real progress: 400/400 first-party skills, 60/60 agents with a role, 20/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`, `business`, `data`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`, `business`, `data`, `finance`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -33,7 +33,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 17 | Marketing e produção de conteúdo | 20 | 20 | `marketing_strategist` | `marketing_specialist` | `udp_seo` | `blog-editor`, `brand-voice`, `content-strategy`, `conversion-rate-optimization`, `email-deliverability`, `ga4-analytics`, `influencer-marketing`, `keyword-search-intent`, `lifecycle-email`, `local-seo`, `marketing-attribution`, `marketing-consent`, `online-reviews`, `press-relations`, `search-ads`, `social-ads`, `social-media-calendar`, `structured-data-markup`, `technical-seo`, `utm-campaign-tracking` |
 | 18 | Administração empresarial | 20 | 20 | `business_planner` | `business_operations` | `business_auditor` | `balanced-scorecard`, `business-model-canvas`, `business-plan`, `compliance-program`, `consumer-rights-cdc`, `continuous-improvement-pdca`, `contract-management`, `customer-satisfaction-nps`, `customer-service-sac`, `employee-onboarding`, `inventory-control`, `iso9001-quality-system`, `lgpd-governance`, `performance-review`, `purchasing-procurement`, `recruitment-selection`, `sales-pipeline-crm`, `standard-operating-procedures`, `strategic-planning-swot`, `supplier-management` |
 | 19 | Análise de dados e pesquisa de mercado | 20 | 20 | `udp_research` | `data_analyst` | `data_auditor` | `cohort-retention-analysis`, `competitive-research`, `customer-segmentation`, `data-cleaning-pandas`, `data-dictionary`, `data-quality-checks`, `descriptive-statistics`, `exploratory-data-analysis`, `hypothesis-testing`, `ibge-public-data`, `market-sizing`, `predictive-model-evaluation`, `qualitative-market-research`, `regression-analysis`, `reproducible-notebooks`, `sampling-design`, `spreadsheet-report`, `sql-analytics-queries`, `survey-questionnaire-design`, `time-series-forecasting` |
-| 20 | Gestão financeira | 0 | 20 | — | — | — | — |
+| 20 | Gestão financeira | 20 | 20 | `finance_planner` | `finance_operations` | `finance_auditor` | `accounts-payable`, `accounts-receivable`, `balance-sheet-analysis`, `bank-reconciliation`, `business-budgeting`, `business-credit-financing`, `cash-flow-management`, `cost-accounting`, `electronic-invoicing`, `financial-ratios`, `financial-statements-sme`, `income-statement-dre`, `internal-financial-controls`, `investment-appraisal`, `monthly-financial-close`, `payment-fraud-prevention`, `product-pricing-markup`, `tax-regime-planning`, `treasury-cash-investments`, `working-capital-cycle` |
 
 ## Colaboração entre departamentos · Cross-department collaboration
 
@@ -117,6 +117,9 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Educação → Gestão de projetos e publicação | 1 |
 | Educação → Design e experiência do usuário | 2 |
 | Educação → Cibersegurança defensiva | 1 |
+| Gestão financeira → Administração empresarial | 7 |
+| Gestão financeira → Análise de dados e pesquisa de mercado | 2 |
+| Gestão financeira → Cibersegurança defensiva | 1 |
 | Frontend e desenvolvimento web → Backend e APIs | 4 |
 | Frontend e desenvolvimento web → Cloud e infraestrutura | 3 |
 | Frontend e desenvolvimento web → Banco de dados | 1 |

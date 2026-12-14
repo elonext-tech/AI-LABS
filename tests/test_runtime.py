@@ -100,7 +100,10 @@ class Runtime(unittest.TestCase):
             'holdout10': (38, 0.88, 36),
             # holdout11 written in batch 17 before the routing change (ratio 0.5 -> 0.52);
             # measured (48, 0.822, 45).
-            'holdout11': (46, 0.80, 43)}
+            'holdout11': (46, 0.80, 43),
+            # holdout12 written in batch 19 before the batch-20 routing change (ratio
+            # 0.52 -> 0.53); measured (49, 0.782, 52).
+            'holdout12': (47, 0.76, 50)}
         for split, (top3, mrr, routed) in floors.items():
             measured = report[split]['bm25_department']
             self.assertGreaterEqual(measured['top3'], top3, split)

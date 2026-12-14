@@ -264,7 +264,11 @@
    "en": "Financial management",
    "references": "Banco Central, CVM, CFC, IFRS",
    "regulated": true,
-   "agents": {}
+   "agents": {
+    "finance_planner": "planner",
+    "finance_operations": "executor",
+    "finance_auditor": "auditor"
+   }
   }
  ],
  "standard_6": [
@@ -286,6 +290,7 @@
   "education",
   "marketing",
   "business",
-  "data"
+  "data",
+  "finance"
  ]
 }

@@ -1520,6 +1520,86 @@
     "qualitative-market-research": {
       "queries": [["grupo focal com consumidores antes do lançamento", ["qualitative-market-research"]], ["qualitative market research with focus groups and in-depth interviews", ["qualitative-market-research"]], ["entender por que os clientes preferem o concorrente", ["qualitative-market-research"]]],
       "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]]
+    },
+    "cash-flow-management": {
+      "queries": [["projetar o fluxo de caixa das próximas 13 semanas", ["cash-flow-management"]], ["weekly cash flow forecast to spot a cash shortfall early", ["cash-flow-management"]], ["separar o dinheiro da empresa do dinheiro dos sócios", ["cash-flow-management"]]],
+      "concepts": [["fluxo de caixa"], ["13 semanas"], ["saldo mínimo"], ["projeção"], ["entradas"], ["saídas"], ["sócios"], ["conciliado", "conciliação"]]
+    },
+    "accounts-receivable": {
+      "queries": [["régua de cobrança para clientes com boletos vencidos", ["accounts-receivable"]], ["accounts receivable aging report and collection follow-up", ["accounts-receivable"]], ["reduzir a inadimplência dos clientes sem constranger", ["accounts-receivable"]]],
+      "concepts": [["inadimplência"], ["régua de cobrança", "cobrança"], ["vencimento"], ["aging", "envelhecimento"], ["crédito"], ["negociação", "acordo"], ["recebíveis", "receber"], ["provisão", "baixa"]]
+    },
+    "accounts-payable": {
+      "queries": [["agenda de pagamentos de fornecedores com aprovação", ["accounts-payable"]], ["accounts payable approval workflow before paying suppliers", ["accounts-payable"]], ["pagamos a mesma nota do fornecedor duas vezes", ["accounts-payable"]]],
+      "concepts": [["contas a pagar"], ["fornecedores", "fornecedor"], ["aprovação"], ["vencimento"], ["duplicidade", "duplicado"], ["nota fiscal"], ["agenda"], ["alçada"]]
+    },
+    "bank-reconciliation": {
+      "queries": [["conciliar o extrato bancário com os lançamentos do sistema", ["bank-reconciliation"]], ["bank reconciliation matching statement lines to ledger entries", ["bank-reconciliation"]], ["conferir os repasses da maquininha de cartão", ["bank-reconciliation"]]],
+      "concepts": [["conciliação"], ["extrato"], ["lançamentos"], ["diferença", "diferenças"], ["tarifas"], ["cartão", "cartões"], ["pendências", "pendentes"], ["saldo"]]
+    },
+    "business-budgeting": {
+      "queries": [["montar o orçamento anual da empresa por centro de custo", ["business-budgeting"]], ["annual business budget with monthly budget versus actual", ["business-budgeting"]], ["comparar o previsto com o realizado todo mês", ["business-budgeting"]]],
+      "concepts": [["orçamento"], ["previsto"], ["realizado"], ["premissas"], ["sazonalidade"], ["desvios", "desvio"], ["receitas"], ["despesas"]]
+    },
+    "income-statement-dre": {
+      "queries": [["montar a DRE gerencial do mês", ["income-statement-dre"]], ["income statement showing gross margin and net profit", ["income-statement-dre"]], ["a empresa vende bem mas não sobra lucro", ["income-statement-dre"]]],
+      "concepts": [["dre"], ["receita bruta"], ["deduções"], ["receita líquida"], ["competência"], ["resultado operacional"], ["lucro líquido"], ["margem"]]
+    },
+    "balance-sheet-analysis": {
+      "queries": [["entender o balanço patrimonial da empresa", ["balance-sheet-analysis"]], ["read a balance sheet: assets, liabilities and equity", ["balance-sheet-analysis"]], ["o patrimônio líquido ficou negativo", ["balance-sheet-analysis"]]],
+      "concepts": [["balanço"], ["ativo"], ["passivo"], ["patrimônio líquido"], ["circulante"], ["não circulante"], ["variações"], ["contador"]]
+    },
+    "financial-ratios": {
+      "queries": [["calcular liquidez corrente e endividamento da empresa", ["financial-ratios"]], ["financial ratios for liquidity, leverage and profitability", ["financial-ratios"]], ["indicadores para o banco avaliar a saúde financeira", ["financial-ratios"]]],
+      "concepts": [["liquidez"], ["endividamento"], ["margens"], ["índice", "índices"], ["roe"], ["margem"], ["série histórica", "histórico"], ["comparação"]]
+    },
+    "working-capital-cycle": {
+      "queries": [["calcular o ciclo financeiro e a necessidade de capital de giro", ["working-capital-cycle"]], ["cash conversion cycle with inventory, receivable and payable days", ["working-capital-cycle"]], ["vendemos muito a prazo e falta dinheiro para comprar estoque", ["working-capital-cycle"]]],
+      "concepts": [["capital de giro"], ["ciclo financeiro"], ["prazo médio"], ["estoque"], ["fornecedores"], ["clientes"], ["dias"], ["necessidade"]]
+    },
+    "product-pricing-markup": {
+      "queries": [["calcular o markup para formar o preço de venda", ["product-pricing-markup"]], ["set a selling price with markup covering taxes and card fees", ["product-pricing-markup"]], ["quanto cobrar pelo produto para ter lucro", ["product-pricing-markup"]]],
+      "concepts": [["markup"], ["preço"], ["custo variável"], ["impostos"], ["taxas"], ["margem de contribuição"], ["desconto", "descontos"], ["concorrentes"]]
+    },
+    "cost-accounting": {
+      "queries": [["calcular a margem de contribuição de cada produto", ["cost-accounting"]], ["cost accounting with fixed and variable costs and break-even point", ["cost-accounting"]], ["qual produto dá prejuízo depois do rateio", ["cost-accounting"]]],
+      "concepts": [["margem de contribuição"], ["ponto de equilíbrio"], ["fixos"], ["variáveis", "variável"], ["rateio"], ["diretos"], ["indiretos"], ["custeio"]]
+    },
+    "investment-appraisal": {
+      "queries": [["vale a pena comprar a máquina nova: VPL e TIR", ["investment-appraisal"]], ["net present value and IRR to compare investment projects", ["investment-appraisal"]], ["payback descontado da abertura de uma filial", ["investment-appraisal"]]],
+      "concepts": [["vpl"], ["tir"], ["payback"], ["taxa mínima de atratividade", "tma"], ["incremental", "incrementais"], ["cenários"], ["sensibilidade"], ["valor residual"]]
+    },
+    "tax-regime-planning": {
+      "queries": [["Simples Nacional ou Lucro Presumido: qual compensa", ["tax-regime-planning"]], ["compare Brazilian tax regimes before the annual election deadline", ["tax-regime-planning"]], ["como a reforma tributária com IBS e CBS afeta a empresa", ["tax-regime-planning"]]],
+      "concepts": [["simples nacional"], ["lucro presumido"], ["lucro real"], ["fator r"], ["ibs"], ["cbs"], ["contador"], ["prazo"]]
+    },
+    "electronic-invoicing": {
+      "queries": [["emitir nota fiscal de serviço no padrão nacional", ["electronic-invoicing"]], ["issue Brazilian electronic invoices NF-e and keep the XML files", ["electronic-invoicing"]], ["a nota fiscal foi rejeitada pela Sefaz", ["electronic-invoicing"]]],
+      "concepts": [["nf-e"], ["nfs-e"], ["xml"], ["certificado digital"], ["homologação"], ["cancelamento"], ["carta de correção"], ["rejeição", "rejeições"]]
+    },
+    "business-credit-financing": {
+      "queries": [["comparar empréstimos para capital de giro pelo CET", ["business-credit-financing"]], ["compare business loan offers by total effective cost", ["business-credit-financing"]], ["renegociar a dívida do cheque especial da empresa", ["business-credit-financing"]]],
+      "concepts": [["cet"], ["empréstimo", "crédito"], ["garantias", "garantia"], ["parcela"], ["prazo"], ["renegociação", "negocie"], ["capital de giro"], ["antecipação"]]
+    },
+    "internal-financial-controls": {
+      "queries": [["segregação de funções no setor financeiro", ["internal-financial-controls"]], ["internal financial controls with approval limits and dual sign-off", ["internal-financial-controls"]], ["a mesma pessoa cadastra o fornecedor e faz o pagamento", ["internal-financial-controls"]]],
+      "concepts": [["segregação"], ["alçadas", "alçada"], ["dupla aprovação"], ["acessos"], ["matriz"], ["evidência"], ["testes", "teste"], ["riscos", "risco"]]
+    },
+    "monthly-financial-close": {
+      "queries": [["checklist do fechamento financeiro do mês", ["monthly-financial-close"]], ["month-end close calendar with reconciliations and management report", ["monthly-financial-close"]], ["os números do mês mudam depois de apresentados", ["monthly-financial-close"]]],
+      "concepts": [["fechamento"], ["calendário"], ["corte"], ["provisões"], ["conciliações"], ["relatório gerencial"], ["travado", "trave"], ["variações"]]
+    },
+    "financial-statements-sme": {
+      "queries": [["demonstrações contábeis anuais de pequena empresa", ["financial-statements-sme"]], ["annual financial statements for a small business with notes", ["financial-statements-sme"]], ["notas explicativas do balanço para o banco", ["financial-statements-sme"]]],
+      "concepts": [["demonstrações"], ["notas explicativas"], ["pme", "pequenas e médias"], ["fluxos de caixa"], ["patrimônio líquido"], ["ano anterior"], ["sócios"], ["conferências"]]
+    },
+    "treasury-cash-investments": {
+      "queries": [["onde aplicar o dinheiro parado da empresa com liquidez diária", ["treasury-cash-investments"]], ["corporate cash reserve invested in low-risk liquid instruments", ["treasury-cash-investments"]], ["limite da garantia do FGC para o CDB da empresa", ["treasury-cash-investments"]]],
+      "concepts": [["reserva"], ["liquidez"], ["fgc"], ["cdb"], ["título público", "títulos públicos"], ["política"], ["aplicações", "aplicação"], ["camadas"]]
+    },
+    "payment-fraud-prevention": {
+      "queries": [["evitar golpe do boleto falso no pagamento de fornecedor", ["payment-fraud-prevention"]], ["prevent payment fraud when a supplier emails new bank details", ["payment-fraud-prevention"]], ["pagamos Pix para golpista: como pedir o MED", ["payment-fraud-prevention"]]],
+      "concepts": [["golpe", "golpes"], ["boleto falso"], ["beneficiário"], ["med"], ["pix"], ["canal conhecido", "telefone cadastrado"], ["urgência", "urgente"], ["dados bancários"]]
     }
   }
 }

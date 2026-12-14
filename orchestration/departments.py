@@ -60,7 +60,7 @@ def summary():
     return rows
 
 
-def route(query, ratio=0.52, limit=5, per_department=3):
+def route(query, ratio=0.53, limit=5, per_department=3):
     """Departments a task needs, strongest first.
 
     limit went from 4 to 5 in batch 11 (2026-12-14), when 11 of 20 departments
@@ -71,6 +71,13 @@ def route(query, ratio=0.52, limit=5, per_department=3):
     with no loss on dev and holdout3, out of 17 variants (ratio, limit, score
     gap, two-skill average, minimum matched terms); checked on the other splits
     and on holdout11, written first.
+    ratio went from 0.52 to 0.53 in batch 20 (2026-12-14), when the 20th
+    department (finance) pushed the average list to 3.52: out of 18 variants
+    (ratio 0.50 to 0.60, limit 4 to 6) it is the only one that keeps the average
+    under 3.5 (3.43) with no loss on dev and holdout3 and no split below its
+    floor; checked on holdout12, written first in batch 19 (52 of 60 routed at
+    both 0.52 and 0.53). Finance descriptions were also rid of generic words
+    ('only', 'order', 'email', 'pedido', 'outra pessoa') that stole routes.
 
     A department joins when its best skill scores at least ``ratio`` of the
     best skill overall. ``multi`` is True when more than one department joins,
