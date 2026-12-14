@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 120 |
-| Com achados corrigidos | 120 |
-| Com os 5 tipos de cenário | 120 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 83 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 317 |
+| Auditadas individualmente (leitura) | 140 |
+| Com achados corrigidos | 140 |
+| Com os 5 tipos de cenário | 140 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 101 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 299 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 263 |
+| Achados corrigidos | 320 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -36,7 +36,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
 | games | 20 | 0 | 83.0 | 56.5 | 54 | 0 | 11 |
-| graphics | 20 | 0 | 81.5 | 54.9 | 49 | 0 | 16 |
+| graphics | 20 | 20 | 83.0 | 77.0 | 72 | 20 | 16 |
 | marketing | 20 | 0 | 83.0 | 54.2 | 46 | 0 | 2 |
 | mobile | 20 | 0 | 82.3 | 54.2 | 48 | 0 | 3 |
 | quality | 20 | 0 | 81.8 | 54.6 | 46 | 0 | 13 |
@@ -47,15 +47,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 7.18 |
-| Execução prática | 11 | 15 | 7.65 |
-| Compatibilidade entre IAs | 10 | 15 | 6.5 |
-| Testes e evidências | 10 | 15 | 4.75 |
-| Segurança e privacidade | 8 | 10 | 6.66 |
-| Seleção e colaboração | 10 | 10 | 9.77 |
+| Precisão técnica | 10 | 15 | 7.38 |
+| Execução prática | 11 | 15 | 7.7 |
+| Compatibilidade entre IAs | 10 | 15 | 6.75 |
+| Testes e evidências | 10 | 15 | 5.17 |
+| Segurança e privacidade | 8 | 10 | 6.75 |
+| Seleção e colaboração | 10 | 10 | 9.79 |
 | Eficiência de contexto | 5 | 5 | 4.99 |
-| Tratamento de erros | 5 | 5 | 4.21 |
-| Documentação e fontes | 5 | 5 | 4.77 |
+| Tratamento de erros | 5 | 5 | 4.26 |
+| Documentação e fontes | 5 | 5 | 4.79 |
 | Manutenção | 5 | 5 | 5.0 |
 
 ## Compatibilidade por plataforma · Platform compatibility
@@ -94,10 +94,8 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `authentication-security` | security | 78 | 48 | pending | — |
 | `cost-optimization` | cloud | 76 | 48 | pending | — |
 | `security-auditor` | security | 78 | 48 | pending | — |
-| `cinematic-scroll` | graphics | 81 | 49 | pending | — |
 | `competitive-research` | data | 80 | 49 | pending | — |
 | `dependency-intelligence` | security | 76 | 49 | pending | — |
-| `motion-design` | graphics | 80 | 49 | pending | — |
 | `pdf-ocr` | automation | 81 | 49 | pending | — |
 | `regression-tester` | quality | 81 | 49 | pending | — |
 | `stakeholder-communication` | delivery | 80 | 49 | pending | — |
@@ -109,5 +107,7 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 | `supply-chain-security` | security | 80 | 50 | pending | — |
 | `visual-regression` | quality | 80 | 50 | pending | — |
 | `cloudflare-engineer` | cloud | 81 | 51 | pending | — |
+| `competitive-benchmarking` | communication | 81 | 51 | pending | — |
+| `mobile-app-engineering` | mobile | 80 | 51 | pending | — |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

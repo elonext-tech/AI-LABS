@@ -81,8 +81,9 @@
       "scenarios": [{"type": "success", "situation": "queda entre gravar um arquivo e commitar", "expect": [["preserve"], ["testes rápidos"]]}, {"type": "failure", "situation": "HEAD diferente do registro", "expect": [["outro agente avançou"], ["log"]]}, {"type": "invalid", "situation": "checkpoint corrompido", "expect": [["checkpoint corrompido"], ["reconstrua"]]}, {"type": "ambiguous", "situation": "não se sabe se o deploy aconteceu", "expect": [["consultados no destino"], ["confirmação humana"]]}, {"type": "adverse", "situation": "sem terminal na retomada", "expect": [["sem terminal"], ["não repita nenhuma etapa"]]}]
     },
     "cinematic-scroll": {
-      "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]]],
-      "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]]
+      "queries": [["animação de capítulos conforme a rolagem da página", ["cinematic-scroll", "gsap-motion"]], ["scroll-driven camera move through a 3D scene", ["cinematic-scroll"]], ["storytelling page with pinned scenes while scrolling", ["cinematic-scroll"]]],
+      "concepts": [["ScrollTrigger", "scroll-timeline", "animation-timeline"], ["pin"], ["scrub"], ["prefers-reduced-motion"], ["transform"], ["leitura", "reading", "conteúdo"], ["CLS", "layout shift"]],
+      "scenarios": [{"type": "success", "situation": "capítulos legíveis sem animação", "expect": [["funciona sem animação"]]}, {"type": "failure", "situation": "conteúdo pula ao fixar", "expect": [["pinspacing"]]}, {"type": "invalid", "situation": "sequestrar a rolagem", "expect": [["nunca intercepte"]]}, {"type": "ambiguous", "situation": "CSS ou ScrollTrigger", "expect": [["animation-timeline"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["estados finais visíveis"]]}]
     },
     "cli-tool-design": {
       "queries": [["criar uma ferramenta de linha de comando fácil de usar e de automatizar", ["cli-tool-design"]], ["what exit codes and stdout vs stderr conventions should my CLI follow", ["cli-tool-design"]], ["o script pede confirmação e quebra quando roda no CI", ["cli-tool-design"]]],
@@ -189,8 +190,9 @@
       "concepts": [["git ls-files"], ["permissions"], ["branch"], ["secret scanning", "segredo"], ["Dependabot"], ["CODEOWNERS"], ["SECURITY.md", "política de segurança"], ["pull_request_target"]]
     },
     "gsap-motion": {
-      "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]]],
-      "concepts": [["timeline"], ["Flip"], ["gsap.context", "useGSAP", "matchMedia"], ["revert", "kill"], ["prefers-reduced-motion"], ["ScrollTrigger"], ["transform"], ["licen"]]
+      "queries": [["sequência de animações com GSAP que pode ser revertida", ["gsap-motion"]], ["FLIP transition when reordering a grid", ["gsap-motion"]], ["a animação do GSAP roda duas vezes no componente React", ["gsap-motion"]]],
+      "concepts": [["timeline"], ["Flip"], ["gsap.context", "useGSAP", "matchMedia"], ["revert", "kill"], ["prefers-reduced-motion"], ["ScrollTrigger"], ["transform"], ["licen"]],
+      "scenarios": [{"type": "success", "situation": "timeline com rótulos", "expect": [["rótulos"]]}, {"type": "failure", "situation": "animação dupla em React", "expect": [["usegsap"]]}, {"type": "invalid", "situation": "nova timeline a cada clique", "expect": [["kill"]]}, {"type": "ambiguous", "situation": "Flip ou CSS", "expect": [["flip.getstate"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["gsap.matchmedia"]]}]
     },
     "image-brief": {
       "queries": [["preparar o briefing de uma foto para o banner do site", ["image-brief"]], ["write an image prompt for a product hero shot", ["image-brief"]], ["briefing de ilustração para a página de produto", ["image-brief"]]],
@@ -266,8 +268,9 @@
       "scenarios": [{"type": "success", "situation": "pedidos usa só a interface de pagamentos", "expect": [["interface pública"], ["regra de dependência"]]}, {"type": "failure", "situation": "centenas de violações no primeiro dia", "expect": [["exceções"]]}, {"type": "invalid", "situation": "módulo comum que cresce sem fim", "expect": [["divida por conceito"]]}, {"type": "ambiguous", "situation": "módulos que sempre mudam juntos", "expect": [["devam ser um só"]]}, {"type": "adverse", "situation": "linguagem sem ferramenta pronta", "expect": [["lê os imports"]]}]
     },
     "motion-performance": {
-      "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
-      "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]]
+      "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]], ["o painel Performance mostra quadros perdidos durante a transição", ["motion-performance"]]],
+      "concepts": [["Performance panel", "painel Performance", "DevTools"], ["compositor", "composi"], ["layout"], ["paint"], ["will-change"], ["transform"], ["opacity"], ["Long Animation", "long task", "INP"]],
+      "scenarios": [{"type": "success", "situation": "gravação com custo dominante", "expect": [["custo dominante"]]}, {"type": "failure", "situation": "resultados variam", "expect": [["máquina ocupada"]]}, {"type": "invalid", "situation": "will-change em tudo", "expect": [["só nos elementos animados"]]}, {"type": "ambiguous", "situation": "layout ou paint", "expect": [["paint flashing"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["snapshots"]]}]
     },
     "multi-ai-orchestration": {
       "queries": [["dividir o trabalho entre Codex e Claude sem conflito", ["multi-ai-orchestration"]], ["split a large feature across several AI agents", ["multi-ai-orchestration"]], ["três agentes trabalhando em partes diferentes do mesmo repositório", ["multi-ai-orchestration"]]],
@@ -279,8 +282,9 @@
       "concepts": [["srcObject"], ["chave", "key"], ["IntersectionObserver", "visível", "visible"], ["simulcast", "layer", "camada"], ["resolução", "resolution"], ["memória", "memory"], ["requestVideoFrameCallback", "framesDecoded"]]
     },
     "parallax-engineering": {
-      "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]]],
-      "concepts": [["transform"], ["prefers-reduced-motion"], ["requestAnimationFrame"], ["passive"], ["decorativ"], ["touch", "toque"], ["will-change"]]
+      "queries": [["efeito parallax no fundo sem travar a página", ["parallax-engineering"]], ["pointer-based parallax that respects reduced motion", ["parallax-engineering"]], ["camadas do fundo se movem com o mouse", ["parallax-engineering"]]],
+      "concepts": [["transform"], ["prefers-reduced-motion"], ["requestAnimationFrame"], ["passive"], ["decorativ"], ["touch", "toque"], ["will-change"]],
+      "scenarios": [{"type": "success", "situation": "camadas decorativas separadas", "expect": [["decorativas"]]}, {"type": "failure", "situation": "camada treme", "expect": [["contêiner fixo"]]}, {"type": "invalid", "situation": "ouvinte não passivo", "expect": [["passive"]]}, {"type": "ambiguous", "situation": "CSS ou JavaScript", "expect": [["animation-timeline"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "pdf-ocr": {
       "queries": [["extrair texto de PDF escaneado", ["pdf-ocr"]], ["pull tables out of a PDF invoice", ["pdf-ocr"]]],
@@ -382,8 +386,9 @@
       "concepts": [["evidência", "evidence"], ["critério", "criteria"], ["comando", "command"], ["saída", "output"], ["pendên", "pending"], ["não verificado", "unverified"], ["reexecut", "rerun"]]
     },
     "shader-development": {
-      "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]]],
-      "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]]
+      "queries": [["escrever um shader GLSL de água", ["shader-development"]], ["debug a WGSL compute shader that outputs black", ["shader-development"]], ["o shader fica preto só no celular", ["shader-development"]]],
+      "concepts": [["GLSL"], ["WGSL"], ["precision", "precisão"], ["uniform"], ["NaN"], ["linear", "sRGB"], ["branch", "ramifica"], ["compila", "compile"]],
+      "scenarios": [{"type": "success", "situation": "pipeline provado com cor constante", "expect": [["cor constante"]]}, {"type": "failure", "situation": "tela preta", "expect": [["isole o estágio"]]}, {"type": "invalid", "situation": "normalize de vetor nulo", "expect": [["vetor nulo"]]}, {"type": "ambiguous", "situation": "precisão", "expect": [["highp"]]}, {"type": "adverse", "situation": "alinhamento WGSL", "expect": [["16 bytes"]]}]
     },
     "software-architecture": {
       "queries": [["escolher entre monólito modular e microsserviços para o novo produto", ["software-architecture"]], ["which architecture style fits a small team with one product", ["software-architecture"]], ["avaliar a arquitetura atual contra requisitos de escala e disponibilidade", ["software-architecture"]]],
@@ -415,8 +420,9 @@
       "scenarios": [{"type": "success", "situation": "auditoria anual de um app Node e Android", "expect": [["fonte oficial"], ["data limite", "data de consulta"]]}, {"type": "failure", "situation": "afirmação de suporte sem fonte", "expect": [["sem fonte é removida"]]}, {"type": "invalid", "situation": "versões informadas de memória", "expect": [["não de memória"]]}, {"type": "ambiguous", "situation": "blog e documentação oficial discordam", "expect": [["vale a oficial"], ["registre as duas"]]}, {"type": "adverse", "situation": "site oficial inacessível", "expect": [["fonte inacessível"], ["marque pendente"]]}]
     },
     "threejs-engineering": {
-      "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]]],
-      "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]]
+      "queries": [["modelo 3D aparece escuro no Three.js", ["threejs-engineering"]], ["three.js scene leaks GPU memory when navigating", ["threejs-engineering"]], ["carregar modelo GLB comprimido com Draco no Three.js", ["threejs-engineering"]]],
+      "concepts": [["dispose"], ["renderer.info"], ["outputColorSpace", "SRGBColorSpace", "colorSpace"], ["glTF", "GLB"], ["DRACOLoader", "KTX2", "Meshopt"], ["setPixelRatio", "pixel ratio"], ["draw call"], ["InstancedMesh", "instanc"], ["WebGPURenderer", "WebGPU"]],
+      "scenarios": [{"type": "success", "situation": "GLB comprimido e enquadrado", "expect": [["box3"]]}, {"type": "failure", "situation": "modelo escuro", "expect": [["mapa de ambiente"]]}, {"type": "invalid", "situation": "duas cópias de three", "expect": [["uma só cópia"]]}, {"type": "ambiguous", "situation": "WebGPU ou WebGL", "expect": [["webgpurenderer"]]}, {"type": "adverse", "situation": "memória cresce", "expect": [["dispose"]]}]
     },
     "token-optimization": {
       "queries": [["gastar menos tokens nas tarefas do agente", ["token-optimization"]], ["load only the skills needed for this task", ["token-optimization"]], ["o agente lê arquivos inteiros toda vez e estoura o contexto", ["token-optimization"]]],
@@ -462,8 +468,9 @@
       "concepts": [["toHaveScreenshot", "Playwright"], ["baseline", "linha de base"], ["threshold", "limiar", "maxDiffPixel"], ["fonte", "font"], ["animação", "animation"], ["viewport"], ["mascar", "mask"]]
     },
     "webgl-webgpu": {
-      "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]]],
-      "concepts": [["navigator.gpu"], ["requestAdapter"], ["webglcontextlost"], ["webglcontextrestored"], ["device.lost", "lost"], ["fallback"], ["limits", "limites"], ["MAX_TEXTURE_SIZE", "maxTextureDimension"]]
+      "queries": [["usar WebGPU com fallback para WebGL", ["webgl-webgpu"]], ["canvas goes black after the GPU context is lost", ["webgl-webgpu"]], ["detectar se o navegador suporta WebGPU antes de iniciar", ["webgl-webgpu"]]],
+      "concepts": [["navigator.gpu"], ["requestAdapter"], ["webglcontextlost"], ["webglcontextrestored"], ["device.lost", "lost"], ["fallback"], ["limits", "limites"], ["MAX_TEXTURE_SIZE", "maxTextureDimension"]],
+      "scenarios": [{"type": "success", "situation": "adaptador e dispositivo checados", "expect": [["requestadapter"]]}, {"type": "failure", "situation": "requestDevice rejeita", "expect": [["peça menos"]]}, {"type": "invalid", "situation": "navigator.gpu basta", "expect": [["não basta"]]}, {"type": "ambiguous", "situation": "qual alternativa", "expect": [["webgl 2"]]}, {"type": "adverse", "situation": "contexto perdido", "expect": [["webglcontextlost"]]}]
     },
     "webrtc-engineer": {
       "queries": [["a chamada não conecta em rede 4G", ["webrtc-engineer"]], ["WebRTC call fails behind a corporate firewall", ["webrtc-engineer"]]],
@@ -771,55 +778,68 @@
     },
     "asset-pipeline-3d": {
       "queries": [["exportar modelo do Blender em glTF leve para o site", ["asset-pipeline-3d"]], ["compress textures to KTX2 and meshes with meshopt", ["asset-pipeline-3d"]], ["o arquivo GLB tem 80 MB e demora a carregar", ["asset-pipeline-3d", "threejs-engineering"]]],
-      "concepts": [["gltf", "glb"], ["blender"], ["ktx2"], ["meshopt", "draco"], ["orçamento", "budget"], ["polígonos", "triangles"], ["gltf-transform"], ["licença", "license"]]
+      "concepts": [["gltf", "glb"], ["blender"], ["ktx2"], ["meshopt", "draco"], ["orçamento", "budget"], ["polígonos", "triangles"], ["gltf-transform"], ["licença", "license"]],
+      "scenarios": [{"type": "success", "situation": "GLB com Meshopt e KTX2", "expect": [["ktx2"], ["meshopt"]]}, {"type": "failure", "situation": "modelo pesado demais", "expect": [["80 mb", "orçamento"]]}, {"type": "invalid", "situation": "normal em ETC1S", "expect": [["uastc"]]}, {"type": "ambiguous", "situation": "Draco ou Meshopt", "expect": [["draco"]]}, {"type": "adverse", "situation": "licença do modelo desconhecida", "expect": [["licença"]]}]
     },
     "pbr-materials": {
       "queries": [["material metálico parece plástico no Three.js", ["pbr-materials"]], ["HDR environment map and tone mapping for realistic lighting", ["pbr-materials"]], ["cores das texturas ficam lavadas na cena 3D", ["pbr-materials"]]],
-      "concepts": [["pbr"], ["metalness"], ["roughness"], ["environment", "ambiente"], ["tone mapping"], ["srgb"], ["normal map"], ["hdr"]]
+      "concepts": [["pbr"], ["metalness"], ["roughness"], ["environment", "ambiente"], ["tone mapping"], ["srgb"], ["normal map"], ["hdr"]],
+      "scenarios": [{"type": "success", "situation": "metalness e roughness corretos", "expect": [["roughness"]]}, {"type": "failure", "situation": "metal parece plástico", "expect": [["mapa de ambiente", "environment"]]}, {"type": "invalid", "situation": "textura de dados em sRGB", "expect": [["linear"]]}, {"type": "ambiguous", "situation": "tone mapping", "expect": [["tone mapping"]]}, {"type": "adverse", "situation": "cores lavadas", "expect": [["srgb"]]}]
     },
     "skeletal-animation": {
       "queries": [["personagem 3D com animação de andar e correr", ["skeletal-animation"]], ["blend animations with AnimationMixer crossfade", ["skeletal-animation"]], ["animação importada do Mixamo fica torta", ["skeletal-animation"]]],
-      "concepts": [["esqueleto", "skeleton"], ["animationmixer"], ["clip"], ["crossfade", "transição"], ["retarget"], ["skinnedmesh"], ["morph"], ["root motion"]]
+      "concepts": [["esqueleto", "skeleton"], ["animationmixer"], ["clip"], ["crossfade", "transição"], ["retarget"], ["skinnedmesh"], ["morph"], ["root motion"]],
+      "scenarios": [{"type": "success", "situation": "crossfade com AnimationMixer", "expect": [["crossfade"]]}, {"type": "failure", "situation": "animação torta", "expect": [["mixamo", "escala"]]}, {"type": "invalid", "situation": "mixer não atualizado", "expect": [["update"]]}, {"type": "ambiguous", "situation": "retargeting", "expect": [["retarget"]]}, {"type": "adverse", "situation": "muitos personagens", "expect": [["fora da tela"]]}]
     },
     "svg-animation": {
       "queries": [["animar o desenho de um traço em SVG", ["svg-animation"]], ["morph one SVG path into another", ["svg-animation"]], ["ícone SVG animado acessível", ["svg-animation"]]],
-      "concepts": [["svg"], ["stroke-dashoffset"], ["path"], ["viewbox"], ["smil"], ["morph"], ["prefers-reduced-motion"], ["role"]]
+      "concepts": [["svg"], ["stroke-dashoffset"], ["path"], ["viewbox"], ["smil"], ["morph"], ["prefers-reduced-motion"], ["role"]],
+      "scenarios": [{"type": "success", "situation": "traço desenhado com dasharray", "expect": [["stroke-dasharray"]]}, {"type": "failure", "situation": "morph com pontos diferentes", "expect": [["pontos"]]}, {"type": "invalid", "situation": "SVG sem nome acessível", "expect": [["title", "aria"]]}, {"type": "ambiguous", "situation": "CSS ou SMIL", "expect": [["css"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "lottie-animation": {
       "queries": [["colocar animação Lottie no site sem pesar", ["lottie-animation"]], ["dotLottie file from After Effects for the app", ["lottie-animation"]], ["animação Lottie travando no celular", ["lottie-animation"]]],
-      "concepts": [["lottie"], ["dotlottie"], ["after effects"], ["renderizador", "renderer"], ["tamanho", "size"], ["loop"], ["prefers-reduced-motion"], ["licença", "license"]]
+      "concepts": [["lottie"], ["dotlottie"], ["after effects"], ["renderizador", "renderer"], ["tamanho", "size"], ["loop"], ["prefers-reduced-motion"], ["licença", "license"]],
+      "scenarios": [{"type": "success", "situation": "dotLottie leve", "expect": [["dotlottie"]]}, {"type": "failure", "situation": "travando no celular", "expect": [["celular"]]}, {"type": "invalid", "situation": "sem movimento reduzido", "expect": [["prefers-reduced-motion"]]}, {"type": "ambiguous", "situation": "Lottie ou CSS", "expect": [["css"]]}, {"type": "adverse", "situation": "arquivo de origem desconhecida", "expect": [["licença", "origem"]]}]
     },
     "canvas-2d-graphics": {
       "queries": [["desenho no canvas fica borrado na tela retina", ["canvas-2d-graphics"]], ["draw thousands of shapes on HTML canvas efficiently", ["canvas-2d-graphics"]], ["clique em formas desenhadas no canvas", ["canvas-2d-graphics"]]],
-      "concepts": [["canvas"], ["devicepixelratio"], ["offscreencanvas"], ["requestanimationframe"], ["hit testing", "detecção de clique"], ["camadas", "layers"], ["path2d"], ["alternativa acessível", "accessible alternative"]]
+      "concepts": [["canvas"], ["devicepixelratio"], ["offscreencanvas"], ["requestanimationframe"], ["hit testing", "detecção de clique"], ["camadas", "layers"], ["path2d"], ["alternativa acessível", "accessible alternative"]],
+      "scenarios": [{"type": "success", "situation": "camadas e desenho em lote", "expect": [["camadas"], ["path2d"]]}, {"type": "failure", "situation": "desenho borrado", "expect": [["devicepixelratio"]]}, {"type": "invalid", "situation": "loop sem mudança", "expect": [["cpu alta"]]}, {"type": "ambiguous", "situation": "canvas ou worker", "expect": [["offscreencanvas"]]}, {"type": "adverse", "situation": "imagem grande trava a página", "expect": [["worker"]]}]
     },
     "css-animation": {
       "queries": [["transição entre páginas com View Transitions", ["css-animation"]], ["CSS keyframes animation without jank", ["css-animation"]], ["animar abertura de menu só com CSS", ["css-animation"]]],
-      "concepts": [["transition"], ["@keyframes"], ["view transition"], ["transform"], ["opacity"], ["prefers-reduced-motion"], ["will-change"], ["easing"]]
+      "concepts": [["transition"], ["@keyframes"], ["view transition"], ["transform"], ["opacity"], ["prefers-reduced-motion"], ["will-change"], ["easing"]],
+      "scenarios": [{"type": "success", "situation": "transform e opacity", "expect": [["transform"], ["opacity"]]}, {"type": "failure", "situation": "animação engasga", "expect": [["layout"]]}, {"type": "invalid", "situation": "sem movimento reduzido", "expect": [["prefers-reduced-motion"]]}, {"type": "ambiguous", "situation": "transição ou keyframes", "expect": [["@keyframes"]]}, {"type": "adverse", "situation": "navegador sem suporte", "expect": [["@supports"]]}]
     },
     "postprocessing-effects": {
       "queries": [["efeito bloom na cena Three.js", ["postprocessing-effects"]], ["post-processing pipeline is too slow on mobile", ["postprocessing-effects"]], ["adicionar profundidade de campo e vinheta", ["postprocessing-effects"]]],
-      "concepts": [["bloom"], ["effectcomposer"], ["pass"], ["resolução", "resolution"], ["tone mapping"], ["antialias", "fxaa", "smaa"], ["custo", "cost"], ["mobile", "celular"]]
+      "concepts": [["bloom"], ["effectcomposer"], ["pass"], ["resolução", "resolution"], ["tone mapping"], ["antialias", "fxaa", "smaa"], ["custo", "cost"], ["mobile", "celular"]],
+      "scenarios": [{"type": "success", "situation": "cadeia com passe de saída", "expect": [["passe de saída"]]}, {"type": "failure", "situation": "cores diferentes com composer", "expect": [["tone mapping aplicado duas vezes"]]}, {"type": "invalid", "situation": "bloom com limiar baixo", "expect": [["limiar"]]}, {"type": "ambiguous", "situation": "FXAA ou SMAA", "expect": [["smaa"]]}, {"type": "adverse", "situation": "celular a 20 quadros", "expect": [["meia resolução"]]}]
     },
     "procedural-graphics": {
       "queries": [["gerar terreno procedural com ruído", ["procedural-graphics"]], ["seeded random generation of 3D scenes", ["procedural-graphics"]], ["padrões generativos no canvas", ["procedural-graphics"]]],
-      "concepts": [["procedural"], ["ruído", "noise"], ["semente", "seed"], ["simplex", "perlin"], ["instancing", "instâncias"], ["determinístico", "deterministic"], ["lod"], ["fbm"]]
+      "concepts": [["procedural"], ["ruído", "noise"], ["semente", "seed"], ["simplex", "perlin"], ["instancing", "instâncias"], ["determinístico", "deterministic"], ["lod"], ["fbm"]],
+      "scenarios": [{"type": "success", "situation": "geração com semente", "expect": [["semente"]]}, {"type": "failure", "situation": "resultado diferente a cada carga", "expect": [["seed", "semente"]]}, {"type": "invalid", "situation": "ruído sem limite", "expect": [["limite"]]}, {"type": "ambiguous", "situation": "ruído ou regras", "expect": [["ruído"]]}, {"type": "adverse", "situation": "geração trava a página", "expect": [["worker"]]}]
     },
     "particle-systems": {
       "queries": [["sistema de partículas com milhares de pontos", ["particle-systems"]], ["GPU particles with instancing", ["particle-systems"]], ["fumaça e faíscas em tempo real no navegador", ["particle-systems"]]],
-      "concepts": [["partícula", "particle"], ["instancedmesh", "instancing"], ["points"], ["compute"], ["transparência", "transparency"], ["orçamento", "budget"], ["pool"], ["blending"]]
+      "concepts": [["partícula", "particle"], ["instancedmesh", "instancing"], ["points"], ["compute"], ["transparência", "transparency"], ["orçamento", "budget"], ["pool"], ["blending"]],
+      "scenarios": [{"type": "success", "situation": "instancing na GPU", "expect": [["instanced"]]}, {"type": "failure", "situation": "queda de quadros", "expect": [["orçamento"]]}, {"type": "invalid", "situation": "criar objetos por quadro", "expect": [["reutiliz", "pool"]]}, {"type": "ambiguous", "situation": "CPU ou GPU", "expect": [["gpu"]]}, {"type": "adverse", "situation": "movimento reduzido", "expect": [["prefers-reduced-motion"]]}]
     },
     "interaction-3d": {
       "queries": [["clicar em objetos da cena 3D", ["interaction-3d"]], ["orbit controls and touch gestures for a 3D viewer", ["interaction-3d"]], ["visualizador 3D acessível por teclado", ["interaction-3d"]]],
-      "concepts": [["raycaster", "raycasting"], ["orbitcontrols"], ["toque", "touch"], ["teclado", "keyboard"], ["foco", "focus"], ["pointer events"], ["alternativa", "fallback"], ["cursor"]]
+      "concepts": [["raycaster", "raycasting"], ["orbitcontrols"], ["toque", "touch"], ["teclado", "keyboard"], ["foco", "focus"], ["pointer events"], ["alternativa", "fallback"], ["cursor"]],
+      "scenarios": [{"type": "success", "situation": "raycaster com ponteiro", "expect": [["raycaster"]]}, {"type": "failure", "situation": "clique pega objeto errado", "expect": [["coordenadas"]]}, {"type": "invalid", "situation": "só mouse", "expect": [["teclado"]]}, {"type": "ambiguous", "situation": "orbit ou outro controle", "expect": [["orbitcontrols"]]}, {"type": "adverse", "situation": "gesto rouba a rolagem", "expect": [["rolagem"]]}]
     },
     "webxr-experiences": {
       "queries": [["experiência de realidade virtual no navegador", ["webxr-experiences"]], ["WebXR augmented reality hit test", ["webxr-experiences"]], ["botão para entrar em VR no site 3D", ["webxr-experiences"]]],
-      "concepts": [["webxr"], ["immersive-vr"], ["immersive-ar"], ["issessionsupported"], ["hit test"], ["conforto", "comfort"], ["https"], ["controle", "controller"]]
+      "concepts": [["webxr"], ["immersive-vr"], ["immersive-ar"], ["issessionsupported"], ["hit test"], ["conforto", "comfort"], ["https"], ["controle", "controller"]],
+      "scenarios": [{"type": "success", "situation": "botão só com suporte", "expect": [["issessionsupported"]]}, {"type": "failure", "situation": "botão não faz nada", "expect": [["gesto"]]}, {"type": "invalid", "situation": "câmera movida pelo código", "expect": [["enjoam"]]}, {"type": "ambiguous", "situation": "espaço de referência", "expect": [["local-floor"]]}, {"type": "adverse", "situation": "sem XR", "expect": [["mesmo conteúdo em 3d"]]}]
     },
     "motion-design": {
       "queries": [["definir duração e easing das animações do produto", ["motion-design"]], ["motion principles for UI transitions", ["motion-design"]], ["animações exageradas distraem o usuário", ["motion-design"]]],
-      "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]]
+      "concepts": [["duração", "duration"], ["easing"], ["coreografia", "choreography"], ["propósito", "purpose"], ["movimento reduzido", "reduced motion"], ["tokens"], ["continuidade", "continuity"], ["vestibular"]],
+      "scenarios": [{"type": "success", "situation": "tokens de duração e easing", "expect": [["tokens de duração"]]}, {"type": "failure", "situation": "interface lenta", "expect": [["animações longas"]]}, {"type": "invalid", "situation": "animação que só enfeita", "expect": [["sem propósito"]]}, {"type": "ambiguous", "situation": "duração por tamanho", "expect": [["distância"]]}, {"type": "adverse", "situation": "pessoas sentem enjoo", "expect": [["enjoo"]]}]
     },
     "ios-app-engineering": {
       "queries": [["app iOS perde o estado quando volta do segundo plano", ["ios-app-engineering"]], ["SwiftUI scenePhase and state restoration", ["ios-app-engineering"]], ["tela do iPhone trava ao abrir com UIKit", ["ios-app-engineering", "mobile-performance"]]],

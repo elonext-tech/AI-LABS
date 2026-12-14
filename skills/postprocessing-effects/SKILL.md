@@ -3,7 +3,7 @@ name: postprocessing-effects
 description: "Use para efeitos de pós-processamento em cenas 3D na web: EffectComposer e passes, ordem correta (render, efeitos, tone mapping e saída em sRGB), bloom seletivo, profundidade de campo, oclusão de ambiente, vinheta e granulação, antialiasing (FXAA, SMAA ou MSAA), resolução reduzida, orçamento por dispositivo e desligamento progressivo. Não use para materiais e iluminação (pbr-materials) nem para escrever shaders do zero (shader-development)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos 3D · pós-processamento"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -84,9 +84,18 @@ function ajustarQualidade(msPorQuadro) {
 - Falha esperada: forçar tempo de quadro alto desliga o bloom automaticamente.
 - Limites: nomes de passes e recursos mudam entre versões do Three.js e da biblioteca.
 
+## Capacidades e verificação
+
+- **Com terminal:** meça o custo de cada passe no mesmo ângulo.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** a cadeia de passes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o efeito derrubar o celular abaixo da meta.
+
 ## Referências
 
-- [Three.js: How to use post-processing](https://threejs.org/manual/#en/post-processing) (consultado em 2026-12-14)
-- [Three.js: EffectComposer](https://threejs.org/docs/#examples/en/postprocessing/EffectComposer)
+- [Three.js: How to use post-processing](https://threejs.org/manual/en/post-processing.html) (consultado em 2026-12-14)
+- [Three.js: EffectComposer](https://threejs.org/docs/pages/EffectComposer.html)
 - [pmndrs: postprocessing](https://github.com/pmndrs/postprocessing)
 - Origem: conteúdo original EloNext, MIT.

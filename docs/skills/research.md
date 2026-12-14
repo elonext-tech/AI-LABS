@@ -649,3 +649,17 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de design criadas antes da exp
 | `typography-engineering` | web.dev, *Font best practices*; MDN, *size-adjust*; W3C, *Text Spacing* (2026-12-14) | reserva ajustada para evitar CLS | subset com latim estendido para português |
 | `ui-ux-designer` | Android, *Make apps more accessible* (48dp); Apple HIG, *Layout*; W3C APG, *Toolbar* (2026-12-14) | controles primários sempre visíveis e encerrar separado | estados de mudo e câmera em texto, não só ícone |
 | `visual-benchmarking` | Apple HIG; Material Design 3; NN/g, *Competitive Usability Evaluations* (2026-12-14) | matriz de critérios com evidência em captura | traduzir princípios, não copiar aparência |
+
+## Fase 7.0 · Gráficos 3D e animação: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de gráficos criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `cinematic-scroll` | W3C, *Scroll-driven Animations*; GSAP, *ScrollTrigger*; WCAG 2.2, *Animation from Interactions* (2026-12-14) | conteúdo legível sem animação e efeitos locais em CSS | nunca interceptar roda, toque ou teclas |
+| `gsap-motion` | GSAP, *gsap.matchMedia*, *useGSAP*, *Flip*, *Standard License* (2026-12-14) | escopo com limpeza automática e timeline com rótulos | estado final funcional sem JavaScript |
+| `motion-performance` | Chrome DevTools, *Performance panel*; web.dev, *Animations guide*; Chrome, *Long Animation Frames* (2026-12-14) | classificar o custo dominante antes de mudar | uma mudança por vez com a mesma gravação |
+| `parallax-engineering` | MDN, *Pointer events* e *prefers-reduced-motion*; web.dev, *Avoid layout thrashing* (2026-12-14) | um único quadro de escrita com valores armazenados | camadas decorativas separadas do conteúdo |
+| `shader-development` | W3C, *WGSL*; Khronos, *GLSL ES 3.00*; MDN, *WebGL best practices* (2026-12-14) | provar o pipeline com cor constante e visualizar dados como cor | guardas numéricas contra NaN |
+| `threejs-engineering` | Three.js, *Cleanup*, *GLTFLoader*, *Color management*; Khronos, *glTF Validator* (2026-12-14) | enquadramento por Box3 e descarte de recursos | pôster estático sem WebGL |
+| `webgl-webgpu` | W3C, *WebGPU*; MDN, *webglcontextlost*; Khronos, *WebGL 2* (2026-12-14) | detecção real por adaptador e recuperação de contexto perdido | limite de tentativas na recuperação |

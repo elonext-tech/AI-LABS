@@ -3,7 +3,7 @@ name: interaction-3d
 description: "Use para interação com cenas 3D na web: seleção de objetos por raycasting com pointer events, OrbitControls e limites de câmera, gestos de toque (girar, pinçar, arrastar) sem bloquear a rolagem da página, foco e controle por teclado, cursor e realce no objeto apontado, estado que o leitor de tela entende e alternativa 2D quando o 3D não carrega. Não use para montar a cena e o renderer (threejs-engineering) nem para experiências de realidade virtual (webxr-experiences)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos 3D · interação"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -85,10 +85,19 @@ controles.maxPolarAngle = Math.PI * 0.49;                  // câmera não passa
 - Falha esperada: arrastar 20 px não seleciona nada.
 - Limites: gestos variam entre navegadores móveis; teste nos aparelhos-alvo.
 
+## Capacidades e verificação
+
+- **Com terminal:** teste ponteiro, toque e teclado na cena.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** a cena e os objetos clicáveis.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a interação depender só de mouse.
+
 ## Referências
 
-- [Three.js: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster) (consultado em 2026-12-14)
-- [Three.js: OrbitControls](https://threejs.org/docs/#examples/en/controls/OrbitControls)
+- [Three.js: Raycaster](https://threejs.org/docs/pages/Raycaster.html) (consultado em 2026-12-14)
+- [Three.js: OrbitControls](https://threejs.org/docs/pages/OrbitControls.html)
 - [W3C: Pointer Events Level 3](https://www.w3.org/TR/pointerevents3/)
 - [W3C WCAG 2.2: Keyboard (2.1.1)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
 - Origem: conteúdo original EloNext, MIT.

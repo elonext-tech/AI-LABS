@@ -88,5 +88,5 @@ Não use para definir toda a direção visual (`premium-web-design`) nem para sh
 
 - [backdrop-filter (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter)
 - [prefers-reduced-transparency (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency)
-- [MeshPhysicalMaterial (Three.js)](https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial)
+- [MeshPhysicalMaterial (Three.js)](https://threejs.org/docs/pages/MeshPhysicalMaterial.html)
 - Origem: EloNext, MIT.

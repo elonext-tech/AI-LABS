@@ -3,7 +3,7 @@ name: canvas-2d-graphics
 description: "Use para gráficos e desenhos com Canvas 2D: escala por devicePixelRatio para nitidez, loop com requestAnimationFrame só quando algo muda, camadas em canvas separados, Path2D e desenho em lote, detecção de clique (hit testing) em formas, OffscreenCanvas em worker para trabalho pesado, imagens e fontes carregadas antes, alternativa acessível e limites de memória. Não use para cenas 3D (threejs-engineering) nem para shaders (shader-development)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos · Canvas 2D"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -87,6 +87,15 @@ canvas.addEventListener('pointerdown', (e) => {
 - Sucesso: desenho nítido, 60 quadros por segundo ao arrastar e clique selecionando o ponto certo.
 - Falha esperada: sem `dpr`, o teste visual mostra bordas borradas.
 - Limites: limites de tamanho do canvas variam por navegador e dispositivo.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça o tempo de quadro com milhares de formas.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o canvas e as estruturas de formas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate imagens desenhadas como dados.
+- **Interrompa se:** o desenho exigir travar a thread principal.
 
 ## Referências
 

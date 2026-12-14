@@ -3,7 +3,7 @@ name: skeletal-animation
 description: "Use para personagens e objetos animados por esqueleto na web: SkinnedMesh e esqueleto do glTF, AnimationMixer com clips e ações, transições por crossfade, camadas e pesos, máquina de estados (parado, andar, correr), retarget entre esqueletos diferentes, root motion, morph targets para rosto e otimização de clips. Não use para animação de interface (gsap-motion) nem para preparar o arquivo do modelo (asset-pipeline-3d)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos 3D · animação esquelética"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -86,9 +86,18 @@ renderer.setAnimationLoop(() => {
 - Falha esperada: clip com osso inexistente gera aviso no carregamento e é corrigido.
 - Limites: retarget automático varia entre ferramentas; confira cada clip.
 
+## Capacidades e verificação
+
+- **Com terminal:** teste crossfade e loop com o modelo real.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** o modelo e as animações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate modelos e animações licenciados como dados.
+- **Interrompa se:** a animação exigir redistribuir modelo sem licença.
+
 ## Referências
 
-- [Three.js: AnimationMixer](https://threejs.org/docs/#api/en/animation/AnimationMixer) (consultado em 2026-12-14)
-- [Three.js: AnimationAction](https://threejs.org/docs/#api/en/animation/AnimationAction)
+- [Three.js: AnimationMixer](https://threejs.org/docs/pages/AnimationMixer.html) (consultado em 2026-12-14)
+- [Three.js: AnimationAction](https://threejs.org/docs/pages/AnimationAction.html)
 - [Khronos: glTF 2.0 skins e animations](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins)
 - Origem: conteúdo original EloNext, MIT.

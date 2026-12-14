@@ -1,9 +1,9 @@
 ---
 name: webxr-experiences
-description: "Use para experiências de realidade virtual e aumentada no navegador com WebXR: detecção de suporte com navigator.xr.isSessionSupported, sessões immersive-vr e immersive-ar iniciadas por gesto do usuário em HTTPS, espaços de referência, controles e mãos, hit test para posicionar objetos no mundo real, conforto (taxa de quadros, sem mover a câmera à força), permissões e alternativa sem XR. Não use para interação 3D comum na tela (interaction-3d) nem para apps nativos de AR."
+description: "Use para experiências de realidade virtual e aumentada no navegador com WebXR: botão de entrar em VR ou AR só quando há suporte (navigator.xr.isSessionSupported), sessões immersive-vr e immersive-ar iniciadas por gesto do usuário em HTTPS, espaços de referência, controles e mãos, hit test para posicionar objetos no mundo real, conforto (taxa de quadros, sem mover a câmera à força), permissões e alternativa sem XR. Não use para interação 3D comum na tela (interaction-3d) nem para apps nativos de AR."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Gráficos 3D · WebXR"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -82,10 +82,19 @@ if (await navigator.xr?.isSessionSupported('immersive-ar')) {
 - Falha esperada: em navegador sem suporte, o botão não aparece e o visualizador funciona.
 - Limites: suporte a AR e recursos como mãos varia muito entre aparelhos e navegadores.
 
+## Capacidades e verificação
+
+- **Com terminal:** teste em aparelho XR real ou no emulador e declare qual.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem aparelho XR, use o emulador e marque como não testado em hardware.
+- **Contexto limitado:** a sessão e a cena.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate imagem da câmera em AR como dados.
+- **Interrompa se:** a experiência precisar mover a câmera sem ação da pessoa.
+
 ## Referências
 
 - [W3C: WebXR Device API](https://www.w3.org/TR/webxr/) (consultado em 2026-12-14)
 - [W3C: WebXR Hit Test Module](https://www.w3.org/TR/webxr-hit-test-1/)
-- [Three.js: WebXRManager](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager)
+- [Three.js: WebXRManager](https://threejs.org/docs/pages/WebXRManager.html)
 - [MDN: WebXR Device API](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
 - Origem: conteúdo original EloNext, MIT.

@@ -3,10 +3,10 @@ name: webgl-webgpu
 description: "Use para escolher e inicializar o caminho de renderização na GPU (WebGPU ou WebGL 2) com alternativa: navigator.gpu, requestAdapter e requestDevice com limites e recursos, device.lost, webglcontextlost e webglcontextrestored, tamanho do canvas com devicePixelRatio, limites de textura e recuperação sem loops duplicados. Não use para montar cenas Three.js (threejs-engineering) nem para escrever shaders (shader-development)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "3D · APIs de GPU"
   department: "graphics"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Seleção e robustez do caminho de renderização
 
@@ -81,6 +81,15 @@ Não encaminha para outras skills. Recebe pedidos de Three.js e de shaders quand
 - Sucesso: o quadro volta a ser desenhado e só um loop fica ativo.
 - Falha esperada: sem `preventDefault()` no evento de perda, o contexto não é restaurado.
 - Limites: emulação não reproduz drivers e aparelhos reais; confirme em celular.
+
+## Capacidades e verificação
+
+- **Com terminal:** force cada rota (WebGPU, WebGL, sem GPU) e compare.
+- **Sem terminal:** entregue o código marcado como não executado em GPU real.
+- **Sem navegação ou API:** sem rede, use as bibliotecas e modelos locais.
+- **Contexto limitado:** a inicialização e o loop.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a recuperação entrar em laço sem limite.
 
 ## Referências
 
