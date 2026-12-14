@@ -626,3 +626,11 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de backend criadas antes da ex
 | `api-engineering` | OpenAPI 3.1; RFC 9457; RFC 9110; OWASP API Security Top 10 (2026-12-14) | contrato primeiro e erro problem+json | testes de contrato com consumidores |
 | `backend-engineering` | microservices.io, *Transactional outbox*; AWS Builders' Library, *Timeouts, retries and backoff with jitter*; CloudEvents (2026-12-14) | outbox e retries com jitter | idempotência gravada na mesma transação |
 | `saas-development` | PostgreSQL, *Row Security Policies*; OWASP, *Authorization Cheat Sheet*; Stripe, *Webhooks* (2026-12-14) | isolamento por tenant e cobrança por webhook | tenant só da sessão verificada no servidor |
+
+## Fase 7.0 · Banco de dados: skill anterior ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `database-architecture` | PostgreSQL, *Using EXPLAIN*, *CREATE INDEX*, *Explicit Locking* (2026-12-14) | restrições no banco e migração expand/contract | nunca apagar registros para a migração passar |

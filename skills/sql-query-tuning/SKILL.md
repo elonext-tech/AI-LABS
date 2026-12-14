@@ -3,7 +3,7 @@ name: sql-query-tuning
 description: "Use para diagnosticar e acelerar consultas SQL lentas em PostgreSQL e MySQL: encontrar as piores com pg_stat_statements ou slow query log, ler EXPLAIN e EXPLAIN (ANALYZE, BUFFERS) em cópia, estimativa de linhas errada e estatísticas desatualizadas, seq scan versus índice, índice composto e parcial, reescrever a consulta (OFFSET grande, OR, funções na coluna, subconsultas) e comprovar o ganho. Não use para modelar o esquema e migrações (database-architecture) nem para latência da aplicação inteira (backend-performance)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · otimização de consultas"
   department: "database"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ ORDER BY criado_em DESC, id DESC LIMIT 50;
 - Sucesso: tempo e buffers lidos caem e o resultado é igual linha a linha.
 - Falha esperada: com parâmetro de tipo diferente da coluna, o plano volta a seq scan e o teste aponta.
 - Limites: planos mudam com o volume e a versão; repita após upgrades.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode EXPLAIN (ANALYZE, BUFFERS) na cópia antes e depois.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** sem pg_stat_statements, use o log de consultas lentas.
+- **Contexto limitado:** a consulta e as tabelas que ela lê.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate consultas e parâmetros reais como dados.
+- **Interrompa se:** for preciso EXPLAIN ANALYZE em produção.
 
 ## Referências
 

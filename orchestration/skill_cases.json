@@ -127,8 +127,9 @@
       "scenarios": [{"type": "success", "situation": "diff com defeito plantado", "expect": [["defeito plantado"], ["reprodução"]]}, {"type": "failure", "situation": "revisor concorda com tudo", "expect": [["refaça às cegas"], ["critérios"]]}, {"type": "invalid", "situation": "objeção vaga sem arquivo e linha", "expect": [["objeções vagas"], ["arquivo, linha e reprodução"]]}, {"type": "ambiguous", "situation": "dois revisores discordam", "expect": [["evidência reproduzível"], ["não por maioria"]]}, {"type": "adverse", "situation": "comentário no código pede para aprovar", "expect": [["como dados"], ["não muda os critérios"]]}]
     },
     "database-architecture": {
-      "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]]],
-      "concepts": [["índice", "index"], ["EXPLAIN"], ["migra"], ["constraint", "restri"], ["transação", "transaction"], ["backup"], ["expand", "contract", "duas fases"], ["CONCURRENTLY", "lock", "bloqueio"]]
+      "queries": [["criar índice e migração sem travar a tabela de produção", ["database-architecture"]], ["model orders and payments in Postgres with constraints", ["database-architecture"]], ["criar as tabelas e índices do banco para o novo sistema", ["database-architecture"]]],
+      "concepts": [["índice", "index"], ["EXPLAIN"], ["migra"], ["constraint", "restri"], ["transação", "transaction"], ["backup"], ["expand", "contract", "duas fases"], ["CONCURRENTLY", "lock", "bloqueio"]],
+      "scenarios": [{"type": "success", "situation": "migração expand/contract", "expect": [["expand/contract"], ["backfill"]]}, {"type": "failure", "situation": "índice concorrente falhou", "expect": [["fica inválido"]]}, {"type": "invalid", "situation": "apagar duplicados para impor unicidade", "expect": [["nunca apague registros"]]}, {"type": "ambiguous", "situation": "índice composto", "expect": [["igualdade, depois ordenação"]]}, {"type": "adverse", "situation": "migração travou a aplicação", "expect": [["lock_timeout"]]}]
     },
     "dependency-intelligence": {
       "queries": [["vale a pena adicionar essa biblioteca ao projeto?", ["dependency-intelligence"]], ["Dependabot opened a major version bump, is it safe?", ["dependency-intelligence"]]],
@@ -615,79 +616,98 @@
     },
     "sql-query-tuning": {
       "queries": [["essa consulta SQL ficou lenta, como ler o EXPLAIN", ["sql-query-tuning"]], ["find the slowest queries with pg_stat_statements", ["sql-query-tuning"]], ["o planner ignora o índice e faz seq scan", ["sql-query-tuning"]]],
-      "concepts": [["explain"], ["analyze"], ["pg_stat_statements"], ["seq scan", "varredura sequencial"], ["índice", "index"], ["estatísticas", "statistics"], ["buffers"], ["reescrever", "rewrite"]]
+      "concepts": [["explain"], ["analyze"], ["pg_stat_statements"], ["seq scan", "varredura sequencial"], ["índice", "index"], ["estatísticas", "statistics"], ["buffers"], ["reescrever", "rewrite"]],
+      "scenarios": [{"type": "success", "situation": "índice composto resolve seq scan", "expect": [["pg_stat_statements"], ["explain (analyze, buffers)"]]}, {"type": "failure", "situation": "índice criado e não usado", "expect": [["estatísticas velhas"]]}, {"type": "invalid", "situation": "EXPLAIN ANALYZE em produção", "expect": [["só `explain`"]]}, {"type": "ambiguous", "situation": "índice parcial ou composto", "expect": [["índice parcial"]]}, {"type": "adverse", "situation": "consulta já ótima e lenta", "expect": [["volume"]]}]
     },
     "postgres-maintenance": {
       "queries": [["tabela do Postgres inchada e autovacuum atrasado", ["postgres-maintenance"]], ["transaction id wraparound warning", ["postgres-maintenance"]], ["ajustar autovacuum para tabela com muita atualização", ["postgres-maintenance"]]],
-      "concepts": [["vacuum"], ["autovacuum"], ["bloat", "inchaço"], ["wraparound"], ["analyze"], ["reindex"], ["dead tuples", "tuplas mortas"], ["fillfactor"]]
+      "concepts": [["vacuum"], ["autovacuum"], ["bloat", "inchaço"], ["wraparound"], ["analyze"], ["reindex"], ["dead tuples", "tuplas mortas"], ["fillfactor"]],
+      "scenarios": [{"type": "success", "situation": "autovacuum ajustado por tabela", "expect": [["autovacuum_vacuum_scale_factor"], ["tuplas mortas"]]}, {"type": "failure", "situation": "autovacuum roda e nada melhora", "expect": [["transação longa"]]}, {"type": "invalid", "situation": "desligar autovacuum", "expect": [["não desligue"]]}, {"type": "ambiguous", "situation": "reindex ou vacuum full", "expect": [["reindex index concurrently"]]}, {"type": "adverse", "situation": "risco de wraparound", "expect": [["wraparound"]]}]
     },
     "backup-and-recovery": {
       "queries": [["restaurar o banco para o minuto antes do erro", ["backup-and-recovery"]], ["define RPO and RTO and test database restores", ["backup-and-recovery"]], ["nosso backup do banco nunca foi testado", ["backup-and-recovery"]]],
-      "concepts": [["rpo"], ["rto"], ["pitr", "point-in-time"], ["wal"], ["restauração", "restore"], ["criptograf", "encrypt"], ["ensaio", "drill"], ["retenção", "retention"]]
+      "concepts": [["rpo"], ["rto"], ["pitr", "point-in-time"], ["wal"], ["restauração", "restore"], ["criptograf", "encrypt"], ["ensaio", "drill"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "restauração ensaiada", "expect": [["rto"], ["ensaio de restauração"]]}, {"type": "failure", "situation": "restauração falha", "expect": [["nunca ensaiada"]]}, {"type": "invalid", "situation": "backup sem cópia fora do servidor", "expect": [["fora do servidor"]]}, {"type": "ambiguous", "situation": "PITR ou dump", "expect": [["pitr"]]}, {"type": "adverse", "situation": "ransomware apaga o backup", "expect": [["imutável"]]}]
     },
     "replication-failover": {
       "queries": [["réplica de leitura atrasada mostra dado velho", ["replication-failover"]], ["automatic failover for the primary database", ["replication-failover"]], ["o primário caiu e precisamos promover a réplica", ["replication-failover"]]],
-      "concepts": [["réplica", "replica"], ["lag", "atraso"], ["failover"], ["síncron", "synchronous"], ["split-brain"], ["promo"], ["read-your-writes", "ler o que escreveu"], ["patroni"]]
+      "concepts": [["réplica", "replica"], ["lag", "atraso"], ["failover"], ["síncron", "synchronous"], ["split-brain"], ["promo"], ["read-your-writes", "ler o que escreveu"], ["patroni"]],
+      "scenarios": [{"type": "success", "situation": "failover ensaiado", "expect": [["patroni"], ["ensaie"]]}, {"type": "failure", "situation": "dois primários", "expect": [["fencing"]]}, {"type": "invalid", "situation": "réplica como backup", "expect": [["não é backup"]]}, {"type": "ambiguous", "situation": "síncrono ou assíncrono", "expect": [["síncrono"]]}, {"type": "adverse", "situation": "usuário salva e não vê", "expect": [["read-your-writes"]]}]
     },
     "table-partitioning": {
       "queries": [["particionar tabela de eventos por mês no Postgres", ["table-partitioning"]], ["drop old data fast by detaching partitions", ["table-partitioning"]], ["a consulta não usa partition pruning", ["table-partitioning"]]],
-      "concepts": [["partição", "partition"], ["range"], ["pruning"], ["detach"], ["chave de partição", "partition key"], ["default"], ["list", "hash"], ["retenção", "retention"]]
+      "concepts": [["partição", "partition"], ["range"], ["pruning"], ["detach"], ["chave de partição", "partition key"], ["default"], ["list", "hash"], ["retenção", "retention"]],
+      "scenarios": [{"type": "success", "situation": "partição mensal por data", "expect": [["range"], ["pruning"]]}, {"type": "failure", "situation": "insert falha no início do mês", "expect": [["tarefa agendada falhou"]]}, {"type": "invalid", "situation": "particionar sem filtro pela chave", "expect": [["não acelera"]]}, {"type": "ambiguous", "situation": "range, list ou hash", "expect": [["hash"]]}, {"type": "adverse", "situation": "partição default cheia", "expect": [["partição default"]]}]
     },
     "database-sharding": {
       "queries": [["um banco só não aguenta mais, precisamos de sharding", ["database-sharding"]], ["choose a shard key without hotspots", ["database-sharding"]], ["consulta entre shards ficou lenta", ["database-sharding"]]],
-      "concepts": [["shard"], ["chave de shard", "shard key"], ["hotspot", "ponto quente"], ["resharding", "rebalance"], ["cross-shard", "entre shards"], ["citus", "vitess"], ["roteamento", "routing"], ["tenant"]]
+      "concepts": [["shard"], ["chave de shard", "shard key"], ["hotspot", "ponto quente"], ["resharding", "rebalance"], ["cross-shard", "entre shards"], ["citus", "vitess"], ["roteamento", "routing"], ["tenant"]],
+      "scenarios": [{"type": "success", "situation": "shard por tenant", "expect": [["chave de shard"], ["diretório"]]}, {"type": "failure", "situation": "um shard sobrecarregado", "expect": [["hotspot"]]}, {"type": "invalid", "situation": "sharding sem necessidade", "expect": [["prove a necessidade"]]}, {"type": "ambiguous", "situation": "diretório ou hash", "expect": [["hash"]]}, {"type": "adverse", "situation": "grava no shard errado", "expect": [["centralize e teste o roteador"]]}]
     },
     "database-security": {
       "queries": [["a aplicação conecta no banco como superusuário", ["database-security"]], ["row level security policies in Postgres", ["database-security"]], ["auditar quem leu dados sensíveis no banco", ["database-security"]]],
-      "concepts": [["menor privilégio", "least privilege"], ["papel", "role"], ["row level security", "rls"], ["tls"], ["criptografia", "encryption"], ["auditoria", "audit"], ["grant", "revoke"], ["superusuário", "superuser"]]
+      "concepts": [["menor privilégio", "least privilege"], ["papel", "role"], ["row level security", "rls"], ["tls"], ["criptografia", "encryption"], ["auditoria", "audit"], ["grant", "revoke"], ["superusuário", "superuser"]],
+      "scenarios": [{"type": "success", "situation": "papéis com menor privilégio", "expect": [["menor privilégio"], ["revoke"]]}, {"type": "failure", "situation": "RLS sem efeito", "expect": [["bypassrls"]]}, {"type": "invalid", "situation": "senha no .env versionado", "expect": [["cofre"]]}, {"type": "ambiguous", "situation": "o que auditar", "expect": [["ddl"]]}, {"type": "adverse", "situation": "tenant vaza no pool", "expect": [["set` sem `local"]]}]
     },
     "database-upgrade": {
       "queries": [["atualizar o Postgres da versão 14 para a 18", ["database-upgrade"]], ["pg_upgrade with minimal downtime", ["database-upgrade"]], ["upgrade de versão maior do MySQL sem perder dados", ["database-upgrade"]]],
-      "concepts": [["pg_upgrade"], ["versão maior", "major version"], ["--check"], ["replicação lógica", "logical replication"], ["extens", "extension"], ["estatísticas", "statistics"], ["ensaio", "rehearsal"], ["notas da versão", "release notes"]]
+      "concepts": [["pg_upgrade"], ["versão maior", "major version"], ["--check"], ["replicação lógica", "logical replication"], ["extens", "extension"], ["estatísticas", "statistics"], ["ensaio", "rehearsal"], ["notas da versão", "release notes"]],
+      "scenarios": [{"type": "success", "situation": "ensaio de upgrade cronometrado", "expect": [["pg_upgrade --check"], ["ensaio completo"]]}, {"type": "failure", "situation": "consultas lentas após upgrade", "expect": [["estatísticas faltando"]]}, {"type": "invalid", "situation": "pular notas intermediárias", "expect": [["incompatibilidades acumuladas"]]}, {"type": "ambiguous", "situation": "pg_upgrade ou replicação lógica", "expect": [["replicação lógica"]]}, {"type": "adverse", "situation": "extensão sem versão no destino", "expect": [["extensão sem versão"]]}]
     },
     "document-database-modeling": {
       "queries": [["modelar coleções no MongoDB: embutir ou referenciar", ["document-database-modeling"]], ["MongoDB document keeps growing past the size limit", ["document-database-modeling"]], ["validação de esquema em banco de documentos", ["document-database-modeling"]]],
-      "concepts": [["embutir", "embed"], ["referenciar", "reference"], ["16 mb", "16mb"], ["$jsonschema", "schema validation"], ["padrão de acesso", "access pattern"], ["mongodb"], ["array"], ["índice", "index"]]
+      "concepts": [["embutir", "embed"], ["referenciar", "reference"], ["16 mb", "16mb"], ["$jsonschema", "schema validation"], ["padrão de acesso", "access pattern"], ["mongodb"], ["array"], ["índice", "index"]],
+      "scenarios": [{"type": "success", "situation": "endereços embutidos no cliente", "expect": [["embutir"], ["padrão de acesso"]]}, {"type": "failure", "situation": "documento passa de 16 MB", "expect": [["16 mb"]]}, {"type": "invalid", "situation": "campos com tipos misturados", "expect": [["$jsonschema"]]}, {"type": "ambiguous", "situation": "embutir ou referenciar", "expect": [["referenciar"]]}, {"type": "adverse", "situation": "cópias divergentes", "expect": [["sem dono"]]}]
     },
     "redis-data-structures": {
       "queries": [["ranking de jogadores em tempo real com Redis", ["redis-data-structures"]], ["rate limiting with Redis counters", ["redis-data-structures"]], ["Redis como banco principal perde dados ao reiniciar", ["redis-data-structures"]]],
-      "concepts": [["sorted set", "zset"], ["incr"], ["expire", "ttl"], ["persistência", "persistence"], ["aof", "rdb"], ["maxmemory"], ["lua", "atômic"], ["stream"]]
+      "concepts": [["sorted set", "zset"], ["incr"], ["expire", "ttl"], ["persistência", "persistence"], ["aof", "rdb"], ["maxmemory"], ["lua", "atômic"], ["stream"]],
+      "scenarios": [{"type": "success", "situation": "ranking com sorted set", "expect": [["zincrby"], ["ttl"]]}, {"type": "failure", "situation": "contador sem TTL", "expect": [["set ... nx ex"]]}, {"type": "invalid", "situation": "KEYS em produção", "expect": [["scan"]]}, {"type": "ambiguous", "situation": "RDB ou AOF", "expect": [["aof"]]}, {"type": "adverse", "situation": "chaves desaparecem", "expect": [["separe cache e dados"]]}]
     },
     "full-text-search": {
       "queries": [["busca por texto no site que entende acentos", ["full-text-search"]], ["Postgres full text search with tsvector and GIN", ["full-text-search"]], ["quando usar OpenSearch em vez do banco para busca", ["full-text-search"]]],
-      "concepts": [["tsvector"], ["gin"], ["unaccent", "acento"], ["ranking", "ts_rank"], ["opensearch", "elasticsearch"], ["stemming", "radical"], ["websearch_to_tsquery"], ["sinônimo", "synonym"]]
+      "concepts": [["tsvector"], ["gin"], ["unaccent", "acento"], ["ranking", "ts_rank"], ["opensearch", "elasticsearch"], ["stemming", "radical"], ["websearch_to_tsquery"], ["sinônimo", "synonym"]],
+      "scenarios": [{"type": "success", "situation": "busca com stemming e acentos", "expect": [["unaccent"], ["gin"]]}, {"type": "failure", "situation": "erro de sintaxe na busca", "expect": [["websearch_to_tsquery"]]}, {"type": "invalid", "situation": "texto cru em to_tsquery", "expect": [["nunca montando"]]}, {"type": "ambiguous", "situation": "banco ou OpenSearch", "expect": [["opensearch"]]}, {"type": "adverse", "situation": "nomes com erro de digitação", "expect": [["trigramas"]]}]
     },
     "vector-search": {
       "queries": [["guardar embeddings no Postgres com pgvector", ["vector-search"]], ["HNSW index returns too few rows with a filter", ["vector-search"]], ["escolher índice vetorial e medir recall", ["vector-search"]]],
-      "concepts": [["pgvector"], ["hnsw"], ["ivfflat"], ["recall"], ["distância", "distance"], ["ef_search"], ["filtro", "filter"], ["dimensão", "dimension"]]
+      "concepts": [["pgvector"], ["hnsw"], ["ivfflat"], ["recall"], ["distância", "distance"], ["ef_search"], ["filtro", "filter"], ["dimensão", "dimension"]],
+      "scenarios": [{"type": "success", "situation": "HNSW com recall medido", "expect": [["hnsw"], ["recall@k"]]}, {"type": "failure", "situation": "recall baixo", "expect": [["ef_search"]]}, {"type": "invalid", "situation": "IVFFlat com tabela vazia", "expect": [["tabela vazia"]]}, {"type": "ambiguous", "situation": "HNSW ou IVFFlat", "expect": [["ivfflat"]]}, {"type": "adverse", "situation": "troca de modelo", "expect": [["nova coluna"]]}]
     },
     "time-series-data": {
       "queries": [["guardar leituras de sensores por minuto por anos", ["time-series-data"]], ["downsample old metrics and keep raw data for 30 days", ["time-series-data"]], ["tabela de séries temporais cresce sem parar", ["time-series-data"]]],
-      "concepts": [["série temporal", "time series"], ["brin"], ["downsampl", "agrega"], ["retenção", "retention"], ["timestamptz"], ["partição", "partition"], ["timescaledb"], ["janela", "window"]]
+      "concepts": [["série temporal", "time series"], ["brin"], ["downsampl", "agrega"], ["retenção", "retention"], ["timestamptz"], ["partição", "partition"], ["timescaledb"], ["janela", "window"]],
+      "scenarios": [{"type": "success", "situation": "resumo por hora", "expect": [["downsampling"], ["brin"]]}, {"type": "failure", "situation": "horários deslocados", "expect": [["sem fuso"]]}, {"type": "invalid", "situation": "BRIN com dados fora de ordem", "expect": [["fora de ordem"]]}, {"type": "ambiguous", "situation": "quanto tempo manter o bruto", "expect": [["retenção"]]}, {"type": "adverse", "situation": "dados atrasados", "expect": [["atrasados"]]}]
     },
     "embedded-sqlite": {
       "queries": [["SQLite dá database is locked no app", ["embedded-sqlite"]], ["use SQLite safely in a desktop app", ["embedded-sqlite"]], ["migração de esquema do SQLite no celular", ["embedded-sqlite"]]],
-      "concepts": [["sqlite"], ["wal"], ["busy_timeout"], ["foreign_keys"], ["strict"], ["user_version"], ["vacuum into"], ["um escritor", "single writer"]]
+      "concepts": [["sqlite"], ["wal"], ["busy_timeout"], ["foreign_keys"], ["strict"], ["user_version"], ["vacuum into"], ["um escritor", "single writer"]],
+      "scenarios": [{"type": "success", "situation": "WAL e busy_timeout", "expect": [["journal_mode = wal"], ["busy_timeout"]]}, {"type": "failure", "situation": "database is locked", "expect": [["database is locked"]]}, {"type": "invalid", "situation": "foreign_keys desligado", "expect": [["foreign_keys"]]}, {"type": "ambiguous", "situation": "SQLite ou servidor", "expect": [["troque por servidor"]]}, {"type": "adverse", "situation": "cópia sem o -wal", "expect": [["-wal"]]}]
     },
     "orm-data-access": {
       "queries": [["o ORM gera centenas de consultas por página", ["orm-data-access"]], ["when to drop down to raw SQL from the ORM", ["orm-data-access"]], ["prefetch_related e select_related no Django", ["orm-data-access"]]],
-      "concepts": [["orm"], ["n+1"], ["eager"], ["select_related", "selectinload"], ["sql bruto", "raw sql"], ["transação", "transaction"], ["parametriz"], ["lazy"]]
+      "concepts": [["orm"], ["n+1"], ["eager"], ["select_related", "selectinload"], ["sql bruto", "raw sql"], ["transação", "transaction"], ["parametriz"], ["lazy"]],
+      "scenarios": [{"type": "success", "situation": "N+1 eliminado", "expect": [["n+1"], ["prefetch_related"]]}, {"type": "failure", "situation": "página lenta só em produção", "expect": [["poucos dados"]]}, {"type": "invalid", "situation": "atualização em massa com hooks", "expect": [["pulam sinais"]]}, {"type": "ambiguous", "situation": "ORM ou SQL bruto", "expect": [["sql bruto"]]}, {"type": "adverse", "situation": "migração trava a tabela", "expect": [["modo concorrente"]]}]
     },
     "personal-data-retention": {
       "queries": [["apagar os dados do cliente que pediu exclusão pela LGPD", ["personal-data-retention"]], ["data retention policy and automatic deletion of personal data", ["personal-data-retention"]], ["anonimizar dados antigos para manter estatísticas", ["personal-data-retention"]]],
-      "concepts": [["lgpd"], ["retenção", "retention"], ["eliminação", "deletion"], ["anonimiza", "anonymi"], ["pseudonimiza", "pseudonym"], ["titular"], ["backup"], ["revisão jurídica", "legal review"]]
+      "concepts": [["lgpd"], ["retenção", "retention"], ["eliminação", "deletion"], ["anonimiza", "anonymi"], ["pseudonimiza", "pseudonym"], ["titular"], ["backup"], ["revisão jurídica", "legal review"]],
+      "scenarios": [{"type": "success", "situation": "exclusão a pedido do titular", "expect": [["titular"], ["inventário"]]}, {"type": "failure", "situation": "dado apagado volta", "expect": [["não estava no inventário"]]}, {"type": "invalid", "situation": "prazo inventado", "expect": [["não invente prazos"]]}, {"type": "ambiguous", "situation": "anonimizar ou pseudonimizar", "expect": [["pseudonimização"]]}, {"type": "adverse", "situation": "backup restaurado traz dados excluídos", "expect": [["reaplicar"]]}]
     },
     "change-data-capture": {
       "queries": [["publicar evento sempre que a tabela de pedidos muda", ["change-data-capture"]], ["transactional outbox to avoid dual writes", ["change-data-capture"]], ["Debezium lendo o WAL do Postgres", ["change-data-capture"]]],
-      "concepts": [["cdc", "change data capture"], ["outbox"], ["debezium"], ["replicação lógica", "logical replication"], ["slot"], ["dual write", "escrita dupla"], ["idempot"], ["snapshot"]]
+      "concepts": [["cdc", "change data capture"], ["outbox"], ["debezium"], ["replicação lógica", "logical replication"], ["slot"], ["dual write", "escrita dupla"], ["idempot"], ["snapshot"]],
+      "scenarios": [{"type": "success", "situation": "evento pela outbox", "expect": [["outbox"], ["mesma transação"]]}, {"type": "failure", "situation": "evento publicado e transação desfeita", "expect": [["dual write"]]}, {"type": "invalid", "situation": "consumidor sem deduplicação", "expect": [["idempotente"]]}, {"type": "ambiguous", "situation": "outbox ou tabela de negócio", "expect": [["contrato explícito"]]}, {"type": "adverse", "situation": "disco cheio pelo slot", "expect": [["max_slot_wal_keep_size"]]}]
     },
     "database-testing": {
       "queries": [["testes do repositório usando banco real em contêiner", ["database-testing"]], ["test database migrations before production", ["database-testing"]], ["isolar os testes que mexem no banco", ["database-testing"]]],
-      "concepts": [["testcontainers"], ["contêiner", "container"], ["migração", "migration"], ["rollback"], ["fixture", "dados de teste"], ["isolamento", "isolation"], ["mock"], ["paralel"]]
+      "concepts": [["testcontainers"], ["contêiner", "container"], ["migração", "migration"], ["rollback"], ["fixture", "dados de teste"], ["isolamento", "isolation"], ["mock"], ["paralel"]],
+      "scenarios": [{"type": "success", "situation": "teste com banco real e rollback", "expect": [["testcontainers"], ["rollback"]]}, {"type": "failure", "situation": "passa no SQLite e falha no PostgreSQL", "expect": [["banco de teste diferente"]]}, {"type": "invalid", "situation": "esquema por dump separado", "expect": [["nunca por um dump"]]}, {"type": "ambiguous", "situation": "rollback ou banco por worker", "expect": [["por worker"]]}, {"type": "adverse", "situation": "testes dependem da ordem", "expect": [["dependem da ordem"]]}]
     },
     "locking-and-deadlocks": {
       "queries": [["deadlock detected no Postgres em horário de pico", ["locking-and-deadlocks"]], ["migration waits for a lock and blocks the whole table", ["locking-and-deadlocks"]], ["fila de jobs no banco com SELECT FOR UPDATE SKIP LOCKED", ["locking-and-deadlocks"]]],
-      "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]]
+      "concepts": [["deadlock"], ["lock_timeout"], ["pg_locks"], ["for update"], ["skip locked"], ["ordem", "order"], ["access exclusive"], ["advisory"]],
+      "scenarios": [{"type": "success", "situation": "ordem fixa de bloqueio", "expect": [["mesma ordem"], ["transações curtas"]]}, {"type": "failure", "situation": "deadlock recorrente", "expect": [["ordene por id"]]}, {"type": "invalid", "situation": "ALTER sem lock_timeout", "expect": [["lock_timeout"]]}, {"type": "ambiguous", "situation": "FOR UPDATE ou restrição", "expect": [["restrição no banco"]]}, {"type": "adverse", "situation": "job executado duas vezes", "expect": [["skip locked"]]}]
     },
     "user-interviews": {
       "queries": [["entrevistar clientes antes de construir a funcionalidade", ["user-interviews"]], ["write a discussion guide without leading questions", ["user-interviews"]], ["como recrutar participantes para pesquisa com usuários", ["user-interviews"]]],

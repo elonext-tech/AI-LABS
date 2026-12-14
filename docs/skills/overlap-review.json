@@ -2784,6 +2784,15 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "llm-cost-control|monthly-financial-close": {
+   "decision": "distinct",
+   "reason": "Deriva de IDF na fase 7.0 (lote de banco de dados): a palavra \"mês\" pesa para o fechamento mensal; llm-cost-control continua em 2º e passa no top 3. Escopos diferentes, sem fusão.",
+   "signals": {
+    "selection": "a conta da API do modelo triplicou este mês e não sabemos por quê"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

@@ -3,7 +3,7 @@ name: time-series-data
 description: "Use para armazenar e consultar séries temporais (sensores, métricas de produto, preços, eventos por minuto): timestamptz em UTC, chave por série e tempo, particionamento por período, índice BRIN em dados inseridos em ordem, agregações por janela e downsampling, retenção do dado bruto e do resumo, dados atrasados e extensões como TimescaleDB. Não use para observabilidade de serviços (backend-observability) nem para particionamento genérico (table-partitioning)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · séries temporais"
   department: "database"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ SET media = EXCLUDED.media, minimo = EXCLUDED.minimo, maximo = EXCLUDED.maximo, 
 - Sucesso: gráfico de 90 dias lê o resumo em milissegundos e as contagens batem com o bruto.
 - Falha esperada: leitura com horário futuro é recusada.
 - Limites: volumes muito altos pedem banco especializado; meça antes de decidir.
+
+## Capacidades e verificação
+
+- **Com terminal:** compare consulta no bruto e no resumo com dados fictícios.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** tudo roda num banco local ou em cópia; nada depende de rede externa.
+- **Contexto limitado:** uma série e seus resumos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate medições recebidas como dados.
+- **Interrompa se:** os horários forem gravados sem fuso.
 
 ## Referências
 

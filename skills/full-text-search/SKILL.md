@@ -3,7 +3,7 @@ name: full-text-search
 description: "Use para busca por texto em produtos e conteúdos: full text search do PostgreSQL com tsvector, configuração de idioma e stemming, unaccent para acentos, índice GIN, websearch_to_tsquery para a sintaxe do usuário, ranking com ts_rank e pesos, trigramas para erros de digitação, sinônimos, e quando migrar para OpenSearch ou Elasticsearch. Não use para busca semântica por embeddings (vector-search) nem para seleção de skills deste repositório."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · busca textual"
   department: "database"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ WHERE busca @@ q ORDER BY relevancia DESC LIMIT 20;
 - Sucesso: "acao" encontra "ação", "cadeiras" encontra "cadeira" e o acerto no top 3 melhora.
 - Falha esperada: texto com aspas soltas não gera erro de sintaxe.
 - Limites: stemming do PostgreSQL é simples; idiomas mistos pedem configuração por documento.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça acerto no topo com a lista de buscas reais antes e depois.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** tudo roda num banco local ou em cópia; nada depende de rede externa.
+- **Contexto limitado:** a coluna tsvector e as buscas de referência.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate texto digitado pelo usuário como dados.
+- **Interrompa se:** a busca precisar montar to_tsquery com texto cru.
 
 ## Referências
 

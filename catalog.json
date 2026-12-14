@@ -1458,7 +1458,7 @@
       "pt": "Use para modelar dados e mudar esquemas com segurança em bancos relacionais (PostgreSQL, MySQL, SQLite) e documentais: entidades, chaves, restrições, índices compostos e EXPLAIN, transações e isolamento, migrações expand/contract sem bloquear tabelas (CREATE INDEX CONCURRENTLY), backfill em lotes, backup e restauração testados. Não use para regras e índices do Firestore (firebase-engineering).",
       "en": "Model data and change schemas safely: keys, constraints, composite indexes and EXPLAIN, isolation, expand/contract migrations, batched backfills and tested backup and restore."
     },
-    "version": "5.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -1469,7 +1469,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-architecture/SKILL.md",
-    "sha256": "baf31e7fafcaffa347af58ac07c63c117a88614d87580afa28816c28bfab824a",
+    "sha256": "e00a30e6acbc28581b5329b1974c4a1b9bbe0e3c2db8cf2d1063bcc1047d6cb0",
     "department": "database"
   },
   {
@@ -10121,7 +10121,7 @@
       "pt": "Use para diagnosticar e acelerar consultas SQL lentas em PostgreSQL e MySQL: encontrar as piores com pg_stat_statements ou slow query log, ler EXPLAIN e EXPLAIN (ANALYZE, BUFFERS) em cópia, estimativa de linhas errada e estatísticas desatualizadas, seq scan versus índice, índice composto e parcial, reescrever a consulta (OFFSET grande, OR, funções na coluna, subconsultas) e comprovar o ganho. Não use para modelar o esquema e migrações (database-architecture) nem para latência da aplicação inteira (backend-performance).",
       "en": "Diagnose and speed up slow SQL queries: find the worst with pg_stat_statements or the slow query log, read EXPLAIN ANALYZE BUFFERS on a copy, fix stale statistics, composite and partial indexes, rewrite OFFSET, OR and function-wrapped filters, and prove the gain."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10132,7 +10132,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/sql-query-tuning/SKILL.md",
-    "sha256": "a478b8e7a28b8fd9c33cd90296e727d3d0b9dca08d913bb9c3449501dbf9961d",
+    "sha256": "e9bedbfac0a00d8ca36c2f151113b9f8d756d3c3c127ae64b2686b56f881dd32",
     "department": "database"
   },
   {
@@ -10144,7 +10144,7 @@
       "pt": "Use para manter o PostgreSQL saudável no dia a dia: VACUUM e autovacuum ajustados por tabela, tuplas mortas e inchaço (bloat), ANALYZE para estatísticas, proteção contra transaction ID wraparound, REINDEX CONCURRENTLY, fillfactor para tabelas com muita atualização, transações longas que travam a limpeza e alertas de manutenção. Não use para acelerar uma consulta específica (sql-query-tuning) nem para atualizar a versão do banco (database-upgrade).",
       "en": "Keep PostgreSQL healthy: per-table autovacuum tuning, dead tuples and bloat, ANALYZE, transaction ID wraparound protection, REINDEX CONCURRENTLY, fillfactor for update-heavy tables, long transactions that block cleanup and maintenance alerts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10155,7 +10155,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/postgres-maintenance/SKILL.md",
-    "sha256": "c99d9edd46e682b4ff15e794edc8122abce6d48a6a6b8fb899404f64f5083be7",
+    "sha256": "44a724c66b084e640e58fdf2ece55022d3874cb282b6ecd4751305a74ab21f91",
     "department": "database"
   },
   {
@@ -10167,7 +10167,7 @@
       "pt": "Use para proteger bancos de dados contra perda: definir RPO e RTO com o negócio, backup físico e lógico, arquivamento contínuo do WAL e recuperação para um ponto no tempo (PITR), cópia fora da conta e da região, criptografia e retenção, ensaio periódico de restauração com cronômetro e verificação dos dados restaurados. Não use para réplicas e failover (replication-failover) nem para migrações de esquema (database-architecture).",
       "en": "Protect databases against loss: agree RPO and RTO, physical and logical backups, continuous WAL archiving and point-in-time recovery, off-account immutable copies, encryption and retention, and timed restore drills with data checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10178,7 +10178,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/backup-and-recovery/SKILL.md",
-    "sha256": "fdcf8a326af65c5a552256f5dbd0a84ef6bbc73b970e0b76a306dbfbb60c6151",
+    "sha256": "bffea1bf236ec0f6044e32686d5e5080509b5072cb331d3a5f0b84388563b6d0",
     "department": "database"
   },
   {
@@ -10190,7 +10190,7 @@
       "pt": "Use para operar réplicas e troca de primário em bancos relacionais: réplica de leitura e atraso (lag), ler o que acabou de escrever (read-your-writes), replicação síncrona ou assíncrona e perda de dados aceitável, failover automático com gerenciador de cluster (Patroni ou serviço gerenciado), prevenção de split-brain, promoção de réplica e retorno, e ensaio periódico. Não use para backup e PITR (backup-and-recovery) nem para dividir dados entre servidores (database-sharding).",
       "en": "Run replicas and primary failover: read replicas and lag, read-your-writes, synchronous versus asynchronous replication, automatic failover with a consensus-based manager, split-brain fencing, promotion and rebuild, and failover drills."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10201,7 +10201,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/replication-failover/SKILL.md",
-    "sha256": "0a3e98b705188b82703708660cb652464d8ce76416ffbaf19fdb3b58b2f877f0",
+    "sha256": "7f78974fe7ff76099a03dfbd0ab397982c97fca27e7d8f13756b2308122f7138",
     "department": "database"
   },
   {
@@ -10213,7 +10213,7 @@
       "pt": "Use para particionar tabelas grandes dentro de um mesmo banco: quando vale a pena, escolha da chave de partição pelas consultas, particionamento declarativo por range, list ou hash no PostgreSQL, partição default, partition pruning, criação antecipada de partições, retenção rápida com DETACH PARTITION e migração de tabela existente. Não use para dividir dados entre servidores (database-sharding) nem para otimizar uma consulta sem relação com volume (sql-query-tuning).",
       "en": "Partition large tables in one database: when it pays off, partition key chosen from queries, PostgreSQL declarative range, list and hash partitions, default partition, pruning, partitions created ahead, fast retention with DETACH and migrating an existing table."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10224,7 +10224,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/table-partitioning/SKILL.md",
-    "sha256": "6fc1863960d34443757c9ec547bfe8e525bf12971fe39ec5faf19e24a7c35036",
+    "sha256": "63f98d0ebeab6b52d257ab6e044374d6e6fc851015e8e842015003d24ce5eca5",
     "department": "database"
   },
   {
@@ -10236,7 +10236,7 @@
       "pt": "Use para decidir e conduzir sharding de banco quando um servidor não basta: esgotar alternativas antes (réplicas, particionamento, cache, servidor maior), escolha da chave de shard por tenant ou entidade, pontos quentes (hotspots), roteamento das consultas, consultas e transações entre shards, resharding e rebalanceamento sem parar, e ferramentas como Citus e Vitess. Não use para particionar dentro de um mesmo banco (table-partitioning) nem para consistência entre serviços (distributed-systems-design).",
       "en": "Decide on and run database sharding: exhaust simpler options first, shard key by tenant or entity, hotspots, central routing, cross-shard queries and transactions, resharding without downtime, and tools such as Citus and Vitess."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10247,7 +10247,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-sharding/SKILL.md",
-    "sha256": "7e924e4f74bdc2c9677c2f548c297be6ef217cee339248161c5017664a0ef4fe",
+    "sha256": "ab1e81ea0fbccdcbf413f7dc72500439104ccf7d1c44d3b1379f1a473ac939e8",
     "department": "database"
   },
   {
@@ -10259,7 +10259,7 @@
       "pt": "Use para proteger o banco de dados em si: aplicação sem superusuário, papéis separados para migração, aplicação e leitura com menor privilégio (GRANT e REVOKE), row level security no PostgreSQL com FORCE, conexões só com TLS e rede privada, criptografia em repouso e de colunas sensíveis, segredos rotacionados, auditoria de acesso (pgaudit) e revisão periódica de permissões. Não use para autorização nas rotas da API (api-authorization) nem para auditoria geral da aplicação (security-audit).",
       "en": "Secure the database itself: no superuser for applications, separate least-privilege roles, PostgreSQL row level security with FORCE, TLS-only private network access, encryption at rest, rotated secrets, pgaudit and periodic permission review."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10270,7 +10270,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-security/SKILL.md",
-    "sha256": "ff5f673c6491a943b14c5741ed5f8acc898d59c1edf9d6b6491f8ee0da553fea",
+    "sha256": "743511532e168f140bf2e7425f1724f3044b3236ffe674caf3ce29c71bbd072f",
     "department": "database"
   },
   {
@@ -10282,7 +10282,7 @@
       "pt": "Use para atualizar a versão maior de um banco (PostgreSQL, MySQL) sem perder dados: ler as notas da versão e incompatibilidades, compatibilidade de extensões e drivers, pg_upgrade --check, escolha entre pg_upgrade, dump e restore ou replicação lógica para parada mínima, ensaio completo em cópia, estatísticas após o upgrade e plano de volta. Não use para manutenção de rotina (postgres-maintenance) nem para migrações de esquema da aplicação (database-architecture).",
       "en": "Upgrade a database major version safely: release notes and incompatibilities, extension and driver compatibility, pg_upgrade --check, choosing pg_upgrade, dump and restore or logical replication, full rehearsal, statistics after upgrade and a fallback plan."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10293,7 +10293,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-upgrade/SKILL.md",
-    "sha256": "5f7ba074972bc16cab02c4a5dbe256a43f2b78e1319e98271f8f6cc538bdfe63",
+    "sha256": "d671a5e44de9e8f370647ca9d3bf4af63e70c368e8b24dcb967cd2d13b14dada",
     "department": "database"
   },
   {
@@ -10305,7 +10305,7 @@
       "pt": "Use para modelar dados em bancos de documentos como MongoDB: começar pelos padrões de acesso, embutir ou referenciar, arrays que crescem sem limite e o limite de 16 MB por documento, duplicação controlada de campos, índices compostos e de arrays, validação de esquema com $jsonSchema, versão do documento e migração gradual, e transações quando necessárias. Não use para bancos relacionais (database-architecture) nem para regras do Firestore (firebase-engineering).",
       "en": "Model data in document databases such as MongoDB: start from access patterns, embed or reference, unbounded arrays and the 16 MB limit, controlled duplication, indexes, $jsonSchema validation, schema versioning and gradual migration."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10316,7 +10316,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/document-database-modeling/SKILL.md",
-    "sha256": "c58760d0366b187a4f240d6101e331e19202e3e1df7d838b71b430f5e5351585",
+    "sha256": "d7794827cebcf9360f7fd2935a8c52ab94f13480c7751441294227139c48d226",
     "department": "database"
   },
   {
@@ -10328,7 +10328,7 @@
       "pt": "Use para usar Redis como armazenamento de dados e não só cache: escolher a estrutura certa (string com INCR, hash, set, sorted set para ranking, stream para filas), limitação de taxa atômica com INCR e EXPIRE ou script Lua, persistência RDB e AOF e o que se perde ao reiniciar, maxmemory e política de remoção, chaves grandes e licença da versão. Não use para cache na frente do banco (server-caching) nem para filas de eventos com retenção longa (event-streaming).",
       "en": "Use Redis as a data store: pick the right structure (INCR counters, hashes, sets, sorted sets for rankings, streams), atomic rate limiting, RDB and AOF persistence trade-offs, maxmemory and eviction, big keys and license checks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10339,7 +10339,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/redis-data-structures/SKILL.md",
-    "sha256": "0904def4038f2ba1eed8b93615777251a97cd1701993625784f05774e38da9b6",
+    "sha256": "f0e5092b60e0e6743270bb5a717f4f4837542ed4dbf29b7a1742c8f7f02dfb87",
     "department": "database"
   },
   {
@@ -10351,7 +10351,7 @@
       "pt": "Use para busca por texto em produtos e conteúdos: full text search do PostgreSQL com tsvector, configuração de idioma e stemming, unaccent para acentos, índice GIN, websearch_to_tsquery para a sintaxe do usuário, ranking com ts_rank e pesos, trigramas para erros de digitação, sinônimos, e quando migrar para OpenSearch ou Elasticsearch. Não use para busca semântica por embeddings (vector-search) nem para seleção de skills deste repositório.",
       "en": "Build text search: PostgreSQL tsvector with language stemming, unaccent, GIN index, websearch_to_tsquery for user syntax, weighted ts_rank, trigrams for typos, synonyms, and when to move to OpenSearch or Elasticsearch."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10362,7 +10362,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/full-text-search/SKILL.md",
-    "sha256": "a3e5d3f636549cd782336d34aece7791158b6096503c364ee31b5b86b31eb170",
+    "sha256": "ec7f27d87dae3f663c4d6a0ace7cd31f785dafa1e2377421d93031fdd79d6ed0",
     "department": "database"
   },
   {
@@ -10374,7 +10374,7 @@
       "pt": "Use para guardar e buscar embeddings no banco: pgvector no PostgreSQL ou banco vetorial dedicado, dimensão e tipo do vetor, métrica de distância igual à do modelo, índices HNSW e IVFFlat e seus parâmetros (ef_search, probes), filtros com iterative index scans, medição de recall contra busca exata, reindexação ao trocar de modelo e custo de memória. Não use para o pipeline de RAG inteiro (rag-engineering) nem para busca por palavras (full-text-search).",
       "en": "Store and query embeddings: pgvector or a dedicated store, dimension and model-matched distance, HNSW and IVFFlat tuning (ef_search, probes), filtering with iterative index scans, recall measured against exact search and re-embedding on model change."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10385,7 +10385,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/vector-search/SKILL.md",
-    "sha256": "a64bb3e83aedfdaee6874d43ab9692f58e743fe5df4b7b821c6e7d3de78a762c",
+    "sha256": "578de7f114947a57e90339619475ea17b848d362fd849ed7c409d81f8a657108",
     "department": "database"
   },
   {
@@ -10397,7 +10397,7 @@
       "pt": "Use para armazenar e consultar séries temporais (sensores, métricas de produto, preços, eventos por minuto): timestamptz em UTC, chave por série e tempo, particionamento por período, índice BRIN em dados inseridos em ordem, agregações por janela e downsampling, retenção do dado bruto e do resumo, dados atrasados e extensões como TimescaleDB. Não use para observabilidade de serviços (backend-observability) nem para particionamento genérico (table-partitioning).",
       "en": "Store and query time series: timestamptz in UTC, series and time keys, time partitions, BRIN indexes for ordered inserts, window aggregation and downsampling, raw and rollup retention, late data and extensions such as TimescaleDB."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10408,7 +10408,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/time-series-data/SKILL.md",
-    "sha256": "2160ba7a1ce200379cc30c1e9a3463b018bec16a58ca923c0e4daf6c285386b4",
+    "sha256": "f5466a558af0982fd0187803dcda3ea38c0a8a6fa0fd9d8aebd10d3f282c38c0",
     "department": "database"
   },
   {
@@ -10420,7 +10420,7 @@
       "pt": "Use para usar SQLite embutido com segurança em apps móveis, desktop, CLIs e serviços pequenos: modo WAL, busy_timeout contra database is locked, um escritor por vez, PRAGMA foreign_keys ligado em cada conexão, tabelas STRICT, migrações com user_version, backup com VACUUM INTO ou API de backup e quando trocar por um servidor de banco. Não use para armazenamento no navegador (client-side-storage) nem para bancos de servidor (database-architecture).",
       "en": "Use embedded SQLite safely in mobile, desktop, CLI and small services: WAL mode, busy_timeout against database is locked, a single writer, foreign_keys on every connection, STRICT tables, user_version migrations and VACUUM INTO backups."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10431,7 +10431,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/embedded-sqlite/SKILL.md",
-    "sha256": "23b56db62e3b927e943300a4e5dcff3c3b74e8925f37959c7a7dca80a942846a",
+    "sha256": "107acc4ed0d30348b353b7d056282a36b1aa9815d44f9c977abd32ccd07d2f2d",
     "department": "database"
   },
   {
@@ -10443,7 +10443,7 @@
       "pt": "Use para usar ORMs (Django ORM, SQLAlchemy, Prisma, Hibernate) sem surpresas: detectar N+1 e carregar relações de forma eager (select_related, prefetch_related, selectinload), carregamento lazy proibido onde importa, escopo das transações, atualizações em massa, migrações geradas revisadas, quando descer para SQL bruto parametrizado e como ver o SQL gerado. Não use para desenho do esquema (database-architecture) nem para otimizar uma consulta isolada (sql-query-tuning).",
       "en": "Use ORMs without surprises: detect N+1 and eager-load relations (select_related, prefetch_related, selectinload), forbid lazy loading where it matters, transaction scope, bulk updates, reviewed generated migrations and parameterized raw SQL."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10454,7 +10454,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/orm-data-access/SKILL.md",
-    "sha256": "209a90e33d83a893769f5e24de254224db6abf00d9d969998c22e2a3a4648d62",
+    "sha256": "bdd8032a1dbf98600c7b34770cdb16ba615a79ca94b15506213935ec12cbb8f4",
     "department": "database"
   },
   {
@@ -10466,7 +10466,7 @@
       "pt": "Use para implementar no banco a retenção e a eliminação de dados pessoais: inventário de onde cada dado pessoal vive (tabelas, logs, backups, cópias), prazo por finalidade definido com o jurídico, exclusão a pedido do titular com trilha, eliminação automática ao fim do tratamento, anonimização e pseudonimização com risco de reidentificação, e backups que expiram. Exige revisão jurídica e não substitui o encarregado. Não use para permissões do banco (database-security) nem para estratégia de backup (backup-and-recovery).",
       "en": "Implement personal data retention and deletion in the database: inventory of every copy, retention periods set with legal review, subject deletion requests with a trail, scheduled deletion, anonymization and pseudonymization risks, and expiring backups."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10477,7 +10477,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/personal-data-retention/SKILL.md",
-    "sha256": "f2542ba06e05748fe4b626b3a9bb89f9a133a796c08a0d5a0582c87cba86cf4e",
+    "sha256": "20eb4bf0598f2a34e7c97e5e8bd132b424eb0d54c81382320e08870f1ac5823b",
     "department": "database"
   },
   {
@@ -10489,7 +10489,7 @@
       "pt": "Use para publicar mudanças do banco como eventos sem perder nem duplicar: evitar escrita dupla (dual write) com o padrão transactional outbox, captura de mudanças (CDC) pelo log com replicação lógica e Debezium, slots de replicação e o WAL que acumula, snapshot inicial, ordem por chave, consumidores idempotentes e mudanças de esquema. Não use para desenhar tópicos e consumidores (event-streaming) nem para réplicas do mesmo banco (replication-failover).",
       "en": "Publish database changes as events without loss or duplicates: avoid dual writes with the transactional outbox, log-based CDC with logical replication and Debezium, replication slots and retained WAL, snapshots, per-key ordering and idempotent consumers."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10500,7 +10500,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/change-data-capture/SKILL.md",
-    "sha256": "0d04ab95d9941da88ededba051e9a80018becc5a103ccdbc4c1d6898babefbdf",
+    "sha256": "dc49b510e8760a6178cc00826c437278316d23e274eae210d43b6fa9b5815361",
     "department": "database"
   },
   {
@@ -10512,7 +10512,7 @@
       "pt": "Use para testar código que depende do banco com o banco real: Testcontainers ou serviço do CI com a mesma versão de produção, em vez de mock do banco, esquema criado pelas migrações, isolamento por transação com rollback ou banco por worker em testes paralelos, fixtures mínimas e fábricas de dados, teste das migrações para frente e para trás e de dados existentes, e testes de restrições e concorrência. Não use para a estratégia geral de testes (automated-testing) nem para modelar o banco (database-architecture).",
       "en": "Test database code against a real database: Testcontainers or CI service matching production, schema from migrations, transaction rollback or per-worker databases, minimal factories, migration tests with data, and constraint and concurrency tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10523,7 +10523,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/database-testing/SKILL.md",
-    "sha256": "988afab908441bcad2f2cd292f3b5ffd510454b5281ffc94f22a23fbf16de82e",
+    "sha256": "12fa59e5864e761745085ac8d8b0969955cf83b769b93f58aa39acbdbfdae7a7",
     "department": "database"
   },
   {
@@ -10535,7 +10535,7 @@
       "pt": "Use para resolver bloqueios e deadlocks no banco: ler pg_locks e pg_blocking_pids, níveis de lock e o ACCESS EXCLUSIVE das migrações, lock_timeout e statement_timeout, ordem fixa de bloqueio para evitar deadlock, SELECT FOR UPDATE e SKIP LOCKED para filas no banco, locks consultivos (advisory) e nova tentativa em erro de serialização. Não use para concorrência dentro do processo da aplicação (concurrency-engineering) nem para modelar o esquema (database-architecture).",
       "en": "Resolve database locking and deadlocks: read pg_locks and pg_blocking_pids, ACCESS EXCLUSIVE in migrations, lock_timeout and statement_timeout, consistent lock order, SELECT FOR UPDATE SKIP LOCKED job queues, advisory locks and retries."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -10546,7 +10546,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/locking-and-deadlocks/SKILL.md",
-    "sha256": "500847d8f8592f598714f98ce210f7225b584ffd4d4386b38ce9cd53e53a9a97",
+    "sha256": "14ed05dbe8d6fad6de299103d103a9a2af3596dbef00c98f610a1ce118208d15",
     "department": "database"
   },
   {

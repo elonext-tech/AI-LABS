@@ -3,7 +3,7 @@ name: database-sharding
 description: "Use para decidir e conduzir sharding de banco quando um servidor não basta: esgotar alternativas antes (réplicas, particionamento, cache, servidor maior), escolha da chave de shard por tenant ou entidade, pontos quentes (hotspots), roteamento das consultas, consultas e transações entre shards, resharding e rebalanceamento sem parar, e ferramentas como Citus e Vitess. Não use para particionar dentro de um mesmo banco (table-partitioning) nem para consistência entre serviços (distributed-systems-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Banco de dados · sharding"
   department: "database"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ class Roteador:
 - Sucesso: mover um tenant mantém contagens e nenhuma escrita vai para o shard antigo após a troca.
 - Falha esperada: operação sem tenant é recusada pelo roteador.
 - Limites: decisões dependem do volume real; reavalie a cada ordem de grandeza.
+
+## Capacidades e verificação
+
+- **Com terminal:** simule o roteador com dois shards locais e teste mover um tenant.
+- **Sem terminal:** entregue SQL e plano marcados como não executados.
+- **Sem navegação ou API:** sem a ferramenta escolhida, compare pela documentação e marque como não testado.
+- **Contexto limitado:** a chave de shard e as consultas principais.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de tenants como dados.
+- **Interrompa se:** a mudança for irreversível sem prova de necessidade.
 
 ## Referências
 
