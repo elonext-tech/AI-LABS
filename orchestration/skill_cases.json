@@ -1292,6 +1292,82 @@
     "digital-credentials": {
       "queries": [["emitir certificado digital verificável para quem concluiu o curso", ["digital-credentials"]], ["Open Badges 3.0 verifiable credentials for course completion", ["digital-credentials"]], ["certificados em PDF falsificados circulando", ["digital-credentials"]]],
       "concepts": [["certificado", "certificate"], ["open badges"], ["credencial verificável", "verifiable credential"], ["emissor", "issuer"], ["assinatura", "signature"], ["revogação", "revocation"], ["critério", "criteria"], ["evidência", "evidence"]]
+    },
+    "technical-seo": {
+      "queries": [["o Google não indexa as páginas novas do site", ["technical-seo"]], ["fix crawling and indexing with canonical tags and sitemaps", ["technical-seo"]], ["páginas duplicadas competindo na busca", ["technical-seo"]]],
+      "concepts": [["indexa", "index"], ["rastreamento", "crawl"], ["canonical"], ["sitemap"], ["robots"], ["search console"], ["redirecionamento", "redirect"], ["status"]]
+    },
+    "keyword-search-intent": {
+      "queries": [["descobrir o que as pessoas pesquisam antes de escrever o artigo", ["keyword-search-intent"]], ["keyword research by search intent and volume", ["keyword-search-intent"]], ["qual palavra-chave usar no título da página do produto", ["keyword-search-intent"]]],
+      "concepts": [["palavra-chave", "keyword"], ["intenção", "intent"], ["volume"], ["cauda longa", "long tail"], ["concorrência", "competition"], ["agrupamento", "cluster"], ["keyword planner"], ["resultado da busca", "search result"]]
+    },
+    "structured-data-markup": {
+      "queries": [["mostrar estrelas e preço no resultado do Google", ["structured-data-markup"]], ["add schema.org JSON-LD for rich results", ["structured-data-markup"]], ["validar dados estruturados de receita e produto", ["structured-data-markup"]]],
+      "concepts": [["dados estruturados", "structured data"], ["schema.org"], ["json-ld"], ["resultado avançado", "rich result"], ["teste de pesquisa aprimorada", "rich results test"], ["product"], ["propriedade", "property"], ["visível", "visible"]]
+    },
+    "local-seo": {
+      "queries": [["minha loja não aparece no mapa quando buscam perto de mim", ["local-seo"]], ["Google Business Profile optimization for local ranking", ["local-seo"]], ["cadastrar a empresa com endereço e horário no Google Maps", ["local-seo"]]],
+      "concepts": [["perfil da empresa", "business profile"], ["local"], ["categoria", "category"], ["endereço", "address"], ["horário", "hours"], ["avaliações", "reviews"], ["proximidade", "distance"], ["relevância", "relevance"]]
+    },
+    "ga4-analytics": {
+      "queries": [["configurar eventos de conversão no Google Analytics", ["ga4-analytics"]], ["GA4 key events and recommended events setup", ["ga4-analytics"]], ["o relatório mostra vendas duplicadas no analytics", ["ga4-analytics"]]],
+      "concepts": [["ga4", "google analytics"], ["evento", "event"], ["evento principal", "key event"], ["parâmetro", "parameter"], ["conversão", "conversion"], ["debugview"], ["consentimento", "consent"], ["relatório", "report"]]
+    },
+    "utm-campaign-tracking": {
+      "queries": [["saber de qual post veio cada venda", ["utm-campaign-tracking"]], ["UTM parameters naming convention for campaigns", ["utm-campaign-tracking"]], ["links da campanha aparecem como tráfego direto", ["utm-campaign-tracking"]]],
+      "concepts": [["utm"], ["utm_source"], ["utm_medium"], ["utm_campaign"], ["padrão de nomes", "naming convention"], ["origem", "source"], ["mídia", "medium"], ["direto", "direct"]]
+    },
+    "email-deliverability": {
+      "queries": [["os e-mails da empresa caem na caixa de spam", ["email-deliverability"]], ["SPF DKIM DMARC setup for bulk senders", ["email-deliverability"]], ["o Gmail passou a recusar nossos disparos", ["email-deliverability"]]],
+      "concepts": [["entregabilidade", "deliverab"], ["spf"], ["dkim"], ["dmarc"], ["spam"], ["descadastro", "unsubscribe"], ["reputação", "reputation"], ["postmaster"]]
+    },
+    "lifecycle-email": {
+      "queries": [["montar sequência de e-mails de boas-vindas para novos clientes", ["lifecycle-email"]], ["onboarding and win-back email automation flows", ["lifecycle-email"]], ["cliente comprou uma vez e nunca mais voltou", ["lifecycle-email"]]],
+      "concepts": [["ciclo de vida", "lifecycle"], ["boas-vindas", "welcome"], ["sequência", "sequence"], ["gatilho", "trigger"], ["segmento", "segment"], ["reativação", "win-back"], ["frequência", "frequency"], ["teste", "test"]]
+    },
+    "social-media-calendar": {
+      "queries": [["planejar posts do Instagram do mês", ["social-media-calendar"]], ["social media content calendar with formats and cadence", ["social-media-calendar"]], ["a marca posta sem constância e o engajamento caiu", ["social-media-calendar"]]],
+      "concepts": [["calendário", "calendar"], ["rede social", "social media"], ["pilar", "pillar"], ["formato", "format"], ["frequência", "cadence"], ["engajamento", "engagement"], ["aprovação", "approval"], ["comunidade", "community"]]
+    },
+    "search-ads": {
+      "queries": [["criar campanha no Google Ads para aparecer nas buscas", ["search-ads"]], ["search campaign with keyword match types and negative keywords", ["search-ads"]], ["gastamos muito em cliques que não viram venda", ["search-ads"]]],
+      "concepts": [["google ads"], ["campanha de pesquisa", "search campaign"], ["correspondência", "match type"], ["palavra-chave negativa", "negative keyword"], ["índice de qualidade", "quality score"], ["lance", "bid"], ["orçamento", "budget"], ["anúncio responsivo", "responsive search ad"]]
+    },
+    "social-ads": {
+      "queries": [["impulsionar anúncio no Instagram e Facebook", ["social-ads"]], ["Meta ads campaign objective, audience and creative testing", ["social-ads"]], ["o anúncio foi reprovado pela política da plataforma", ["social-ads"]]],
+      "concepts": [["meta"], ["objetivo", "objective"], ["público", "audience"], ["criativo", "creative"], ["conjunto de anúncios", "ad set"], ["pixel"], ["frequência", "frequency"], ["política", "policy"]]
+    },
+    "conversion-rate-optimization": {
+      "queries": [["muita visita na página e pouca gente compra", ["conversion-rate-optimization"]], ["A/B test a landing page to improve conversion rate", ["conversion-rate-optimization"]], ["qual versão do botão converte mais", ["conversion-rate-optimization"]]],
+      "concepts": [["taxa de conversão", "conversion rate"], ["teste a/b", "a/b test"], ["hipótese", "hypothesis"], ["amostra", "sample"], ["significância", "significance"], ["funil", "funnel"], ["fricção", "friction"], ["variante", "variant"]]
+    },
+    "marketing-consent": {
+      "queries": [["banner de cookies do site está certo pela LGPD", ["marketing-consent"]], ["consent for marketing cookies and email opt-in", ["marketing-consent"]], ["podemos mandar promoção para quem só fez cadastro", ["marketing-consent"]]],
+      "concepts": [["consentimento", "consent"], ["cookie"], ["opt-in"], ["lgpd"], ["finalidade", "purpose"], ["revogar", "withdraw"], ["registro", "record"], ["anpd"]]
+    },
+    "brand-voice": {
+      "queries": [["definir o tom de voz da marca", ["brand-voice"]], ["brand voice and tone guidelines for writers", ["brand-voice"]], ["cada pessoa escreve os posts de um jeito diferente", ["brand-voice"]]],
+      "concepts": [["voz", "voice"], ["tom", "tone"], ["marca", "brand"], ["guia", "guide"], ["exemplo", "example"], ["evite", "avoid"], ["público", "audience"], ["consistência", "consisten"]]
+    },
+    "content-strategy": {
+      "queries": [["decidir que conteúdos o blog deve ter no próximo trimestre", ["content-strategy"]], ["content strategy with pillars, audit and editorial calendar", ["content-strategy"]], ["o site tem centenas de artigos velhos e ninguém lê", ["content-strategy"]]],
+      "concepts": [["estratégia de conteúdo", "content strategy"], ["auditoria", "audit"], ["pilar", "pillar"], ["calendário editorial", "editorial calendar"], ["público", "audience"], ["necessidade", "need"], ["atualizar", "update"], ["métrica", "metric"]]
+    },
+    "influencer-marketing": {
+      "queries": [["contratar influenciador para divulgar o produto", ["influencer-marketing"]], ["influencer partnership with clear ad disclosure", ["influencer-marketing"]], ["o post patrocinado precisa dizer que é publicidade", ["influencer-marketing"]]],
+      "concepts": [["influenciador", "influencer"], ["publicidade", "advertising"], ["identificação", "disclos"], ["contrato", "contract"], ["conar"], ["ftc"], ["briefing", "brief"], ["resultado", "result"]]
+    },
+    "press-relations": {
+      "queries": [["escrever release para a imprensa sobre o lançamento", ["press-relations"]], ["press release and media relations for a product launch", ["press-relations"]], ["um jornalista pediu entrevista com o fundador", ["press-relations"]]],
+      "concepts": [["release", "press release"], ["imprensa", "press"], ["jornalista", "journalist"], ["porta-voz", "spokesperson"], ["embargo"], ["lide", "lead"], ["fato", "fact"], ["contato", "contact"]]
+    },
+    "marketing-attribution": {
+      "queries": [["quanto custa conquistar cada cliente", ["marketing-attribution"]], ["marketing attribution model and customer acquisition cost", ["marketing-attribution"]], ["qual canal de marketing traz mais retorno", ["marketing-attribution"]]],
+      "concepts": [["atribuição", "attribution"], ["custo de aquisição", "acquisition cost"], ["cac"], ["ltv", "lifetime value"], ["canal", "channel"], ["retorno", "return"], ["incremental"], ["modelo", "model"]]
+    },
+    "online-reviews": {
+      "queries": [["responder avaliação negativa no Google", ["online-reviews"]], ["manage customer reviews and reputation without fake reviews", ["online-reviews"]], ["pedir para os clientes avaliarem a loja", ["online-reviews"]]],
+      "concepts": [["avaliação", "review"], ["reputação", "reputation"], ["resposta", "respon"], ["falsa", "fake"], ["incentivo", "incentive"], ["política", "policy"], ["cliente", "customer"], ["denúncia", "report"]]
     }
   }
 }

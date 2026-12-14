@@ -77,7 +77,8 @@ OFFICIAL = re.compile(r'https://(?:[\w-]+\.)*(?:w3\.org|developer\.mozilla\.org|
                       r'nbme\.org|vanderbilt\.edu|aacu\.org|educationendowmentfoundation\.org\.uk|ies\.ed\.gov|'
                       r'udlguidelines\.cast\.org|cast\.org|docs\.moodle\.org|github\.com/adlnet|github\.com/AICC|adlnet\.gov|'
                       r'1edtech\.org|imsglobal\.org|solaresearch\.org|studentprivacy\.ed\.gov|pblworks\.org|'
-                      r'academicintegrity\.org|unesco\.org|opm\.gov|kirkpatrickpartners\.com)\S*')
+                      r'academicintegrity\.org|unesco\.org|opm\.gov|kirkpatrickpartners\.com|'
+                      r'ftc\.gov|conar\.org\.br|facebook\.com/business|styleguide\.mailchimp\.com)\S*')
 PROVIDER_SPECIFIC = re.compile(r'\b(?:TodoWrite|apply_patch|Bash tool|Read tool|Edit tool|'
                                r'\$ARGUMENTS|allowed-tools)\b')
 TOKEN = re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|'

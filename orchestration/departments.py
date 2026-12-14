@@ -60,12 +60,17 @@ def summary():
     return rows
 
 
-def route(query, ratio=0.5, limit=5, per_department=3):
+def route(query, ratio=0.52, limit=5, per_department=3):
     """Departments a task needs, strongest first.
 
     limit went from 4 to 5 in batch 11 (2026-12-14), when 11 of 20 departments
     had skills: chosen on dev and holdout3, checked on holdout6 to holdout8
     (holdout8 written first); the average list stays below 3.5 departments.
+    ratio went from 0.5 to 0.52 in batch 17 (2026-12-14), when 17 departments
+    pushed the average list to 3.55: the smallest ratio that keeps it under 3.5
+    with no loss on dev and holdout3, out of 17 variants (ratio, limit, score
+    gap, two-skill average, minimum matched terms); checked on the other splits
+    and on holdout11, written first.
 
     A department joins when its best skill scores at least ``ratio`` of the
     best skill overall. ``multi`` is True when more than one department joins,
