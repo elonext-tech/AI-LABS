@@ -944,6 +944,82 @@
     "media-device-management": {
       "queries": [["usuário não consegue escolher o microfone certo", ["media-device-management"]], ["handle camera and microphone permissions and device changes with getUserMedia", ["media-device-management"]], ["fone bluetooth conectado no meio da chamada não é usado", ["media-device-management"]]],
       "concepts": [["getusermedia"], ["enumeratedevices"], ["devicechange"], ["permissão", "permission"], ["deviceid"], ["mudo", "mute"], ["constraints"], ["prévia", "preview"]]
+    },
+    "game-design-fundamentals": {
+      "queries": [["o jogo não tem graça depois de dez minutos", ["game-design-fundamentals"]], ["define the core loop and mechanics in a game design document", ["game-design-fundamentals"]], ["ideia de jogo e não sei por onde começar o projeto", ["game-design-fundamentals"]]],
+      "concepts": [["loop principal", "core loop"], ["mecânica", "mechanic"], ["documento de design", "design document"], ["protótipo", "prototype"], ["objetivo", "goal"], ["recompensa", "reward"], ["escopo", "scope"], ["pilares", "pillars"]]
+    },
+    "unity-engineering": {
+      "queries": [["projeto Unity lento e cheio de scripts no Update", ["unity-engineering"]], ["Unity ScriptableObjects, prefabs and assembly definitions", ["unity-engineering"]], ["organizar cenas e prefabs no Unity", ["unity-engineering"]]],
+      "concepts": [["monobehaviour"], ["prefab"], ["scriptableobject"], ["update"], ["addressables"], ["assembly definition"], ["profiler"], ["cena", "scene"]]
+    },
+    "godot-engineering": {
+      "queries": [["jogo 2D no Godot com GDScript", ["godot-engineering"]], ["Godot scenes, nodes and signals architecture", ["godot-engineering"]], ["exportar o jogo do Godot para web e celular", ["godot-engineering"]]],
+      "concepts": [["gdscript"], ["nó", "node"], ["cena", "scene"], ["sinal", "signal"], ["autoload"], ["_physics_process"], ["exportar", "export"], ["recurso", "resource"]]
+    },
+    "unreal-engineering": {
+      "queries": [["Blueprint do Unreal virou um espaguete", ["unreal-engineering"]], ["Unreal Engine C++ gameplay framework and Blueprints", ["unreal-engineering"]], ["empacotar o projeto Unreal para PC", ["unreal-engineering"]]],
+      "concepts": [["blueprint"], ["c++"], ["actor"], ["gameplay framework"], ["gamemode"], ["uproperty"], ["empacotar", "packag"], ["unreal insights"]]
+    },
+    "web-game-engines": {
+      "queries": [["fazer um jogo 2D que roda no navegador com Phaser", ["web-game-engines"]], ["choose between Phaser, PixiJS and a custom canvas engine", ["web-game-engines"]], ["jogo de navegador trava no celular", ["web-game-engines"]]],
+      "concepts": [["phaser"], ["pixijs"], ["sprite"], ["atlas"], ["webgl"], ["canvas"], ["carregamento", "loading"], ["toque", "touch"]]
+    },
+    "ecs-architecture": {
+      "queries": [["herança de classes do jogo ficou impossível de manter", ["ecs-architecture"]], ["entity component system with systems and queries", ["ecs-architecture"]], ["milhares de unidades na tela ao mesmo tempo", ["ecs-architecture"]]],
+      "concepts": [["entidade", "entity"], ["componente", "component"], ["sistema", "system"], ["consulta", "query"], ["composição", "composition"], ["dados contíguos", "cache"], ["arquétipo", "archetype"], ["ordem", "order"]]
+    },
+    "game-physics-collision": {
+      "queries": [["personagem atravessa a parede quando corre rápido", ["game-physics-collision"]], ["collision detection broadphase and continuous collision", ["game-physics-collision"]], ["física do jogo instável e objetos tremendo", ["game-physics-collision"]]],
+      "concepts": [["colisão", "collision"], ["broadphase"], ["aabb"], ["passo fixo", "fixed timestep"], ["tunelamento", "tunneling"], ["camada", "layer"], ["corpo rígido", "rigidbody"], ["trigger"]]
+    },
+    "multiplayer-netcode": {
+      "queries": [["jogo online com lag e personagem teleportando", ["multiplayer-netcode"]], ["client-side prediction and server reconciliation", ["multiplayer-netcode"]], ["jogadores trapaceando no multiplayer", ["multiplayer-netcode"]]],
+      "concepts": [["servidor autoritativo", "authoritative server"], ["predição", "prediction"], ["reconciliação", "reconciliation"], ["interpolação", "interpolation"], ["compensação de lag", "lag compensation"], ["tick"], ["rollback"], ["trapaça", "cheat"]]
+    },
+    "game-input-controls": {
+      "queries": [["suporte a controle de videogame no jogo", ["game-input-controls"]], ["key remapping, gamepad support and input buffering", ["game-input-controls"]], ["controles por toque ruins no celular", ["game-input-controls"]]],
+      "concepts": [["gamepad"], ["remapear", "remap"], ["buffer de entrada", "input buffer"], ["zona morta", "dead zone"], ["ação", "action"], ["toque", "touch"], ["coyote time"], ["vibração", "vibration"]]
+    },
+    "game-ai-behavior": {
+      "queries": [["inimigos do jogo burros ou travando nas paredes", ["game-ai-behavior"]], ["behavior trees, state machines and A* pathfinding", ["game-ai-behavior"]], ["npc precisa patrulhar e perseguir o jogador", ["game-ai-behavior"]]],
+      "concepts": [["máquina de estados", "state machine"], ["árvore de comportamento", "behavior tree"], ["a*"], ["navmesh"], ["percepção", "perception"], ["patrulha", "patrol"], ["utilidade", "utility"], ["depuração", "debug"]]
+    },
+    "procedural-content-generation": {
+      "queries": [["gerar mapas e fases aleatórias diferentes a cada partida", ["procedural-content-generation"]], ["procedural dungeon generation with seeds and wave function collapse", ["procedural-content-generation"]], ["fase gerada fica impossível de terminar", ["procedural-content-generation"]]],
+      "concepts": [["semente", "seed"], ["masmorra", "dungeon"], ["wave function collapse"], ["bsp"], ["validação", "validation"], ["ruído", "noise"], ["determinístico", "deterministic"], ["jogabilidade", "playab"]]
+    },
+    "game-balancing-economy": {
+      "queries": [["jogo fácil demais no começo e impossível depois", ["game-balancing-economy"]], ["balance the in-game economy with sinks and sources", ["game-balancing-economy"]], ["moedas do jogo inflacionaram", ["game-balancing-economy"]]],
+      "concepts": [["curva de dificuldade", "difficulty curve"], ["economia", "economy"], ["fonte", "source"], ["dreno", "sink"], ["planilha", "spreadsheet"], ["simulação", "simulation"], ["telemetria", "telemetry"], ["progressão", "progression"]]
+    },
+    "game-save-systems": {
+      "queries": [["jogadores perderam o progresso depois da atualização", ["game-save-systems"]], ["versioned save files with migration and cloud saves", ["game-save-systems"]], ["arquivo de save corrompido", ["game-save-systems"]]],
+      "concepts": [["versão", "version"], ["migração", "migration"], ["escrita atômica", "atomic"], ["checksum"], ["nuvem", "cloud"], ["conflito", "conflict"], ["autosave"], ["backup"]]
+    },
+    "game-audio-design": {
+      "queries": [["som do jogo estourando e música repetitiva", ["game-audio-design"]], ["adaptive music and audio mixing with buses in a game", ["game-audio-design"]], ["áudio 3D posicional no jogo de navegador", ["game-audio-design"]]],
+      "concepts": [["mixagem", "mix"], ["barramento", "bus"], ["música adaptativa", "adaptive music"], ["espacial", "spatial"], ["web audio"], ["variação", "variation"], ["volume"], ["compressão", "compression"]]
+    },
+    "game-ui-hud": {
+      "queries": [["HUD do jogo poluído e difícil de ler", ["game-ui-hud"]], ["navigate game menus with a gamepad", ["game-ui-hud"]], ["menu de pausa e configurações do jogo", ["game-ui-hud"]]],
+      "concepts": [["hud"], ["menu"], ["foco", "focus"], ["gamepad"], ["área segura", "safe area"], ["escala", "scale"], ["legível", "readab"], ["feedback"]]
+    },
+    "game-performance-profiling": {
+      "queries": [["jogo caindo de 60 para 30 fps", ["game-performance-profiling"]], ["frame budget, draw calls and garbage collection spikes", ["game-performance-profiling"]], ["engasgos quando muitos inimigos aparecem", ["game-performance-profiling"]]],
+      "concepts": [["orçamento de quadro", "frame budget"], ["profiler"], ["draw call"], ["coleta de lixo", "garbage collection"], ["pool"], ["batching"], ["lod"], ["aparelho mínimo", "min spec"]]
+    },
+    "game-accessibility": {
+      "queries": [["jogo inacessível para quem é daltônico", ["game-accessibility"]], ["game accessibility options like remapping, subtitles and difficulty", ["game-accessibility"]], ["legendas e opções de acessibilidade no jogo", ["game-accessibility"]]],
+      "concepts": [["daltonismo", "color"], ["legenda", "subtitle"], ["remapear", "remap"], ["dificuldade", "difficulty"], ["tamanho do texto", "text size"], ["movimento", "motion"], ["áudio", "audio"], ["diretrizes", "guidelines"]]
+    },
+    "playtesting-analytics": {
+      "queries": [["fazer teste de jogo com jogadores reais", ["playtesting-analytics"]], ["playtest sessions and gameplay telemetry funnels", ["playtesting-analytics"]], ["onde os jogadores desistem da primeira fase", ["playtesting-analytics"]]],
+      "concepts": [["playtest"], ["observação", "observ"], ["funil", "funnel"], ["retenção", "retention"], ["mapa de calor", "heatmap"], ["evento", "event"], ["consentimento", "consent"], ["hipótese", "hypothesis"]]
+    },
+    "game-release-ratings": {
+      "queries": [["publicar o jogo na Steam", ["game-release-ratings"]], ["age rating with IARC, ESRB and PEGI before release", ["game-release-ratings"]], ["classificação indicativa do jogo", ["game-release-ratings"]]],
+      "concepts": [["steam"], ["classificação", "rating"], ["iarc"], ["pegi"], ["página da loja", "store page"], ["build"], ["patch"], ["certificação", "certification"]]
     }
   }
 }

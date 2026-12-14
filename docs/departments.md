@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **236 de 400 skills próprias**, **38 de 60 agentes** associados a um papel, **11 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **255 de 400 skills próprias**, **41 de 60 agentes** associados a um papel, **12 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 236/400 first-party skills, 38/60 agents with a role, 11/20 complete departments.
+Real progress: 255/400 first-party skills, 41/60 agents with a role, 12/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -25,7 +25,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 9 | Cibersegurança defensiva | 20 | 20 | `security_architect` | `security_engineer` | `udp_security` | `abuse-rate-limiting`, `authentication-security`, `browser-security-headers`, `cryptography-practices`, `csrf-protection`, `dependency-intelligence`, `incident-response`, `injection-prevention`, `secrets-management`, `secure-file-upload`, `security-audit`, `security-auditor`, `security-logging-detection`, `security-testing-pipeline`, `ssrf-prevention`, `supply-chain-security`, `threat-modeling`, `vulnerability-disclosure`, `vulnerability-management`, `xss-prevention` |
 | 10 | Cloud e infraestrutura | 20 | 20 | `cloud_architect` | `udp_infrastructure` | `cloud_auditor` | `autoscaling-capacity`, `cloud-iam-least-privilege`, `cloud-migration-planning`, `cloud-networking`, `cloudflare-engineer`, `cloudflare-engineering`, `cost-optimization`, `deployment-engineering`, `disaster-recovery-planning`, `dns-tls-certificates`, `docker-containers`, `environment-management`, `firebase-engineering`, `firebase-zero-cost`, `gitops-deployments`, `infrastructure-as-code`, `kubernetes-workloads`, `linux-server-operations`, `load-balancing`, `serverless-functions` |
 | 11 | Comunicação e transmissão digital | 20 | 20 | `communication_architect` | `communication_engineer` | `communication_auditor` | `adaptive-bitrate-streaming`, `call-quality-telemetry`, `call-recording`, `chat-messaging-systems`, `competitive-benchmarking`, `live-captions-transcription`, `live-ingest-protocols`, `media-device-management`, `media-encryption-e2ee`, `multi-stream-rendering`, `performance-engineer`, `screen-sharing`, `sfu-media-servers`, `simulcast-bandwidth`, `sip-telephony`, `turn-server-operations`, `video-player-engineering`, `video-transcoding`, `voice-audio-processing`, `webrtc-engineer` |
-| 12 | Jogos e experiências interativas | 1 | 20 | — | — | — | `game-loop` |
+| 12 | Jogos e experiências interativas | 20 | 20 | `game_designer` | `game_engineer` | `game_auditor` | `ecs-architecture`, `game-accessibility`, `game-ai-behavior`, `game-audio-design`, `game-balancing-economy`, `game-design-fundamentals`, `game-input-controls`, `game-loop`, `game-performance-profiling`, `game-physics-collision`, `game-release-ratings`, `game-save-systems`, `game-ui-hud`, `godot-engineering`, `multiplayer-netcode`, `playtesting-analytics`, `procedural-content-generation`, `unity-engineering`, `unreal-engineering`, `web-game-engines` |
 | 13 | Automação e produtividade | 1 | 20 | — | — | — | `pdf-ocr` |
 | 14 | Testes, qualidade e desempenho | 6 | 20 | `udp_performance` | `udp_testing` | — | `automated-testing`, `performance-engineering`, `regression-tester`, `regression-testing`, `self-verification`, `visual-regression` |
 | 15 | Gestão de projetos e publicação | 4 | 20 | — | — | `udp_release` | `github-maintainer`, `release-check`, `release-engineering`, `release-manager` |
@@ -93,7 +93,14 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Frontend e desenvolvimento web → Testes, qualidade e desempenho | 12 |
 | Frontend e desenvolvimento web → Cibersegurança defensiva | 3 |
 | Frontend e desenvolvimento web → Engenharia de software | 2 |
-| Jogos e experiências interativas → Gráficos 3D e animações | 1 |
+| Jogos e experiências interativas → Cloud e infraestrutura | 1 |
+| Jogos e experiências interativas → Banco de dados | 2 |
+| Jogos e experiências interativas → Design e experiência do usuário | 3 |
+| Jogos e experiências interativas → Frontend e desenvolvimento web | 1 |
+| Jogos e experiências interativas → Gráficos 3D e animações | 3 |
+| Jogos e experiências interativas → Desenvolvimento mobile | 5 |
+| Jogos e experiências interativas → Cibersegurança defensiva | 1 |
+| Jogos e experiências interativas → Engenharia de software | 1 |
 | Gráficos 3D e animações → Design e experiência do usuário | 6 |
 | Gráficos 3D e animações → Testes, qualidade e desempenho | 1 |
 | Desenvolvimento mobile → Backend e APIs | 4 |

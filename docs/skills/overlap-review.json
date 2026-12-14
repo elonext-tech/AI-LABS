@@ -1605,6 +1605,96 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "css-architecture|ecs-architecture": {
+   "decision": "distinct",
+   "reason": "nomes parecidos só pela sigla e por 'architecture'; css-architecture organiza estilos da web, ecs-architecture organiza entidades e sistemas de jogos. Sem sobreposição de conteúdo.",
+   "signals": {
+    "name": 0.938
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-ai-behavior|game-performance-profiling": {
+   "decision": "boundary",
+   "reason": "muitos inimigos engasgando envolve as duas: game-performance-profiling mede e acha o gargalo; game-ai-behavior distribui o custo da IA. game-ai-behavior aponta para game-performance-profiling.",
+   "signals": {
+    "selection": "engasgos quando muitos inimigos aparecem"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-balancing-economy|security-audit": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'lançar'; revisão de segurança antes do lançamento é security-audit, não economia de jogo. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "revisar a segurança do app antes de lançar"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-design-fundamentals|motion-performance": {
+   "decision": "distinct",
+   "reason": "seleção acidental por palavras comuns em inglês ('during', 'hero'); engasgo em animação do hero de site é motion-performance, não design de jogos. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "find what causes jank during the hero animation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-loop|game-physics-collision": {
+   "decision": "boundary",
+   "reason": "passo fixo aparece nas duas: game-loop define o acumulador e a interpolação; game-physics-collision usa esse passo para a física. game-physics-collision aponta para game-loop.",
+   "signals": {
+    "selection": "implement a fixed timestep game loop with interpolation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-performance-profiling|mobile-performance": {
+   "decision": "boundary",
+   "reason": "ativação parecida (quedas de FPS e engasgos): game-performance-profiling trata o quadro do jogo no motor; mobile-performance trata o app no celular (inicialização, térmica, bateria). game-performance-profiling aponta para mobile-performance.",
+   "signals": {
+    "activation": 0.554
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-performance-profiling|performance-engineering": {
+   "decision": "distinct",
+   "reason": "performance-engineering trata páginas web e Core Web Vitals; game-performance-profiling trata o orçamento de quadro do jogo. game-performance-profiling exclui páginas web na própria descrição.",
+   "signals": {
+    "activation": 0.514
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-release-ratings|landing-page-builder": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'página' e 'lançamento'; página de vendas de um produto é landing-page-builder; a página da loja do jogo é só um caso. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "criar uma página de vendas para o lançamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "game-ui-hud|incident-response": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'o que fazer agora'; incidente de segurança é incident-response, não interface de jogo. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "sofremos um incidente de segurança o que fazer agora"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "media-device-management|technical-debt-management": {
+   "decision": "distinct",
+   "reason": "seleção acidental por 'listar' e 'medir'; pontos do código que atrasam a equipe são dívida técnica, não dispositivos de mídia. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "listar e medir os pontos do código que mais atrasam a equipe"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }
