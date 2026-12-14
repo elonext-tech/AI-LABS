@@ -3088,5 +3088,379 @@
         "email-deliverability"
       ]
     ]
+  ],
+  "about12": "Escrito em 2026-12-14 durante o lote 19, antes da correção do roteamento do lote 20 e sem executar a busca nessas consultas. Três consultas por departamento (1 a 20, incluindo finanças, cujas skills entram no lote 20). Valida o tamanho das rotas com 20 departamentos. Written during batch 19, before the batch-20 routing fix, without running retrieval on these queries; finance targets ship in batch 20.",
+  "holdout12": [
+    [
+      "o assistente esquece o que o usuário disse três mensagens atrás",
+      [
+        "agent-memory",
+        "context-engineering"
+      ]
+    ],
+    [
+      "pick a cheaper model for easy questions and a stronger one for hard ones",
+      [
+        "model-routing"
+      ]
+    ],
+    [
+      "avaliar se as respostas do chatbot melhoraram depois de mudar o prompt",
+      [
+        "llm-evaluation",
+        "prompt-engineering"
+      ]
+    ],
+    [
+      "this function throws and swallows errors so nobody sees the failure",
+      [
+        "error-handling-design"
+      ]
+    ],
+    [
+      "dividir as responsabilidades do sistema por contexto do negócio",
+      [
+        "domain-driven-design",
+        "modular-design"
+      ]
+    ],
+    [
+      "the app crashes once a week and the logs do not show why",
+      [
+        "root-cause-analysis"
+      ]
+    ],
+    [
+      "the page layout breaks on small phones",
+      [
+        "responsive-design"
+      ]
+    ],
+    [
+      "mostrar dez mil linhas numa tabela sem travar o navegador",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "site precisa funcionar em inglês e espanhol com datas no formato certo",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "retry the call to the partner when they are down without charging twice",
+      [
+        "webhook-delivery",
+        "payment-integration"
+      ]
+    ],
+    [
+      "guardar as fotos enviadas pelos usuários fora do servidor",
+      [
+        "object-storage"
+      ]
+    ],
+    [
+      "proteger a API para cada usuário ver só os próprios pedidos",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "a consulta de relatório demora trinta segundos",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "restore yesterday's database after someone deleted a table",
+      [
+        "backup-and-recovery"
+      ]
+    ],
+    [
+      "busca por similaridade de textos com embeddings no postgres",
+      [
+        "vector-search"
+      ]
+    ],
+    [
+      "the signup form has too many fields and people give up",
+      [
+        "form-design"
+      ]
+    ],
+    [
+      "escolher fontes que fiquem legíveis em títulos e parágrafos",
+      [
+        "typography-engineering"
+      ]
+    ],
+    [
+      "testar o protótipo com cinco usuários antes de programar",
+      [
+        "usability-testing"
+      ]
+    ],
+    [
+      "fumaça e faíscas animadas na cena 3D",
+      [
+        "particle-systems"
+      ]
+    ],
+    [
+      "animate the logo when the page loads without hurting performance",
+      [
+        "svg-animation",
+        "lottie-animation",
+        "motion-performance"
+      ]
+    ],
+    [
+      "objeto 3D com aparência de metal realista",
+      [
+        "pbr-materials"
+      ]
+    ],
+    [
+      "o app perde os dados quando fica sem internet",
+      [
+        "mobile-offline-sync"
+      ]
+    ],
+    [
+      "publish the app on the Play Store with the right signing key",
+      [
+        "android-signing",
+        "app-store-release"
+      ]
+    ],
+    [
+      "pedir permissão de localização só quando o usuário toca no mapa",
+      [
+        "mobile-privacy-permissions"
+      ]
+    ],
+    [
+      "someone pasted the database password in the repository",
+      [
+        "secrets-management"
+      ]
+    ],
+    [
+      "campo de busca permite injetar comando no banco",
+      [
+        "injection-prevention"
+      ]
+    ],
+    [
+      "o que fazer nas primeiras horas depois de uma invasão",
+      [
+        "incident-response"
+      ]
+    ],
+    [
+      "a conta da nuvem triplicou sem aviso",
+      [
+        "cost-optimization"
+      ]
+    ],
+    [
+      "the container image is 2 GB and takes forever to deploy",
+      [
+        "docker-containers"
+      ]
+    ],
+    [
+      "give each service only the cloud permissions it needs",
+      [
+        "cloud-iam-least-privilege"
+      ]
+    ],
+    [
+      "o vídeo ao vivo atrasa vinte segundos para quem assiste",
+      [
+        "live-ingest-protocols",
+        "adaptive-bitrate-streaming"
+      ]
+    ],
+    [
+      "legendas automáticas durante a chamada",
+      [
+        "live-captions-transcription"
+      ]
+    ],
+    [
+      "users behind corporate firewalls cannot join the video call",
+      [
+        "turn-server-operations"
+      ]
+    ],
+    [
+      "inimigos do jogo precisam perseguir e fugir de forma crível",
+      [
+        "game-ai-behavior"
+      ]
+    ],
+    [
+      "save the player's progress so it survives an update",
+      [
+        "game-save-systems"
+      ]
+    ],
+    [
+      "a moeda do jogo está inflacionando e tudo fica barato",
+      [
+        "game-balancing-economy"
+      ]
+    ],
+    [
+      "gerar contratos em PDF a partir de um modelo",
+      [
+        "document-generation"
+      ]
+    ],
+    [
+      "extrair texto de notas fiscais escaneadas",
+      [
+        "pdf-ocr"
+      ]
+    ],
+    [
+      "run a cleanup task every night and alert if it fails",
+      [
+        "scheduled-jobs",
+        "workflow-monitoring"
+      ]
+    ],
+    [
+      "o teste passa às vezes e falha às vezes no CI",
+      [
+        "regression-testing",
+        "automated-testing"
+      ]
+    ],
+    [
+      "simular a API do parceiro nos testes sem chamar o serviço real",
+      [
+        "service-virtualization-mocking"
+      ]
+    ],
+    [
+      "how many users can the checkout handle before it slows down",
+      [
+        "load-testing"
+      ]
+    ],
+    [
+      "quantas tarefas cabem na próxima sprint",
+      [
+        "capacity-planning-teams",
+        "estimation-forecasting"
+      ]
+    ],
+    [
+      "ligar a função nova só para 5% dos usuários",
+      [
+        "feature-flags"
+      ]
+    ],
+    [
+      "the team keeps repeating the same mistakes every sprint",
+      [
+        "retrospectives"
+      ]
+    ],
+    [
+      "prova com questões de múltipla escolha bem escritas",
+      [
+        "assessment-item-writing"
+      ]
+    ],
+    [
+      "dar retorno ao aluno durante a atividade e não só na nota final",
+      [
+        "formative-feedback"
+      ]
+    ],
+    [
+      "publish a course package that works in any LMS",
+      [
+        "elearning-packaging"
+      ]
+    ],
+    [
+      "e-mails da empresa estão caindo no spam",
+      [
+        "email-deliverability"
+      ]
+    ],
+    [
+      "descobrir quais anúncios trazem clientes que compram de novo",
+      [
+        "marketing-attribution"
+      ]
+    ],
+    [
+      "aparecer no Google Maps para quem busca no bairro",
+      [
+        "local-seo"
+      ]
+    ],
+    [
+      "montar a matriz de forças e fraquezas da empresa",
+      [
+        "strategic-planning-swot"
+      ]
+    ],
+    [
+      "cliente comprou pelo telefone e quer cancelar",
+      [
+        "consumer-rights-cdc"
+      ]
+    ],
+    [
+      "write down the steps so every employee packs orders the same way",
+      [
+        "standard-operating-procedures"
+      ]
+    ],
+    [
+      "planilha com nomes de cidades escritos de vários jeitos",
+      [
+        "data-cleaning-pandas"
+      ]
+    ],
+    [
+      "quantos questionários preciso para ter margem de erro de 5%",
+      [
+        "sampling-design"
+      ]
+    ],
+    [
+      "predict how much stock we will sell next quarter",
+      [
+        "time-series-forecasting"
+      ]
+    ],
+    [
+      "vou ficar sem dinheiro no caixa no mês que vem",
+      [
+        "cash-flow-management"
+      ]
+    ],
+    [
+      "clientes atrasam os boletos e ninguém cobra",
+      [
+        "accounts-receivable"
+      ]
+    ],
+    [
+      "o extrato do banco não bate com o sistema financeiro",
+      [
+        "bank-reconciliation"
+      ]
+    ]
   ]
 }
