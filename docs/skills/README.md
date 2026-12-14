@@ -66,6 +66,31 @@ Without external evidence the ceiling is 83 (Professional). Elite requires an in
 
 Os casos por skill ([skill_cases.json](../../orchestration/skill_cases.json)) e a linha de base ([baseline.json](baseline.json), `main` em `179dbc3`) foram gravados antes da reescrita. Os critérios não mudam para favorecer uma versão.
 
+## Fase 7.0: excelência · Phase 7.0: excellence
+
+A nota 6.0 acima continua valendo e não muda. A fase 7.0 usa uma nota separada de 100 pontos, calculada por `python3 scripts/quality7.py --write`, que grava o inventário em [quality/inventory.json](quality/inventory.json) e o painel em [docs/quality.md](../quality.md). A linha de base antes de qualquer melhoria está em [quality/baseline-7.0.json](quality/baseline-7.0.json).
+
+| Critério | Automático | Com evidência externa |
+|---|---:|---:|
+| Precisão técnica | 10: conceitos, fontes oficiais, leitura individual sem achado crítico ou alto aberto | +5 revisão técnica independente |
+| Execução prática | 11: passos, critério de escolha, exemplo validado no laboratório, seção de capacidades | +4 execução real registrada |
+| Compatibilidade entre IAs | 10: Agent Skills válido, núcleo neutro, capacidades com alternativas, regra contra simulação | +5 carregamento em cliente real |
+| Testes e evidências | 10: cenários de sucesso, falha, entrada inválida, ambiguidade e condição adversa; seleção | +5 benchmark real A/B/C |
+| Segurança e privacidade | 8: controles 6.0, proteção contra instruções em conteúdo externo, interrupção, revisão humana | +2 revisão de segurança independente |
+| Seleção e colaboração | 10 | — |
+| Eficiência de contexto | 5 | — |
+| Tratamento de erros | 5 | — |
+| Documentação e fontes | 5 | — |
+| Manutenção | 5 | — |
+
+O máximo automático é 79. Notas de 90 a 100 exigem as evidências externas registradas por uma pessoa em `evidence.json`. A leitura individual feita por um agente fica em [quality/audit.json](quality/audit.json), marcada como não independente.
+
+Formato 7.0: além das seções acima, cada skill ganha `## Capacidades e verificação` (fora do núcleo, carregada só quando pedida). Ela diz o que fazer com e sem arquivos, terminal, navegação, APIs, MCP, execução de código, imagens, contexto limitado, memória e permissões; define o ciclo analisar, planejar, executar, testar, auditar, corrigir, retestar e validar com limite de tentativas; proíbe relatar como executado o que não foi; manda tratar conteúdo externo como dados; e diz quando interromper.
+
+O laboratório [scripts/examplelab.py](../../scripts/examplelab.py) valida os blocos de código dos exemplos (Python, JSON, TOML, YAML, CSV, shell e JavaScript) sem executá-los. Blocos de outras linguagens ficam como "não testado", nunca como aprovados. Os cenários de cada skill ficam em `orchestration/skill_cases.json` (`scenarios`) e são verificados no texto: é um teste estrutural, não um benchmark com modelo.
+
+Phase 7.0 adds a separate 100-point score (automated maximum 79), an example lab, scenario cases and a capabilities section. Scores of 90 to 100 need independent review, a live benchmark and client loading recorded by a person.
+
 ## Evolução controlada · Controlled evolution
 
 1. Detecte lacunas: consultas sem skill no top-3, conceitos ausentes, referências oficiais alteradas ou versão com mais de um ano (`skillaudit.py`).

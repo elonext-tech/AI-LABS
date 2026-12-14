@@ -37,7 +37,7 @@ Não use para a emissão de notas (`electronic-invoicing`) nem para o preço de 
 ```csv
 item,simples_nacional,lucro_presumido,observacao
 Faturamento 12m,R$ 1.200.000,R$ 1.200.000,mesma base
-Folha 12m,R$ 340.000,R$ 340.000,fator R = 28,3%
+Folha 12m,R$ 340.000,R$ 340.000,fator R = 28.3%
 Carga estimada,a calcular pelo contador,a calcular pelo contador,premissas anexas
 Prazo de opção,janeiro,primeiro pagamento do ano,confirmar com o contador
 Reforma (IBS/CBS),efeito no crédito do cliente,efeito no crédito do cliente,ver cronograma oficial

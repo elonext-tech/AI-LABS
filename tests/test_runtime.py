@@ -92,7 +92,9 @@ class Runtime(unittest.TestCase):
             # holdout7 routed 47 -> 46 (maintainer's decision, 2026-12-14, batch 19): two AI
             # queries lost the 5th route slot by 0.1 and 0.3 (IDF drift); routing gets fixed in
             # batch 20 with holdout12 written first.
-            'holdout6': (41, 0.77, 44), 'holdout7': (43, 0.82, 46),
+            # Phase 7.0 (2026-12-14): holdout6 MRR back to 0.78 and holdout7 routed back to 47,
+            # the floors before those decisions; both pass on main 42eebcb without changes.
+            'holdout6': (41, 0.78, 44), 'holdout7': (43, 0.82, 47),
             'holdout8': (39, 0.84, 38),
             # holdout9 written in batch 13 before any routing change; measured (36, 0.76, 39).
             'holdout9': (34, 0.74, 37),
@@ -103,7 +105,9 @@ class Runtime(unittest.TestCase):
             'holdout11': (46, 0.80, 43),
             # holdout12 written in batch 19 before the batch-20 routing change (ratio
             # 0.52 -> 0.53); measured (49, 0.782, 52).
-            'holdout12': (47, 0.76, 50)}
+            'holdout12': (47, 0.76, 50),
+            # holdout13 written at the start of phase 7.0 before any change; measured (53, 0.811, 54).
+            'holdout13': (51, 0.79, 52)}
         for split, (top3, mrr, routed) in floors.items():
             measured = report[split]['bm25_department']
             self.assertGreaterEqual(measured['top3'], top3, split)

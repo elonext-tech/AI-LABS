@@ -37,7 +37,7 @@ Não use para montar a matriz de forças e fraquezas (`strategic-planning-swot`)
 ```csv
 perspectiva,objetivo,indicador,fórmula,fonte,base,meta,dono
 financeira,crescer receita recorrente,MRR,soma das assinaturas ativas,ERP,R$80k,R$110k dez/27,CFO
-clientes,reter clientes,churn mensal,cancelados/ativos início,CRM,4%,2,5%,CS
+clientes,reter clientes,churn mensal,cancelados/ativos início,CRM,4%,2.5%,CS
 processos,entregar no prazo,% pedidos no prazo,no prazo/total,expedição,88%,97%,operações
 aprendizado,equipe capacitada,% equipe treinada no novo sistema,treinados/total,RH,20%,90%,RH
 ```

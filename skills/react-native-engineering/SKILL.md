@@ -33,7 +33,7 @@ Não use para React na web nem para Flutter (`flutter-engineering`).
 
 ## Exemplo
 
-```javascript
+```jsx
 // itens memorizados e altura fixa evitam medição a cada rolagem
 const ALTURA = 72;
 const Item = React.memo(function Item({ produto }) {
