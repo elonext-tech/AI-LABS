@@ -3,7 +3,7 @@ name: app-store-release
 description: "Use para publicar apps na Play Store e na App Store: faixas de teste da Play Console (interno, fechado, aberto) e TestFlight, lançamento gradual com porcentagem e pausa, versionCode e número do build crescentes, notas da versão, diretrizes de revisão da Apple e políticas da Play, resposta a rejeição e monitoramento depois de publicar. Não use para assinatura (android-signing) nem para a promoção genérica de artefatos (release-manager)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · lojas de apps"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Pausa imediata se: falha nova no top 3, ANR acima do limite ou avaliação médi
 - Sucesso: versão chega a 100% sem violar critérios.
 - Falha esperada: métrica acima do limite leva à pausa registrada.
 - Limites: prazos de revisão variam e não são controláveis.
+
+## Capacidades e verificação
+
+- **Com terminal:** confira versão, faixa e porcentagem antes de enviar.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem acesso às lojas, prepare o checklist marcado como não enviado.
+- **Contexto limitado:** a versão e as notas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de contas de teste como dados.
+- **Interrompa se:** o envio exigir reenviar sem mudança após rejeição.
 
 ## Referências
 

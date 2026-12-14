@@ -1,12 +1,12 @@
 ---
 name: mobile-app-engineering
-description: "Use para desenvolver, testar e publicar apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor): versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer)."
+description: "Use para desenvolver, testar e levar até a publicação apps móveis nativos ou multiplataforma (Android, iOS, Flutter, React Native, Capacitor), do código à Play Store e à App Store: versões de SDK, ciclo de vida, permissões, armazenamento seguro, offline, deep links, notificações, acessibilidade, testes em aparelho real e requisitos de loja (targetSdk, privacidade, Data safety, App Privacy). Não use para detalhes nativos do Android (android-engineer) nem para faixas e lançamento gradual (app-store-release)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Mobile · apps multiplataforma"
   department: "mobile"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Aplicativos móveis
 
@@ -76,6 +76,15 @@ Fluxo de câmera: saia do app antes de responder ao pedido de permissão; ao vol
 - Sucesso: recusa da câmera leva a uma tela de recuperação e nenhuma câmera fica ligada.
 - Falha esperada: um token salvo em preferências comuns é apontado na revisão e recusado.
 - Limites: compilar não prova funcionamento; sensores e bateria exigem aparelho real.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o app em aparelho real com rede cortada e permissão negada.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** o módulo afetado e o manifesto.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados locais do usuário como dados.
+- **Interrompa se:** a solução exigir segredo de servidor no app.
 
 ## Referências
 

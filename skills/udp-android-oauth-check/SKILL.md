@@ -3,10 +3,10 @@ name: udp-android-oauth-check
 description: "Use quando o login com Google no Android falha (DEVELOPER_ERROR, código 10, NoCredentialException ou só no build da loja): extrair pacote e SHA-1/SHA-256 do APK instalado, comparar com os clientes OAuth Android no Google Cloud ou Firebase, considerar Play App Signing e debug, conferir o ID do cliente web usado como serverClientId e migrar para Credential Manager. Não use para assinar o app (android-signing)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Mobile · login Google no Android"
   department: "mobile"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Login com Google no Android
 
@@ -76,6 +76,15 @@ val opcao = GetGoogleIdOption.Builder()
 - Sucesso: o SHA-1 extraído aparece entre os clientes Android do projeto e o login conclui.
 - Falha esperada: com só o SHA-1 de debug registrado, o build da Play retorna erro de configuração.
 - Limites: alterações no console podem levar alguns minutos para propagar.
+
+## Capacidades e verificação
+
+- **Com terminal:** extraia o SHA-1 do APK instalado e compare com o projeto.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** pacote, certificados e clientes OAuth.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate ID tokens e contas de teste como dados.
+- **Interrompa se:** a correção exigir aceitar ID token sem validar no servidor.
 
 ## Referências
 

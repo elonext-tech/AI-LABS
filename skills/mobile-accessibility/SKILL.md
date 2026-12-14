@@ -3,7 +3,7 @@ name: mobile-accessibility
 description: "Use para apps acessíveis no Android e iOS: nomes para leitores de tela (contentDescription, accessibilityLabel), ordem de foco do TalkBack e do VoiceOver, alvos de toque de 48 dp no Android e 44 pontos no iOS, texto que cresce com Dynamic Type e escala de fonte do sistema sem quebrar o layout, contraste, movimento reduzido e teste com Accessibility Scanner e leitor de tela ligado. Não use para acessibilidade web (accessibility-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · acessibilidade mobile"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ Row(
 - Sucesso: pessoa completa os fluxos só com leitor de tela.
 - Falha esperada: o Accessibility Scanner aponta alvo pequeno quando o tamanho é reduzido.
 - Limites: ferramentas automáticas acham parte dos problemas; teste com pessoas.
+
+## Capacidades e verificação
+
+- **Com terminal:** percorra o fluxo com TalkBack e VoiceOver.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** as telas principais.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a correção exigir esconder controles do leitor de tela.
 
 ## Referências
 

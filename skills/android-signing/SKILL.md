@@ -3,10 +3,10 @@ name: android-signing
 description: "Use para assinar e verificar APK e AAB: keystore e chave de upload, Play App Signing, esquemas de assinatura v1 a v4, zipalign antes de apksigner, apksigner verify --print-certs, impressões SHA-256 e SHA-1, rotação de chave, backup seguro e diagnóstico de 'upload key does not match' ou falha de atualização por certificado diferente. Não use para login Google (udp-android-oauth-check)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Mobile · assinatura Android"
   department: "mobile"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Assinatura Android
 
@@ -71,6 +71,15 @@ keytool -list -v -keystore upload.jks -alias upload | grep -E 'SHA1|SHA256'
 - Sucesso: `Verified using v2 scheme: true` e SHA-256 igual ao esperado.
 - Falha esperada: um APK assinado com a chave de debug mostra outro SHA-256 e é recusado.
 - Limites: o ambiente de teste não acessa a chave real da Play; confira o certificado na Play Console.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode apksigner verify --print-certs e compare o SHA-256.
+- **Sem terminal:** entregue os comandos marcados como não executados.
+- **Sem navegação ou API:** sem Play Console, compare só os certificados locais.
+- **Contexto limitado:** o APK ou AAB e a keystore.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate keystore e senhas como dados.
+- **Interrompa se:** a solução exigir versionar a keystore ou senha no Git.
 
 ## Referências
 

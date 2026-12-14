@@ -663,3 +663,15 @@ Consultado em 2026-12-14 na auditoria 7.0. Skills de gráficos criadas antes da 
 | `shader-development` | W3C, *WGSL*; Khronos, *GLSL ES 3.00*; MDN, *WebGL best practices* (2026-12-14) | provar o pipeline com cor constante e visualizar dados como cor | guardas numéricas contra NaN |
 | `threejs-engineering` | Three.js, *Cleanup*, *GLTFLoader*, *Color management*; Khronos, *glTF Validator* (2026-12-14) | enquadramento por Box3 e descarte de recursos | pôster estático sem WebGL |
 | `webgl-webgpu` | W3C, *WebGPU*; MDN, *webglcontextlost*; Khronos, *WebGL 2* (2026-12-14) | detecção real por adaptador e recuperação de contexto perdido | limite de tentativas na recuperação |
+
+## Fase 7.0 · Mobile: skills anteriores ao 6.0
+
+Consultado em 2026-12-14 na auditoria 7.0. Skills de mobile criadas antes da expansão 6.0 que ainda não tinham linha de comparação.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `android-engineer` | Android, *Save UI states*, *Foreground service types*, *Target API level requirements* (2026-12-14) | estado mínimo em SavedStateHandle e teste de morte do processo | targetSdk conferido na data (API 36 desde 31/08/2026) |
+| `android-signing` | Android, *apksigner*, *zipalign*, *Sign your app*; Play, *Play App Signing* (2026-12-14) | verificar o certificado do APK instalado | keystore e senhas fora do Git e com backup |
+| `android-updater` | Android, *In-app updates*, *PackageInstaller*; Play, *Device and Network Abuse* (2026-12-14) | In-App Updates na Play e certificado conferido fora dela | nunca baixar APK por conta própria em app da Play |
+| `mobile-app-engineering` | Android, *Request runtime permissions*; Apple, *Managing your app’s life cycle*; Play, *Data safety* (2026-12-14) | ciclo de vida, permissões e requisitos de loja numa só revisão | sem aparelho, pendências declaradas |
+| `udp-android-oauth-check` | Android, *Credential Manager*; Google, *Client authentication*, *Verify the ID token* (2026-12-14) | cliente OAuth por par pacote e SHA-1 | ID token validado no servidor |

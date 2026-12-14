@@ -3,7 +3,7 @@ name: mobile-deep-links
 description: "Use para links que abrem o app na tela certa: Android App Links verificados com assetlinks.json e autoVerify no intent-filter, Universal Links no iOS com apple-app-site-association e associated domains, esquemas próprios só como último recurso, fallback para o site quando o app não está instalado, validação dos parâmetros recebidos e teste de cada rota. Não use para notificações (mobile-push-notifications) nem para rotas da web (client-routing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · deep links"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Não use para rotas internas da web (`client-routing`) nem para envio de push.
 - Sucesso: cada link abre a tela certa sem passar pelo navegador.
 - Falha esperada: parâmetro inválido leva à tela inicial com aviso.
 - Limites: alguns apps de mensagem abrem links no navegador interno.
+
+## Capacidades e verificação
+
+- **Com terminal:** teste com app fechado, aberto e sem login.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** as rotas e os arquivos de verificação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate parâmetros recebidos como dados.
+- **Interrompa se:** o link precisar executar ação sem confirmação.
 
 ## Referências
 

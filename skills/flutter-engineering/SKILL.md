@@ -3,7 +3,7 @@ name: flutter-engineering
 description: "Use para apps Flutter: widgets que reconstroem demais (const, divisão em widgets menores, estado no nível certo), escolha da gestão de estado pelas necessidades do app, listas com builder, platform channel para código nativo, atualização do SDK e de pacotes do pubspec com changelog lido, DevTools para medir quadros, flutter test e testes de integração em aparelho. Não use para app nativo iOS ou Android (ios-app-engineering, android-engineer) nem para a escolha geral de tecnologia (mobile-app-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Mobile · apps Flutter"
   department: "mobile"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ class Placar extends StatelessWidget {
 - Sucesso: quadros dentro do orçamento e menos reconstruções.
 - Falha esperada: o teste de widget detecta texto errado quando o estado não atualiza.
 - Limites: desempenho varia entre motores de renderização e aparelhos.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça em modo profile no aparelho.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** a tela e seus widgets.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a melhoria só aparecer em debug.
 
 ## Referências
 

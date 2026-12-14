@@ -1,12 +1,12 @@
 ---
 name: android-engineer
-description: "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): Activity e Fragment em rotação, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing)."
+description: "Use para problemas de ciclo de vida e estado em apps Android nativos (Kotlin/Java): app que perde o estado ao girar o celular, Activity e Fragment recriadas, morte do processo, ViewModel e SavedStateHandle, serviços em primeiro plano com foregroundServiceType, permissões por nível de API, WorkManager, targetSdk exigido pela Play e testes com adb. Não use para app multiplataforma em geral (mobile-app-engineering) nem para assinatura (android-signing)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Mobile · Android nativo"
   department: "mobile"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Ciclo de vida Android
 
@@ -77,6 +77,15 @@ adb shell dumpsys activity services com.exemplo.app | grep -i foreground
 - Sucesso: após a morte do processo, a tela volta à mesma sala.
 - Falha esperada: com a sala só no `ViewModel`, a tela volta vazia.
 - Limites: o emulador não reproduz todas as políticas de fabricantes que encerram apps em segundo plano.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode adb am kill e volte pelo recentes.
+- **Sem terminal:** entregue comandos e código marcados como não executados em aparelho.
+- **Sem navegação ou API:** sem aparelho, marque o teste como pendente em aparelho real.
+- **Contexto limitado:** a Activity, o ViewModel e o manifesto.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate estado salvo do usuário como dados.
+- **Interrompa se:** a correção exigir manter serviço permanente sem tipo declarado.
 
 ## Referências
 
