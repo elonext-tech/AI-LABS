@@ -2,13 +2,13 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **342 de 400 skills próprias**, **52 de 60 agentes** associados a um papel, **17 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
+Progresso real da expansão 6.0: **362 de 400 skills próprias**, **55 de 60 agentes** associados a um papel, **18 de 20 departamentos completos** (20 skills e os três papéis). A meta não está cumprida enquanto esses números não chegarem ao total.
 
-Real progress: 342/400 first-party skills, 52/60 agents with a role, 17/20 complete departments.
+Real progress: 362/400 first-party skills, 55/60 agents with a role, 18/20 complete departments.
 
 Papéis: planejador (requisitos, diagnóstico, plano e critérios), executor (implementação e integração) e auditor (revisão independente, sem aprovar o próprio trabalho). Cada skill conta em um só departamento; a colaboração entre departamentos aparece na segunda tabela.
 
-Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
+Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend`, `backend`, `database`, `design`, `graphics`, `mobile`, `security`, `cloud`, `communication`, `games`, `automation`, `quality`, `delivery`, `education`, `marketing`, `business`. Os perfis `udp_*` seguem no formato 4.0 até o lote do seu departamento.
 
 ## Matriz · Matrix
 
@@ -31,7 +31,7 @@ Agentes no contrato 6.0 (11 seções): departamentos `ai`, `software`, `frontend
 | 15 | Gestão de projetos e publicação | 20 | 20 | `delivery_manager` | `delivery_coordinator` | `udp_release` | `backlog-management`, `capacity-planning-teams`, `change-management-adoption`, `cross-team-dependencies`, `estimation-forecasting`, `feature-flags`, `github-maintainer`, `kanban-flow`, `meeting-facilitation`, `okr-goal-setting`, `project-charter-scoping`, `project-risk-management`, `raci-decision-rights`, `release-check`, `release-engineering`, `release-manager`, `retrospectives`, `roadmap-planning`, `scrum-practices`, `stakeholder-communication` |
 | 16 | Educação | 20 | 20 | `learning_designer` | `education_developer` | `education_auditor` | `academic-integrity`, `ai-in-education`, `assessment-item-writing`, `curriculum-mapping`, `digital-credentials`, `educational-video`, `elearning-packaging`, `formative-feedback`, `learning-analytics`, `lesson-design`, `lms-course-setup`, `lti-tool-integration`, `project-based-learning`, `rubric-grading`, `spaced-retrieval-practice`, `student-data-privacy`, `training-evaluation`, `training-needs-analysis`, `tutoring-mentoring`, `universal-design-learning` |
 | 17 | Marketing e produção de conteúdo | 20 | 20 | `marketing_strategist` | `marketing_specialist` | `udp_seo` | `blog-editor`, `brand-voice`, `content-strategy`, `conversion-rate-optimization`, `email-deliverability`, `ga4-analytics`, `influencer-marketing`, `keyword-search-intent`, `lifecycle-email`, `local-seo`, `marketing-attribution`, `marketing-consent`, `online-reviews`, `press-relations`, `search-ads`, `social-ads`, `social-media-calendar`, `structured-data-markup`, `technical-seo`, `utm-campaign-tracking` |
-| 18 | Administração empresarial | 0 | 20 | — | — | — | — |
+| 18 | Administração empresarial | 20 | 20 | `business_planner` | `business_operations` | `business_auditor` | `balanced-scorecard`, `business-model-canvas`, `business-plan`, `compliance-program`, `consumer-rights-cdc`, `continuous-improvement-pdca`, `contract-management`, `customer-satisfaction-nps`, `customer-service-sac`, `employee-onboarding`, `inventory-control`, `iso9001-quality-system`, `lgpd-governance`, `performance-review`, `purchasing-procurement`, `recruitment-selection`, `sales-pipeline-crm`, `standard-operating-procedures`, `strategic-planning-swot`, `supplier-management` |
 | 19 | Análise de dados e pesquisa de mercado | 2 | 20 | `udp_research` | — | — | `competitive-research`, `spreadsheet-report` |
 | 20 | Gestão financeira | 0 | 20 | — | — | — | — |
 
@@ -63,6 +63,15 @@ Arestas da seção Colaboração das skills que apontam para outro departamento.
 | Backend e APIs → Frontend e desenvolvimento web | 3 |
 | Backend e APIs → Cibersegurança defensiva | 7 |
 | Backend e APIs → Engenharia de software | 4 |
+| Administração empresarial → Automação e produtividade | 2 |
+| Administração empresarial → Cloud e infraestrutura | 1 |
+| Administração empresarial → Análise de dados e pesquisa de mercado | 4 |
+| Administração empresarial → Banco de dados | 1 |
+| Administração empresarial → Gestão de projetos e publicação | 3 |
+| Administração empresarial → Design e experiência do usuário | 3 |
+| Administração empresarial → Marketing e produção de conteúdo | 4 |
+| Administração empresarial → Cibersegurança defensiva | 2 |
+| Administração empresarial → Engenharia de software | 1 |
 | Cloud e infraestrutura → Backend e APIs | 6 |
 | Cloud e infraestrutura → Banco de dados | 1 |
 | Cloud e infraestrutura → Gestão de projetos e publicação | 2 |

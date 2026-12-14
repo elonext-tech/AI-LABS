@@ -1368,6 +1368,86 @@
     "online-reviews": {
       "queries": [["responder avaliação negativa no Google", ["online-reviews"]], ["manage customer reviews and reputation without fake reviews", ["online-reviews"]], ["pedir para os clientes avaliarem a loja", ["online-reviews"]]],
       "concepts": [["avaliação", "review"], ["reputação", "reputation"], ["resposta", "respon"], ["falsa", "fake"], ["incentivo", "incentive"], ["política", "policy"], ["cliente", "customer"], ["denúncia", "report"]]
+    },
+    "business-model-canvas": {
+      "queries": [["desenhar o modelo de negócio da empresa em uma página", ["business-model-canvas"]], ["fill in a business model canvas for a new venture", ["business-model-canvas"]], ["proposta de valor e fontes de receita da startup", ["business-model-canvas"]]],
+      "concepts": [["canvas"], ["proposta de valor"], ["segmento", "segmentos de clientes"], ["fontes de receita", "receita"], ["parcerias"], ["estrutura de custos", "custos"], ["hipótese", "hipóteses"], ["canais"]]
+    },
+    "business-plan": {
+      "queries": [["escrever o plano de negócios para pedir empréstimo no banco", ["business-plan"]], ["business plan with break-even point and payback", ["business-plan"]], ["quanto capital de giro preciso para abrir a loja", ["business-plan"]]],
+      "concepts": [["plano de negócios", "plano de negócio"], ["sumário executivo"], ["capital de giro"], ["ponto de equilíbrio"], ["cenário", "cenários"], ["investimento"], ["projeção", "projete"], ["sebrae"]]
+    },
+    "strategic-planning-swot": {
+      "queries": [["fazer a análise SWOT da empresa para o próximo ano", ["strategic-planning-swot"]], ["annual strategic planning with strengths weaknesses opportunities threats", ["strategic-planning-swot"]], ["matriz FOFA com forças e fraquezas", ["strategic-planning-swot"]]],
+      "concepts": [["swot"], ["fofa"], ["forças"], ["fraquezas"], ["oportunidades"], ["ameaças"], ["missão"], ["visão"]]
+    },
+    "balanced-scorecard": {
+      "queries": [["indicadores da estratégia nas quatro perspectivas", ["balanced-scorecard"]], ["build a balanced scorecard and strategy map", ["balanced-scorecard"]], ["mapa estratégico com causa e efeito entre objetivos", ["balanced-scorecard"]]],
+      "concepts": [["balanced scorecard"], ["perspectiva", "perspectivas"], ["mapa estratégico"], ["financeira"], ["aprendizado"], ["indicador", "indicadores"], ["meta"], ["dono"]]
+    },
+    "standard-operating-procedures": {
+      "queries": [["escrever o POP de recebimento de mercadorias", ["standard-operating-procedures"]], ["standard operating procedure so every employee does the task the same way", ["standard-operating-procedures"]], ["procedimento operacional padrão para a cozinha", ["standard-operating-procedures"]]],
+      "concepts": [["pop"], ["procedimento operacional padrão"], ["ponto crítico", "pontos críticos"], ["versão"], ["responsável"], ["registro"], ["treinamento", "treine"], ["novato"]]
+    },
+    "continuous-improvement-pdca": {
+      "queries": [["ciclo PDCA para reduzir erros na separação de pedidos", ["continuous-improvement-pdca"]], ["plan do check act continuous improvement of a business process", ["continuous-improvement-pdca"]], ["diagrama de Ishikawa e 5 porquês para reclamações repetidas", ["continuous-improvement-pdca"]]],
+      "concepts": [["pdca"], ["planejar"], ["checar"], ["agir"], ["linha de base"], ["ishikawa"], ["5 porquês"], ["piloto"]]
+    },
+    "iso9001-quality-system": {
+      "queries": [["implantar ISO 9001 para conseguir a certificação", ["iso9001-quality-system"]], ["quality management system internal audit and management review", ["iso9001-quality-system"]], ["não conformidade com ação corretiva e eficácia", ["iso9001-quality-system"]]],
+      "concepts": [["iso 9001"], ["política da qualidade"], ["auditoria interna"], ["análise crítica"], ["não conformidade"], ["ação corretiva"], ["informação documentada"], ["certificação"]]
+    },
+    "supplier-management": {
+      "queries": [["avaliar fornecedores que atrasam entregas", ["supplier-management"]], ["supplier evaluation and qualification scorecard", ["supplier-management"]], ["homologar um segundo fornecedor para item crítico", ["supplier-management"]]],
+      "concepts": [["fornecedor", "fornecedores"], ["homologação", "homologue"], ["avaliação", "avalie"], ["critérios"], ["item crítico", "itens críticos"], ["segundo fornecedor"], ["plano de ação"], ["nota"]]
+    },
+    "purchasing-procurement": {
+      "queries": [["organizar compras com três cotações e aprovação por valor", ["purchasing-procurement"]], ["purchase order approval limits and three-way match", ["purchasing-procurement"]], ["pedido de compra diferente da nota fiscal recebida", ["purchasing-procurement"]]],
+      "concepts": [["cotação", "cotações"], ["alçada", "alçadas"], ["pedido de compra"], ["requisição"], ["nota fiscal"], ["recebimento"], ["custo total"], ["separe funções", "funções separadas"]]
+    },
+    "inventory-control": {
+      "queries": [["calcular ponto de pedido e estoque mínimo", ["inventory-control"]], ["inventory control with ABC analysis and cycle counting", ["inventory-control"]], ["estoque do sistema não bate com a prateleira", ["inventory-control"]]],
+      "concepts": [["estoque"], ["curva abc"], ["ponto de pedido"], ["estoque de segurança"], ["inventário rotativo"], ["giro"], ["validade"], ["consumo médio"]]
+    },
+    "sales-pipeline-crm": {
+      "queries": [["organizar o funil de vendas no CRM", ["sales-pipeline-crm"]], ["sales pipeline stages and weighted forecast", ["sales-pipeline-crm"]], ["vendedores esquecem de retornar propostas", ["sales-pipeline-crm"]]],
+      "concepts": [["funil"], ["crm"], ["oportunidade", "oportunidades"], ["etapa", "etapas"], ["previsão ponderada"], ["próxima ação"], ["motivo de perda"], ["conversão"]]
+    },
+    "customer-service-sac": {
+      "queries": [["SAC com protocolo e prazo de resposta ao cliente", ["customer-service-sac"]], ["customer service desk with ticket numbers and escalation", ["customer-service-sac"]], ["cliente não consegue falar com atendente humano", ["customer-service-sac"]]],
+      "concepts": [["sac"], ["protocolo"], ["atendente humano"], ["escalar", "escalado"], ["primeira resposta"], ["fila"], ["decreto"], ["canais"]]
+    },
+    "consumer-rights-cdc": {
+      "queries": [["cliente quer devolver compra feita pelo site depois de 5 dias", ["consumer-rights-cdc"]], ["Brazilian consumer protection code right of withdrawal", ["consumer-rights-cdc"]], ["política de troca e garantia de acordo com o CDC", ["consumer-rights-cdc"]]],
+      "concepts": [["código de defesa do consumidor", "cdc"], ["arrependimento"], ["garantia"], ["vício"], ["oferta"], ["política de troca"], ["artigo", "art."], ["jurídico"]]
+    },
+    "customer-satisfaction-nps": {
+      "queries": [["calcular o NPS da pesquisa com clientes", ["customer-satisfaction-nps"]], ["net promoter score survey and closing the loop with detractors", ["customer-satisfaction-nps"]], ["pesquisa de satisfação depois da entrega", ["customer-satisfaction-nps"]]],
+      "concepts": [["nps"], ["promotores"], ["detratores"], ["fechar o ciclo", "ciclo fechado"], ["margem de erro"], ["csat"], ["temas"], ["recomendar"]]
+    },
+    "recruitment-selection": {
+      "queries": [["contratar funcionário com entrevista estruturada", ["recruitment-selection"]], ["hiring process with structured interviews and fair criteria", ["recruitment-selection"]], ["anúncio de vaga sem critério discriminatório", ["recruitment-selection"]]],
+      "concepts": [["vaga"], ["entrevista estruturada"], ["requisitos"], ["candidato", "candidatos"], ["triagem"], ["discriminatório", "discriminatórias"], ["escala"], ["retorno"]]
+    },
+    "employee-onboarding": {
+      "queries": [["primeiro dia do funcionário novo na empresa", ["employee-onboarding"]], ["employee onboarding plan for the first 90 days", ["employee-onboarding"]], ["admissão no eSocial e acessos do contratado", ["employee-onboarding"]]],
+      "concepts": [["integração"], ["esocial"], ["primeiro dia"], ["padrinho"], ["90 dias"], ["período de experiência"], ["acessos"], ["admissão"]]
+    },
+    "performance-review": {
+      "queries": [["avaliação de desempenho anual dos funcionários", ["performance-review"]], ["performance appraisal with calibration and development plan", ["performance-review"]], ["como dar feedback ao funcionário com nota baixa", ["performance-review"]]],
+      "concepts": [["avaliação de desempenho", "avaliação"], ["autoavaliação"], ["calibração", "calibre"], ["plano de desenvolvimento"], ["feedback"], ["critério", "critérios"], ["escala"], ["exemplo"]]
+    },
+    "contract-management": {
+      "queries": [["contrato renovou automaticamente sem ninguém perceber", ["contract-management"]], ["contract repository with renewal and notice alerts", ["contract-management"]], ["controlar vencimento e reajuste dos contratos", ["contract-management"]]],
+      "concepts": [["contrato", "contratos"], ["aviso prévio"], ["renovação"], ["reajuste"], ["vigência"], ["aditivo", "aditivos"], ["ficha-resumo"], ["alerta", "alertas"]]
+    },
+    "lgpd-governance": {
+      "queries": [["adequar a empresa à LGPD com inventário de dados", ["lgpd-governance"]], ["data protection program with a DPO and records of processing", ["lgpd-governance"]], ["titular pediu cópia dos dados pessoais", ["lgpd-governance"]]],
+      "concepts": [["lgpd"], ["base legal"], ["encarregado"], ["titular", "titulares"], ["anpd"], ["relatório de impacto"], ["operador", "operadores"], ["incidente", "incidentes"]]
+    },
+    "compliance-program": {
+      "queries": [["programa de compliance anticorrupção", ["compliance-program"]], ["code of conduct and whistleblowing channel for the company", ["compliance-program"]], ["canal de denúncias com proteção ao denunciante", ["compliance-program"]]],
+      "concepts": [["integridade"], ["código de conduta"], ["canal de denúncias"], ["anticorrupção"], ["conflito de interesses"], ["brindes"], ["diligência"], ["agente público", "agentes públicos"]]
     }
   }
 }

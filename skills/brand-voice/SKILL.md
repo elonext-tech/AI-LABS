@@ -1,6 +1,6 @@
 ---
 name: brand-voice
-description: "Use para que todos escrevam com a mesma voz (voice) da marca (brand): princípios de voz em poucas palavras com exemplo (example) do que fazer e do que evitar (avoid), tom (tone) que muda conforme a situação (venda, erro, suporte, crise), público (audience) e vocabulário, glossário de termos, guia (guide) curto acessível a todos e revisão periódica para manter a consistência (consistency). Não use para textos de interface do produto (ux-writing) nem para o calendário de posts (social-media-calendar)."
+description: "Use para que todos escrevam com a mesma voz (voice) da marca (brand) em site, posts, e-mails e respostas: princípios de voz em poucas palavras com exemplo (example) do que fazer e do que evitar (avoid), tom (tone) que muda conforme a situação (venda, erro, suporte, crise), público (audience) e vocabulário, glossário de termos, guia (guide) curto acessível a todos e revisão periódica para manter a consistência (consistency). Não use para textos de interface do produto (ux-writing) nem para o calendário de posts (social-media-calendar)."
 license: MIT
 metadata:
   version: "6.0.0"

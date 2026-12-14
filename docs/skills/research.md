@@ -491,4 +491,33 @@ Consulted 2026-12-14. Official platform and regulator documentation cited by tit
 | `marketing-attribution` | Google Analytics Help, *Select attribution settings*, *How to attribute credit for key events*, *Key event attribution models report* (2026-12-14) | modelos de atribuição | CAC com todos os custos, LTV com margem e teste incremental |
 | `online-reviews` | FTC, *Consumer Reviews and Testimonials Rule Q&A*; Google Business Profile Help, *Prohibited and restricted content*, *Tips to get more reviews* (2026-12-14) | resposta a avaliações e denúncia | pedido sem filtro e sem incentivo condicionado |
 
+## Lote 6.0 · 18: Administração empresarial
+
+Consultado em 2026-12-14. Fontes: Planalto (leis e decretos compilados), ANPD, CGU, eSocial, Sebrae, ISO, ASQ, Strategyzer, Balanced Scorecard Institute, Harvard Business Review, Bain e OPM, localizadas por busca e citadas por título e endereço, sem cópia de texto. Departamento regulado: nenhuma skill inventa norma, toda regra legal aponta o texto oficial vigente e decisões jurídicas, trabalhistas, tributárias e societárias exigem revisão humana. O Decreto 13.135/2026 sobre SAC foi citado junto ao Decreto 11.034/2022 porque a vigência deve ser conferida pelo jurídico.
+
+Consulted 2026-12-14. Official law texts, regulators and standard bodies cited by title and URL; no text copied. Regulated department: legal rules point to the official text in force and sensitive decisions require human review.
+
+| Skill EloNext | Referência (data) | Técnica aproveitada | Diferença mantida |
+|---|---|---|---|
+| `business-model-canvas` | Strategyzer, *The Business Model Canvas*, *Instruction Manual*; Sebrae, *Plano de Negócio* (2026-12-14) | nove blocos do canvas | hipóteses marcadas e ordenadas por risco, com teste datado |
+| `business-plan` | Sebrae, *Plano de Negócio*, *Como elaborar um plano de negócios*, *passo a passo* (2026-12-14) | roteiro do plano, investimento e capital de giro | três cenários e revisão do contador |
+| `strategic-planning-swot` | Sebrae, *Ferramentas para o plano de negócio*; Balanced Scorecard Institute, *Themes, Perspectives and Maps* (2026-12-14) | matriz SWOT e cruzamento | evidência em cada item e poucas prioridades com dono |
+| `balanced-scorecard` | Balanced Scorecard Institute, *The Four Perspectives*, *Strategy in Action*; HBR, *Measures That Drive Performance* (2026-12-14) | quatro perspectivas e mapa estratégico | reunião mensal só com os vermelhos |
+| `standard-operating-procedures` | Sebraetec, *Procedimento Operacional Padrão*; ISO, *ISO 9001 explained*; ASQ, *Continuous Improvement* (2026-12-14) | estrutura do POP | teste com novato e limites técnicos confirmados |
+| `continuous-improvement-pdca` | ASQ, *PDCA Cycle*, *Continuous Improvement*; ISO/TC 176, *How to use it* (2026-12-14) | ciclo PDCA | mesma régua antes e depois e padronização |
+| `iso9001-quality-system` | ISO, *ISO 9001:2015*, *ISO 9001 explained*; ISO/TC 176, *How to use it* (2026-12-14) | estrutura do sistema da qualidade | texto da norma não copiado; auditor independente |
+| `supplier-management` | Sebrae, *Como comprar bem e de bons fornecedores*, *A importância da função compras*; ISO, *ISO 9001 in the supply chain* (2026-12-14) | seleção e avaliação de fornecedores | segundo fornecedor para itens críticos |
+| `purchasing-procurement` | Sebrae, *Como comprar bem*, *A importância da função compras*; Planalto, *Lei 14.133/2021* (2026-12-14) | cotação e pedido | alçadas e separação de funções |
+| `inventory-control` | Sebrae, *Como dimensionar o seu estoque*, *Organização e controle de estoque*, *Gestão de estoque* (2026-12-14) | curva ABC e ponto de pedido | ajuste de inventário com motivo e aprovação |
+| `sales-pipeline-crm` | Sebrae, *CRM*, *Como usar um CRM*; Planalto, *LGPD* (2026-12-14) | funil e CRM | previsão ponderada por taxa histórica |
+| `customer-service-sac` | Planalto, *Decreto 13.135/2026*, *Decreto 11.034/2022*, *CDC* (2026-12-14) | protocolo, prazos e atendente humano | decreto vigente conferido pelo jurídico |
+| `consumer-rights-cdc` | Planalto, *Lei 8.078/1990*, *Decreto 2.181/1997*, *Lei 14.181/2021* (2026-12-14) | arrependimento, garantia e oferta | decisão com artigo citado; casos duvidosos ao advogado |
+| `customer-satisfaction-nps` | Bain, *Measuring Your Net Promoter Score*, *Net Promoter Score and System*, *Introducing the Net Promoter System* (2026-12-14) | cálculo do NPS e ciclo fechado | amostra e margem de erro informadas |
+| `recruitment-selection` | Planalto, *Lei 9.029/1995*, *LGPD*; OPM, *Handbook for Measuring Employee Performance* (2026-12-14) | entrevista estruturada | critérios antes da triagem e prazo para dados de candidatos |
+| `employee-onboarding` | eSocial, *Manual de Orientação S-1.3*; Planalto, *CLT*; OPM, *Performance Management Cycle* (2026-12-14) | admissão e plano de 90 dias | acessos mínimos e prazos confirmados com o contador |
+| `performance-review` | OPM, *Performance Management Cycle*, *Handbook*, *Performance Appraisal Systems* (2026-12-14) | ciclo de desempenho | calibração e decisões com RH e direção |
+| `contract-management` | Planalto, *Código Civil*, *Lei 14.133/2021*; ISO, *ISO 9001 explained* (2026-12-14) | ficha-resumo e alertas | alerta pelo prazo de aviso, não pelo fim |
+| `lgpd-governance` | Planalto, *LGPD*; ANPD, *Guia de agentes de tratamento*, *Guia do encarregado* (2026-12-14) | inventário, base legal e encarregado | decisões com jurídico e encarregado |
+| `compliance-program` | Planalto, *Lei 12.846/2013*, *Decreto 11.129/2022*; CGU, *Programa de Integridade Privada* (2026-12-14) | pilares do programa de integridade | canal independente e investigação por não envolvidos |
+
 Licenças: documentação consultada como referência, sem reprodução de texto ou código.
