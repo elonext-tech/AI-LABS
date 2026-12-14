@@ -127,9 +127,10 @@ def package(folder, catalog):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('action', choices='search areas show compose install update verify remove restore package'.split())
+    p.add_argument('action', choices='search areas departments route show compose install update verify remove restore package'.split())
     p.add_argument('args',nargs='*')
     p.add_argument('--platform')
+    p.add_argument('--department', help='limit search to one department id (see: departments)')
     p.add_argument('--home', type=Path, default=Path.home()/'.elonext')
     p.add_argument('--apply',action='store_true')
     opts=p.parse_args()
@@ -138,8 +139,20 @@ def main():
     if opts.action=='areas':
         print(*sorted({e.get('area',e['category']) for e in entries}),sep='\n')
         return
+    if opts.action=='departments':
+        from orchestration.departments import summary
+        for row in summary():
+            print(f"{row['id']:<14}{row['skills']:>3} skills {row['agents']} agentes  {row['name']}")
+        return
+    if opts.action=='route':
+        from orchestration.departments import route
+        print(json.dumps(route(' '.join(opts.args)),ensure_ascii=False,indent=2))
+        return
     if opts.action=='search':
-        for e in select(' '.join(opts.args),entries,opts.platform):
+        found=select(' '.join(opts.args),entries,opts.platform)
+        if opts.department:
+            found=[e for e in found if e.get('department')==opts.department]
+        for e in found:
             print(e['name'], e['platform'], e['description']['pt'])
         return
     if not opts.args:

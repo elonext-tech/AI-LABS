@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Vídeo · grade de transmissões"
+  department: "communication"
   reviewed: "2026-12-13"
 ---
 # Grade de transmissões

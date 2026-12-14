@@ -6,6 +6,7 @@ import json
 import re
 
 from .policies import BASE, skills
+from .departments import registry, route
 from .retrieval import rank
 from .skillparts import select
 
@@ -20,12 +21,29 @@ def _own():
             if e['category'] == 'skills' and e['path'] == f"skills/{e['name']}/SKILL.md"}
 
 
-def find_skills(query, limit=5):
-    """Ranked first-party skill names for a task description (BM25)."""
-    if (not isinstance(query, str) or type(limit) is not int or not 1 <= limit <= 74
-            or not 1 <= len(query.strip()) <= 512):
+def find_skills(query, limit=5, department=''):
+    """Ranked first-party skill names for a task description (BM25), optionally
+    limited to one department id (see list_departments)."""
+    if (not isinstance(query, str) or type(limit) is not int or not 1 <= limit <= 50
+            or not 1 <= len(query.strip()) <= 512 or not isinstance(department, str)):
         raise ValueError('Invalid query or limit')
-    return rank(query)[:limit]
+    if department and department not in registry():
+        raise ValueError('Unknown department')
+    return rank(query, department=department or None)[:limit]
+
+
+def list_departments():
+    """The 20 departments with their skill names and agents by role (planner,
+    executor, auditor). Names only: load a skill with skill_procedure."""
+    return {key: dict(name=dep['pt'], en=dep['en'], skills=dep['skills'],
+                      agents=dep['agents'], regulated=dep['regulated'])
+            for key, dep in registry().items()}
+
+
+def route_task(query):
+    """Departments, up to three skills each and the agents a task needs.
+    multi=True means the task needs collaboration between departments."""
+    return route(query)
 
 
 def skill_info(name):
@@ -54,7 +72,7 @@ def server():
     except ImportError:  # SDK 1.x
         from mcp.server.fastmcp import FastMCP as Server
     service = Server('EloNext Labs')
-    for tool in (find_skills, skill_info, skill_procedure):
+    for tool in (find_skills, skill_info, skill_procedure, list_departments, route_task):
         service.tool()(tool)
     return service
 

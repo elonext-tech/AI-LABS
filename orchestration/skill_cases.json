@@ -13,6 +13,18 @@
       "queries": [["passar a tarefa para o Codex continuar amanhã", ["agent-handoff", "checkpoint-recovery"]], ["write a handoff note so another agent can pick this up", ["agent-handoff"]]],
       "concepts": [["revisão", "revision", "commit"], ["branch"], ["próximo passo", "next step"], ["teste", "test"], ["decis", "decision"], ["pendên", "pending"], ["segredo", "secret", "credencia"]]
     },
+    "agent-memory": {
+      "queries": [["o agente precisa lembrar das preferências do usuário entre conversas", ["agent-memory"]], ["long-term memory for an assistant without storing personal data forever", ["agent-memory"]], ["memória do agente guardou informação errada e continua repetindo", ["agent-memory"]]],
+      "concepts": [["curto prazo", "short-term", "sessão"], ["longo prazo", "long-term", "persistente"], ["escopo", "scope"], ["expira", "ttl", "retenção"], ["consentimento", "consent"], ["conflito", "contradi"], ["esquecer", "apagar", "delete"], ["fonte", "proveniência", "provenance"]]
+    },
+    "agent-tool-design": {
+      "queries": [["criar um servidor MCP com ferramentas para o agente consultar pedidos", ["agent-tool-design"]], ["the agent keeps calling the wrong tool with bad arguments", ["agent-tool-design"]], ["como escrever a descrição e o schema de uma ferramenta para LLM", ["agent-tool-design"]]],
+      "concepts": [["schema", "inputschema"], ["descrição da ferramenta", "tool description"], ["nome", "naming"], ["erro", "error"], ["idempot"], ["paginação", "pagination", "truncate"], ["consentimento", "consent", "confirmação"], ["somente leitura", "read-only", "readonly"], ["mcp"]]
+    },
+    "agent-workflow-design": {
+      "queries": [["decidir se o processo deve ser um agente autônomo ou um fluxo fixo de etapas", ["agent-workflow-design"]], ["design an agent loop with stop conditions and human approval", ["agent-workflow-design"]], ["o agente entra em loop e não termina a tarefa", ["agent-workflow-design"]]],
+      "concepts": [["fluxo fixo", "workflow"], ["agente", "agent"], ["condição de parada", "stop condition"], ["aprovação humana", "human-in-the-loop", "human approval"], ["encadeamento", "chaining"], ["paraleliz", "parallel"], ["limite de passos", "max steps", "orçamento"], ["avaliador", "evaluator"]]
+    },
     "android-engineer": {
       "queries": [["o app perde o estado quando giro o celular", ["android-engineer", "mobile-app-engineering"]], ["foreground service gets killed during a call on Android 14", ["android-engineer", "mobile-app-engineering"]]],
       "concepts": [["ViewModel"], ["SavedStateHandle", "onSaveInstanceState"], ["morte do processo", "process death"], ["foregroundServiceType", "serviço em primeiro plano", "foreground service"], ["targetSdk"], ["adb"], ["permiss", "permission"], ["WorkManager"]]
@@ -153,9 +165,33 @@
       "queries": [["efeito de vidro fosco no menu sem perder leitura", ["liquid-glass-design"]], ["glassmorphism panel with backdrop-filter fallback", ["liquid-glass-design"]]],
       "concepts": [["backdrop-filter"], ["@supports"], ["contraste", "contrast"], ["prefers-reduced-transparency", "transparência reduzida"], ["fallback"], ["desempenho", "performance", "GPU"], ["camada", "layer"]]
     },
+    "llm-cost-control": {
+      "queries": [["a conta da API do modelo triplicou este mês e não sabemos por quê", ["llm-cost-control"]], ["set a monthly budget and alerts for LLM API spending per feature", ["llm-cost-control"]], ["usar cache de prompt e processamento em lote para baratear", ["llm-cost-control"]]],
+      "concepts": [["tokens de entrada", "input tokens"], ["tokens de saída", "output tokens"], ["cache de prompt", "prompt caching"], ["lote", "batch"], ["orçamento", "budget"], ["alerta", "alert"], ["por funcionalidade", "per feature", "atribuição"], ["limite de taxa", "rate limit"], ["preço", "pricing"]]
+    },
+    "llm-evaluation": {
+      "queries": [["como saber se a nova versão do prompt piorou as respostas do assistente", ["llm-evaluation", "prompt-engineering"]], ["build an eval set with graded answers for our LLM feature", ["llm-evaluation"]], ["usar um LLM como juiz para pontuar respostas é confiável?", ["llm-evaluation"]]],
+      "concepts": [["conjunto de avaliação", "eval set", "dataset de avaliação"], ["juiz", "judge"], ["rubrica", "rubric"], ["concordância", "agreement", "kappa"], ["regress"], ["variância", "variance", "repetições"], ["contamina", "vazamento"], ["intervalo de confiança", "confidence interval", "bootstrap"]]
+    },
+    "llm-observability": {
+      "queries": [["rastrear cada chamada ao LLM com latência, tokens e erros", ["llm-observability"]], ["add OpenTelemetry tracing to our agent and tool calls", ["llm-observability"]], ["descobrir por que o agente demora e onde ele falha em produção", ["llm-observability"]]],
+      "concepts": [["opentelemetry", "otel"], ["span"], ["gen_ai"], ["latência", "latency"], ["tokens"], ["redação", "redact", "mascar"], ["amostragem", "sampling"], ["taxonomia de falhas", "failure", "erro"], ["painel", "dashboard"]]
+    },
+    "mlops-lifecycle": {
+      "queries": [["colocar o modelo de machine learning em produção com versionamento e rollback", ["mlops-lifecycle"]], ["model accuracy dropped in production, how to monitor data drift", ["mlops-lifecycle"]], ["registrar dados, código e métricas de cada treino para reproduzir", ["mlops-lifecycle"]]],
+      "concepts": [["registro de modelos", "model registry"], ["drift", "deriva"], ["reprodu"], ["versão dos dados", "data version"], ["pipeline"], ["canário", "canary", "shadow"], ["rollback", "reverter"], ["monitor"], ["linha de base", "baseline"]]
+    },
     "mobile-app-engineering": {
       "queries": [["publicar o app na Play Store e na App Store", ["mobile-app-engineering"]], ["React Native app crashes when the camera permission is denied", ["mobile-app-engineering"]]],
       "concepts": [["permiss", "permission"], ["ciclo de vida", "lifecycle"], ["armazenamento", "storage"], ["deep link"], ["offline"], ["loja", "store"], ["privacidade", "privacy", "Data safety"], ["dispositivo real", "real device"]]
+    },
+    "model-fine-tuning": {
+      "queries": [["vale a pena fazer fine-tuning ou basta melhorar o prompt e o RAG?", ["model-fine-tuning"]], ["fine-tune a small open model with LoRA on our support tickets", ["model-fine-tuning"]], ["preparar dataset de treino para ajustar um modelo de linguagem", ["model-fine-tuning"]]],
+      "concepts": [["lora", "peft"], ["dataset", "conjunto de treino"], ["validação", "validation split"], ["overfitting", "sobreajuste"], ["linha de base", "baseline"], ["licença", "license"], ["hiperpar", "hyperparameter", "learning rate"], ["dados pessoais", "pii", "anonimiz"]]
+    },
+    "model-routing": {
+      "queries": [["mandar perguntas simples para um modelo barato e as difíceis para o modelo maior", ["model-routing"]], ["fallback to another LLM provider when the main one is down", ["model-routing"]], ["qual modelo usar para cada tarefa do produto considerando custo e latência", ["model-routing"]]],
+      "concepts": [["roteador", "router", "roteamento"], ["cascata", "cascade"], ["fallback", "contingência"], ["latência", "latency"], ["custo", "cost"], ["limiar", "threshold"], ["classificador", "classifier"], ["matriz de capacidade", "capability"]]
     },
     "motion-performance": {
       "queries": [["a animação engasga no celular", ["motion-performance", "performance-engineering"]], ["find what causes jank during the hero animation", ["motion-performance"]]],
@@ -196,6 +232,14 @@
     "project-preservation": {
       "queries": [["antes de mexer, registrar como o app está funcionando", ["project-preservation", "code-preservation"]], ["snapshot the app behaviour and data before a risky change", ["project-preservation"]]],
       "concepts": [["revisão", "revision", "commit"], ["backup"], ["dados", "data"], ["invariante", "invariant"], ["restaura", "restore"], ["teste", "test"], ["inventário", "inventory"]]
+    },
+    "prompt-engineering": {
+      "queries": [["reescrever o prompt do sistema porque o modelo ignora o formato pedido", ["prompt-engineering", "structured-output"]], ["write few-shot examples for a classification prompt", ["prompt-engineering"]], ["comparar duas versões de prompt com casos de teste", ["prompt-engineering", "llm-evaluation"]]],
+      "concepts": [["papel", "role"], ["exemplos", "few-shot"], ["delimit", "tags", "xml"], ["formato de saída", "output format"], ["variante", "versão do prompt"], ["casos de teste", "test cases"], ["ambígu", "ambiguous"], ["raciocínio", "reasoning", "pensar"]]
+    },
+    "rag-engineering": {
+      "queries": [["o chatbot responde com trechos errados da nossa base de documentos", ["rag-engineering"]], ["retrieval augmented generation returns outdated policy chunks", ["rag-engineering"]], ["como dividir os PDFs em pedaços para busca semântica com citações", ["rag-engineering"]]],
+      "concepts": [["chunk", "pedaço", "trecho"], ["embedding"], ["híbrid", "hybrid", "bm25"], ["rerank", "reordena"], ["citação", "citation", "fonte"], ["recall@", "recall"], ["metadados", "metadata"], ["atualiza", "freshness", "reindex"], ["permiss", "acesso"]]
     },
     "regression-tester": {
       "queries": [["testar a chamada entre Android e iPhone em redes diferentes", ["regression-tester"]], ["cross-device test matrix for a video call release", ["regression-tester"]]],
@@ -248,6 +292,10 @@
     "spreadsheet-report": {
       "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
       "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]]
+    },
+    "structured-output": {
+      "queries": [["o modelo devolve JSON inválido de vez em quando e quebra o sistema", ["structured-output"]], ["extract fields from invoices into a strict JSON schema with an LLM", ["structured-output"]], ["validar a saída do LLM antes de gravar no banco", ["structured-output"]]],
+      "concepts": [["json schema"], ["strict", "estrito"], ["validação", "validate"], ["enum"], ["recusa", "refusal"], ["reparo", "repair", "retry", "nova tentativa"], ["campos obrigatórios", "required"], ["nulo", "null"]]
     },
     "technology-update-audit": {
       "queries": [["vale atualizar o Next.js para a versão nova?", ["technology-update-audit", "dependency-intelligence"]], ["check which framework versions are end of life", ["technology-update-audit"]]],

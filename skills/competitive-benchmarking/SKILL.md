@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Pesquisa · benchmark de apps de comunicação"
+  department: "communication"
   reviewed: "2026-12-13"
 ---
 # Benchmark de apps de comunicação

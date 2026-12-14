@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Cloud · custo do Firebase"
+  department: "cloud"
   reviewed: "2026-12-13"
 ---
 # Firebase dentro da cota

@@ -22,7 +22,7 @@ async def main(docker=True):
         async with ClientSession(*streams) as session:
             await session.initialize()
             names = sorted(t.name for t in (await session.list_tools()).tools)
-            if names != ['find_skills', 'skill_info', 'skill_procedure']:
+            if names != ['find_skills', 'list_departments', 'route_task', 'skill_info', 'skill_procedure']:
                 raise RuntimeError('Unexpected MCP tools')
             info = await session.call_tool('skill_info', {'name': 'pdf-ocr'})
             if failed(info) or 'pdf-ocr' not in info.content[0].text:
@@ -36,6 +36,12 @@ async def main(docker=True):
             result = await session.call_tool('find_skills', {'query':'planilha','limit':1})
             if failed(result) or result.content[0].text != 'spreadsheet-report':
                 raise RuntimeError('Unexpected search result')
+            routed = await session.call_tool('route_task', {'query': 'pipeline de RAG com citações'})
+            if failed(routed) or '"ai"' not in routed.content[0].text.replace("'", '"'):
+                raise RuntimeError('Unexpected routing result')
+            scoped = await session.call_tool('find_skills', {'query': 'RAG', 'limit': 2, 'department': 'ai'})
+            if failed(scoped) or 'rag-engineering' not in scoped.content[0].text:
+                raise RuntimeError('Unexpected department search')
             invalid = await session.call_tool('find_skills', {'query':'x','limit':0})
             if not failed(invalid):
                 raise RuntimeError('Invalid request accepted')

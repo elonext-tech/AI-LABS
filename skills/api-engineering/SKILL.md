@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Backend · contratos de API"
+  department: "backend"
   reviewed: "2026-12-13"
 ---
 # Contratos de API

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Conteúdo · design de conversa"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Design de conversas

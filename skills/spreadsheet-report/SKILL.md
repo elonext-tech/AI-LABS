@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Dados · relatórios em planilhas"
+  department: "data"
   reviewed: "2026-12-13"
 ---
 # Relatórios em planilhas

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "3D · APIs de GPU"
+  department: "graphics"
   reviewed: "2026-12-13"
 ---
 # Seleção e robustez do caminho de renderização

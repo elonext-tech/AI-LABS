@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Web · portfólio interativo"
+  department: "frontend"
   reviewed: "2026-12-13"
 ---
 # Portfólio interativo

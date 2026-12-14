@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Qualidade · verificação final"
+  department: "quality"
   reviewed: "2026-12-13"
 ---
 # Verificação final por evidência

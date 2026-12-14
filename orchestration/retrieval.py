@@ -160,8 +160,14 @@ def _bm25_pairs(query):
     return sorted(results, key=lambda x: (-x[0], x[1]))
 
 
-def rank(query, concepts=True, method=None):
-    """method: 'literal', 'concepts' (name and description only) or 'bm25' (default)."""
+def rank(query, concepts=True, method=None, department=None):
+    """method: 'literal', 'concepts' (name and description only) or 'bm25' (default).
+    department: keep only skills of one department id (orchestration/departments.json)."""
+    if department is not None:
+        members = {item['name'] for item in _entries(_catalog()[0]) if item.get('department') == department}
+        if not members:
+            raise ValueError('Unknown or empty department')
+        return [name for name in rank(query, concepts, method) if name in members]
     method = method or ('bm25' if concepts else 'literal')
     if method == 'bm25':
         return _bm25(query)

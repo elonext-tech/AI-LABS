@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Cloud · manutenção de repositórios GitHub"
+  department: "delivery"
   reviewed: "2026-12-13"
 ---
 # Manutenção de repositórios GitHub

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Entrega · build e empacotamento"
+  department: "delivery"
   reviewed: "2026-12-13"
 ---
 # Build, versão e empacotamento

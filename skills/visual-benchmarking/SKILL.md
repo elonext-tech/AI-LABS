@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Design · referências visuais"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Comparação visual de referências

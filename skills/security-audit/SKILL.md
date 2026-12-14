@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Segurança · revisão defensiva"
+  department: "security"
   reviewed: "2026-12-13"
 ---
 # Revisão defensiva de segurança

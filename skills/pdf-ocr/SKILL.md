@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Dados · PDF e OCR"
+  department: "automation"
   reviewed: "2026-12-13"
 ---
 # Leitura de PDFs e OCR

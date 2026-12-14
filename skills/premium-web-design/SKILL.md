@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Design · direção visual"
+  department: "design"
   reviewed: "2026-12-13"
 ---
 # Direção visual para web

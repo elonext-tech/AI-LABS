@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Segurança · auditoria de entrega"
+  department: "security"
   reviewed: "2026-12-13"
 ---
 # Auditoria de segurança de uma entrega

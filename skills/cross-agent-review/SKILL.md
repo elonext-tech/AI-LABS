@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "IA · revisão independente"
+  department: "ai"
   reviewed: "2026-12-13"
 ---
 # Revisão cruzada

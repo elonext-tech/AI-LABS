@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Vídeo · conectividade WebRTC"
+  department: "communication"
   reviewed: "2026-12-13"
 ---
 # WebRTC: sinalização e conectividade

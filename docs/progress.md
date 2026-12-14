@@ -12,14 +12,18 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Identificador e requisitos / Task ID and requirements
 
-- Tarefa atual: `elonext-skills-excellence-2026-12` (protocolo de excelência das skills próprias, 2026-12-13). Auditar e reescrever as 74 skills de `skills/` com avaliação inicial registrada antes das mudanças, pontuação com evidências via `scripts/review.py`, colaboração sem ciclos, carregamento progressivo e casos por skill. Sem aumentar a biblioteca, sem apagar conhecimento, sem declarar compatibilidade não testada.
+- Tarefa atual: `elonext-ai-labs-6.0` (expansão para 20 departamentos, 2026-12-14). Meta do mantenedor: 20 skills próprias distintas e 3 agentes (planejador, executor, auditor) por departamento, 400 skills e 60 agentes, nota 90 a 100 só com evidências, um lote por departamento, sem duplicidade nem conteúdo superficial. Lote 1 (IA e orquestração) neste PR.
+- Tarefa anterior: `elonext-skills-excellence-2026-12` (protocolo de excelência das skills próprias, 2026-12-13). Auditar e reescrever as 74 skills de `skills/` com avaliação inicial registrada antes das mudanças, pontuação com evidências via `scripts/review.py`, colaboração sem ciclos, carregamento progressivo e casos por skill. Sem aumentar a biblioteca, sem apagar conhecimento, sem declarar compatibilidade não testada.
 - Tarefa anterior: `elonext-continuity-2026-12` (protocolo de continuidade autônoma enviado pelo mantenedor em 2026-12-13).
 - Requisitos fixos: não apagar funcionalidades nem dados; PRs pequenos para revisão humana, sem merge automático nem force push; não declarar integração sem teste real; nada confidencial no Git; design minimalista do portal preservado.
 
 ## Estado atual / Current state
 
-- Atualizado em / Updated: 2026-12-14, por Claude (Opus 5.5), continuando o trabalho do Codex.
-- Último commit em `main`: `0186d02` (merge do PR #29). Integrados neste ciclo: #26 (auditoria e linha de base), #27 (grupo 1), #28 (web), #29 (design). O PR final `claude/skills-backend` traz os grupos 4 a 8.
+- Atualizado em / Updated: 2026-12-14, por Claude (Opus 5.5).
+- Último commit em `main`: `a0eabdf` (merge do PR #30). O ciclo 5.0 terminou com #26 a #30 integrados e o Pages conferido.
+- Expansão 6.0, progresso real: **86 de 400 skills próprias**, **19 de 60 agentes** com departamento e papel (3 no contrato 6.0, 16 perfis `udp_*` ainda no formato 4.0), **1 de 20 departamentos completos** (IA). Tabela por departamento em [departments.md](departments.md). Skills de terceiros (73) não contam.
+- Lote 1 (IA): 8 skills existentes reaproveitadas + 12 novas (`rag-engineering`, `llm-evaluation`, `prompt-engineering`, `model-routing`, `agent-memory`, `agent-tool-design`, `llm-cost-control`, `mlops-lifecycle`, `structured-output`, `model-fine-tuning`, `llm-observability`, `agent-workflow-design`), todas com 83 (teto sem evidência externa), classe Professional, seleção 3/3, conceitos 8/8 a 9/9. Agentes `ai_solution_architect`, `ai_systems_engineer`, `ai_evaluation_auditor`. Biblioteca: Professional 60, Approved 26, média 80,5.
+- Próximos lotes, na ordem pedida: 2 engenharia de software (faltam 16), 3 frontend (14), 4 backend (17), 5 banco de dados (19), 6 design (10), 7 3D (13), 8 mobile (15), 9 segurança (16), 10 cloud (14), 11 comunicação (16), 12 jogos (19), 13 automação (19), 14 qualidade (14), 15 gestão e publicação (16), 16 educação (19), 17 marketing (19), 18 administração (20), 19 dados (18), 20 finanças (20). Total que falta: 314 skills e 41 agentes, além de revisar os 16 perfis `udp_*` no contrato 6.0.
 - Ciclo das skills: avaliação inicial de `179dbc3` em [docs/skills/baseline.md](skills/baseline.md) (média 34,3; Experimental 1, Rejected 73; 110.867 caracteres). Depois da reescrita das 74 skills: Professional 49, Approved 25, Rejected 0, média 80,1 (`python3 scripts/skillaudit.py --date 2026-12-13`). 328.126 caracteres no total; núcleo carregado pelo MCP em média 2.719 por skill. Padrão, rubrica e evolução em [docs/skills/README.md](skills/README.md).
 - Seleção BM25 com as skills novas: dev 24/24 (MRR 0.972), holdout 28/28 (0.905), holdout2 40/40 (0.921). Ressalva: as descrições em inglês de `webrtc-engineer` e `security-auditor` foram corrigidas depois de ver falhas do holdout2.
 - Histórico do ciclo anterior: `2278433` (merge do PR #23), publicado. "pages build and deployment" concluído com sucesso. O workflow "Validate library" disparado manualmente (execução 49176043104) comparou byte a byte `index.html`, os arquivos do portal, `bm25.json`, `catalog.json` e as referências publicadas com o `main`: idênticos. O site foi aberto em https://elonext-tech.github.io/AI-LABS/ com uma região `main`, o link de pular, 217 recursos, a recomendação por BM25 funcionando e nenhum erro no console.
@@ -31,6 +35,8 @@ Manter a EloNext AI Labs como biblioteca prática de IA para projetos reais: cat
 
 ## Arquivos modificados neste ciclo / Files changed this cycle
 
+Lote 1 (6.0): `orchestration/departments.json`, `orchestration/departments.py`, `orchestration/department_cases.json` (novos); `orchestration/retrieval.py` (filtro por departamento), `orchestration/mcp_server.py` (`list_departments`, `route_task`), `orchestration/core.py` e `__main__.py` (encaminhamento no estado), `scripts/labs.py` (`departments`, `route`, `--department`), `scripts/overlap.py` (novo), `scripts/skillaudit.py` (domínios oficiais de IA), `portal/app.js` (contagem por área), `skills/*/SKILL.md` (campo `department` nas 74 e 12 skills novas), `agents/ai_*.toml` (3), `catalog.json`, `index.html`, `portal/bm25.json`, `docs/departments.md`, `docs/skills/overlap-review.json`, `docs/skills/research.md`, `docs/skills/README.md`, `orchestration/skill_cases.json`, testes (`test_departments.py`, `test_orchestrator.py`, `runtime_integrations.py`), READMEs, CHANGELOG.
+
 Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/skill_cases.json`, `orchestration/mcp_server.py` (`skill_procedure` com seções), `docs/skills/` (README, research, baseline, evidence), `tests/test_skills.py`; depois `skills/*/SKILL.md` em grupos. Final: `skills/*/SKILL.md` (74), `catalog.json`, `index.html`, `portal/bm25.json`, `agents/udp_*.toml` (16, só a linha de procedimentos), `orchestration/retrieval.py` (texto de encaminhamento fora do índice), `orchestration/README.md`, `CHANGELOG.md`.
 
 `orchestration/retrieval.py`, `orchestration/benchmark.py`, `orchestration/benchmark_cases.json` (novo), `orchestration/isolate.py`, `orchestration/mcp_server.py`, `orchestration/README.md`, `tests/test_runtime.py`, `tests/runtime_integrations.py`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md` (novo), `docs/progress.md` (novo), `tests/test_progress.py` (novo).
@@ -38,6 +44,14 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 #18: `orchestration/core.py`, `orchestration/providers/__init__.py`, `orchestration/retrieval.py`, `orchestration/dashboard.py`, `orchestration/dashboard_assets/app.js`, `orchestration/README.md`, `tests/test_orchestrator.py`, `tests/test_providers.py`, `GEMINI.md` (novo), `CHANGELOG.md`.
 
 ## Decisões técnicas / Technical decisions
+
+Lote 1 (6.0):
+
+- Departamento é campo do `SKILL.md` (`metadata.department`, permitido pela especificação Agent Skills) espelhado no catálogo; os testes exigem que os dois coincidam. Nenhum caminho de skill mudou.
+- Classificação das 74 existentes, decisões discutíveis: `chat-design` em design (conversa como experiência), `dependency-intelligence` em segurança (cadeia de suprimentos), `technology-update-audit` e `root-cause-analysis` em software, `competitive-benchmarking` em comunicação (mede apps de chamada).
+- Encaminhamento: um departamento entra quando sua melhor skill tem pelo menos 50% da pontuação BM25 da melhor skill geral (valor escolhido antes de medir). Com 0,4/0,5/0,6/0,7 o acerto em casos de um departamento ficou em 32/32/31/31 de 34 e a cobertura multidisciplinar em 0,85/0,85/0,85/0,74; 0,5 foi mantido.
+- Auditoria de duplicidade: limiares definidos antes da primeira execução. A primeira execução marcou 124 pares, 98 só por palavras do modelo de ativação ("use quando", "não use"); essas palavras passaram a ser ignoradas sem mudar os limiares. Os 54 restantes foram revisados; decisões de agente ficam marcadas como tal, não como revisão humana.
+- Agentes 6.0 continuam no formato TOML do Codex (`name`, `description`, `developer_instructions`, `sandbox_mode`): o contrato de 11 seções vai no texto, para não quebrar a instalação.
 
 1. **BM25 sem rede / Offline BM25.** Seleção de skills por BM25 sobre nome, descrição e texto do `SKILL.md` verificado por hash (`policies.skills`, que também aplica a triagem de injeção). Radicais simples pt/en. Sem embeddings neurais, downloads ou chamadas externas. Os métodos `literal` e `concepts` continuam disponíveis para comparação.
 2. **Benchmark honesto.** 52 consultas rotuladas: 24 de ajuste (`dev`) e 28 de validação (`holdout`) escritas antes de qualquer ajuste. Vocabulário só pode ser ampliado a partir de falhas do `dev`. O teste mantém pisos no holdout.
@@ -49,6 +63,8 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 8. **Índice do portal (#23).** O navegador recebe um índice invertido pré-calculado em vez dos textos das skills: mesma pontuação, sem enviar 106 mil caracteres, carregado só ao recomendar.
 
 ## Tarefas concluídas / Done
+
+- Lote 1 (6.0): números confirmados em `a0eabdf` (74 skills próprias, 73 de terceiros, 16 agentes, Professional 49, Approved 25); inventário por departamento; casos das 12 skills e do encaminhamento escritos antes do texto; 12 skills e 3 agentes; referências conferidas uma a uma em 2026-12-14 (uma mudou: as convenções GenAI do OpenTelemetry saíram do site para o repositório `semantic-conventions-genai`); MCP, CLI, orquestrador e portal com departamentos; auditoria de sobreposição e matriz.
 
 - Contexto recuperado: AGENTS.md, README, CHANGELOG, docs, 17 branches, PRs #6, #14, #15, #16 e últimas execuções do Actions (todas com sucesso).
 - Testes de todos os PRs abertos executados localmente: 207 (main, #14, #15) e 215 (#16) passam. Merge de #16 com #15 e de #14 com #15 sem conflitos (`git merge-tree`).
@@ -66,6 +82,11 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 
 ## Tarefas pendentes / Pending (por prioridade)
 
+0. Expansão 6.0: lotes 2 a 20 (314 skills e 41 agentes), um departamento por PR, na ordem da lista acima. Em cada lote: casos antes do texto, `scripts/overlap.py --strict`, revisar pares, `--write-matrix`, `skillaudit.py --strict`, benchmark. Administração, educação e finanças exigem fontes oficiais do país e revisão humana.
+0. Benchmarks por departamento com modelo real (seleção, qualidade, tokens, custo, retrabalho, com e sem skills) exigem credenciais e orçamento autorizados pelo mantenedor. Não executados.
+0. Nenhuma skill pode passar de 83 sem revisão independente e benchmark real registrados por pessoa em `docs/skills/evidence.json`. Meta 90–100 depende disso.
+0. Skills antigas de IA sem comparação registrada em research.md: `cross-agent-review`, `udp-learn`, `udp-universal-v6` (nota 79).
+
 1. Concluído: #14 a #22 integrados.
 2. Concluído no #19 e no #23: CLI, controlador, MCP e portal usam a mesma pontuação BM25.
 3. Concluído no #25: as 11 skills sobrepostas são distintas (mídia vs. páginas, contrato vs. plataforma, matriz de aparelhos vs. código, desenvolvimento vs. entrega, build vs. promoção vs. índice). Cada uma ganhou uma nota de escopo que aponta a outra; nenhuma foi descontinuada nem apagada.
@@ -77,6 +98,10 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 
 ## Erros encontrados / Errors found
 
+- Lote 1: com o corpus maior, o IDF mudou e duas consultas antigas por skill saíram do top-3 (`performance-engineering` 83→80, `technology-update-audit` 81→78). Benchmark: dev top-3 24/24 (MRR 0.972→0.951), holdout 28→27/28 (0.905→0.896; "fonte pequena difícil de ler" agora traz `rag-engineering`, porque "fonte" também significa origem), holdout2 40→39/40 (0.921→0.919; "shared tokens and inconsistent buttons" traz as skills de tokens de LLM). Pisos dos testes mantidos e respeitados; nenhum vocabulário foi ajustado a partir do holdout.
+- Encaminhamento: casos de administração e finanças não têm departamento possível (0 skills); "fluxo de caixa" vai para departamentos sem relação. Casos multidisciplinares que falham envolvem departamentos com 1 skill (banco de dados, educação) ou nenhuma (finanças).
+- `scripts/check.py` leu como link Markdown uma chamada com colchetes seguidos de parênteses num exemplo; o exemplo foi reescrito.
+
 - `orchestration/mcp_server.py` falhava ao iniciar com o SDK `mcp` 2.x (`ModuleNotFoundError: mcp.server.fastmcp`). Corrigido.
 - `tests/runtime_integrations.py` usava `isError`, ausente no SDK 2.x. Corrigido.
 - `orchestration/isolate.verify` tratava o código 1 do Docker (daemon indisponível) como reprovação. Corrigido.
@@ -85,6 +110,8 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 - A triagem `scripts/trust.py` bloqueou textos legítimos ("pip install --require-hashes", "JavaScript:", nomes de hooks de instalação) e a checagem de privacidade marcou exemplos com `@`; os textos foram reescritos sem afrouxar as regras.
 
 ## Testes executados / Tests run
+
+- Lote 1: `python3 -m pytest -q tests` · 262 passaram, 1 pulado. `python3 scripts/skillaudit.py --date 2026-12-14 --strict` sem erros nem ciclos. `python3 scripts/overlap.py --strict` sem pendências. `python3 scripts/check.py` OK. `python3 -m tests.runtime_integrations --mcp-only` OK (5 ferramentas, incluindo `route_task` e `find_skills` por departamento). Portal com Playwright/Chromium em 13 larguras OK. Benchmark de encaminhamento: 32 de 32 casos possíveis com o departamento esperado entre os escolhidos (27 em primeiro), cobertura multidisciplinar 0,85.
 
 - `python3 -m unittest discover -s tests` · 222 testes no #17 e 225 no #18 e 227 no #19 e 228 no #20, #21 e #22, 230 no #23, OK (1 pulado), Python 3.13, Linux.
 - Ciclo das skills: `python3 -m pytest -q tests` · 237 passaram, 1 pulado; `python3 scripts/skillaudit.py --date 2026-12-13 --strict` sem erros nem ciclos; `python3 scripts/check.py` OK.
@@ -99,6 +126,11 @@ Skills: `scripts/skillaudit.py`, `orchestration/skillparts.py`, `orchestration/s
 Cada PR é independente em commits pequenos. Para desfazer, reverta o merge do PR (`git revert -m 1 <merge>`). O #18 adiciona apenas o campo `cooldowns` ao estado privado; diários antigos continuam válidos e o campo é ignorado após a reversão. O #17 não altera o formato do diário. Para voltar todo o ciclo, `main` antes da integração estava em `6baa2b5`: reverta os merges do mais novo ao mais antigo (#24, #23, #22 … #16, #14, #15), sem reescrever o histórico. O GitHub Pages republica a cada push em `main`.
 
 ## Próxima ação recomendada / Recommended next action
+
+Expansão 6.0: integrar o lote 1 após o CI e seguir com o lote 2 (engenharia de software: 4 skills, `udp_architecture` planejador e `udp_review` auditor; faltam 16 skills e o executor). Não reinicie o lote 1.
+
+Ciclo anterior:
+
 
 Ciclo das skills: integrar o PR final (grupos 4 a 8) após o CI e conferir o Pages pelo workflow "Validate library". Depois, revisão independente de uma amostra de skills por pessoa e, com credenciais e orçamento autorizados, benchmark com modelo real (sem skill / skill antiga / skill nova). Nenhuma skill chega a Elite sem essas evidências.
 

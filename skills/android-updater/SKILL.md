@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Mobile · atualização de apps"
+  department: "mobile"
   reviewed: "2026-12-13"
 ---
 # Atualizações de apps Android

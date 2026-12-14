@@ -102,7 +102,8 @@ function options(){
  for(const [field,label,key] of [[area,'Todas as áreas','area'],[platform,'Plataformas','platforms']]){
   const old=field.value;
   field.replaceChildren(new Option(label,''));
-  for(const v of [...new Set([...registry.values()].flatMap(e=>e[key]))].sort((a,b)=>a.localeCompare(b,'pt')))field.add(new Option(v,v));
+  const count=new Map();for(const v of [...registry.values()].flatMap(e=>e[key]))count.set(v,(count.get(v)||0)+1);
+  for(const v of [...count.keys()].sort((a,b)=>a.localeCompare(b,'pt')))field.add(new Option(v+' ('+count.get(v)+')',v));
   field.value=old;field.onchange=render
  }
 }

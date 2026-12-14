@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Backend · SaaS multi-inquilino"
+  department: "backend"
   reviewed: "2026-12-13"
 ---
 # SaaS multi-inquilino

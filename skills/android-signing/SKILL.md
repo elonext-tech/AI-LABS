@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Mobile · assinatura Android"
+  department: "mobile"
   reviewed: "2026-12-13"
 ---
 # Assinatura Android

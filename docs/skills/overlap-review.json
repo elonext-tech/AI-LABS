@@ -1,0 +1,494 @@
+{
+ "about": "Decisões sobre pares candidatos de scripts/overlap.py. A similaridade só sugere revisão; nada é apagado ou fundido automaticamente. reviewer registra quem decidiu: decisões de agente não contam como revisão humana independente.",
+ "pairs": {
+  "accessibility-engineering|ui-ux-designer": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"o leitor de tela não anuncia o erro do formulário\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "o leitor de tela não anuncia o erro do formulário"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "accessibility-engineering|visual-regression": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"keyboard users get stuck inside the modal\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "keyboard users get stuck inside the modal"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "advanced-ui-ux|agent-memory": {
+   "decision": "distinct",
+   "reason": "distintas: colisão de vocabulário com skill nova do lote de IA na consulta \"people keep submitting the signup form twice\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "people keep submitting the signup form twice"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "agent-handoff|checkpoint-recovery": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"resume work after the agent crashed mid-task\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "resume work after the agent crashed mid-task"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "agent-handoff|lesson-design": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"design a workshop session with a hands-on exercise\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "design a workshop session with a hands-on exercise"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "android-engineer|mobile-app-engineering": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: Android nativo × multiplataforma; ativações parecidas por tratarem de apps, procedimentos diferentes.",
+   "signals": {
+    "activation": 0.68
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "android-engineer|regression-tester": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"o app perde o estado quando giro o celular\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "o app perde o estado quando giro o celular"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "android-updater|mobile-app-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"publicar o app na Play Store e na App Store\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "publicar o app na Play Store e na App Store"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "api-engineering|project-preservation": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"mudar o formato da resposta da API sem quebrar o app antigo\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "mudar o formato da resposta da API sem quebrar o app antigo"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "api-engineering|rag-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: só o sufixo \"-engineering\" coincide; contratos de API × recuperação para LLM.",
+   "signals": {
+    "name": 0.867
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "automated-testing|fullstack-development": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"add an end-to-end test for the login flow\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "add an end-to-end test for the login flow"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "automated-testing|spreadsheet-report": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"escrever testes para a função de cálculo de pontos\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "escrever testes para a função de cálculo de pontos"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "automated-testing|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"check which framework versions are end of life\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "check which framework versions are end of life"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "backend-engineering|structured-output": {
+   "decision": "distinct",
+   "reason": "distintas: colisão de vocabulário com skill nova do lote de IA na consulta \"make the webhook handler safe to retry\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "make the webhook handler safe to retry"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "chat-design|rag-engineering": {
+   "decision": "boundary-fixed",
+   "reason": "fronteira corrigida neste lote: rag-engineering encaminha o roteiro da conversa para chat-design; chat-design cuida do fluxo, rag-engineering da recuperação.",
+   "signals": {
+    "selection": "o chatbot responde com trechos errados da nossa base de documentos"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "checkpoint-recovery|code-preservation": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"mexer no projeto sem perder as alterações que eu fiz à mão\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "mexer no projeto sem perder as alterações que eu fiz à mão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloudflare-engineering|deployment-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"deploy a Cloudflare Worker with a staging environment\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "deploy a Cloudflare Worker with a staging environment"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloudflare-engineer|cloudflare-engineering": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: contrato Worker-cliente × plataforma Cloudflare; notas de escopo cruzadas mantidas.",
+   "signals": {
+    "name": 0.927,
+    "activation": 0.501
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloudflare-engineer|responsive-design": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"fix the layout between 320px and 1920px\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "fix the layout between 320px and 1920px"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cloudflare-engineer|udp-universal-v6": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"route this request to the right specialist skills\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "route this request to the right specialist skills"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "code-preservation|technology-update-audit": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"refactor without breaking the public function signatures\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "refactor without breaking the public function signatures"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "competitive-research|threejs-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"compare our features with three rival products\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "compare our features with three rival products"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "competitive-research|visual-benchmarking": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"build a mood board comparing competitor interfaces\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "build a mood board comparing competitor interfaces"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "cross-agent-review|visual-regression": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"set up screenshot diff tests in CI\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "set up screenshot diff tests in CI"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "dependency-intelligence|github-maintainer": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"Dependabot opened a major version bump, is it safe?\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "Dependabot opened a major version bump, is it safe?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "dependency-intelligence|udp-learn": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"vale a pena adicionar essa biblioteca ao projeto?\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "vale a pena adicionar essa biblioteca ao projeto?"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-system|premium-web-design": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"create design tokens for spacing and color\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "create design tokens for spacing and color"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-system|ui-ux-designer": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"os botões estão com cores e tamanhos diferentes em cada tela\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "os botões estão com cores e tamanhos diferentes em cada tela"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "firebase-engineering|release-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: só o sufixo coincide; Firebase × build e empacotamento.",
+   "signals": {
+    "name": 0.872
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "firebase-engineering|self-verification": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"verify my claims against actual test output\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "verify my claims against actual test output"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-engineering|landing-page-builder": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"sync the filter state with the URL in a single-page app\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "sync the filter state with the URL in a single-page app"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "image-brief|prompt-engineering": {
+   "decision": "boundary-fixed",
+   "reason": "fronteira corrigida neste lote: prompt-engineering agora encaminha briefings de imagem para image-brief.",
+   "signals": {
+    "selection": "write an image prompt for a product hero shot"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "image-brief|root-cause-analysis": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"o erro aparece de vez em quando e ninguém sabe por quê\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "o erro aparece de vez em quando e ninguém sabe por quê"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "landing-page-builder|professional-web-builder": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: página de conversão × site institucional; a consulta de página de vendas cita lançamento, ambígua.",
+   "signals": {
+    "activation": 0.546,
+    "selection": "criar uma página de vendas para o lançamento"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "llm-evaluation|model-routing": {
+   "decision": "distinct",
+   "reason": "distintas: a consulta de roteamento cita qualidade por modelo; model-routing usa llm-evaluation como colaboradora, sem duplicar o procedimento.",
+   "signals": {
+    "selection": "mandar perguntas simples para um modelo barato e as difíceis para o modelo maior"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "model-routing|regression-testing": {
+   "decision": "distinct",
+   "reason": "distintas: colisão de vocabulário com skill nova do lote de IA na consulta \"which tests should I run after upgrading this dependency\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "which tests should I run after upgrading this dependency"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "model-routing|structured-output": {
+   "decision": "distinct",
+   "reason": "distintas: colisão de vocabulário em inglês (LLM, provider); seleção top-3 da skill correta mantida.",
+   "signals": {
+    "selection": "fallback to another LLM provider when the main one is down"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "motion-performance|performance-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: animação a 60 fps × métricas de carregamento web; colaboram.",
+   "signals": {
+    "activation": 0.57
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "motion-performance|root-cause-analysis": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"find what causes jank during the hero animation\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "find what causes jank during the hero animation"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "multi-stream-rendering|performance-engineer": {
+   "decision": "distinct",
+   "reason": "distintas: grade de vídeos na tela × desempenho de mídia em tempo real; colaboram.",
+   "signals": {
+    "activation": 0.517
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "performance-engineering|professional-web-builder": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"o site ficou lento depois da última versão\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "o site ficou lento depois da última versão"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "performance-engineer|performance-engineering": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: mídia em tempo real × desempenho web; notas de escopo cruzadas.",
+   "signals": {
+    "name": 0.93
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "performance-engineer|ui-ux-designer": {
+   "decision": "distinct",
+   "reason": "distintas: desempenho de chamadas × interface de chamadas; mesmo domínio (vídeo), responsabilidades diferentes.",
+   "signals": {
+    "activation": 0.557
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "performance-engineer|webrtc-engineer": {
+   "decision": "distinct",
+   "reason": "distintas: desempenho × conectividade WebRTC; mesmo domínio, responsabilidades diferentes.",
+   "signals": {
+    "activation": 0.69
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "project-preservation|udp-android-oauth-check": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"antes de mexer, registrar como o app está funcionando\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "antes de mexer, registrar como o app está funcionando"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "project-preservation|visual-regression": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"snapshot the app behaviour and data before a risky change\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "snapshot the app behaviour and data before a risky change"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "regression-tester|regression-testing": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: matriz de aparelhos × regressão de código.",
+   "signals": {
+    "name": 0.857
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "regression-tester|webrtc-engineer": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"a chamada não conecta em rede 4G\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "a chamada não conecta em rede 4G"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "release-check|release-manager": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"conferir se não tem segredo nos arquivos antes do commit\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "conferir se não tem segredo nos arquivos antes do commit"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "release-engineering|release-manager": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: build × promoção e rollout.",
+   "signals": {
+    "activation": 0.533
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "release-engineering|structured-output": {
+   "decision": "distinct",
+   "reason": "distintas: colisão de vocabulário com skill nova do lote de IA na consulta \"make the build reproducible and versioned\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "make the build reproducible and versioned"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "security-audit|security-auditor": {
+   "decision": "distinct",
+   "reason": "revisado no PR #25: revisão defensiva durante o desenvolvimento × auditoria de entrega; a consulta de PR cai na de entrega, aceitável.",
+   "signals": {
+    "name": 0.933,
+    "selection": "revisar o PR procurando risco de segurança"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "shader-development|webgl-webgpu": {
+   "decision": "distinct",
+   "reason": "distintas: escrita de shaders × APIs e pipeline de GPU.",
+   "signals": {
+    "activation": 0.552
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "token-optimization|udp-universal-v6": {
+   "decision": "distinct",
+   "reason": "distintas: erro de ordenação BM25 já existente na consulta \"load only the skills needed for this task\"; responsabilidades diferentes, sem fusão.",
+   "signals": {
+    "selection": "load only the skills needed for this task"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  }
+ }
+}

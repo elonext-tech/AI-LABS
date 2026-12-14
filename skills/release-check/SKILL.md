@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Entrega · índice e histórico Git"
+  department: "delivery"
   reviewed: "2026-12-13"
 ---
 # Release Check · Revisão do índice Git

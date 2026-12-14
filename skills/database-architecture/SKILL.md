@@ -5,6 +5,7 @@ license: MIT
 metadata:
   version: "5.0.0"
   specialty: "Dados · modelagem e migrações"
+  department: "database"
   reviewed: "2026-12-13"
 ---
 # Modelagem e migrações de banco
