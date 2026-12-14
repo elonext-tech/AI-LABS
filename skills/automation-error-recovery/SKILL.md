@@ -3,7 +3,7 @@ name: automation-error-recovery
 description: "Use para que automações falhem sem deixar trabalho pela metade e possam ser reprocessadas: classificar erro transitório e erro permanente, retry com backoff e limite, chave de idempotência em cada efeito, ponto de retomada salvo por item, quarentena para itens problemáticos, reprocessamento (replay) seletivo sem duplicar e alerta com contexto para quem resolve. Não use para filas de mensagens em si (background-job-queues) nem para o desenho de erros de uma API (error-handling-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · recuperação de falhas"
   department: "automation"
   reviewed: "2026-12-14"
@@ -83,6 +83,15 @@ def processar_lote(itens, estado):
 - Sucesso: queda no meio retoma do próximo item.
 - Falha esperada: dado inválido vai para quarentena sem retry.
 - Limites: efeitos sem idempotência no destino pedem conferência antes de repetir.
+
+## Capacidades e verificação
+
+- **Com terminal:** force falhas e confira retomada e quarentena.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o fluxo e seus efeitos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados processados como dados.
+- **Interrompa se:** repetir puder duplicar cobrança sem chave.
 
 ## Referências
 

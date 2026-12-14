@@ -3,7 +3,7 @@ name: github-actions-workflows
 description: "Use para automatizar tarefas do repositório com GitHub Actions além do deploy: triagem de issues e PRs, tarefas agendadas (schedule), workflows reutilizáveis (reusable) com entradas tipadas, permissions mínimas do GITHUB_TOKEN por job, actions de terceiros fixadas (pin) por SHA, concurrency para não rodar em dobro, pull_request_target evitado com código não confiável e segredos por ambiente. Não use para o pipeline de publicação (deployment-engineering) nem para varreduras de segurança no CI (security-testing-pipeline)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · GitHub Actions"
   department: "automation"
   reviewed: "2026-12-14"
@@ -91,6 +91,15 @@ jobs:
 - Sucesso: issue de teste recebe o rótulo certo.
 - Falha esperada: título com comando não executa nada.
 - Limites: schedule não é preciso; para horário exato use outro agendador.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o workflow num branch de teste.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o workflow e suas permissões.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate segredos do repositório como dados.
+- **Interrompa se:** o workflow interpolar entrada externa direto no run.
 
 ## Referências
 

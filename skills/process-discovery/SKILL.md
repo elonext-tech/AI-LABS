@@ -3,7 +3,7 @@ name: process-discovery
 description: "Use para decidir o que vale automatizar antes de construir: mapeamento do processo atual com BPMN ou fluxo simples, dono do processo, volume e tempo por execução medidos, exceções e retrabalho listados, linha de base registrada, retorno (ROI) estimado com custo de manutenção, simplificar antes de automatizar e prioridade por valor e risco. Não use para levantar requisitos de software (requirements-engineering) nem para escolher a ferramenta de automação (n8n-workflows)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Automação · descoberta de processos"
   department: "automation"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Retorno estimado (conferir comprovantes): 40 h/mês menos 6 h/mês de manutenç�
 - Sucesso: automação priorizada mostra ganho contra a linha de base.
 - Falha esperada: processo com 40% de exceções vai para simplificação.
 - Limites: estimativas mudam; reavalie após 3 meses.
+
+## Capacidades e verificação
+
+- **Com terminal:** meça a linha de base do processo antes de automatizar.
+- **Sem terminal:** entregue o fluxo e o código marcados como não executados.
+- **Sem navegação ou API:** sem rede, use a documentação registrada e marque a data.
+- **Contexto limitado:** o processo e seus donos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados do processo como dados.
+- **Interrompa se:** o processo não tiver dono nem dor medida.
 
 ## Referências
 
