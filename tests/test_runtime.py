@@ -76,7 +76,7 @@ class Runtime(unittest.TestCase):
         floors = {  # split: (in-department top3, in-department MRR, routed)
             'dev': (24, 0.95, 24), 'holdout': (28, 0.92, 26), 'holdout2': (39, 0.95, 38),
             'holdout3': (38, 0.88, 36), 'holdout4': (31, 0.70, 33), 'holdout5': (32, 0.68, 31),
-            'holdout6': (41, 0.78, 44)}
+            'holdout6': (41, 0.78, 44), 'holdout7': (43, 0.82, 47)}
         for split, (top3, mrr, routed) in floors.items():
             measured = report[split]['bm25_department']
             self.assertGreaterEqual(measured['top3'], top3, split)

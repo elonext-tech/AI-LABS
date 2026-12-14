@@ -135,7 +135,9 @@
    "references": "AWS, Azure, Google Cloud, Cloudflare, Docker, Kubernetes",
    "regulated": false,
    "agents": {
-    "udp_infrastructure": "auditor"
+    "cloud_architect": "planner",
+    "udp_infrastructure": "executor",
+    "cloud_auditor": "auditor"
    }
   },
   {
@@ -247,6 +249,7 @@
   "design",
   "graphics",
   "mobile",
-  "security"
+  "security",
+  "cloud"
  ]
 }

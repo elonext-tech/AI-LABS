@@ -1639,5 +1639,315 @@
         "security-logging-detection"
       ]
     ]
+  ],
+  "about7": "Escrito em 2026-12-14 durante o lote 10, antes de qualquer mudança no mecanismo de seleção e sem executar a busca nessas consultas. Cinco consultas por departamento concluído (1 a 10), em linguagem de pessoas usuárias. Valida a correção do mecanismo quando a expansão do catálogo muda a ordem dentro de um departamento. Written during batch 10, before any selection change, without running retrieval on these queries.",
+  "holdout7": [
+    [
+      "o agente esquece o que combinamos na conversa de ontem",
+      [
+        "agent-memory"
+      ]
+    ],
+    [
+      "the model returns JSON that sometimes fails to parse",
+      [
+        "structured-output"
+      ]
+    ],
+    [
+      "quero saber se a nova versão do prompt respondeu melhor que a antiga",
+      [
+        "llm-evaluation",
+        "prompt-engineering"
+      ]
+    ],
+    [
+      "a conta da API de IA dobrou este mês",
+      [
+        "llm-cost-control",
+        "token-optimization"
+      ]
+    ],
+    [
+      "decide which requests go to the small cheap model",
+      [
+        "model-routing"
+      ]
+    ],
+    [
+      "a função lança exceção genérica e ninguém sabe o que deu errado",
+      [
+        "error-handling-design"
+      ]
+    ],
+    [
+      "two threads update the same counter and the total comes out wrong",
+      [
+        "concurrency-engineering"
+      ]
+    ],
+    [
+      "registrar por que escolhemos fila em vez de chamada síncrona",
+      [
+        "architecture-decision-records"
+      ]
+    ],
+    [
+      "split a big monolith module into smaller pieces without breaking callers",
+      [
+        "modular-design",
+        "safe-refactoring"
+      ]
+    ],
+    [
+      "os argumentos da ferramenta de linha de comando confundem quem usa",
+      [
+        "cli-tool-design"
+      ]
+    ],
+    [
+      "a lista com dez mil linhas trava a rolagem",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "the analytics tag slows down page load",
+      [
+        "third-party-scripts"
+      ]
+    ],
+    [
+      "traduzir o site para espanhol com datas e moedas certas",
+      [
+        "web-internationalization"
+      ]
+    ],
+    [
+      "choose between server side rendering and static generation",
+      [
+        "rendering-strategies"
+      ]
+    ],
+    [
+      "o botão voltar do navegador perde o filtro aplicado",
+      [
+        "client-routing"
+      ]
+    ],
+    [
+      "receive payment confirmation from the gateway safely",
+      [
+        "payment-integration",
+        "webhook-delivery"
+      ]
+    ],
+    [
+      "exportar milhares de registros em CSV sem derrubar o servidor",
+      [
+        "data-import-export"
+      ]
+    ],
+    [
+      "cache responses in redis and invalidate when data changes",
+      [
+        "server-caching"
+      ]
+    ],
+    [
+      "enviar email e push quando o pedido mudar de status",
+      [
+        "notification-delivery"
+      ]
+    ],
+    [
+      "one mobile screen needs data from five services",
+      [
+        "backend-for-frontend"
+      ]
+    ],
+    [
+      "a consulta ficou lenta depois que a tabela cresceu",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "two transactions wait for each other forever",
+      [
+        "locking-and-deadlocks"
+      ]
+    ],
+    [
+      "busca por texto com acento e erro de digitação",
+      [
+        "full-text-search"
+      ]
+    ],
+    [
+      "apagar dados pessoais depois do prazo legal",
+      [
+        "personal-data-retention"
+      ]
+    ],
+    [
+      "upgrade postgres major version with minimal downtime",
+      [
+        "database-upgrade"
+      ]
+    ],
+    [
+      "the icons look inconsistent across screens",
+      [
+        "iconography"
+      ]
+    ],
+    [
+      "textos dos botões e mensagens de erro confusos",
+      [
+        "ux-writing"
+      ]
+    ],
+    [
+      "organizar o menu e as categorias do site",
+      [
+        "information-architecture"
+      ]
+    ],
+    [
+      "entregar as telas para os desenvolvedores com medidas e estados",
+      [
+        "design-handoff"
+      ]
+    ],
+    [
+      "pick the right chart for comparing sales by region",
+      [
+        "data-visualization-design"
+      ]
+    ],
+    [
+      "animar um ícone em svg ao passar o mouse",
+      [
+        "svg-animation"
+      ]
+    ],
+    [
+      "personagem 3D andando com animação de esqueleto",
+      [
+        "skeletal-animation"
+      ]
+    ],
+    [
+      "add bloom and depth of field to the 3D scene",
+      [
+        "postprocessing-effects"
+      ]
+    ],
+    [
+      "material metálico parece plástico no three.js",
+      [
+        "pbr-materials"
+      ]
+    ],
+    [
+      "generate terrain with noise in a shader",
+      [
+        "procedural-graphics",
+        "shader-development"
+      ]
+    ],
+    [
+      "link aberto no celular deve abrir direto na tela do produto no app",
+      [
+        "mobile-deep-links"
+      ]
+    ],
+    [
+      "sell a monthly subscription inside the iOS and Android app",
+      [
+        "in-app-purchases"
+      ]
+    ],
+    [
+      "o app fecha sozinho em alguns aparelhos e não sei onde",
+      [
+        "mobile-crash-monitoring"
+      ]
+    ],
+    [
+      "guardar o token de login com segurança no celular",
+      [
+        "mobile-secure-storage"
+      ]
+    ],
+    [
+      "app review rejected for missing privacy information",
+      [
+        "app-store-release",
+        "mobile-privacy-permissions"
+      ]
+    ],
+    [
+      "user input ends up inside a SQL string",
+      [
+        "injection-prevention"
+      ]
+    ],
+    [
+      "alguém encontrou uma falha e quer reportar para nós",
+      [
+        "vulnerability-disclosure"
+      ]
+    ],
+    [
+      "o servidor busca qualquer URL que o usuário manda",
+      [
+        "ssrf-prevention"
+      ]
+    ],
+    [
+      "login sofre milhares de tentativas por minuto",
+      [
+        "abuse-rate-limiting",
+        "authentication-security"
+      ]
+    ],
+    [
+      "sign build artifacts and verify provenance",
+      [
+        "supply-chain-security"
+      ]
+    ],
+    [
+      "imagem docker com 2 GB e rodando como root",
+      [
+        "docker-containers"
+      ]
+    ],
+    [
+      "o certificado https do site expirou de novo",
+      [
+        "dns-tls-certificates"
+      ]
+    ],
+    [
+      "pods restart in a loop after deploy",
+      [
+        "kubernetes-workloads"
+      ]
+    ],
+    [
+      "criar a infraestrutura com terraform em vez de clicar no console",
+      [
+        "infrastructure-as-code"
+      ]
+    ],
+    [
+      "mover o sistema do servidor próprio para a nuvem",
+      [
+        "cloud-migration-planning"
+      ]
+    ]
   ]
 }

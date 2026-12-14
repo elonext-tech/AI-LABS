@@ -824,6 +824,62 @@
     "security-testing-pipeline": {
       "queries": [["colocar testes de segurança automáticos no CI", ["security-testing-pipeline"]], ["DAST with ZAP baseline scan in the pipeline", ["security-testing-pipeline"]], ["bloquear merge quando aparece vulnerabilidade nova", ["security-testing-pipeline"]]],
       "concepts": [["sast"], ["dast"], ["zap"], ["varredura de segredos", "secret scanning"], ["dependências", "dependency"], ["linha de base", "baseline"], ["falso positivo", "false positive"], ["bloque", "gate"]]
+    },
+    "docker-containers": {
+      "queries": [["imagem Docker do app tem 2 GB", ["docker-containers"]], ["Dockerfile multi-stage build running as non-root", ["docker-containers"]], ["contêiner roda como root em produção", ["docker-containers"]]],
+      "concepts": [["dockerfile"], ["multi-stage"], ["não root", "non-root"], ["imagem base", "base image"], [".dockerignore"], ["healthcheck"], ["camada", "layer"], ["digest"]]
+    },
+    "kubernetes-workloads": {
+      "queries": [["pods reiniciando sem parar no Kubernetes", ["kubernetes-workloads"]], ["readiness and liveness probes plus resource requests", ["kubernetes-workloads"]], ["deploy no cluster derruba o serviço por alguns segundos", ["kubernetes-workloads"]]],
+      "concepts": [["deployment"], ["readiness"], ["liveness"], ["requests"], ["limits"], ["poddisruptionbudget"], ["rolling"], ["namespace"]]
+    },
+    "infrastructure-as-code": {
+      "queries": [["criar a infraestrutura da nuvem por código em vez do console", ["infrastructure-as-code"]], ["Terraform remote state locking and plan review", ["infrastructure-as-code"]], ["alguém mudou a configuração no console e o Terraform quer desfazer", ["infrastructure-as-code"]]],
+      "concepts": [["terraform"], ["opentofu"], ["estado", "state"], ["plan"], ["módulo", "module"], ["drift"], ["bloqueio", "lock"], ["revisão", "review"]]
+    },
+    "cloud-iam-least-privilege": {
+      "queries": [["usuário da aplicação tem permissão de administrador na nuvem", ["cloud-iam-least-privilege"]], ["least privilege IAM roles for services", ["cloud-iam-least-privilege"]], ["revisar quem tem acesso à conta da AWS", ["cloud-iam-least-privilege"]]],
+      "concepts": [["iam"], ["menor privilégio", "least privilege"], ["papel", "role"], ["política", "policy"], ["chave de acesso", "access key"], ["mfa"], ["revisão de acesso", "access review"], ["conta raiz", "root account"]]
+    },
+    "cloud-networking": {
+      "queries": [["banco de dados está acessível pela internet", ["cloud-networking"]], ["VPC private subnets and security groups", ["cloud-networking"]], ["serviço interno não consegue falar com o banco na nuvem", ["cloud-networking"]]],
+      "concepts": [["vpc"], ["sub-rede privada", "private subnet"], ["grupo de segurança", "security group"], ["firewall"], ["nat"], ["endpoint privado", "private endpoint"], ["cidr"], ["saída", "egress"]]
+    },
+    "serverless-functions": {
+      "queries": [["função Lambda demora na primeira chamada", ["serverless-functions"]], ["Cloud Run cold start, timeout and concurrency", ["serverless-functions"]], ["função serverless processa o mesmo evento duas vezes", ["serverless-functions"]]],
+      "concepts": [["serverless"], ["lambda"], ["cold start", "partida a frio"], ["timeout"], ["concorrência", "concurrency"], ["idempot"], ["fila de mensagens mortas", "dead-letter"], ["cloud run"]]
+    },
+    "disaster-recovery-planning": {
+      "queries": [["plano para se a região inteira da nuvem cair", ["disaster-recovery-planning"]], ["define RTO and RPO and test failover to another region", ["disaster-recovery-planning"]], ["quanto tempo ficamos fora do ar se perdermos o datacenter", ["disaster-recovery-planning"]]],
+      "concepts": [["rto"], ["rpo"], ["região", "region"], ["failover"], ["exercício", "drill"], ["piloto", "pilot light"], ["runbook"], ["backup"]]
+    },
+    "dns-tls-certificates": {
+      "queries": [["certificado HTTPS do site expirou", ["dns-tls-certificates"]], ["DNS records TTL and Let's Encrypt renewal", ["dns-tls-certificates"]], ["trocar o domínio de provedor sem deixar o site fora do ar", ["dns-tls-certificates"]]],
+      "concepts": [["dns"], ["ttl"], ["certificado", "certificate"], ["acme"], ["renovação", "renewal"], ["caa"], ["cname"], ["registro a", "a record"]]
+    },
+    "autoscaling-capacity": {
+      "queries": [["o servidor não aguenta o pico da Black Friday", ["autoscaling-capacity"]], ["horizontal autoscaling policy based on metrics", ["autoscaling-capacity"]], ["planejar capacidade para o crescimento do próximo ano", ["autoscaling-capacity"]]],
+      "concepts": [["autoscaling", "escalonamento automático"], ["capacidade", "capacity"], ["pico", "peak"], ["teste de carga", "load test"], ["métrica", "metric"], ["mínimo", "minimum"], ["cota", "quota"], ["horizontal"]]
+    },
+    "environment-management": {
+      "queries": [["staging é diferente de produção e os bugs só aparecem depois", ["environment-management"]], ["ephemeral preview environments per pull request", ["environment-management"]], ["separar contas da nuvem por ambiente", ["environment-management"]]],
+      "concepts": [["ambiente", "environment"], ["staging"], ["produção", "production"], ["paridade", "parity"], ["efêmero", "ephemeral"], ["preview"], ["configuração", "configuration"], ["dados fictícios", "synthetic data"]]
+    },
+    "linux-server-operations": {
+      "queries": [["manter um servidor Linux atualizado e seguro", ["linux-server-operations"]], ["SSH key only login and automatic security updates", ["linux-server-operations"]], ["disco do servidor encheu e o serviço parou", ["linux-server-operations"]]],
+      "concepts": [["ssh"], ["atualizações de segurança", "security updates"], ["unattended-upgrades"], ["systemd"], ["firewall"], ["disco", "disk"], ["logrotate"], ["sudo"]]
+    },
+    "gitops-deployments": {
+      "queries": [["deploy no Kubernetes direto do repositório Git", ["gitops-deployments"]], ["Argo CD sync and drift detection", ["gitops-deployments"]], ["ninguém sabe qual versão está rodando no cluster", ["gitops-deployments"]]],
+      "concepts": [["gitops"], ["argo cd"], ["sincroniza", "sync"], ["drift"], ["declarativo", "declarative"], ["pull request"], ["reverter", "revert"], ["flux"]]
+    },
+    "load-balancing": {
+      "queries": [["distribuir tráfego entre vários servidores", ["load-balancing"]], ["load balancer health checks and connection draining", ["load-balancing"]], ["usuários perdem a sessão quando o balanceador troca de servidor", ["load-balancing"]]],
+      "concepts": [["balanceador", "load balancer"], ["health check", "verificação de saúde"], ["draining", "drenagem"], ["sessão", "session"], ["tls"], ["camada 7", "layer 7"], ["round robin"], ["timeout"]]
+    },
+    "cloud-migration-planning": {
+      "queries": [["migrar o sistema do servidor da empresa para a nuvem", ["cloud-migration-planning"]], ["rehost versus replatform versus refactor", ["cloud-migration-planning"]], ["inventário de aplicações antes de ir para a nuvem", ["cloud-migration-planning"]]],
+      "concepts": [["rehost"], ["replatform"], ["refactor"], ["inventário", "inventory"], ["dependências", "dependencies"], ["onda", "wave"], ["corte", "cutover"], ["retirar", "retire"]]
     }
   }
 }
