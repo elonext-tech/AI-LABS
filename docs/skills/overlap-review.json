@@ -1011,6 +1011,69 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "data-visualization-design|design-handoff": {
+   "decision": "distinct",
+   "reason": "distintas: \"design\" e \"comparing\" coincidem com o vocabulário de gráficos; design QA é de design-handoff. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "design QA comparing the build to the mockup"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-handoff|requirements-engineering": {
+   "decision": "boundary",
+   "reason": "fronteira: requirements-engineering estabiliza o que foi combinado entre pessoas; design-handoff registra critérios de aceite de telas. A consulta é sobre requisitos em geral; sem ajuste.",
+   "signals": {
+    "selection": "os requisitos mudam toda semana e ninguém sabe o que foi combinado"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-handoff|typography-engineering": {
+   "decision": "distinct",
+   "reason": "distintas: \"espaçamentos\" coincide com medida e entrelinha; especificação para o front é de design-handoff, que segue no top-3.",
+   "signals": {
+    "selection": "especificar estados e espaçamentos para o front"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "design-system|ux-writing": {
+   "decision": "distinct",
+   "reason": "distintas: \"botões\" aparece nas regras de texto dos botões; cores e tamanhos são de design-system, que continua a resposta certa.",
+   "signals": {
+    "selection": "os botões estão com cores e tamanhos diferentes em cada tela"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "distributed-systems-design|payment-integration": {
+   "decision": "boundary",
+   "reason": "fronteira: distributed-systems-design desenha sagas entre serviços; payment-integration trata a máquina de estados do pagamento e colabora quando o pagamento faz parte da saga. Mudança de IDF com o lote; sem ajuste.",
+   "signals": {
+    "selection": "design a saga across order, payment and stock services"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "frontend-observability|iconography": {
+   "decision": "distinct",
+   "reason": "distintas: coincidência lexical; nenhuma responsabilidade comum.",
+   "signals": {
+    "selection": "stack traces from production are minified and useless"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
+  },
+  "full-text-search|information-architecture": {
+   "decision": "boundary",
+   "reason": "fronteira: \"não acham\" pode ser problema de navegação (information-architecture) ou de busca (full-text-search); o caso espera navegação. Falha de seleção registrada, sem ajuste.",
+   "signals": {
+    "selection": "usuários não acham a página de configurações"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-14"
   }
  }
 }

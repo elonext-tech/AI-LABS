@@ -84,6 +84,7 @@
    "regulated": false,
    "agents": {
     "udp_ux": "planner",
+    "product_designer": "executor",
     "udp_accessibility": "auditor"
    }
   },
@@ -235,6 +236,7 @@
   "software",
   "frontend",
   "backend",
-  "database"
+  "database",
+  "design"
  ]
 }
