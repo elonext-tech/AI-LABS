@@ -48,7 +48,7 @@ def estimate_tokens(text_or_chars):
 
 
 CREDENTIALS = re.compile(r'\b(api keys?|chaves? de api|chaves?|keys|secrets?|segredos?|credenciais|credentials?|'
-                         r'tokens? de acesso|access tokens?|vazad[ao]s?|leak(ed)?)\b')
+                         r'senhas?|passwords?|(?<!design )tokens?(?! de design)|vazad[ao]s?|leak(ed)?)\b')
 
 
 def tier_of(p):

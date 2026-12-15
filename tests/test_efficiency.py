@@ -40,10 +40,14 @@ class Resources(unittest.TestCase):
 
     def test_credentials_always_complex_with_human_review(self):
         for q in ('trocar o token de acesso do bot do Discord no servidor',
-                  'a chave da API do mapa apareceu num commit público'):
+                  'a chave da API do mapa apareceu num commit público',
+                  'renovar o token do GitHub Actions', 'trocar a senha do banco de homologação'):
             env = resources(q)
             self.assertEqual(env['tier'], 'complex', q)
             self.assertIn('credentials', env['human_review'], q)
+
+    def test_design_tokens_are_not_credentials(self):
+        self.assertNotIn('credentials', resources('criar tokens de design para cores e espaçamentos')['human_review'])
 
     def test_labeled_tier_accuracy_floor(self):
         cases = json.loads((BASE/'orchestration'/'efficiency_cases.json').read_text('utf-8'))['cases']
