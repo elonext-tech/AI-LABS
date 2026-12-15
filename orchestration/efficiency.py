@@ -22,6 +22,7 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import time
 
@@ -153,13 +154,17 @@ class RepoMap:
             mode, blob = meta.split()[:2]
             if mode == '160000':
                 continue
-            if blob not in cache:
-                cache[blob] = summarize(path, _git(self.repo, 'cat-file', 'blob', blob))
+            # A blob may appear both as source code and as an opaque asset.
+            # Include the classification in the cache key.
+            key = f'{blob}:{"text" if Path(path).suffix.lower() in TEXT else "opaque"}'
+            if key not in cache:
+                cache[key] = summarize(path, _git(self.repo, 'cat-file', 'blob', blob))
                 read += 1
             else:
                 reused += 1
-            files[path] = dict(blob=blob, **cache[blob])
-        live = {f['blob'] for f in files.values()}
+            files[path] = dict(blob=blob, **cache[key])
+        live = {f'{f["blob"]}:{"text" if Path(path).suffix.lower() in TEXT else "opaque"}'
+                for path, f in files.items()}
         cache = {k: v for k, v in cache.items() if k in live}
         tmp = self.cache_file.with_suffix('.tmp')
         tmp.write_text(json.dumps(cache, ensure_ascii=False), 'utf-8')
@@ -182,12 +187,42 @@ class RepoMap:
 
 
 def fingerprint(repo):
-    """Hash of the index and working-tree changes: equal fingerprints mean the
-    same tracked content, so an earlier check result still applies."""
-    h = hashlib.sha256()
-    h.update(_git(repo, 'ls-files', '-s', '-z'))
-    h.update(_git(repo, 'diff', '--no-ext-diff', '--binary', 'HEAD'))
-    h.update(_git(repo, 'ls-files', '--others', '--exclude-standard', '-z'))
+    """Fingerprint Git-visible inputs in a quiescent checkout.
+
+    Include non-ignored untracked file contents, not only their paths. Do not
+    dereference symlinks. Ignored inputs, environment, external dependencies
+    and the check implementation must be unchanged for cache reuse; callers
+    must run a fresh check when those inputs can affect its result.
+    """
+    root = Path(repo).resolve()
+    h = hashlib.sha256(b'elonext-result-cache-v2\0')
+    # A cached result must belong to the same checkout and commit.
+    for chunk in (os.fsencode(root), _git(root, 'rev-parse', 'HEAD'),
+                  _git(root, 'ls-files', '-s', '-z'),
+                  _git(root, 'diff', '--no-ext-diff', '--no-textconv',
+                       '--ignore-submodules=none', '--binary', 'HEAD')):
+        h.update(hashlib.sha256(chunk).digest())
+    untracked = _git(root, 'ls-files', '--others', '--exclude-standard', '-z')
+    for name in untracked.split(b'\0'):
+        if not name:
+            continue
+        path = root / os.fsdecode(name)
+        if not path.parent.resolve().is_relative_to(root):
+            raise ValueError('Untracked path escapes the checkout')
+        mode = path.lstat().st_mode
+        digest = hashlib.sha256()
+        if stat.S_ISLNK(mode):
+            digest.update(os.fsencode(os.readlink(path)))
+        elif stat.S_ISREG(mode):
+            with path.open('rb') as file:
+                for chunk in iter(lambda: file.read(1024 * 1024), b''):
+                    digest.update(chunk)
+        else:
+            raise ValueError('Unsupported untracked file; run a fresh check')
+        h.update(hashlib.sha256(name).digest())
+        h.update(stat.S_IMODE(mode).to_bytes(4, 'big'))
+        h.update(stat.S_IFMT(mode).to_bytes(4, 'big'))
+        h.update(digest.digest())
     return h.hexdigest()
 
 
@@ -265,6 +300,7 @@ class Metrics:
         for name, rows in out.items():
             secs = sorted(r['seconds'] for r in rows if r['seconds'] is not None)
             measured = [r['tokens'] for r in rows if r['tokens'] is not None]
+            costs = [r['usd'] for r in rows if r['usd'] is not None]
             report[name] = dict(
                 tasks=len(rows), success_rate=round(sum(bool(r['success']) for r in rows)/len(rows), 3),
                 seconds_median=secs[len(secs)//2] if secs else None,
@@ -272,7 +308,7 @@ class Metrics:
                 attempts_mean=round(sum(r['attempts'] or 0 for r in rows)/len(rows), 2),
                 chars_mean=round(sum(r['chars'] or 0 for r in rows)/len(rows)),
                 tokens_measured=len(measured), tokens_total=sum(measured) if measured else None,
-                usd_total=sum(r['usd'] for r in rows if r['usd'] is not None),
+                usd_measured=len(costs), usd_total=sum(costs) if costs else None,
                 reused=sum(bool(r['reused']) for r in rows))
         return report
 
@@ -284,3 +320,4 @@ if __name__ == '__main__':
     pack = context_pack(sys.argv[1])
     pack['cores'] = {k: len(v) for k, v in pack['cores'].items()}
     print(json.dumps(pack, ensure_ascii=False, indent=1))
+
