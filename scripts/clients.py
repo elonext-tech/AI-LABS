@@ -32,9 +32,12 @@ def run(cmd, cwd, home, timeout=180):
     if os.name == 'nt':  # .cmd shims need the shell and the Windows system variables
         for key in ('SystemRoot', 'ComSpec', 'PATHEXT', 'TEMP', 'TMP', 'APPDATA', 'LOCALAPPDATA'):
             env[key] = os.environ.get(key, '')
-    proc = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout,
-                          encoding='utf-8', errors='replace')
-    return proc.returncode, proc.stdout + proc.stderr
+    # Output goes to a file: Node CLIs that exit right after a large write can lose
+    # the end of it on a pipe (seen on macOS with gemini skills list).
+    with tempfile.TemporaryFile() as out:
+        proc = subprocess.run(cmd, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
+        out.seek(0)
+        return proc.returncode, out.read().decode('utf-8', errors='replace')
 
 
 def version(binary, home, cwd):
