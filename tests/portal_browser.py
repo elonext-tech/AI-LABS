@@ -27,9 +27,12 @@ with sync_playwright() as pw:
     page.on('response',lambda r:errors.append(r.status) if r.status>=400 else None)
     page.set_default_timeout(6000)
     page.set_default_navigation_timeout(30000)
+    import time
+    started=time.time()
     page.goto(URL)
     try:
         page.wait_for_selector('.row',timeout=15000)
+        print(f'{NAME}: catalog rendered in {time.time()-started:.1f} s')
     except Exception:
         print('Catalog did not render in',NAME,errors,page.inner_text('#count'))
         raise
@@ -38,7 +41,9 @@ with sync_playwright() as pw:
     assert page.evaluate("document.querySelectorAll('main').length===1 && !!document.querySelector('main #results') && !!document.querySelector('main #studio')")
     page.keyboard.press('Tab')
     if NAME=='webkit' and page.evaluate("document.activeElement.className!=='skip'"):
-        # Safari moves focus to links only with Option+Tab unless the user enables full keyboard access.
+        # Safari's Tab skips links unless full keyboard access is on; Option+Tab reaches them.
+        page.reload()
+        page.wait_for_selector('.row',timeout=15000)
         page.keyboard.press('Alt+Tab')
     assert page.evaluate("document.activeElement.className==='skip' && document.activeElement.getBoundingClientRect().top>=0")
     page.evaluate('document.fonts.ready')
@@ -102,7 +107,7 @@ with sync_playwright() as pw:
         if panel in ['compare','runs']:
             page.keyboard.press('Escape')
     page.reload()
-    page.wait_for_selector('.row')
+    page.wait_for_selector('.row',timeout=15000)
     page.set_viewport_size({'width':1280,'height':800})
     print('13 viewports OK')
     page.click('[data-mode=chat]')

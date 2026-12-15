@@ -142,8 +142,9 @@ def run(names):
             out[name]['evidence'] = '{}/{}/actions/runs/{}'.format(os.environ.get('GITHUB_SERVER_URL', 'https://github.com'),
                                                                  os.environ.get('GITHUB_REPOSITORY', ''), os.environ['GITHUB_RUN_ID'])
             out[name]['runner'] = os.environ.get('RUNNER_OS', '')
-        if code != 0:
-            out[name]['tail'] = text[-600:]
+        if code != 0:  # where the suite stopped, then the end of its output
+            where = [line.strip() for line in text.splitlines() if re.search(r'File ".*tests[/\\\\]', line)]
+            out[name]['tail'] = '\n'.join(where[-3:]) + '\n' + text[-900:]
     return out
 
 
