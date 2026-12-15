@@ -57,12 +57,13 @@ def ready_steps(steps, done):
     owners differ and they belong to different departments."""
     done = set(done)
     ready = [s for s in steps if s['id'] not in done and set(s['after']) <= done]
-    groups, seen = [], set()
+    groups, departments, owners = [], set(), set()
     for s in ready:
         dep = s['id'].split('.')[0]
-        if (dep, s['owner']) in seen:
+        if dep in departments or s['owner'] in owners:
             continue
-        seen.add((dep, s['owner']))
+        departments.add(dep)
+        owners.add(s['owner'])
         groups.append(s)
     return groups
 
@@ -229,8 +230,8 @@ class VerificationLoop:
         self.phase = phase
 
     def test_result(self, passed, evidence, metrics=None):
-        if not evidence:
-            raise ValueError('A test result needs evidence (command and output)')
+        if type(passed) is not bool or not isinstance(evidence, str) or not evidence.strip():
+            raise ValueError('A test result needs a boolean and evidence (command and output)')
         regressions = {k: (v, metrics[k]) for k, v in self.baseline.items()
                        if metrics and k in metrics and metrics[k] < v}
         ok = passed and not regressions
@@ -244,6 +245,8 @@ class VerificationLoop:
         return 'audit'
 
     def audit(self, reviewer, approved, findings):
+        if type(approved) is not bool:
+            raise ValueError('Audit approval must be a boolean')
         if reviewer == self.executor:
             raise PermissionError('The executor cannot approve its own work')
         if reviewer != self.auditor:
@@ -342,3 +345,4 @@ def export_agent(name, target):
         listed = ''.join(f'  - {t}\n' for t in tools)
         head = f'---\nname: {name}\ndescription: {desc}\nkind: local\ntools:\n{listed}---\n'
     return head + '\n' + data['developer_instructions'].strip() + '\n'
+
