@@ -108,7 +108,7 @@ def counts():
 def facts(n):
     rows=[(n['SKILLS'],'skills próprias'),(n['AGENTS'],'agentes'),(n['PROFILES'],'perfis temporários'),
           (n['DEPS'],'departamentos'),(n['CENTRAL'],'funções centrais')]
-    return ('<dl class="facts" aria-label="Ecossistema em números">'
+    return ('<dl class="facts">'
             +''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for value,label in rows)+'</dl>')
 
 
@@ -125,7 +125,8 @@ def build():
             # The worker and its index share the app version for cache busting.
             data+=(ROOT/"portal/worker.js").read_bytes()+(ROOT/"portal/bm25.json").read_bytes()+(ROOT/"portal/ecosystem.json").read_bytes()
         if name=="eco.js":
-            data+=(ROOT/"portal/ecosystem.json").read_bytes()
+            # eco.js also starts the planner worker, which loads both indexes.
+            data+=(ROOT/"portal/ecosystem.json").read_bytes()+(ROOT/"portal/worker.js").read_bytes()+(ROOT/"portal/bm25.json").read_bytes()
         page=page.replace('portal/'+name+'"','portal/'+name+'?v='+hashlib.sha256(data).hexdigest()[:16]+'"')
     return page
 

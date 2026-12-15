@@ -24,7 +24,6 @@ function central(){
 function departments(){
  const root=$('#deps'),list=put(root,'div','','dep-list'),panel=put(root,'div','','dep-panel');
  list.setAttribute('role','group');list.setAttribute('aria-label','Departamentos');
- panel.setAttribute('aria-live','polite');
  const buttons=eco.departments.map((d,i)=>{
   const b=put(list,'button','','');put(b,'span',String(i+1).padStart(2,'0'),'num');put(b,'span',d.pt);
   b.onclick=()=>select(d,b);return b
@@ -33,7 +32,7 @@ function departments(){
   for(const x of buttons)x.setAttribute('aria-pressed',x===b);
   panel.replaceChildren();
   put(panel,'h3',d.pt);
-  put(panel,'p',d.skills.length+' skills · 3 agentes · 2 perfis temporários'+(d.regulated?' · área regulada: exige revisão humana':''),'muted');
+  put(panel,'p',d.skills.length+' skills · '+d.agents.length+' agentes · '+Object.keys(d.profiles).length+' perfis temporários'+(d.regulated?' · área regulada: exige revisão humana':''),'muted');
   const team=put(panel,'ul','','team');
   for(const a of d.agents){const li=put(team,'li');put(li,'span',ROLE[a.role],'role');put(li,'code',a.name);put(li,'p',a.description)}
   for(const [role,focus] of Object.entries(d.profiles)){const li=put(team,'li','','temp');put(li,'span',ROLE[role]+' · temporário','role');put(li,'code',d.id+'_'+role);put(li,'p',focus)}
@@ -108,7 +107,10 @@ function plan(text){
 
 async function start(){
  try{const r=await fetch('portal/ecosystem.json?v='+version);if(!r.ok)throw Error(r.status);eco=await r.json()}
- catch{for(const s of ['#central','#deps'])put($(s),'p','Não foi possível carregar os dados do ecossistema.','note');return}
+ catch{
+  for(const s of ['#central','#deps','#plan'])put($(s),'p','Não foi possível carregar os dados do ecossistema. Recarregue a página.','note');
+  $('#planner').onsubmit=e=>e.preventDefault();for(const el of $('#planner').elements)el.disabled=true;return
+ }
  for(const d of eco.departments)names[d.id]=d.pt;
  central();departments();indicators();
  const samples=$('#samples');

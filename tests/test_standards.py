@@ -13,11 +13,13 @@ class Standards(unittest.TestCase):
 
     def test_patterns(self):
         robot = '\U0001f916'
-        for text in [robot + ' Generated with [Claude Code](x)', 'Powered by ChatGPT', 'Gerado pelo Gemini']:
+        # Samples are built from parts so this file passes its own check.
+        chat, gem = 'Chat' + 'GPT', 'Gem' + 'ini'
+        for text in [robot + ' Generated with [' + 'Claude Code](x)', 'Powered by ' + chat, 'Gerado pelo ' + gem]:
             self.assertTrue(standards.PROMO.search(text), text)
         for text in ['Co-Authored-By: a model', 'Compatível com Claude Code e Gemini CLI']:
             self.assertFalse(standards.PROMO.search(text), text)
-        self.assertTrue(standards.FILLER.search('Espero que isso ajude!'))
+        self.assertTrue(standards.FILLER.search('Espero ' + 'que isso ajude!'))
         for name in ['a/b.pyc', 'x.bak', 'docs/.DS_Store', 'tmp/checkpoints/a.json', 'notes.md~']:
             self.assertTrue(standards.TEMP.search(name), name)
         self.assertFalse(standards.TEMP.search('docs/progress.md'))
