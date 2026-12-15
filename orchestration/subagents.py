@@ -13,6 +13,7 @@ own, and VerificationLoop refuses approval by the executor.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 import time
 
 from .central import VerificationLoop, ready_steps
@@ -36,6 +37,10 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
     a hard deadline must use a separately bounded process/container worker."""
     if type(max_parallel) is not int or max_parallel < 1:
         raise ValueError('max_parallel must be a positive integer')
+    # Do not allow worker mutations of dependencies or previous evidence to
+    # change the plan or bypass verification. Callables remain trusted adapters.
+    steps = deepcopy(list(steps))
+    workers = dict(workers)
     ids = {s['id'] for s in steps}
     if len(ids) != len(steps):
         raise ValueError('Duplicate step IDs in the plan')
@@ -51,9 +56,18 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
             continue
         # Require a prior tested execution (direct or via a test step).
         # The final integration step also needs its own test, not a prior audit.
-        tests = [by_id[a] for a in s['after'] if by_id[a]['kind'] == 'test']
-        executed = [by_id[a] for t in tests for a in t['after']
-                    if by_id[a]['kind'] == 'execute']
+        tests = [by_id[a] for a in s['after']]
+        if not tests or any(t['kind'] != 'test' or not t['after'] or
+                            any(by_id[a]['kind'] != 'execute' for a in t['after'])
+                            for t in tests):
+            raise ValueError('Every audit dependency must test an execution')
+        ancestors, pending = set(), list(s['after'])
+        while pending:
+            sid = pending.pop()
+            if sid not in ancestors:
+                ancestors.add(sid)
+                pending.extend(by_id[sid]['after'])
+        executed = [by_id[a] for a in ancestors if by_id[a]['kind'] == 'execute']
         if not executed or any(s['owner'] == e['owner'] for e in executed):
             raise ValueError('Audit requires tested execution and a different owner')
         if workers['audit'] is workers['execute'] or workers['audit'] is workers['test']:
@@ -68,8 +82,8 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
             waves += 1
             futures = {}
             for s in wave:
-                inbox = {a: outputs[a] for a in s['after']}
-                futures[s['id']] = (s, pool.submit(_timed, workers[s['kind']], s, inbox))
+                inbox = deepcopy({a: outputs[a] for a in s['after']})
+                futures[s['id']] = (s, pool.submit(_timed, workers[s['kind']], deepcopy(s), inbox))
             for sid, (s, fut) in futures.items():
                 result, seconds = fut.result(timeout=timeout)
                 if not isinstance(result, dict) or type(result.get('ok')) is not bool:
@@ -88,7 +102,7 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
                                 if audited(by_id[eid]['owner'], s['owner'], outputs[tid]['ok'],
                                            outputs[tid]['evidence'], result['ok']) != 'validated':
                                     raise StepFailed(f'{sid}: audit not validated')
-                outputs[sid] = result
+                outputs[sid] = deepcopy(result)
                 trace.append(dict(id=sid, owner=s['owner'], kind=s['kind'], wave=waves, ok=bool(result['ok']),
                                   seconds=round(seconds, 3),
                                   evidence=str(result.get('evidence', ''))[:500]))
