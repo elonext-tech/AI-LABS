@@ -62,8 +62,12 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then "$PY" -m playwright install --with-deps chromium firefox webkit
           else "$PY" -m playwright install chromium firefox webkit; fi
+      # Safari, the browser WebKit stands for, exists only on Apple systems: WebKit runs on
+      # macOS and on Linux (Playwright's build), not on Windows.
       - name: Portal in Chromium, Firefox and WebKit
-        run: '"$PY" -m orchestration.lab run portal-browser portal-firefox portal-webkit --notice'
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then SUITES="portal-browser portal-firefox"; else SUITES="portal-browser portal-firefox portal-webkit"; fi
+          "$PY" -m orchestration.lab run $SUITES --notice
       - name: Portal on emulated phones and tablet
         if: runner.os == 'Linux'
         run: '"$PY" -m orchestration.lab run portal-devices --notice'

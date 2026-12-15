@@ -106,8 +106,9 @@ with sync_playwright() as pw:
         assert page.locator('aside [aria-current=true]').get_attribute('data-panel')==panel
         if panel in ['compare','runs']:
             page.keyboard.press('Escape')
-    page.reload()
+    page.reload()  # Firefox restores form fields on reload: filters must start clean
     page.wait_for_selector('.row',timeout=15000)
+    assert page.input_value('#scope')=='all'
     page.set_viewport_size({'width':1280,'height':800})
     print('13 viewports OK')
     page.click('[data-mode=chat]')

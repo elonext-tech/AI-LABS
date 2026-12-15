@@ -1,10 +1,9 @@
-{
- "about": "Compatibilidade por plataforma na fase 8.0 (2026-12-15). Validada = execução real registrada; parcialmente validada = partes conferidas por testes automatizados; simulada = só com respostas fictícias; não testada = sem evidência. Nenhuma plataforma foi executada com modelo real.",
+{"about": "Compatibilidade por plataforma (atualizada em 2026-12-15). Validada = execução real registrada; parcialmente validada = partes conferidas por testes automatizados; simulada = só com respostas fictícias; não testada = sem evidência. Nenhuma plataforma foi executada com modelo real.",
  "platforms": [
   {"name": "MCP (protocolo)", "status": "validada", "evidence": "Servidor stdio testado com o SDK oficial 2.3.0: tests/runtime_integrations.py --mcp-only, incluindo plan_task."},
-  {"name": "OpenAI Codex", "status": "parcialmente validada", "evidence": "Agentes em TOML no formato do Codex e skills no formato Agent Skills conferidos por testes estruturais; adaptador de provedor testado só com respostas simuladas."},
-  {"name": "Claude Code", "status": "parcialmente validada", "evidence": "Skills no formato Agent Skills e exportação de agentes para .claude/agents conferidas por testes contra a documentação oficial; carregamento no cliente não testado."},
-  {"name": "Gemini CLI", "status": "parcialmente validada", "evidence": "Exportação para .gemini/agents conferida por testes contra a documentação oficial; GEMINI.md importa AGENTS.md; carregamento no cliente não testado."},
+  {"name": "OpenAI Codex", "status": "parcialmente validada", "evidence": "Codex CLI 0.177.4 carregou as skills de cada departamento (20 de 20, nos 20 departamentos) no prompt gerado por codex debug prompt-input, sem credenciais, em Linux, Windows e macOS (https://github.com/elonext-tech/AI-LABS/actions/runs/49482728658). Com as 400 skills no mesmo projeto, o catálogo lista só 335: instale por departamento. Agentes TOML conferidos por testes estruturais; execução com modelo não testada."},
+  {"name": "Claude Code", "status": "parcialmente validada", "evidence": "As 400 skills passam no validador oficial Agent Skills (skills-ref 0.1.1) em Linux, Windows e macOS (https://github.com/elonext-tech/AI-LABS/actions/runs/49482728658). Exportação para .claude/agents conferida contra a documentação oficial. Carregamento no cliente exige sessão autenticada e não foi testado."},
+  {"name": "Gemini CLI", "status": "parcialmente validada", "evidence": "Gemini CLI 0.73.0 listou as 400 skills (gemini skills list) em Linux, Windows e macOS, sem credenciais (https://github.com/elonext-tech/AI-LABS/actions/runs/49482728658). Exportação para .gemini/agents conferida contra a documentação oficial; carregamento dos agentes e execução com modelo não testados."},
   {"name": "GitHub Copilot", "status": "simulada", "evidence": "Adaptador de provedor testado só com respostas simuladas."},
   {"name": "OpenCode", "status": "simulada", "evidence": "Adaptador de provedor testado só com respostas simuladas."},
   {"name": "Cursor", "status": "não testada", "evidence": "Passagem manual documentada; sem teste."},
@@ -12,5 +11,4 @@
   {"name": "Claude (app)", "status": "não testada", "evidence": "Uso manual das skills por texto; sem teste."},
   {"name": "Windsurf, Cline", "status": "não testada", "evidence": "Clientes com MCP, mas sem teste."},
   {"name": "DeepSeek, Qwen, Llama, Mistral, modelos locais", "status": "não testada", "evidence": "Sem adaptador nem teste; uso possível por texto ou por um cliente MCP."}
- ]
-}
+ ]}

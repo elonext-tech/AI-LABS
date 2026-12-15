@@ -74,11 +74,11 @@
 </div></section>
 <div class="wrap"><section id="acervo">
 <div class="heading"><h2>Biblioteca</h2><button class="light" id="compare">Comparar (0)</button></div>
-<label class="search"><input id="query" type="search" placeholder="Buscar por nome, área ou plataforma" aria-label="Buscar no acervo"><kbd>/</kbd></label>
+<label class="search"><input id="query" type="search" autocomplete="off" placeholder="Buscar por nome, área ou plataforma" aria-label="Buscar no acervo"><kbd>/</kbd></label>
 <div id="tabs" class="tabs" role="group" aria-label="Tipo de recurso"></div>
 <div class="bar"><div class="filters">
-<select id="scope" aria-label="Coleção"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
-<select id="area" aria-label="Área"></select><select id="platform" aria-label="Plataforma"></select><button id="reset">Limpar filtros</button></div>
+<select id="scope" aria-label="Coleção" autocomplete="off"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
+<select id="area" aria-label="Área" autocomplete="off"></select><select id="platform" aria-label="Plataforma" autocomplete="off"></select><button id="reset">Limpar filtros</button></div>
 <output id="count" aria-live="polite">Carregando biblioteca…</output></div>
 <div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
