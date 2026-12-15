@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import subprocess
 
 from scripts import ab_bench as bench
-from orchestration.subagents import run_plan, audited
-from orchestration.efficiency import fingerprint, ResultCache
+from orchestration.subagents import run_plan, audited, StepFailed
+from orchestration.efficiency import fingerprint, ResultCache, Metrics
 
 
 class BenchTests(TestCase):
@@ -22,9 +22,12 @@ class BenchTests(TestCase):
         self.assertEqual(bench.verdict([{'arms':[{'status':'waiting'}]}]), 'não comprovado')
 
     def test_matched_model_and_commit(self):
-        arm = dict(measured=True, model='model', commit='123')
-        self.assertEqual(bench.verdict([{'arms':[arm, dict(arm)]}]), 'medido')
-        self.assertEqual(bench.verdict([{'arms':[arm, dict(arm, model='other')]}]), 'não comprovado')
+        arm = dict(arm='ai-labs-1', skills=['synthetic-skill'], measured=True, model='model', commit='123')
+        baseline = dict(arm, arm='baseline-1', skills=[])
+        self.assertEqual(bench.verdict([{'arms':[arm, baseline]}]), 'medido')
+        self.assertEqual(bench.verdict([{'arms':[arm, dict(baseline, model='other')]}]), 'não comprovado')
+        self.assertEqual(bench.verdict([{'arms':[arm]}]), 'não comprovado')
+        self.assertEqual(bench.verdict([{'arms':[dict(arm, skills=[]), baseline]}]), 'não comprovado')
 
     @mock.patch.object(bench, 'git_head', return_value='123')
     @mock.patch.object(bench.providers, 'available', return_value=True)
@@ -46,7 +49,7 @@ class BenchTests(TestCase):
 
     @mock.patch.object(bench.subprocess, 'run', return_value=SimpleNamespace(returncode=0))
     def test_check_is_container_only(self, run):
-        result=bench.docker_check({'check':['python','test.py']}, '/tmp/candidate', 'pinned')
+        result=bench.docker_check({'check':['/opt/elonext-bench/check-fixture']}, '/tmp/candidate', 'pinned')
         cmd=run.call_args_list[0].args[0]
         self.assertEqual(cmd[:2],['docker','run'])
         self.assertIn('--read-only',cmd)
@@ -54,6 +57,17 @@ class BenchTests(TestCase):
         self.assertIn('type=bind,src=/tmp/candidate,dst=/work,readonly',cmd)
         self.assertTrue(result['completed'])
         self.assertEqual(run.call_args_list[1].args[0][:3],['docker','rm','-f'])
+
+    @mock.patch.object(bench.subprocess, 'run', return_value=SimpleNamespace(returncode=-9))
+    def test_killed_docker_not_measured(self, run):
+        result=bench.docker_check({'check':['/opt/elonext-bench/check-fixture']}, '/tmp/candidate', 'pinned')
+        self.assertFalse(result['completed'])
+
+    @mock.patch.object(bench.subprocess, 'run')
+    def test_candidate_harness_refused(self, run):
+        result=bench.docker_check({'check':['/work/test.py']}, '/tmp/candidate', 'pinned')
+        self.assertFalse(result['completed'])
+        run.assert_not_called()
 
     def test_invalid_task_id_before_calls(self):
         with TemporaryDirectory() as temp:
@@ -92,6 +106,33 @@ class AuditTests(TestCase):
         steps[2]['after']=['e']
         with self.assertRaises(ValueError):
             run_plan(steps,dict(execute=worker,test=worker,audit=independent_worker))
+
+    def test_untested_direct_audit_dependency_rejected(self):
+        steps=self.steps()
+        steps.append(dict(id='other',kind='execute',owner='auditor',after=[]))
+        steps[2]['after'].append('other')
+        with self.assertRaises(ValueError):
+            run_plan(steps,dict(execute=worker,test=worker,audit=independent_worker))
+
+    def test_worker_cannot_change_dependencies_or_inbox(self):
+        steps=self.steps()
+        def mutate(step, inbox):
+            step['after'].clear()
+            inbox['t']['ok']=False
+            return dict(ok=True,evidence='fixture')
+        with mock.patch('orchestration.subagents.audited',return_value='fix') as audit:
+            with self.assertRaises(StepFailed):
+                run_plan(steps,dict(execute=worker,test=worker,audit=mutate))
+            audit.assert_called_once()
+        self.assertEqual(steps[2]['after'], ['t'])
+
+    def test_nonboolean_metric_rejected(self):
+        with TemporaryDirectory() as temp:
+            metric=Metrics(Path(temp)/'metrics.jsonl')
+            with self.assertRaises(ValueError):
+                metric.record(task='fixture',tier='simple',success='false')
+            metric.record(task='fixture',tier='simple')
+            self.assertIsNone(metric.summary()['simple']['success_rate'])
 
     def test_nonboolean_audit_rejected(self):
         with self.assertRaises(ValueError):
