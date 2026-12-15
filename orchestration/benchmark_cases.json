@@ -3842,7 +3842,7 @@
       ]
     ]
   ],
-  "about14": "Fase 7.0: holdout14 escrito antes de mudar o índice BM25 (tirar a seção padronizada Capacidades e verificação). 40 consultas de problemas reais, uma ou duas por departamento, rótulos definidos antes de qualquer medição. Written before the retrieval change.",
+  "about14": "Fase 7.0: holdout14 escrito antes de mudar o índice BM25 (tirar a seção padronizada Capacidades e verificação). 40 consultas de problemas reais, uma ou duas por departamento, rótulos definidos antes de qualquer medição. Written before the retrieval change. Três consultas repetiam frases de holdouts anteriores (o teste exige frases únicas); trocadas por frases novas com os mesmos rótulos antes de qualquer ajuste de texto.",
   "holdout14": [
     [
       "o assistente inventa respostas sobre nossos documentos internos",
@@ -3872,7 +3872,7 @@
       ]
     ],
     [
-      "a lista com dez mil linhas trava a rolagem",
+      "tabela com milhares de pedidos fica travada ao rolar no celular",
       [
         "large-list-rendering"
       ]
@@ -3897,7 +3897,7 @@
       ]
     ],
     [
-      "a consulta ficou lenta depois que a tabela cresceu",
+      "relatório do banco demora minutos desde que chegaram mais clientes",
       [
         "sql-query-tuning"
       ]
@@ -3988,7 +3988,7 @@
       ]
     ],
     [
-      "o personagem atravessa a parede quando corre rápido",
+      "the ball goes through the goal post when the shot is too strong",
       [
         "game-physics-collision"
       ]
