@@ -1,7 +1,8 @@
 """Paired AI-LABS comparison on explicitly approved repository tasks.
 
 TASKS.json is private. Each object contains id, repo (clean Git root), objective,
-files, plan, criteria, check (trusted, predeclared command executed in Docker).
+files, plan, criteria, check (trusted, predeclared harness baked into the image
+under /opt/elonext-bench; candidate code is mounted separately at /work).
 --usd is the TOTAL reservation across all arms, not a provider billing cap.
 Live calls require explicit authorization, independently confirmed provider
 billing cap, and a preinstalled digest-pinned check image. Zero is dry-run only.
@@ -64,9 +65,16 @@ def per_arm(total, count):
     return float((total / count).quantize(Decimal('0.000001'), rounding=ROUND_DOWN))
 
 
+def valid_harness(task):
+    return bool(re.fullmatch(r'/opt/elonext-bench/[A-Za-z0-9_-][A-Za-z0-9_.-]*',
+                             task['check'][0]))
+
+
 def docker_check(task, worktree, image):
     # A proposal is untrusted code. Never execute it in the provider/controller
     # environment; only a read-only candidate mount, no network, no credentials.
+    if not valid_harness(task):
+        return dict(exit=None, completed=False)
     name = 'elo-bench-' + uuid.uuid4().hex
     cmd = ['docker', 'run', '--rm', '--name', name, '--pull', 'never',
            '--network', 'none', '--read-only', '--cap-drop', 'ALL',
@@ -78,7 +86,7 @@ def docker_check(task, worktree, image):
     try:
         r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                            timeout=600, check=False)
-        return dict(exit=r.returncode, completed=r.returncode not in (125, 126, 127))
+        return dict(exit=r.returncode, completed=0 <= r.returncode < 125)
     except (OSError, subprocess.TimeoutExpired):
         return dict(exit=None, completed=False)
     finally:
@@ -139,14 +147,27 @@ def arm(task, name, skills, state_dir, provider, usd, *, authorized=False, image
 
 
 def verdict(rows):
-    arms = [a for r in rows for a in r['arms']]
-    # One can report failed checks as measured outcomes, not as passes.
-    # Require a confirmed response and model identity for a matched comparison.
-    if not arms or not all(a.get('measured') is True and a.get('model') for a in arms):
+    # A comparison needs matched pairs and an actual intervention, not two
+    # identical baselines. A failed project check may still be measured.
+    if not rows:
         return 'não comprovado'
-    if any(len({a['model'] for a in r['arms']}) != 1 or
-           len({a['commit'] for a in r['arms']}) != 1 for r in rows):
-        return 'não comprovado'
+    for row in rows:
+        arms = row['arms']
+        pairs = {}
+        for arm in arms:
+            name = re.fullmatch(r'(ai-labs|baseline)-([1-9][0-9]*)', arm.get('arm', ''))
+            if not name or arm.get('measured') is not True or not arm.get('model') or not arm.get('commit'):
+                return 'não comprovado'
+            kind, repeat = name.groups()
+            pair = pairs.setdefault(repeat, {})
+            if kind in pair or (kind == 'ai-labs' and not arm.get('skills')) or (
+                    kind == 'baseline' and arm.get('skills') != []):
+                return 'não comprovado'
+            pair[kind] = arm
+        if not pairs or any(set(p) != {'ai-labs', 'baseline'} for p in pairs.values()):
+            return 'não comprovado'
+        if len({a['model'] for a in arms}) != 1 or len({a['commit'] for a in arms}) != 1:
+            return 'não comprovado'
     return 'medido'
 
 
@@ -173,6 +194,8 @@ def main():
             if not (usd > 0 and a.provider and a.authorize_live and a.provider_cap_confirmed
                     and a.check_image and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}', a.check_image)):
                 raise ValueError('Live mode requires explicit authorization, a verified provider cap and pinned Docker image')
+            if not all(valid_harness(t) for t in tasks):
+                raise ValueError('Live checks require trusted harnesses baked into the pinned image')
             r = subprocess.run(['docker', 'image', 'inspect', a.check_image], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=15, check=False)
             if r.returncode:
