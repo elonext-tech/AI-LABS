@@ -68,15 +68,18 @@ def main():
     ap.add_argument('--state', required=True, help='private directory outside every repository')
     ap.add_argument('--provider', choices=providers.PROVIDERS)
     ap.add_argument('--usd', type=float, default=0.0, help='spending limit per arm; 0 blocks paid calls')
+    ap.add_argument('--repeat', type=int, default=3, help='runs per arm (default 3)')
     a = ap.parse_args()
     state = Path(a.state).resolve()
     rows = []
     for task in json.loads(Path(a.tasks).read_text('utf-8')):
         env = resources(task['objective'])
         base = state/task['id']
-        rows.append(dict(id=task['id'], tier=env['tier'], arms=[
-            arm(task, 'ai-labs', env['skills'], base, a.provider, a.usd),
-            arm(task, 'baseline', [], base, a.provider, a.usd)]))
+        arms = []
+        for i in range(max(1, a.repeat)):
+            arms += [arm(task, f'ai-labs-{i+1}', env['skills'], base, a.provider, a.usd),
+                     arm(task, f'baseline-{i+1}', [], base, a.provider, a.usd)]
+        rows.append(dict(id=task['id'], tier=env['tier'], arms=arms))
     ran = rows and all(a.get('status') not in ('não executado', 'bloqueado') for r in rows for a in r['arms'])
     print(json.dumps(dict(tasks=rows, verdict='medido' if ran else 'não comprovado',
                           note='tokens e custo vêm do provedor; sem chamada não há comparação de qualidade'),
