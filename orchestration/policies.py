@@ -86,6 +86,9 @@ def validate(config, providers):
             raise ValueError(key)
     if not positive(config['budget']) and config['budget'] != 0:
         raise ValueError('budget')
+    sections = config.get('skill_sections', 'core')
+    if not isinstance(sections, str) or not re.fullmatch(r'core|all|[a-z]+(?:,[a-z]+){0,10}', sections):
+        raise ValueError('skill_sections')
     if not isinstance(config['routes'], dict):
         raise ValueError('routes')
     for name, options in config['routes'].items():

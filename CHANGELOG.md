@@ -1,3 +1,10 @@
+## AI-LABS · Motor de eficiência
+
+- `orchestration/efficiency.py`: classifica a tarefa em simples, padrão ou complexa e define o mínimo necessário (nível de modelo, até 1, 2 ou 3 skills, perfis temporários, escopo de testes e orçamento com gasto em dinheiro desligado por padrão). Carrega só o núcleo das skills escolhidas, mapeia o repositório por hash de blob do Git para não reler arquivos que não mudaram, reaproveita o resultado de uma verificação enquanto a árvore não muda, gera o texto de continuação para outra IA a partir do registro da tarefa e guarda métricas fora do Git (tokens e custo só quando o provedor informa). Casos rotulados de complexidade em `orchestration/efficiency_cases.json`, escritos antes do código.
+- `orchestration/subagents.py`: executa as etapas de um plano em ondas, em paralelo entre departamentos, entrega a cada etapa o resultado das anteriores e passa cada entrega pela auditoria independente.
+- O controlador (`orchestration/core.py`) envia ao provedor só o núcleo das skills da missão (`skill_sections`, padrão `core`; `all` mantém o arquivo inteiro). O arquivo completo continua verificado por hash. The controller sends only the core sections of mission skills by default.
+- `scripts/efficiency_bench.py` e `scripts/ab_bench.py`: medição determinística do contexto carregado e comparação com e sem AI-LABS em tarefas reais pelo controlador existente; sem credencial e limite de gasto aprovados, nada é chamado e o resultado fica como não comprovado. Efficiency engine, subagent coordinator and with/without benchmark harness.
+
 ## AI-LABS · Portal no Chrome atual
 
 - A conversa do portal não consulta mais a API LanguageModel do navegador para português: o Chrome não aceita esse idioma e registrava erro no console (achado pelo laboratório isolado em contêiner com o Chromium do Playwright 1.63). A conversa segue com a busca local por termos. Portal chat no longer asks Chrome's LanguageModel for Portuguese, which it rejects with a console error.

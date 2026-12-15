@@ -15,6 +15,7 @@ Skills, agentes e orquestração de IA organizados em 20 departamentos. Cada tar
 | Perfis temporários | 40 (pesquisador e testador por departamento), ativados só quando o nível pede | [departments.json](orchestration/departments.json) |
 | Orquestrador | Níveis 1 a 5, do agente único à colaboração entre departamentos | [orchestrator.py](orchestration/orchestrator.py) |
 | Funções centrais | Seletor de skills, coordenação, memória de tarefas, qualidade, recursos e gateway entre plataformas | [central.py](orchestration/central.py) |
+| Motor de eficiência | Complexidade, contexto mínimo, cache do repositório e métricas | [efficiency.py](orchestration/efficiency.py) |
 | Testing Lab | Suítes reais em Linux, Windows e macOS, com resultados guardados na central interna | [lab.py](orchestration/lab.py) |
 
 O problema que resolve: assistentes de IA sem procedimento entregam trabalho difícil de verificar. Aqui cada pedido passa por um plano, um executor com limite de tentativas, testes e um auditor independente, e o registro da tarefa guarda as evidências.
