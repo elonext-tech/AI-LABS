@@ -42,7 +42,7 @@ def metrics():
     out.append('</dl><h3>Compatibilidade por plataforma</h3><div id="compat" class="compat-wrap">'
                '<a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/compatibility.json">Tabela de compatibilidade →</a></div>'
                '<h3>Suítes do laboratório</h3><div id="suites"></div>'
-               '<p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige credenciais e orçamento aprovados) e carregamento em cada cliente.</p>'
+               '<p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige chaves e limite de gasto) e agentes no Claude Code.</p>'
                '<div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/agents/quality.md">Qualidade dos agentes →</a>'
                '<a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/quality.md">Qualidade das skills →</a></div></section>')
     return '\n'.join(out)
