@@ -47,6 +47,17 @@ mission.json ─► Controller.create ─► Journal (SQLite privado, fora do Gi
 
 The controller keeps the mission locked, sends minimal context, rotates providers on limits, never applies output without human acceptance, and stores state outside Git.
 
+## Orquestrador 8.0 / 8.0 orchestrator
+
+```
+tarefa ─► orchestrator.classify (sinais + BM25 por departamento) ─► nível 1..5
+        ─► equipe mínima (planejador, executor, auditor, perfis temporários) ─► etapas com dependências
+        ─► central.py: seletor de skills · coordenador · TaskStore · VerificationLoop · Budget/authorize · gateway
+        ─► core.Controller (provedores autorizados, worktree, aceite humano)
+```
+
+Detalhes em [orchestration/README.md](orchestration/README.md). Regras em [docs/governance.md](docs/governance.md).
+
 ## Avaliação / Evaluation
 
 `python3 -m orchestration.benchmark` mede a seleção de skills em consultas rotuladas (ajuste e validação separados) e o tamanho do contexto. Chamadas reais a modelos exigem `--authorize-live-usd`. `scripts/review.py` pontua evidências documentadas de candidatos (segurança, licença, testes, compatibilidade) com pesos fixos. Resultados sem execução real não são apresentados como medição de modelos.

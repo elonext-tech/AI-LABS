@@ -22,7 +22,7 @@ async def main(docker=True):
         async with ClientSession(*streams) as session:
             await session.initialize()
             names = sorted(t.name for t in (await session.list_tools()).tools)
-            if names != ['find_skills', 'list_departments', 'route_task', 'skill_info', 'skill_procedure']:
+            if names != ['find_skills', 'list_departments', 'plan_task', 'route_task', 'skill_info', 'skill_procedure']:
                 raise RuntimeError('Unexpected MCP tools')
             info = await session.call_tool('skill_info', {'name': 'pdf-ocr'})
             if failed(info) or 'pdf-ocr' not in info.content[0].text:
@@ -40,8 +40,12 @@ async def main(docker=True):
             if failed(routed) or '"ai"' not in routed.content[0].text.replace("'", '"'):
                 raise RuntimeError('Unexpected routing result')
             scoped = await session.call_tool('find_skills', {'query': 'RAG', 'limit': 2, 'department': 'ai'})
-            if failed(scoped) or 'rag-engineering' not in scoped.content[0].text:
+            # SDK 2.x returns one content item per list element.
+            if failed(scoped) or 'rag-engineering' not in ' '.join(c.text for c in scoped.content):
                 raise RuntimeError('Unexpected department search')
+            planned = await session.call_tool('plan_task', {'query': 'o que é RAG e como funciona'})
+            if failed(planned) or '"level": 1' not in planned.content[0].text.replace("'", '"'):
+                raise RuntimeError('Unexpected plan')
             invalid = await session.call_tool('find_skills', {'query':'x','limit':0})
             if not failed(invalid):
                 raise RuntimeError('Invalid request accepted')
