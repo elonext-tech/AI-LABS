@@ -171,7 +171,8 @@ def steps(level, teams, primary):
         audits = [s['id'] for s in out if s['kind'] == 'audit']
         lead = teams[primary]['agents']
         out.append(dict(id='integrate', owner=lead['executor'], after=audits, kind='execute'))
-        out.append(dict(id='final_audit', owner=lead['auditor'], after=['integrate'], kind='audit'))
+        out.append(dict(id='integration_test', owner=lead['executor'], after=['integrate'], kind='test'))
+        out.append(dict(id='final_audit', owner=lead['auditor'], after=['integration_test'], kind='audit'))
     return out
 
 
@@ -197,3 +198,4 @@ if __name__ == '__main__':
     if len(sys.argv) != 2:
         raise SystemExit('usage: python3 -m orchestration.orchestrator "task description"')
     print(json.dumps(plan(sys.argv[1]), ensure_ascii=False, indent=1))
+
