@@ -1,3 +1,10 @@
+## AI-LABS · Reconstrução do portal e padrões de publicação
+
+- Página inicial do portal reorganizada como plataforma do ecossistema: o que é, como funciona (pedido, orquestrador, time, evidência), números gerados dos arquivos (400 skills, 60 agentes, 40 perfis temporários, 20 departamentos, 6 funções centrais) e navegação para orquestração, departamentos, biblioteca, indicadores e empresa. Biblioteca, estúdio, favoritos, comparação e fichas preservados.
+- Demonstração local do planejador: `portal/worker.js` executa o mesmo `plan()` de `orchestration/orchestrator.py` (nível, departamentos, time, perfis temporários, skills e fluxo com dependências); `tests/test_portal_plan.py` confere a paridade com Node.js. Explorador dos 20 departamentos com agentes, perfis e skills. Dados em `portal/ecosystem.json`, gerado por `scripts/market.py`.
+- Indicadores: tabela de compatibilidade e suítes do laboratório renderizadas a partir dos arquivos; links sublinhados (axe `link-in-text-block` corrigido). Descrições longas da biblioteca limitadas a duas linhas na lista.
+- `scripts/standards.py` e `tests/test_standards.py`: assinaturas promocionais, texto conversacional de assistente, arquivos temporários, marcadores de código inacabado, links do portal, contagens do README e indicadores sem evidência. Seção 6 da governança. `robots.txt` e `sitemap.xml`. README pt/en com a visão geral do ecossistema. Portal rebuilt as an ecosystem platform with a local planner demo and automated publication standards.
+
 ## AI-LABS 8.0 · Agentes e orquestração
 
 - Governança central em `docs/governance.md` (preservação, validação, segurança, identidade e aprovações), referenciada por `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` sem duplicar regras.

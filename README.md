@@ -1,14 +1,25 @@
-# <img src="portal/mark.svg" width="26" alt=""> EloNext AI Labs
+# <img src="portal/mark.svg" width="26" alt=""> EloNext AI-LABS
 
 Português · [English](README.en.md)
 
-Biblioteca de procedimentos, perfis de agentes e ferramentas de linha de comando da EloNext Tech. Use o catálogo para escolher um procedimento ou coordene propostas de alteração em uma cópia local de um projeto Git.
+Skills, agentes e orquestração de IA organizados em 20 departamentos. Cada tarefa recebe o menor time capaz de resolvê-la, as skills certas e a aprovação de um auditor que não executou o trabalho. Tudo roda localmente, sem chamar modelos ou serviços pagos sem autorização.
 
-[Portal](https://elonext-tech.github.io/AI-LABS/) · [Catálogo por área](docs/catalog.md) · [Guia de uso](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [JSON](catalog.json)
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Catálogo por área](docs/catalog.md) · [Guia de uso](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Governança](docs/governance.md) · [JSON](catalog.json)
 
-## Visão geral
+## O que é
 
-Comece pela tarefa. Uma *skill* é um arquivo de instruções que você pode ler ou fornecer a uma ferramenta compatível. Um perfil de agente descreve um papel. Consulte o procedimento e os exemplos antes de decidir o que instalar. O portal permite consultar, comparar e favoritar recursos sem criar uma conta.
+| Camada | O que existe | Onde |
+|---|---|---|
+| Skills | 400 procedimentos próprios, 20 por departamento | [skills/](skills/) |
+| Agentes | 60 perfis: planejador, executor e auditor em cada departamento | [agents/](agents/) |
+| Perfis temporários | 40 (pesquisador e testador por departamento), ativados só quando o nível pede | [departments.json](orchestration/departments.json) |
+| Orquestrador | Níveis 1 a 5, do agente único à colaboração entre departamentos | [orchestrator.py](orchestration/orchestrator.py) |
+| Funções centrais | Seletor de skills, coordenação, memória de tarefas, qualidade, recursos e gateway entre plataformas | [central.py](orchestration/central.py) |
+| Testing Lab | Suítes reais registradas com resultado e motivo quando não executadas | [lab.py](orchestration/lab.py) |
+
+O problema que resolve: assistentes de IA sem procedimento entregam trabalho difícil de verificar. Aqui cada pedido passa por um plano, um executor com limite de tentativas, testes e um auditor independente, e o registro da tarefa guarda as evidências.
+
+O portal mostra o ecossistema, roda no navegador o mesmo planejador do orquestrador (paridade testada) e mantém a biblioteca com busca, favoritos, comparação e estúdio.
 
 ## Componentes e capacidades
 
@@ -20,7 +31,7 @@ O [catálogo](catalog.json) contém **587 entradas**. Cada entrada identifica um
 
 ## Departamentos, agentes e orquestração (AI-LABS 8.0)
 
-A biblioteca está sendo organizada em 20 departamentos, com meta de 20 skills próprias e 3 agentes (planejador, executor e auditor) em cada um. Progresso real: **400 de 400 skills** e **20 de 20 departamentos completos** (inteligência artificial e orquestração; engenharia de software; frontend e desenvolvimento web; backend e APIs; banco de dados; design e experiência do usuário; gráficos 3D e animações; desenvolvimento mobile; cibersegurança defensiva; cloud e infraestrutura; comunicação e transmissão digital; jogos e experiências interativas; automação e produtividade; testes, qualidade e desempenho; gestão de projetos e publicação; educação; marketing e produção de conteúdo; administração empresarial; análise de dados e pesquisa de mercado; gestão financeira). A [matriz de responsabilidades](docs/departments.md) mostra o que existe e o que falta. A meta de quantidade está atingida; revisão humana independente e testes com modelos reais continuam pendentes.
+A biblioteca está organizada em 20 departamentos, com 20 skills próprias e 3 agentes (planejador, executor e auditor) em cada um: **400 de 400 skills** e **20 de 20 departamentos completos** (inteligência artificial e orquestração; engenharia de software; frontend e desenvolvimento web; backend e APIs; banco de dados; design e experiência do usuário; gráficos 3D e animações; desenvolvimento mobile; cibersegurança defensiva; cloud e infraestrutura; comunicação e transmissão digital; jogos e experiências interativas; automação e produtividade; testes, qualidade e desempenho; gestão de projetos e publicação; educação; marketing e produção de conteúdo; administração empresarial; análise de dados e pesquisa de mercado; gestão financeira). A [matriz de responsabilidades](docs/departments.md) mostra o que existe e o que falta. A meta de quantidade está atingida; revisão humana independente e testes com modelos reais continuam pendentes.
 
 Na fase 8.0, cada agente segue um contrato operacional: nível de ativação, limite de tentativas, alternativas sem terminal, rede ou subagentes, registro de tarefa e paradas que exigem decisão humana. O executor nunca aprova o próprio trabalho. O [orquestrador mestre](orchestration/README.md) escolhe o menor time para cada tarefa, do agente individual (nível 1) à colaboração entre departamentos (nível 5). Dois perfis temporários por departamento, pesquisador e testador, entram só quando o nível pede. Os números reais estão nos [indicadores do portal](https://elonext-tech.github.io/AI-LABS/#indicadores), em [qualidade dos agentes](docs/agents/quality.md) e em [qualidade das skills](docs/quality.md). As regras comuns estão em [governança](docs/governance.md).
 
@@ -119,7 +130,7 @@ python3 -m unittest discover -s tests
 python3 scripts/check.py
 ```
 
-A [integração contínua](.github/workflows/check.yml) executa a suíte completa no Ubuntu. No Windows, macOS e Ubuntu, executa também os testes de qualidade e orquestração com UTF-8 explícito. Os [testes do portal](tests/portal_browser.py) exigem Playwright e Chromium separadamente.
+A [integração contínua](.github/workflows/check.yml) executa a suíte completa no Ubuntu. No Windows, macOS e Ubuntu, executa também os testes de qualidade e orquestração com UTF-8 explícito. Os [testes do portal](tests/portal_browser.py) exigem Playwright e Chromium separadamente. `python3 scripts/standards.py` confere os padrões de publicação da [governança](docs/governance.md): assinaturas promocionais, arquivos temporários, código inacabado, links do portal e contagens.
 
 ## Segurança e privacidade
 

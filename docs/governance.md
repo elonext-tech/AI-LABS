@@ -38,8 +38,21 @@ Single source of engineering, identity, security and validation rules for every 
 | `agents/` | 60 agentes (planejador, executor e auditor por departamento) |
 | `orchestration/` | Roteamento, orquestrador, funções centrais, registro de tarefa, benchmarks e casos |
 | `scripts/` | Auditorias, catálogo, portal e ferramentas locais |
+| `portal/` | Estilos, scripts e dados públicos do portal (gerados por `scripts/market.py`) |
 | `tests/` | Testes `unittest` e do portal |
 | `docs/` | Documentação, inventários de qualidade, plataformas e registro de progresso |
 | `upstream/` | Material de terceiros com licença e procedência |
 
 Arquivos temporários, caches, logs e estados locais são bloqueados pelo `.gitignore` e por `scripts/guard.py`.
+
+## 6. Padrões de publicação / Publication standards
+
+Verificados a cada push por `scripts/standards.py` (via `tests/test_standards.py`) e `scripts/guard.py`. Checked on every push.
+
+- Sem assinaturas promocionais opcionais de ferramentas ou fornecedores, sem texto conversacional de assistente, sem arquivos temporários ou de cache e sem marcadores de código inacabado em código próprio.
+- Credenciais, caminhos privados e padrões de token bloqueados por `scripts/guard.py`, inclusive no histórico.
+- Links do portal para arquivos do repositório precisam existir; contagens do README precisam bater com `catalog.json`.
+- Indicadores só a partir de arquivos do repositório (`scripts/market.py`): cada plataforma com situação conhecida e evidência, cada suíte com resultado e, se não executada, o motivo.
+- Demonstrações do portal dizem se são locais, simuladas ou reais. O planejador do portal é o mesmo algoritmo de `orchestration/orchestrator.py`, com paridade testada (`tests/test_portal_plan.py`).
+- Portal: CSP sem `unsafe-inline` nem `eval`, SRI nos scripts e estilos, sem `innerHTML`, HTML inicial abaixo de 12 000 bytes, WCAG 2.2 AA (axe sem violações), sem rolagem horizontal de 320 a 1920 px e movimento reduzido respeitado. `tests/portal_browser.py` cobre o comportamento no Chromium.
+- Plataformas sem ambiente de teste disponível são declaradas como não testadas, nunca como compatíveis.

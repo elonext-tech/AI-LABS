@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elonext-tech.github.io/AI-LABS/sitemap.xml

@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'">
-<title>EloNext Labs — Biblioteca de skills, plugins e agentes</title>
-<meta name="description" content="Explore a biblioteca EloNext, compare ferramentas e experimente agentes locais para projetos de design, dados e engenharia.">
+<title>EloNext AI-LABS — Skills, agentes e orquestração de IA</title>
+<meta name="description" content="Skills, agentes e orquestração de IA em 20 departamentos, com auditoria independente e indicadores verificáveis. Código aberto da EloNext Tech.">
 <link rel="canonical" href="https://elonext-tech.github.io/AI-LABS/">
-<meta property="og:title" content="EloNext Labs — Biblioteca de IA">
-<meta property="og:description" content="Encontre skills, compare plugins e experimente agentes no navegador.">
+<meta property="og:title" content="EloNext AI-LABS">
+<meta property="og:description" content="Skills, agentes e orquestração de IA organizados em departamentos, com auditoria independente.">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://elonext-tech.github.io/AI-LABS/">
 <meta property="og:image" content="https://elonext-tech.github.io/AI-LABS/branding/portal.png">
@@ -19,19 +19,44 @@
 <link rel="stylesheet" href="portal/style.css" integrity="sha384-HASH_style.css">
 <script defer src="portal/lights.js" integrity="sha384-HASH_lights.js"></script>
 <script defer src="portal/app.js" integrity="sha384-HASH_app.js"></script>
+<script defer src="portal/eco.js" integrity="sha384-HASH_eco.js"></script>
 </head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
-<nav aria-label="Principal"><a href="#acervo">Biblioteca</a><a href="#indicadores">Indicadores</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
+<nav aria-label="Principal"><a href="#orquestracao">Orquestração</a><a href="#departamentos">Departamentos</a><a href="#acervo">Biblioteca</a><a href="#indicadores">Indicadores</a><a href="#empresa">Empresa</a><button id="help">Como usar</button></nav>
 <div class="actions"><a class="git" href="https://github.com/elonext-tech/AI-LABS">GitHub →</a><button id="favorites">Favoritos</button></div></header>
 <main id="conteudo">
 <section class="hero">
-<div class="intro"><div class="eyebrow">EloNext Labs</div>
-<h1>Biblioteca de IA<br>para projetos digitais.</h1>
-<p>Compare skills e plugins ou descreva uma tarefa para encontrar ferramentas no acervo.</p>
+<div class="intro"><div class="eyebrow">EloNext AI-LABS</div>
+<h1>IA que trabalha<br>com método.</h1>
+<p>%SKILLS% procedimentos e %AGENTS% agentes em %DEPS% departamentos. Para cada tarefa, o orquestrador monta o menor time capaz, escolhe as skills e deixa a aprovação com um auditor que não executou o trabalho.</p>
 <div class="actions"><a class="primary" href="#acervo">Explorar biblioteca <span>→</span></a><button class="light" id="demo">Ver demonstração</button></div></div><canvas aria-hidden="true" width="480" height="380"></canvas>
 </section>
+<!--FACTS-->
+<div class="wrap">
+<section id="plataforma" aria-labelledby="pl-t"><div class="eyebrow">Como funciona</div>
+<h2 id="pl-t">Do pedido à entrega verificada</h2>
+<ol class="flow">
+<li><b>Pedido</b><span>Objetivo, limites e como verificar o resultado.</span></li>
+<li><b>Orquestrador</b><span>Classifica o nível de 1 a 5 e escolhe até três departamentos.</span></li>
+<li><b>Time</b><span>Planejador, executor e auditor; pesquisador e testador temporários só quando o nível pede.</span></li>
+<li><b>Evidência</b><span>Testes, registro da tarefa e aprovação por quem não executou.</span></li>
+</ol>
+<h3>Seis funções centrais</h3><ol id="central" class="central"></ol>
+</section>
+<section id="orquestracao" aria-labelledby="or-t"><div class="eyebrow">Demonstração local</div>
+<h2 id="or-t">Planeje uma tarefa</h2>
+<p class="note">Roda no navegador o mesmo algoritmo de <code>orchestrator.py</code>, com paridade conferida por teste. Nada é enviado e nenhum modelo é executado: o resultado é o plano, não a entrega.</p>
+<form id="planner"><input id="pgoal" required maxlength="500" aria-label="Tarefa para planejar" placeholder="Ex.: criar um app de agendamento com login e pagamento" autocomplete="off"><button class="primary">Planejar</button></form>
+<div id="samples" class="chips" role="group" aria-label="Exemplos"></div>
+<div id="plan" aria-live="polite"></div>
+</section>
+<section id="departamentos" aria-labelledby="dp-t"><div class="eyebrow">Departamentos</div>
+<h2 id="dp-t">Vinte áreas, um mesmo padrão</h2>
+<p class="note">Cada departamento tem 20 skills próprias, um planejador, um executor, um auditor e dois perfis temporários.</p>
+<div id="deps" class="deps"></div>
+</section>
+</div>
 <section id="studio" aria-label="Estúdio EloNext">
 <aside><img src="portal/mark.svg" width="28" height="28" alt="EloNext">
 <button data-panel="home">Estúdio</button><button data-panel="library">Biblioteca</button><button data-panel="saved">Favoritos</button><button data-panel="compare">Comparar</button><button data-panel="runs">Execuções</button></aside>
@@ -58,7 +83,7 @@
 <div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
 <!--METRICS-->
-<section id="empresa"><div class="eyebrow">Empresa</div><h2>Produtos EloNext</h2>
+<section id="empresa" aria-labelledby="em-t"><div class="eyebrow">Empresa</div><h2 id="em-t">Projetos EloNext</h2>
 <div class="products">
 <section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>
 <div><span>Organize times, registre resultados e publique a classificação.</span>
@@ -72,11 +97,10 @@
 <details><summary>Como entrar na sala?</summary>O responsável libera a conta do participante e informa o PIN. O compartilhamento de tela depende de permissão própria.</details>
 <a href="https://github.com/elonext-tech/LINE-VOZ">Conhecer o projeto ↗</a></div></section>
 </div>
-<p>A EloNext desenvolve aplicativos e ferramentas para quem trabalha com tecnologia. O Labs reúne as práticas que usamos em projetos de software, design e dados.</p>
-<p>Publicamos procedimentos reutilizáveis com autoria, licença e histórico. As referências externas levam à versão consultada no repositório de origem. O estúdio trabalha no seu navegador e não acessa o núcleo privado da empresa.</p>
+<p>A EloNext Tech desenvolve aplicativos e ferramentas para equipes de tecnologia. O AI-LABS é aberto, com autoria, licença e histórico em cada procedimento. O portal roda no navegador e não acessa sistemas privados.</p>
 <div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CONTRIBUTING.md">Como contribuir →</a><a href="https://github.com/elonext-tech/AI-LABS/issues">Contato e sugestões →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/SECURITY.md">Segurança →</a></div>
 </section>
 </div></main>
-<footer><span>© EloNext Labs</span><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia de uso →</a></footer>
+<footer><span>© EloNext Tech · MIT</span><div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia de uso</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/ARCHITECTURE.md">Arquitetura</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/governance.md">Governança</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CHANGELOG.md">Mudanças</a></div></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
 <noscript>Ative JavaScript para consultar o acervo ou abra o índice no GitHub.</noscript></body></html>
