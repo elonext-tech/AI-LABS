@@ -57,12 +57,13 @@ def ready_steps(steps, done):
     owners differ and they belong to different departments."""
     done = set(done)
     ready = [s for s in steps if s['id'] not in done and set(s['after']) <= done]
-    groups, seen = [], set()
+    groups, departments, owners = [], set(), set()
     for s in ready:
         dep = s['id'].split('.')[0]
-        if (dep, s['owner']) in seen:
+        if dep in departments or s['owner'] in owners:
             continue
-        seen.add((dep, s['owner']))
+        departments.add(dep)
+        owners.add(s['owner'])
         groups.append(s)
     return groups
 
@@ -342,3 +343,4 @@ def export_agent(name, target):
         listed = ''.join(f'  - {t}\n' for t in tools)
         head = f'---\nname: {name}\ndescription: {desc}\nkind: local\ntools:\n{listed}---\n'
     return head + '\n' + data['developer_instructions'].strip() + '\n'
+
