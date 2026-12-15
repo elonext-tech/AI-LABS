@@ -3,7 +3,7 @@ name: sampling-design
 description: "Use para definir quem e quantos entrevistar numa pesquisa: população-alvo e cadastro de onde sortear, amostragem aleatória, estratificada ou por cotas com limitações declaradas, tamanho de amostra pela margem de erro e confiança, ajuste para população finita, taxa de resposta esperada, ponderação quando a amostra não reflete a população e margem de erro informada no resultado. Não use para escrever as perguntas (survey-questionnaire-design) nem para testes de hipótese entre grupos (hypothesis-testing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Amostragem"
   department: "data"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ print(round(n0, 1), n, contatos)
 - Sucesso: amostra próxima da população nas variáveis-chave.
 - Falha esperada: margem de erro em amostra por conveniência é apontada.
 - Limites: não resposta pode enviesar mesmo com tamanho certo.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule o tamanho da amostra e a margem por subgrupo.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** a população e o desenho.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate contatos dos respondentes como dados.
+- **Interrompa se:** a amostra de conveniência for apresentada como representativa.
 
 ## Referências
 

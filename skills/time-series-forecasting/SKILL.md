@@ -3,7 +3,7 @@ name: time-series-forecasting
 description: "Use para prever demanda, vendas ou volume ao longo do tempo: série com frequência regular e lacunas tratadas, tendência e sazonalidade vistas na decomposição, referência simples (ingênuo sazonal), suavização exponencial (Holt-Winters, ETS) da statsmodels, validação em janela que respeita o tempo, erro medido (MAE, MAPE) contra a referência e previsão com intervalo. Não use para armazenar séries no banco (time-series-data) nem para regressão entre variáveis sem tempo (regression-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Previsão"
   department: "data"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ print("MAE modelo", round(mae(prev)), "MAE ingênuo", round(mae(ingenuo)))
 - Sucesso: erro menor que a referência e acompanhado.
 - Falha esperada: validação com datas embaralhadas é apontada.
 - Limites: eventos novos não estão no histórico.
+
+## Capacidades e verificação
+
+- **Com terminal:** valide com TimeSeriesSplit e compare com a referência simples.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** a série e o horizonte.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a validação embaralhar as datas.
 
 ## Referências
 

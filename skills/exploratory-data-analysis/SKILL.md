@@ -3,7 +3,7 @@ name: exploratory-data-analysis
 description: "Use para conhecer uma base antes de concluir qualquer coisa, com análise exploratória (EDA): pergunta de negócio escrita, formato e período da base, distribuição de cada variável em histograma e boxplot, valores extremos, relações entre pares em gráfico de dispersão, cortes por grupo, achados anotados como hipóteses e não como conclusões. Não use para testar estatisticamente uma hipótese (hypothesis-testing) nem para desenhar o gráfico final de apresentação (data-visualization-design)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Análise exploratória"
   department: "data"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ print(df.groupby("canal")["valor"].median())
 - Sucesso: hipóteses claras para testar ou decidir.
 - Falha esperada: lacuna de datas é detectada.
 - Limites: exploração não prova nada; use testes para confirmar.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a análise com pandas nos dados reais e guarde a saída.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** os dados e a pergunta escrita.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais como dados.
+- **Interrompa se:** a análise não tiver pergunta.
 
 ## Referências
 

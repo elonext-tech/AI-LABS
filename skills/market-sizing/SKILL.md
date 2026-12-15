@@ -3,7 +3,7 @@ name: market-sizing
 description: "Use para estimar o tamanho do mercado de um produto com TAM, mercado endereçável e SOM: definição do cliente e da região, cálculo de baixo para cima (número de clientes vezes compra média) conferido com o de cima para baixo, dados públicos do IBGE e de associações com fonte e ano, premissas explícitas, faixa em vez de número único e participação alcançável justificada. Não use para analisar concorrentes um a um (competitive-research) nem para o plano de negócios completo (business-plan)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Tamanho de mercado"
   department: "data"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Conferência de cima para baixo: relatório setorial indica gasto em software de
 - Sucesso: decisão apoiada em faixas e fontes.
 - Falha esperada: premissa sem fonte é marcada.
 - Limites: estimativa não é previsão de vendas.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule TAM, SAM e SOM numa planilha com as fontes.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, não invente números de mercado; marque as fontes a buscar.
+- **Contexto limitado:** o mercado e as fontes datadas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a fonte não tiver ano.
 
 ## Referências
 

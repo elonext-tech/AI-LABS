@@ -117,8 +117,9 @@
       "scenarios": [{"type": "success", "situation": "mediana e p90 com n registrado", "expect": [["mediana"]]}, {"type": "failure", "situation": "variação grande", "expect": [["aumente n"]]}, {"type": "invalid", "situation": "termos proíbem", "expect": [["não publique"]]}, {"type": "ambiguous", "situation": "hardware diferente", "expect": [["diferença de hardware"]]}, {"type": "adverse", "situation": "ordem favorece um produto", "expect": [["alternando a ordem"]]}]
     },
     "competitive-research": {
-      "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
-      "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]]
+      "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]], ["matriz de recursos e preços dos concorrentes", ["competitive-research"]]],
+      "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]],
+      "scenarios": [{"type": "success", "situation": "fonte e data", "expect": [["url, data, plano"]]}, {"type": "failure", "situation": "plano pago", "expect": [["marque pendente"]]}, {"type": "invalid", "situation": "interface diferente", "expect": [["registre as duas"]]}, {"type": "ambiguous", "situation": "amostra local", "expect": [["não extrapole"]]}, {"type": "adverse", "situation": "copiar interface", "expect": [["não copie interface"]]}]
     },
     "concurrency-engineering": {
       "queries": [["condição de corrida que aparece só em produção com muitos usuários", ["concurrency-engineering"]], ["fix a deadlock between two threads holding locks", ["concurrency-engineering"]], ["async/await com tarefas concorrentes sem limitar e sem cancelar", ["concurrency-engineering"]]],
@@ -426,8 +427,9 @@
       "scenarios": [{"type": "success", "situation": "loja com equipe de 4 escolhendo o estilo", "expect": [["monólito modular"], ["cenários"]]}, {"type": "failure", "situation": "microsserviços sem cenário que exija", "expect": [["é recusada"]]}, {"type": "invalid", "situation": "requisitos sem números", "expect": [["cenários mensuráveis", "com números"]]}, {"type": "ambiguous", "situation": "duas opções empatam e não há tempo para protótipo", "expect": [["mais reversível"]]}, {"type": "adverse", "situation": "escolha por moda", "expect": [["por moda"]]}]
     },
     "spreadsheet-report": {
-      "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
-      "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]]
+      "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]], ["relatório mensal em planilha a partir de um CSV", ["spreadsheet-report"]]],
+      "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]],
+      "scenarios": [{"type": "success", "situation": "totais conferidos", "expect": [["totais não batem"]]}, {"type": "failure", "situation": "datas trocadas", "expect": [["dayfirst"]]}, {"type": "invalid", "situation": "fórmula injetada", "expect": [["apóstrofo"]]}, {"type": "ambiguous", "situation": "codificação", "expect": [["cp1252"]]}, {"type": "adverse", "situation": "acentos quebrados", "expect": [["acentos quebrados"]]}]
     },
     "static-analysis": {
       "queries": [["configurar linter e análise estática no CI sem travar o time com mil avisos", ["static-analysis"]], ["set up Semgrep and ESLint rules with a baseline for existing issues", ["static-analysis"]], ["o linter reclama de tudo e todo mundo desliga as regras", ["static-analysis"]]],
@@ -1811,75 +1813,93 @@
     },
     "data-cleaning-pandas": {
       "queries": [["limpar a planilha de vendas com datas como texto e linhas repetidas", ["data-cleaning-pandas"]], ["clean a messy CSV with pandas before analysis", ["data-cleaning-pandas"]], ["CEP perdeu o zero à esquerda ao abrir o arquivo", ["data-cleaning-pandas"]]],
-      "concepts": [["pandas"], ["ausentes", "missing"], ["duplicatas", "drop_duplicates"], ["tipos", "dtype"], ["padronize", "padronizados"], ["original"], ["totais"], ["script"]]
+      "concepts": [["pandas"], ["ausentes", "missing"], ["duplicatas", "drop_duplicates"], ["tipos", "dtype"], ["padronize", "padronizados"], ["original"], ["totais"], ["script"]],
+      "scenarios": [{"type": "success", "situation": "script repetível", "expect": [["use script"]]}, {"type": "failure", "situation": "zeros somem", "expect": [["zeros à esquerda"]]}, {"type": "invalid", "situation": "ausentes com zero", "expect": [["registre a regra"]]}, {"type": "ambiguous", "situation": "outliers", "expect": [["sinalize"]]}, {"type": "adverse", "situation": "limpeza à mão", "expect": [["à mão"]]}]
     },
     "exploratory-data-analysis": {
       "queries": [["análise exploratória de uma base nova antes do relatório", ["exploratory-data-analysis"]], ["exploratory data analysis with histograms and boxplots", ["exploratory-data-analysis"]], ["entender a distribuição das vendas antes de concluir", ["exploratory-data-analysis"]]],
-      "concepts": [["exploratória", "eda"], ["histograma"], ["boxplot"], ["distribuição"], ["dispersão"], ["hipótese", "hipóteses"], ["correlação"], ["lacunas"]]
+      "concepts": [["exploratória", "eda"], ["histograma"], ["boxplot"], ["distribuição"], ["dispersão"], ["hipótese", "hipóteses"], ["correlação"], ["lacunas"]],
+      "scenarios": [{"type": "success", "situation": "distribuição", "expect": [["distribuição"]]}, {"type": "failure", "situation": "mês vazio", "expect": [["mês vazio"]]}, {"type": "invalid", "situation": "causa por correlação", "expect": [["hipótese"]]}, {"type": "ambiguous", "situation": "sem pergunta", "expect": [["pergunta antes"]]}, {"type": "adverse", "situation": "só média", "expect": [["só a média"]]}]
     },
     "descriptive-statistics": {
       "queries": [["média ou mediana para o ticket de vendas", ["descriptive-statistics"]], ["descriptive statistics with median, percentiles and weighted average", ["descriptive-statistics"]], ["diferença entre pontos percentuais e por cento", ["descriptive-statistics"]]],
-      "concepts": [["mediana"], ["média ponderada"], ["desvio padrão"], ["percentis", "percentil"], ["intervalo interquartil"], ["pontos percentuais"], ["denominador"], ["número de casos"]]
+      "concepts": [["mediana"], ["média ponderada"], ["desvio padrão"], ["percentis", "percentil"], ["intervalo interquartil"], ["pontos percentuais"], ["denominador"], ["número de casos"]],
+      "scenarios": [{"type": "success", "situation": "mediana", "expect": [["mediana"]]}, {"type": "failure", "situation": "média de médias", "expect": [["ponderada"]]}, {"type": "invalid", "situation": "sem denominador", "expect": [["denominador"]]}, {"type": "ambiguous", "situation": "pontos percentuais", "expect": [["pontos percentuais"]]}, {"type": "adverse", "situation": "assimetria", "expect": [["assimétricos"]]}]
     },
     "hypothesis-testing": {
       "queries": [["a diferença entre os dois grupos é real ou acaso", ["hypothesis-testing"]], ["two-sample t-test with effect size and confidence interval", ["hypothesis-testing"]], ["teste qui-quadrado para comparar proporções", ["hypothesis-testing"]]],
-      "concepts": [["hipótese nula"], ["p-valor"], ["tamanho de efeito"], ["intervalo de confiança"], ["poder"], ["múltiplas comparações"], ["qui-quadrado"], ["mann-whitney"]]
+      "concepts": [["hipótese nula"], ["p-valor"], ["tamanho de efeito"], ["intervalo de confiança"], ["poder"], ["múltiplas comparações"], ["qui-quadrado"], ["mann-whitney"]],
+      "scenarios": [{"type": "success", "situation": "tamanho do efeito", "expect": [["tamanho do efeito"]]}, {"type": "failure", "situation": "20 métricas", "expect": [["comparações múltiplas"]]}, {"type": "invalid", "situation": "teste depois dos dados", "expect": [["defina antes"]]}, {"type": "ambiguous", "situation": "não significativo", "expect": [["poder"]]}, {"type": "adverse", "situation": "p < 0,05", "expect": [["p < 0,05"]]}]
     },
     "regression-analysis": {
       "queries": [["regressão linear do efeito do preço nas vendas", ["regression-analysis"]], ["linear regression with statsmodels and residual checks", ["regression-analysis"]], ["regressão logística para saber o que influencia a compra", ["regression-analysis"]]],
-      "concepts": [["regressão"], ["coeficiente", "coeficientes"], ["resíduos"], ["statsmodels"], ["multicolinearidade"], ["logística"], ["associação"], ["variável resposta"]]
+      "concepts": [["regressão"], ["coeficiente", "coeficientes"], ["resíduos"], ["statsmodels"], ["multicolinearidade"], ["logística"], ["associação"], ["variável resposta"]],
+      "scenarios": [{"type": "success", "situation": "resíduos", "expect": [["resíduos"]]}, {"type": "failure", "situation": "R² inflado", "expect": [["r²"]]}, {"type": "invalid", "situation": "coeficiente como causa", "expect": [["associação"]]}, {"type": "ambiguous", "situation": "extrapolação", "expect": [["fora da faixa"]]}, {"type": "adverse", "situation": "p-valores bons", "expect": [["p-valores bons"]]}]
     },
     "survey-questionnaire-design": {
       "queries": [["escrever as perguntas do questionário de pesquisa de mercado", ["survey-questionnaire-design"]], ["write unbiased survey questions with balanced scales", ["survey-questionnaire-design"]], ["pergunta que induz a resposta no questionário", ["survey-questionnaire-design"]]],
-      "concepts": [["questionário"], ["escala", "escalas"], ["neutra"], ["piloto"], ["uma ideia por pergunta"], ["não sei"], ["consentimento"], ["viés"]]
+      "concepts": [["questionário"], ["escala", "escalas"], ["neutra"], ["piloto"], ["uma ideia por pergunta"], ["não sei"], ["consentimento"], ["viés"]],
+      "scenarios": [{"type": "success", "situation": "pergunta neutra", "expect": [["neutra"]]}, {"type": "failure", "situation": "sem piloto", "expect": [["piloto"]]}, {"type": "invalid", "situation": "escala positiva", "expect": [["balanceie"]]}, {"type": "ambiguous", "situation": "longo demais", "expect": [["não muda decisão"]]}, {"type": "adverse", "situation": "induz", "expect": [["induz a resposta"]]}]
     },
     "sampling-design": {
       "queries": [["quantas pessoas preciso entrevistar na pesquisa", ["sampling-design"]], ["sample size for a survey with margin of error", ["sampling-design"]], ["amostra estratificada por região", ["sampling-design"]]],
-      "concepts": [["amostra", "amostragem"], ["margem de erro"], ["população"], ["estratificada"], ["cotas"], ["taxa de resposta"], ["ponderação", "pondere"], ["cadastro"]]
+      "concepts": [["amostra", "amostragem"], ["margem de erro"], ["população"], ["estratificada"], ["cotas"], ["taxa de resposta"], ["ponderação", "pondere"], ["cadastro"]],
+      "scenarios": [{"type": "success", "situation": "taxa de resposta", "expect": [["taxa de resposta"]]}, {"type": "failure", "situation": "conveniência", "expect": [["conveniência"]]}, {"type": "invalid", "situation": "margem não probabilística", "expect": [["não se aplica"]]}, {"type": "ambiguous", "situation": "subgrupos", "expect": [["calcule por grupo"]]}, {"type": "adverse", "situation": "faltam respostas", "expect": [["faltam respostas"]]}]
     },
     "market-sizing": {
       "queries": [["calcular o tamanho do mercado TAM SAM SOM", ["market-sizing"]], ["market sizing bottom-up for a new product", ["market-sizing"]], ["quantos clientes potenciais existem na região", ["market-sizing"]]],
-      "concepts": [["tam"], ["sam"], ["som"], ["de baixo para cima"], ["premissa", "premissas"], ["fonte"], ["faixa", "faixas"], ["ibge"]]
+      "concepts": [["tam"], ["sam"], ["som"], ["de baixo para cima"], ["premissa", "premissas"], ["fonte"], ["faixa", "faixas"], ["ibge"]],
+      "scenarios": [{"type": "success", "situation": "cenários", "expect": [["cenários"]]}, {"type": "failure", "situation": "TAM como meta", "expect": [["som é o que importa"]]}, {"type": "invalid", "situation": "fonte sem ano", "expect": [["cite o ano"]]}, {"type": "ambiguous", "situation": "participação", "expect": [["capacidade de vendas"]]}, {"type": "adverse", "situation": "número único", "expect": [["número único"]]}]
     },
     "ibge-public-data": {
       "queries": [["buscar dados de população do IBGE por município", ["ibge-public-data"]], ["query the IBGE SIDRA aggregated data API", ["ibge-public-data"]], ["tabela da PNAD Contínua sobre desemprego", ["ibge-public-data"]]],
-      "concepts": [["ibge"], ["sidra"], ["censo"], ["pnad"], ["api de dados agregados"], ["tabela"], ["unidade"], ["data de acesso"]]
+      "concepts": [["ibge"], ["sidra"], ["censo"], ["pnad"], ["api de dados agregados"], ["tabela"], ["unidade"], ["data de acesso"]],
+      "scenarios": [{"type": "success", "situation": "tabela anotada", "expect": [["número e variável"]]}, {"type": "failure", "situation": "unidades misturadas", "expect": [["mil pessoas"]]}, {"type": "invalid", "situation": "Censo e estimativa", "expect": [["metodologias diferem"]]}, {"type": "ambiguous", "situation": "coeficiente de variação", "expect": [["coeficiente de variação"]]}, {"type": "adverse", "situation": "ninguém refaz", "expect": [["ninguém refaz"]]}]
     },
     "data-quality-checks": {
       "queries": [["o painel mostrou número errado depois da carga", ["data-quality-checks"]], ["automated data quality rules before publishing a report", ["data-quality-checks"]], ["verificar se a carga diária chegou completa", ["data-quality-checks"]]],
-      "concepts": [["qualidade"], ["regras", "regra"], ["completude", "não nulo"], ["unicidade", "único"], ["atualidade"], ["volume"], ["bloquear", "bloqueada"], ["dono"]]
+      "concepts": [["qualidade"], ["regras", "regra"], ["completude", "não nulo"], ["unicidade", "único"], ["atualidade"], ["volume"], ["bloquear", "bloqueada"], ["dono"]],
+      "scenarios": [{"type": "success", "situation": "regras antes", "expect": [["colunas críticas"]]}, {"type": "failure", "situation": "alertas demais", "expect": [["bloqueia"]]}, {"type": "invalid", "situation": "depois de publicar", "expect": [["rode antes"]]}, {"type": "ambiguous", "situation": "dono", "expect": [["regra sem dono"]]}, {"type": "adverse", "situation": "ninguém lê", "expect": [["ninguém lê"]]}]
     },
     "time-series-forecasting": {
       "queries": [["prever as vendas dos próximos meses", ["time-series-forecasting"]], ["forecast monthly demand with exponential smoothing", ["time-series-forecasting"]], ["previsão de demanda com sazonalidade para o estoque", ["time-series-forecasting"]]],
-      "concepts": [["previsão"], ["sazonalidade"], ["tendência"], ["suavização exponencial", "holt-winters"], ["ingênuo"], ["mae"], ["intervalo"], ["validação"]]
+      "concepts": [["previsão"], ["sazonalidade"], ["tendência"], ["suavização exponencial", "holt-winters"], ["ingênuo"], ["mae"], ["intervalo"], ["validação"]],
+      "scenarios": [{"type": "success", "situation": "intervalo", "expect": [["intervalo"]]}, {"type": "failure", "situation": "embaralhar datas", "expect": [["respeite o tempo"]]}, {"type": "invalid", "situation": "sem referência simples", "expect": [["referência simples"]]}, {"type": "ambiguous", "situation": "mudança estrutural", "expect": [["mudanças estruturais"]]}, {"type": "adverse", "situation": "certeza falsa", "expect": [["certeza falsa"]]}]
     },
     "customer-segmentation": {
       "queries": [["dividir os clientes em grupos para campanhas", ["customer-segmentation"]], ["customer segmentation with RFM and k-means", ["customer-segmentation"]], ["quem são os clientes mais valiosos", ["customer-segmentation"]]],
-      "concepts": [["segmento", "segmentos"], ["rfm"], ["k-means", "kmeans"], ["recência"], ["padronize", "standardscaler"], ["silhueta", "silhouette"], ["estabilidade"], ["ação", "ações"]]
+      "concepts": [["segmento", "segmentos"], ["rfm"], ["k-means", "kmeans"], ["recência"], ["padronize", "standardscaler"], ["silhueta", "silhouette"], ["estabilidade"], ["ação", "ações"]],
+      "scenarios": [{"type": "success", "situation": "ações possíveis", "expect": [["ações possíveis"]]}, {"type": "failure", "situation": "escalas diferentes", "expect": [["padronize"]]}, {"type": "invalid", "situation": "dados sensíveis", "expect": [["base legal"]]}, {"type": "ambiguous", "situation": "escolher k", "expect": [["sentido de negócio"]]}, {"type": "adverse", "situation": "segmentos inúteis", "expect": [["ninguém sabe usar"]]}]
     },
     "cohort-retention-analysis": {
       "queries": [["clientes novos voltam a comprar depois do primeiro mês", ["cohort-retention-analysis"]], ["cohort retention table by signup month", ["cohort-retention-analysis"]], ["tabela de coortes de recompra", ["cohort-retention-analysis"]]],
-      "concepts": [["coorte", "coortes"], ["retenção"], ["primeira compra"], ["recompra", "retorno"], ["mês 0", "mes 0"], ["incompletas"], ["mapa de calor"], ["curva", "curvas"]]
+      "concepts": [["coorte", "coortes"], ["retenção"], ["primeira compra"], ["recompra", "retorno"], ["mês 0", "mes 0"], ["incompletas"], ["mapa de calor"], ["curva", "curvas"]],
+      "scenarios": [{"type": "success", "situation": "separar por coorte", "expect": [["separe por coorte"]]}, {"type": "failure", "situation": "coortes incompletas", "expect": [["incompletas"]]}, {"type": "invalid", "situation": "qualquer visita", "expect": [["qualquer visita"]]}, {"type": "ambiguous", "situation": "evento de valor", "expect": [["gera valor"]]}, {"type": "adverse", "situation": "causa por uma coorte", "expect": [["várias e o contexto"]]}]
     },
     "sql-analytics-queries": {
       "queries": [["consulta SQL de receita por mês com crescimento", ["sql-analytics-queries"]], ["SQL window functions for running totals and month-over-month growth", ["sql-analytics-queries"]], ["ranking dos produtos mais vendidos em SQL", ["sql-analytics-queries"]]],
-      "concepts": [["sql"], ["cte", "ctes"], ["funções de janela", "window"], ["lag"], ["grão"], ["join"], ["fuso"], ["somente leitura"]]
+      "concepts": [["sql"], ["cte", "ctes"], ["funções de janela", "window"], ["lag"], ["grão"], ["join"], ["fuso"], ["somente leitura"]],
+      "scenarios": [{"type": "success", "situation": "grão conferido", "expect": [["grão"]]}, {"type": "failure", "situation": "join multiplica", "expect": [["multiplica linhas"]]}, {"type": "invalid", "situation": "UTC", "expect": [["fuso do negócio"]]}, {"type": "ambiguous", "situation": "status", "expect": [["cancelados"]]}, {"type": "adverse", "situation": "produção", "expect": [["use réplica"]]}]
     },
     "reproducible-notebooks": {
       "queries": [["o notebook só roda na máquina de quem fez", ["reproducible-notebooks"]], ["make a Jupyter notebook analysis reproducible", ["reproducible-notebooks"]], ["fixar versões e semente do notebook de análise", ["reproducible-notebooks"]]],
-      "concepts": [["jupyter"], ["notebook"], ["versões"], ["semente"], ["caminhos relativos"], ["kernel"], ["checksum"], ["saídas"]]
+      "concepts": [["jupyter"], ["notebook"], ["versões"], ["semente"], ["caminhos relativos"], ["kernel"], ["checksum"], ["saídas"]],
+      "scenarios": [{"type": "success", "situation": "rodar tudo", "expect": [["reinicie e rode tudo"]]}, {"type": "failure", "situation": "fora de ordem", "expect": [["fora de ordem"]]}, {"type": "invalid", "situation": "caminho absoluto", "expect": [["relativo"]]}, {"type": "ambiguous", "situation": "versões", "expect": [["sem versão"]]}, {"type": "adverse", "situation": "dados no repositório", "expect": [["limpe antes"]]}]
     },
     "predictive-model-evaluation": {
       "queries": [["avaliar o modelo de churn antes de usar", ["predictive-model-evaluation"]], ["evaluate a classifier with cross-validation and confusion matrix", ["predictive-model-evaluation"]], ["modelo com acurácia alta mas que não ajuda", ["predictive-model-evaluation"]]],
-      "concepts": [["validação cruzada"], ["matriz de confusão"], ["vazamento"], ["linha de base"], ["limiar"], ["recall"], ["subgrupo", "subgrupos"], ["calibração"]]
+      "concepts": [["validação cruzada"], ["matriz de confusão"], ["vazamento"], ["linha de base"], ["limiar"], ["recall"], ["subgrupo", "subgrupos"], ["calibração"]],
+      "scenarios": [{"type": "success", "situation": "precisão e recall", "expect": [["recall"]]}, {"type": "failure", "situation": "vazamento", "expect": [["variável do futuro"]]}, {"type": "invalid", "situation": "ajuste no teste", "expect": [["teste vira treino"]]}, {"type": "ambiguous", "situation": "subgrupos", "expect": [["por subgrupo"]]}, {"type": "adverse", "situation": "acurácia desbalanceada", "expect": [["desbalanceadas"]]}]
     },
     "data-dictionary": {
       "queries": [["documentar o significado de cada coluna da base", ["data-dictionary"]], ["data dictionary with metric definitions and owners", ["data-dictionary"]], ["duas áreas calculam a receita de jeitos diferentes", ["data-dictionary"]]],
-      "concepts": [["dicionário de dados"], ["grão"], ["coluna", "colunas"], ["métricas oficiais", "métrica"], ["unidade"], ["sensibilidade"], ["dono"], ["histórico"]]
+      "concepts": [["dicionário de dados"], ["grão"], ["coluna", "colunas"], ["métricas oficiais", "métrica"], ["unidade"], ["sensibilidade"], ["dono"], ["histórico"]],
+      "scenarios": [{"type": "success", "situation": "linguagem simples", "expect": [["linguagem simples"]]}, {"type": "failure", "situation": "mesmo nome, fórmulas diferentes", "expect": [["defina a oficial"]]}, {"type": "invalid", "situation": "significado muda", "expect": [["registre e comunique"]]}, {"type": "ambiguous", "situation": "técnico demais", "expect": [["descrição técnica"]]}, {"type": "adverse", "situation": "desatualizado", "expect": [["desatualizado"]]}]
     },
     "qualitative-market-research": {
       "queries": [["grupo focal com consumidores antes do lançamento", ["qualitative-market-research"]], ["qualitative market research with focus groups and in-depth interviews", ["qualitative-market-research"]], ["entender por que os clientes preferem o concorrente", ["qualitative-market-research"]]],
-      "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]]
+      "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]],
+      "scenarios": [{"type": "success", "situation": "perguntas abertas", "expect": [["perguntas abertas"]]}, {"type": "failure", "situation": "generalizar", "expect": [["oito pessoas"]]}, {"type": "invalid", "situation": "pergunta que induz", "expect": [["induz"]]}, {"type": "ambiguous", "situation": "participante dominante", "expect": [["modere"]]}, {"type": "adverse", "situation": "citação identificável", "expect": [["anonimize"]]}]
     },
     "cash-flow-management": {
       "queries": [["projetar o fluxo de caixa das próximas 13 semanas", ["cash-flow-management"]], ["weekly cash flow forecast to spot a cash shortfall early", ["cash-flow-management"]], ["separar o dinheiro da empresa do dinheiro dos sócios", ["cash-flow-management"]]],

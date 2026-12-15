@@ -7,15 +7,15 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 340 |
-| Com achados corrigidos | 340 |
-| Com os 5 tipos de cenário | 340 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 229 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 171 |
+| Auditadas individualmente (leitura) | 380 |
+| Com achados corrigidos | 380 |
+| Com os 5 tipos de cenário | 380 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 256 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 144 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 775 |
+| Achados corrigidos | 858 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -25,10 +25,10 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | ai | 20 | 20 | 83.0 | 76.8 | 71 | 20 | 15 |
 | automation | 20 | 20 | 83.0 | 77.2 | 74 | 20 | 18 |
 | backend | 20 | 20 | 83.0 | 76.5 | 73 | 20 | 14 |
-| business | 20 | 0 | 83.0 | 55.5 | 54 | 0 | 6 |
+| business | 20 | 20 | 83.0 | 75.4 | 74 | 20 | 6 |
 | cloud | 20 | 20 | 83.0 | 75.7 | 73 | 20 | 9 |
 | communication | 20 | 20 | 83.0 | 77.0 | 73 | 20 | 15 |
-| data | 20 | 0 | 82.8 | 57.2 | 49 | 0 | 15 |
+| data | 20 | 20 | 83.0 | 77.6 | 74 | 20 | 15 |
 | database | 20 | 20 | 83.0 | 75.8 | 74 | 20 | 8 |
 | delivery | 20 | 20 | 83.0 | 74.8 | 66 | 20 | 5 |
 | design | 20 | 20 | 83.0 | 73.7 | 71 | 20 | 1 |
@@ -47,14 +47,14 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 9.4 |
-| Execução prática | 11 | 15 | 8.2 |
-| Compatibilidade entre IAs | 10 | 15 | 9.25 |
-| Testes e evidências | 10 | 15 | 8.94 |
-| Segurança e privacidade | 8 | 10 | 7.71 |
-| Seleção e colaboração | 10 | 10 | 9.95 |
+| Precisão técnica | 10 | 15 | 9.8 |
+| Execução prática | 11 | 15 | 8.3 |
+| Compatibilidade entre IAs | 10 | 15 | 9.75 |
+| Testes e evidências | 10 | 15 | 9.65 |
+| Segurança e privacidade | 8 | 10 | 7.9 |
+| Seleção e colaboração | 10 | 10 | 9.96 |
 | Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 4.76 |
+| Tratamento de erros | 5 | 5 | 4.86 |
 | Documentação e fontes | 5 | 5 | 4.83 |
 | Manutenção | 5 | 5 | 5.0 |
 
@@ -84,30 +84,30 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 
 | Skill | Departamento | 6.0 | 7.0 | Leitura | Prioridade |
 |---|---|---:|---:|---|---|
-| `competitive-research` | data | 80 | 49 | pending | — |
 | `accounts-payable` | finance | 83 | 54 | pending | — |
 | `bank-reconciliation` | finance | 83 | 54 | pending | — |
-| `business-model-canvas` | business | 83 | 54 | pending | — |
-| `business-plan` | business | 83 | 54 | pending | — |
-| `compliance-program` | business | 83 | 54 | pending | — |
-| `consumer-rights-cdc` | business | 83 | 54 | pending | — |
-| `customer-service-sac` | business | 83 | 54 | pending | — |
-| `inventory-control` | business | 83 | 54 | pending | — |
-| `iso9001-quality-system` | business | 83 | 54 | pending | — |
-| `market-sizing` | data | 83 | 54 | pending | — |
-| `performance-review` | business | 83 | 54 | pending | — |
-| `spreadsheet-report` | data | 83 | 54 | pending | — |
-| `standard-operating-procedures` | business | 83 | 54 | pending | — |
-| `survey-questionnaire-design` | data | 83 | 54 | pending | — |
-| `employee-onboarding` | business | 83 | 55 | pending | — |
-| `recruitment-selection` | business | 83 | 55 | pending | — |
 | `balance-sheet-analysis` | finance | 83 | 56 | pending | — |
-| `continuous-improvement-pdca` | business | 83 | 56 | pending | — |
-| `customer-satisfaction-nps` | business | 83 | 56 | pending | — |
 | `income-statement-dre` | finance | 83 | 56 | pending | — |
-| `qualitative-market-research` | data | 83 | 56 | pending | — |
-| `strategic-planning-swot` | business | 83 | 56 | pending | — |
 | `accounts-receivable` | finance | 83 | 57 | pending | — |
-| `contract-management` | business | 83 | 57 | pending | — |
+| `electronic-invoicing` | finance | 83 | 57 | pending | — |
+| `internal-financial-controls` | finance | 83 | 57 | pending | — |
+| `monthly-financial-close` | finance | 83 | 57 | pending | — |
+| `payment-fraud-prevention` | finance | 83 | 57 | pending | — |
+| `cash-flow-management` | finance | 83 | 58 | pending | — |
+| `tax-regime-planning` | finance | 83 | 58 | pending | — |
+| `business-budgeting` | finance | 83 | 59 | pending | — |
+| `business-credit-financing` | finance | 83 | 59 | pending | — |
+| `cost-accounting` | finance | 83 | 59 | pending | — |
+| `financial-ratios` | finance | 83 | 59 | pending | — |
+| `financial-statements-sme` | finance | 83 | 59 | pending | — |
+| `product-pricing-markup` | finance | 83 | 59 | pending | — |
+| `treasury-cash-investments` | finance | 83 | 59 | pending | — |
+| `working-capital-cycle` | finance | 83 | 59 | pending | — |
+| `investment-appraisal` | finance | 83 | 60 | pending | — |
+| `ai-in-education` | education | 83 | 66 | read | low |
+| `marketing-attribution` | marketing | 83 | 66 | read | low |
+| `marketing-consent` | marketing | 83 | 66 | read | medium |
+| `meeting-facilitation` | delivery | 83 | 66 | read | low |
+| `chat-design` | design | 83 | 71 | read | medium |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

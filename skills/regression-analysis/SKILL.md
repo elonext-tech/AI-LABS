@@ -3,7 +3,7 @@ name: regression-analysis
 description: "Use para medir como uma variável se relaciona com outras com regressão linear ou logística: pergunta e variável resposta definidas, variáveis explicativas escolhidas por hipótese, ajuste com statsmodels, coeficientes interpretados com intervalo de confiança, resíduos e premissas conferidos, multicolinearidade, validação fora da amostra e cuidado para não tratar associação como causa. Não use para prever séries no tempo (time-series-forecasting) nem para avaliar modelos de classificação de machine learning (predictive-model-evaluation)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Regressão"
   department: "data"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ print(m.conf_int().loc["preco_medio"])
 - Sucesso: efeito estimado com incerteza e premissas conferidas.
 - Falha esperada: resíduos com padrão forte são apontados.
 - Limites: sem experimento, não há causa demonstrada.
+
+## Capacidades e verificação
+
+- **Com terminal:** ajuste o modelo com statsmodels e inspecione os resíduos.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** as variáveis e a hipótese.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais como dados.
+- **Interrompa se:** o coeficiente for lido como causa.
 
 ## Referências
 

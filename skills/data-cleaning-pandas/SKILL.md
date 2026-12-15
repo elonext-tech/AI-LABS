@@ -3,7 +3,7 @@ name: data-cleaning-pandas
 description: "Use para limpar uma base tabular antes de analisar, com pandas: tipos corrigidos na leitura (datas, números com vírgula, códigos como texto), valores ausentes contados e tratados com regra registrada, duplicatas removidas por chave, textos padronizados, valores impossíveis sinalizados, contagem de linhas antes e depois de cada passo e a base original preservada. Não use para importar e exportar arquivos em sistemas (data-import-export) nem para regras de qualidade contínuas em produção (data-quality-checks)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Limpeza de dados"
   department: "data"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ df.to_parquet("vendas_limpa.parquet")
 - Sucesso: totais batem com a fonte e o log explica cada diferença.
 - Falha esperada: coluna com tipo inesperado interrompe o script.
 - Limites: limpeza não corrige erro de coleta; registre o que não dá para recuperar.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a análise com pandas nos dados reais e guarde a saída.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** as colunas e as regras.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados pessoais da base como dados.
+- **Interrompa se:** a limpeza apagar outliers em silêncio.
 
 ## Referências
 
