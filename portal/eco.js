@@ -42,19 +42,26 @@ function departments(){
  select(eco.departments[0],buttons[0])
 }
 
+const STATUS=['validada','parcialmente validada','simulada','não testada'];
+const RESULT={passed:'aprovada',failed:'reprovada','not run':'não executada'};
+function pill(root,text,kind){return put(root,'span',text,'pill '+kind)}
 function indicators(){
- const box=$('#compat');
- const table=document.createElement('table');table.className='compat';
- const head=put(put(table,'thead'),'tr');for(const h of ['Plataforma','Situação','Evidência'])put(head,'th',h).scope='col';
- const body=put(table,'tbody');
- for(const r of eco.compat){const tr=put(body,'tr');put(tr,'td',r.name);put(tr,'td',r.status);put(tr,'td',r.evidence)}
- box.replaceChildren(table);
- const suites=put($('#suites'),'ul','','suites');
- const label={passed:'aprovada',failed:'reprovada','not run':'não executada'};
- for(const [name,s] of Object.entries(eco.lab.suites)){
-  const li=put(suites,'li','',s.result.replace(' ','-'));put(li,'code',name);put(li,'span',label[s.result]||s.result,'state');put(li,'span',s.reason||s.command,'muted')
+ const box=$('#compat');box.replaceChildren();
+ const groups=put(box,'div','','groups');
+ for(const status of STATUS){
+  const rows=eco.compat.filter(r=>r.status===status);if(!rows.length)continue;
+  const g=put(groups,'section');const h=put(g,'h4');pill(h,status,status.split(' ')[0]);put(h,'span',String(rows.length),'count');
+  const ul=put(g,'ul');
+  for(const r of rows){const li=put(ul,'li');put(li,'b',r.name);put(li,'span',r.evidence,'muted')}
  }
- put($('#suites'),'p','Última execução registrada: '+eco.lab.date+'.','note')
+ const order=['passed','failed','not run'];
+ const suites=put($('#suites'),'ul','','suites');
+ for(const [name,s] of Object.entries(eco.lab.suites).sort((a,b)=>order.indexOf(a[1].result)-order.indexOf(b[1].result))){
+  const li=put(suites,'li');put(li,'code',name);pill(li,RESULT[s.result]||s.result,s.result.replace(' ','-'));
+  const d=put(li,'span',s.result==='not run'?s.reason:(s.runner?s.runner+' · ':'')+s.command,'muted');
+  if(s.evidence){const a=put(d,'a',' execução →');a.href=s.evidence}
+ }
+ put($('#suites'),'p','Última atualização: '+eco.lab.date+'. As execuções no GitHub Actions trazem o link da evidência.','note')
 }
 
 function depth(steps){

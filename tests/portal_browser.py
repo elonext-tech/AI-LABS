@@ -1,14 +1,25 @@
-"""Manual integration suite. Requires Playwright Python and Chromium, no provider keys."""
+"""Portal integration suite. Requires Playwright Python and a browser, no provider keys.
+PORTAL_BROWSER=chromium (default), firefox or webkit. CHROMIUM_PATH selects a Chromium
+binary; otherwise Playwright's own browser build is used."""
 import os
 import shutil
 from playwright.sync_api import sync_playwright
 
 URL=os.environ.get('PORTAL_URL','http://127.0.0.1:8086/')
 # Set CHROMIUM_PATH when chromium is not on PATH (e.g. a Playwright browser cache).
+NAME=os.environ.get('PORTAL_BROWSER','chromium')
+assert NAME in ('chromium','firefox','webkit'),NAME
 CHROMIUM=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
+
+
+def launch(pw,args=()):
+    if NAME=='chromium':
+        return pw.chromium.launch(executable_path=CHROMIUM,args=['--enable-unsafe-swiftshader',*args])
+    return getattr(pw,NAME).launch()
+
+
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=CHROMIUM,
-                               args=['--enable-unsafe-swiftshader'])
+    browser=launch(pw)
     page=browser.new_page(reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -63,7 +74,7 @@ with sync_playwright() as pw:
     page.wait_for_selector('dialog[open]')
     assert page.url.split('#')[1].startswith('ficha=skills')
     page.keyboard.press('Escape')
-    assert page.locator('#compat tbody tr').count()>=5
+    assert page.locator('#compat li').count()>=5
     assert page.locator('#suites li').count()>=5
     for width in [320,390]:
         page.set_viewport_size({'width':width,'height':760})
@@ -131,7 +142,7 @@ with sync_playwright() as pw:
     print('Detail URLs, chat or fallback, dashboard, filters, pagination, comparison, favorites and ratings OK')
     browser.close()
 
-    b=pw.chromium.launch(executable_path=CHROMIUM,args=['--disable-webgl'])
+    b=launch(pw,['--disable-webgl'])
     t=b.new_page(viewport={'width':360,'height':800})
     t.set_default_timeout(5000)
     t.route('**/discovery/references.json',lambda r:r.abort())
@@ -154,5 +165,5 @@ with sync_playwright() as pw:
     t.locator('#load').wait_for(state='hidden')
     t.click('[data-mode=chat]');t.fill('#goal','android');t.click('#send')
     t.get_by_text('Modelo indisponível.',exact=False).wait_for()
-    print('Fallback static background, offline reference failure, retry and chat search OK')
+    print('Fallback static background, offline reference failure, retry and chat search OK ('+NAME+')')
     b.close()

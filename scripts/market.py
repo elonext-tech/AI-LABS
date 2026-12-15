@@ -86,7 +86,8 @@ def ecosystem():
         departments=deps, duties=PROFILES,
         central=[dict(id=i, name=n, api=a, text=t) for i, n, a, t in CENTRAL],
         levels=[dict(level=l, name=n, text=t) for l, n, t in LEVELS],
-        lab=dict(date=lab.get('date'), suites={k: dict(result=v['result'], reason=v.get('reason', ''), command=v.get('command', ''))
+        lab=dict(date=lab.get('date'), suites={k: dict(result=v['result'], reason=v.get('reason', ''), command=v.get('command', ''),
+                                                               evidence=v.get('evidence', ''), runner=v.get('runner', ''))
                                               for k, v in lab.get('suites', {}).items()}),
         compat=compat['platforms'], compat_about=compat['about'],
         docs={d: dict(sorted(c.items())) for d, c in docs.items()})
