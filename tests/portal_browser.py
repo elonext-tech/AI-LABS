@@ -23,14 +23,23 @@ with sync_playwright() as pw:
     page=browser.new_page(reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('console',lambda m:errors.append('console: '+m.text) if m.type=='error' else None)
     page.on('response',lambda r:errors.append(r.status) if r.status>=400 else None)
     page.set_default_timeout(6000)
+    page.set_default_navigation_timeout(30000)
     page.goto(URL)
-    page.wait_for_selector('.row')
+    try:
+        page.wait_for_selector('.row',timeout=15000)
+    except Exception:
+        print('Catalog did not render in',NAME,errors,page.inner_text('#count'))
+        raise
     assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('references.json'))")
     assert page.locator('.products strong').count()==3
     assert page.evaluate("document.querySelectorAll('main').length===1 && !!document.querySelector('main #results') && !!document.querySelector('main #studio')")
     page.keyboard.press('Tab')
+    if NAME=='webkit' and page.evaluate("document.activeElement.className!=='skip'"):
+        # Safari moves focus to links only with Option+Tab unless the user enables full keyboard access.
+        page.keyboard.press('Alt+Tab')
     assert page.evaluate("document.activeElement.className==='skip' && document.activeElement.getBoundingClientRect().top>=0")
     page.evaluate('document.fonts.ready')
     assert page.evaluate("document.fonts.check('16px Manrope')")

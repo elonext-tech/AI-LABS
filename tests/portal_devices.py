@@ -14,8 +14,10 @@ with sync_playwright() as pw:
         page = browser.new_context(**pw.devices[device]).new_page()
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' else None)
         page.on('response', lambda r: errors.append(r.status) if r.status >= 400 else None)
-        page.set_default_timeout(10000)
+        page.set_default_timeout(15000)
+        page.set_default_navigation_timeout(30000)
         page.goto(URL)
         page.wait_for_selector('.row')
         page.wait_for_selector('#central li')

@@ -117,7 +117,13 @@ def run(names):
         if spec.get('serve'):  # local static server for the portal, stopped afterwards
             server = subprocess.Popen([PY, '-m', 'http.server', str(spec['serve']), '--bind', '127.0.0.1'],
                                       cwd=BASE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            time.sleep(1)
+            import urllib.request
+            for _ in range(40):  # wait until the server answers (slow runners need more than 1 s)
+                try:
+                    urllib.request.urlopen(f"http://127.0.0.1:{spec['serve']}/", timeout=2).close()
+                    break
+                except OSError:
+                    time.sleep(0.5)
         try:
             proc = subprocess.run(cmd, cwd=BASE, capture_output=True, text=True, timeout=spec['timeout'], env=env)
             text, code = proc.stdout + proc.stderr, proc.returncode
