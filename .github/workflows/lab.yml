@@ -1,7 +1,7 @@
 name: Testing Lab
 # Suites that need Docker, browsers or client CLIs, on GitHub-hosted runners.
 # Results are printed as "lab <suite>" notices with the run URL as evidence and
-# copied into docs/lab/results.json by a reviewed commit, never automatically.
+# copied into the private records (ELONEXT-INTERNAL) by the maintainer, never automatically.
 # live-models runs only when the maintainer starts the workflow with a spending
 # limit and has stored ELONEXT_CODEX_KEY and ELONEXT_CLAUDE_KEY as secrets.
 on:

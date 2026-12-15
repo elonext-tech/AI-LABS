@@ -65,7 +65,7 @@ class Runtime(unittest.TestCase):
         # as the catalog grows towards 400 skills. Quality is guarded inside the
         # department, which is how find_skills is used after route_task. Floors
         # below are the values measured when adopted, rounded down. Lower only with
-        # a documented reason (docs/progress.md).
+        # a documented reason (private handoff log, docs/governance.md section 7).
         report = benchmark.local()
         baseline = json.loads((benchmark.Path(__file__).resolve().parents[1]
                                /'orchestration'/'benchmark_baseline.json').read_text(encoding='utf-8'))

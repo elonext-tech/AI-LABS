@@ -30,6 +30,7 @@ class Lab(unittest.TestCase):
         for r in rows.values():
             self.assertTrue(r['success_rate'].startswith('não medido'))
 
+    @unittest.skipUnless(lab.RESULTS.exists(), 'private records not checked out (runs in ELONEXT-INTERNAL CI)')
     def test_recorded_results_are_honest(self):
         data = json.loads(lab.RESULTS.read_text('utf-8'))
         for name, r in data.get('suites', {}).items():

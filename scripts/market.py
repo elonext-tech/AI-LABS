@@ -11,41 +11,45 @@ def index():
     return json.dumps(export_index(), ensure_ascii=True, separators=(',', ':')) + '\n'
 
 
-def metrics():
-    """Static indicator section built from repository files only (no invented numbers)."""
-    import html
-    load=lambda rel:json.loads((ROOT/rel).read_text('utf-8'))
-    catalog=load('catalog.json')
-    own=[e for e in catalog if e.get('author')=='EloNext' and e['category']=='skills']
-    agents=[e for e in catalog if e.get('author')=='EloNext' and e['category']=='agents']
-    q7=load('docs/skills/quality/inventory.json')['skills']
-    audit7=load('docs/skills/quality/audit.json')['skills']
-    a8=load('docs/agents/inventory.json')
-    lab=load('docs/lab/results.json')
-    compat=load('docs/compatibility.json')['platforms']
-    deps=load('orchestration/departments.json')['departments']
-    mean=lambda xs:sum(xs)/len(xs)
-    fmt=lambda x:f'{x:.1f}'.replace('.',',')
-    suites=lab.get('suites',{})
-    count=lambda r:sum(1 for s in suites.values() if s['result']==r)
-    cards=[('Skills próprias',len(own),f'{sum(1 for s in audit7.values() if s.get("status")=="read")} lidas e auditadas; nota 7.0 média {fmt(mean([r["score_7"] for r in q7.values()]))} de 79 automáticos'),
-           ('Agentes',len(agents),f'{sum(1 for r in a8["agents"].values() if not r["missing_8"])} no contrato 8.0; nota média {fmt(mean([r["score"] for r in a8["agents"].values()]))} de 80 automáticos'),
-           ('Departamentos',len(deps),'cada um com planejador, executor, auditor e dois perfis temporários'),
-           ('Funções centrais',6,'seletor, coordenador, memória, qualidade, recursos e gateway, com testes automatizados'),
-           ('Suítes do laboratório',len(suites),f'{count("passed")} aprovadas, {count("failed")} reprovadas, {count("not run")} não executadas (em {lab.get("date","")})')]
-    out=['<section id="indicadores" aria-labelledby="ind-title"><div class="eyebrow">Indicadores</div>',
-         '<h2 id="ind-title">AI-LABS em números verificáveis</h2>',
-         '<p class="note">Gerados dos arquivos do repositório a cada atualização. As notas são automáticas, sem revisão humana independente, e nenhum modelo foi executado nos testes.</p>',
-         '<dl class="metrics">']
-    for label,value,detail in cards:
-        out.append(f'<div><dt>{html.escape(label)}</dt><dd><strong>{value}</strong><span>{html.escape(detail)}</span></dd></div>')
-    out.append('</dl><h3>Compatibilidade por plataforma</h3><div id="compat" class="compat-wrap">'
-               '<a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/compatibility.json">Tabela de compatibilidade →</a></div>'
-               '<h3>Suítes do laboratório</h3><div id="suites"></div>'
-               '<p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige chaves e limite de gasto) e agentes no Claude Code.</p>'
-               '<div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/agents/quality.md">Qualidade dos agentes →</a>'
-               '<a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/quality.md">Qualidade das skills →</a></div></section>')
-    return '\n'.join(out)
+AREAS = [  # public grouping of the departments, rendered by portal/eco.js
+    ('Produtos digitais', 'Sites, sistemas, APIs, bancos de dados e aplicativos móveis.',
+     ['software', 'frontend', 'backend', 'database', 'mobile']),
+    ('Inteligência artificial e dados', 'IA aplicada, orquestração de agentes, análise de dados e pesquisa de mercado.',
+     ['ai', 'data']),
+    ('Design e experiências', 'Interfaces, identidade visual, 3D, animação e jogos.', ['design', 'graphics', 'games']),
+    ('Infraestrutura e segurança', 'Cloud, cibersegurança defensiva, automação e comunicação em tempo real.',
+     ['cloud', 'security', 'automation', 'communication']),
+    ('Qualidade e entrega', 'Testes, desempenho, gestão de projetos e publicação.', ['quality', 'delivery']),
+    ('Negócios e conhecimento', 'Gestão empresarial, finanças, marketing e educação.',
+     ['business', 'finance', 'marketing', 'education'])]
+PUBLIC_STATUS = {'validada': 'verified', 'parcialmente validada': 'verified',
+                 'simulada': 'developing', 'não testada': 'developing', 'incompatível': None}
+
+
+def public_compat(rows):
+    """Integrations for the portal: verified ones with a short summary, the rest as in development.
+    Evidence, run links and limitations stay in docs/compatibility.md (technical documentation)."""
+    out = []
+    for r in rows:
+        group = PUBLIC_STATUS[r['status']]
+        if group:
+            out.append(dict(name=r['name'], group=group, full=r['status'] == 'validada', summary=r['summary'], proof=r.get('proof', '')))
+    return out
+
+
+def compatibility_md():
+    """Technical documentation: every platform with status, evidence and limitations."""
+    data = json.loads((ROOT/'docs/compatibility.json').read_text('utf-8'))
+    rows = ['# Compatibilidade por plataforma · Platform compatibility', '',
+            'Gerado por `scripts/market.py` a partir de [compatibility.json](compatibility.json). Não edite à mão.', '',
+            data['about'], '',
+            'Requisitos e limitações para quem vai usar o AI-LABS em cada cliente. The status is backed by the evidence column; '
+            'platforms without evidence are listed as not tested.', '',
+            'Plataforma / Platform | Situação / Status | Evidência e limitações / Evidence and limitations', '---|---|---']
+    for r in data['platforms']:
+        rows.append(f"{r['name']} | {r['status']} | {r['evidence'].replace('|', '/')}")
+    rows += ['', 'Guias por cliente: [docs/platforms](platforms/).', '']
+    return '\n'.join(rows)
 
 
 CENTRAL = [
@@ -79,17 +83,16 @@ def ecosystem():
             agents.append(dict(name=name, role=role, description=data['description']))
         deps.append(dict(id=dep_id, pt=dep['pt'], en=dep['en'], regulated=dep['regulated'],
                          agents=agents, profiles=dep.get('profiles', {}), skills=dep['skills']))
-    lab = json.loads((ROOT/'docs/lab/results.json').read_text('utf-8'))
     compat = json.loads((ROOT/'docs/compatibility.json').read_text('utf-8'))
+    # Public layer only: test results, scores and pending work are private records
+    # (docs/governance.md, section 7) and never reach the portal.
     return dict(
-        source='Gerado por scripts/market.py a partir de orchestration/, agents/, docs/lab/results.json e docs/compatibility.json.',
+        source='Gerado por scripts/market.py a partir de orchestration/, agents/ e docs/compatibility.json.',
         departments=deps, duties=PROFILES,
         central=[dict(id=i, name=n, api=a, text=t) for i, n, a, t in CENTRAL],
         levels=[dict(level=l, name=n, text=t) for l, n, t in LEVELS],
-        lab=dict(date=lab.get('date'), suites={k: dict(result=v['result'], reason=v.get('reason', ''), command=v.get('command', ''),
-                                                               evidence=v.get('evidence', ''), runner=v.get('runner', ''))
-                                              for k, v in lab.get('suites', {}).items()}),
-        compat=compat['platforms'], compat_about=compat['about'],
+        areas=[dict(name=n, text=x, departments=d) for n, x, d in AREAS],
+        compat=public_compat(compat['platforms']),
         docs={d: dict(sorted(c.items())) for d, c in docs.items()})
 
 
@@ -107,16 +110,18 @@ def counts():
 
 
 def facts(n):
-    rows=[(n['SKILLS'],'skills próprias'),(n['AGENTS'],'agentes'),(n['PROFILES'],'perfis temporários'),
-          (n['DEPS'],'departamentos'),(n['CENTRAL'],'funções centrais')]
-    return ('<dl class="facts">'
-            +''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for value,label in rows)+'</dl>')
+    rows=[(n['SKILLS'],'skills especializadas'),(n['AGENTS'],'agentes principais'),(n['PROFILES'],'perfis especializados sob demanda'),
+          (n['DEPS'],'departamentos tecnológicos'),(n['CENTRAL'],'funções centrais')]
+    return ('<div class="band"><dl class="facts">'
+            +''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for value,label in rows)+'</dl>'
+            '<ul class="pillars"><li>Orquestração inteligente</li><li>Infraestrutura integrada de qualidade</li>'
+            '</ul></div>')
 
 
 def build():
     page=(ROOT/'scripts/market.html').read_text('utf8')
     n=counts()
-    page=page.replace('<!--METRICS-->',metrics()).replace('<!--FACTS-->',facts(n))
+    page=page.replace('<!--FACTS-->',facts(n))
     for key,value in n.items():
         page=page.replace('%'+key+'%',str(value))
     for name in ('style.css','app.js','eco.js','lights.js','font.css'):
@@ -135,6 +140,7 @@ def build():
 if __name__=='__main__':
     (ROOT/'portal/bm25.json').write_text(index(),encoding='utf-8')
     (ROOT/'portal/ecosystem.json').write_text(ecosystem_json(),encoding='utf-8')
+    (ROOT/'docs/compatibility.md').write_text(compatibility_md(),encoding='utf-8')
     (ROOT/'index.html').write_text(build())
 
 

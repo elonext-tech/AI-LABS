@@ -1,3 +1,9 @@
+## AI-LABS · Separação institucional
+
+- Portal reformulado como apresentação institucional: capacidades, diferenciais, seis funções centrais, áreas de atuação, os 20 departamentos, integrações comprovadas e em desenvolvimento, demonstração local, biblioteca e projetos. Números institucionais gerados dos arquivos: 400 skills especializadas, 60 agentes principais, 40 perfis sob demanda, 20 departamentos e 6 funções centrais.
+- Camada interna separada (docs/governance.md, seção 7): resultados de testes, notas individuais, auditorias, pendências, relatórios e o registro de continuidade saíram do repositório público e do portal e passaram para o repositório privado ELONEXT-INTERNAL. `orchestration/private.py` define onde os scripts gravam esses registros; `tests/test_public_layer.py` impede que voltem à camada pública. Linhas de base de regressão continuam públicas e travando os PRs.
+- Documentação técnica de compatibilidade em `docs/compatibility.md`, com requisitos, evidências e limitações por plataforma. Institutional portal; internal records moved to a private repository.
+
 ## AI-LABS · Validação prática
 
 - `.github/workflows/lab.yml`: isolamento com Docker e a imagem fixada, o portal no Chromium, Firefox e WebKit (Linux, Windows e macOS; WebKit só onde o Safari existe), celulares e tablet emulados e o carregamento das skills em clientes reais. O ensaio com modelos reais só roda por disparo manual com limite de gasto e chaves cadastradas pelo mantenedor.
@@ -22,7 +28,7 @@
 - Funções centrais (`orchestration/central.py`): seletor de skills, coordenador com conflitos e duplicidades, `TaskStore` com campos travados, lock e handoff, ciclo de verificação com tentativas limitadas e aprovação independente, orçamento e autorização com aprovação humana, detecção de capacidades e exportação dos agentes para Claude Code e Gemini CLI.
 - `tests/runtime_integrations.py`: a busca por departamento lia só o primeiro item de conteúdo, que no SDK MCP 2.x traz um nome por item; o teste agora junta todos.
 - Testing Lab (`orchestration/lab.py`): lista as suítes e o que falta para rodá-las, executa as locais e grava resultados reais em `docs/lab/results.json`; suítes que exigem Docker, navegador, credenciais ou orçamento aparecem como não executadas. `lab teams` compara as configurações A a G (sem skills até orquestração dinâmica) no que se mede sem modelo: chamadas e contexto por tarefa.
-- Subagentes: 40 perfis temporários (pesquisador e testador por departamento, foco em `departments.json`), ativados nos níveis 3 a 5; nenhum agente permanente novo sem ganho medido (`docs/agents/subagents.md`).
+- Subagentes: 40 perfis temporários (pesquisador e testador por departamento, foco em `departments.json`), ativados nos níveis 3 a 5; nenhum agente permanente novo sem ganho medido.
 - Compatibilidade por plataforma em `docs/compatibility.json` (só o MCP validado em execução real) e indicadores reais no portal (`#indicadores`), gerados por `scripts/market.py` a partir dos arquivos do repositório. README em português e inglês atualizado para a fase 8.0.
 - Agentes 8.0: `scripts/agentaudit.py` (14 critérios, 100 pontos, máximo automático 80), linha de base antes das mudanças, leitura individual dos 60 agentes em `docs/agents/audit.json` e painel `docs/agents/quality.md`. Contrato 8.0 em todos: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa (`orchestration/task_schema.json`), conteúdo externo tratado como dados e parada obrigatória por departamento. `business_operations` e `data_analyst` passam a proibir a aprovação do próprio trabalho; `finance_planner`, a do próprio plano. Versão dos agentes 8.0.0. Agents upgraded to the 8.0 contract.
 

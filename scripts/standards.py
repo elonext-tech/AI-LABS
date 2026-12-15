@@ -79,9 +79,13 @@ def findings():
     for row in json.loads((ROOT/'docs/compatibility.json').read_text('utf-8'))['platforms']:
         if row['status'] not in COMPAT or not row.get('evidence', '').strip():
             yield f"docs/compatibility.json: {row['name']} needs a known status and evidence"
-    for suite, row in json.loads((ROOT/'docs/lab/results.json').read_text('utf-8'))['suites'].items():
-        if row['result'] not in SUITE or (row['result'] == 'not run' and not row.get('reason')):
-            yield f'docs/lab/results.json: suite {suite} needs a known result and, if not run, a reason'
+    # Suite results are private records; check them where the private checkout exists.
+    sys.path.insert(0, str(ROOT))
+    from orchestration.lab import RESULTS
+    if RESULTS.exists():
+        for suite, row in json.loads(RESULTS.read_text('utf-8'))['suites'].items():
+            if row['result'] not in SUITE or (row['result'] == 'not run' and not row.get('reason')):
+                yield f'private lab/results.json: suite {suite} needs a known result and, if not run, a reason'
 
 
 def main():

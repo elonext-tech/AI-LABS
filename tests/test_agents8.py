@@ -57,6 +57,7 @@ class Audit8(unittest.TestCase):
         self.assertEqual(sum(a+e for a, e in agentaudit.WEIGHTS.values()), 100)
         self.assertEqual(sum(a for a, _ in agentaudit.WEIGHTS.values()), 80)
 
+    @unittest.skipUnless(agentaudit.INVENTORY.exists(), 'private records not checked out (runs in ELONEXT-INTERNAL CI)')
     def test_inventory(self):
         inv = json.loads(agentaudit.INVENTORY.read_text('utf-8'))['agents']
         audit = json.loads(agentaudit.AUDIT.read_text('utf-8'))['agents']
@@ -69,6 +70,7 @@ class Audit8(unittest.TestCase):
             self.assertEqual(audit[name]['status'], 'read', name)
             self.assertTrue(audit[name]['findings'], name)
 
+    @unittest.skipUnless(agentaudit.INVENTORY.exists(), 'private records not checked out (runs in ELONEXT-INTERNAL CI)')
     def test_current(self):
         inv = json.loads(agentaudit.INVENTORY.read_text('utf-8'))['agents']
         live = agentaudit.run()

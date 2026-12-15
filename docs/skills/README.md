@@ -68,7 +68,7 @@ Os casos por skill ([skill_cases.json](../../orchestration/skill_cases.json)) e 
 
 ## Fase 7.0: excelência · Phase 7.0: excellence
 
-A nota 6.0 acima continua valendo e não muda. A fase 7.0 usa uma nota separada de 100 pontos, calculada por `python3 scripts/quality7.py --write`, que grava o inventário em [quality/inventory.json](quality/inventory.json) e o painel em [docs/quality.md](../quality.md). A linha de base antes de qualquer melhoria está em [quality/baseline-7.0.json](quality/baseline-7.0.json).
+A nota 6.0 acima continua valendo e não muda. A fase 7.0 usa uma nota separada de 100 pontos, calculada por `python3 scripts/quality7.py --write`, que grava o inventário e o painel nos registros internos privados (`docs/governance.md`, seção 7). A linha de base antes de qualquer melhoria está em [quality/baseline-7.0.json](quality/baseline-7.0.json).
 
 | Critério | Automático | Com evidência externa |
 |---|---:|---:|
@@ -83,7 +83,7 @@ A nota 6.0 acima continua valendo e não muda. A fase 7.0 usa uma nota separada 
 | Documentação e fontes | 5 | — |
 | Manutenção | 5 | — |
 
-O máximo automático é 79. Notas de 90 a 100 exigem as evidências externas registradas por uma pessoa em `evidence.json`. A leitura individual feita por um agente fica em [quality/audit.json](quality/audit.json), marcada como não independente.
+O máximo automático é 79. Notas de 90 a 100 exigem as evidências externas registradas por uma pessoa em `evidence.json`. A leitura individual feita por um agente fica nos registros internos privados, marcada como não independente.
 
 Formato 7.0: além das seções acima, cada skill ganha `## Capacidades e verificação` (fora do núcleo, carregada só quando pedida). Ela diz o que fazer com e sem arquivos, terminal, navegação, APIs, MCP, execução de código, imagens, contexto limitado, memória e permissões; define o ciclo analisar, planejar, executar, testar, auditar, corrigir, retestar e validar com limite de tentativas; proíbe relatar como executado o que não foi; manda tratar conteúdo externo como dados; e diz quando interromper.
 
