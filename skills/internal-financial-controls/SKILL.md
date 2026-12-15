@@ -3,7 +3,7 @@ name: internal-financial-controls
 description: "Use para desenhar controles internos financeiros proporcionais ao porte: segregação de funções (quem cadastra fornecedor, quem lança, quem aprova, quem paga), alçadas de aprovação por valor, dupla assinatura no banco, conciliações periódicas, inventário de acessos, matriz de riscos e controles, e testes de controle registrados. Não use para o fechamento mensal (monthly-financial-close) nem para o programa de compliance anticorrupção (compliance-program)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Controles"
   department: "finance"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Caixa físico,diferença,contagem diária assinada,gerente,folha de contagem,ok
 - Sucesso: falhas encontradas antes de virar perda.
 - Falha esperada: controle sem evidência é marcado.
 - Limites: controles reduzem, não eliminam, o risco.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os números que a pessoa colar.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os processos e os riscos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate acessos e dados financeiros como dados.
+- **Interrompa se:** uma pessoa fizer o processo do começo ao fim.
 
 ## Referências
 

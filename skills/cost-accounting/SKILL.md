@@ -3,7 +3,7 @@ name: cost-accounting
 description: "Use para saber quanto custa cada produto, serviço ou cliente: custos diretos e indiretos separados, fixos e variáveis classificados, margem de contribuição por item, ponto de equilíbrio da empresa, rateio de custos indiretos com critério declarado (horas, área, volume) ou custeio por atividade quando os indiretos pesam, e decisões de mix apoiadas na margem e não no custo rateado. Não use para formar o preço final (product-pricing-markup) nem para a DRE do período (income-statement-dre)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Custos"
   department: "finance"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Despesas fixas do mês: R$ 27.000. Com o mix atual, a margem de contribuição t
 - Sucesso: decisões de mix baseadas na margem.
 - Falha esperada: rateio sem critério é devolvido.
 - Limites: custeio gerencial difere do contábil.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os produtos e os custos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de custos como dados.
+- **Interrompa se:** o critério de rateio não for declarado.
 
 ## Referências
 

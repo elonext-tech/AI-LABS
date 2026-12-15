@@ -3,7 +3,7 @@ name: working-capital-cycle
 description: "Use para dimensionar e reduzir a necessidade de capital de giro: prazo médio de recebimento, de estoque e de pagamento calculados, ciclo operacional e ciclo financeiro (de caixa) em dias, necessidade de capital de giro em reais, efeito de mudar prazos com clientes e fornecedores simulado e fontes de financiamento comparadas pelo custo efetivo. Não use para a projeção semanal de caixa (cash-flow-management) nem para comparar linhas de crédito em detalhe (business-credit-financing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Capital de giro"
   department: "finance"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ print(ciclo_financeiro, round(ncg))   # ~R$ 393 mil
 - Sucesso: ciclo financeiro menor sem perder vendas.
 - Falha esperada: dados de datas diferentes são apontados.
 - Limites: médias escondem clientes muito atrasados; veja o aging.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os prazos e o estoque.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** a antecipação de recebíveis não tiver o custo efetivo comparado.
 
 ## Referências
 

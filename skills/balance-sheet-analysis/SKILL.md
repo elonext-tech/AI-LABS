@@ -3,7 +3,7 @@ name: balance-sheet-analysis
 description: "Use para ler o balanço patrimonial da empresa: ativo circulante e não circulante, passivo circulante e não circulante, patrimônio líquido, equação ativo igual a passivo mais patrimônio conferida, contas relevantes explicadas (estoques, clientes, empréstimos, obrigações fiscais e trabalhistas), comparação entre datas e sinais de alerta como passivo de curto prazo crescente, com o balanço oficial elaborado pelo contador. Não use para o resultado do período (income-statement-dre) nem para calcular só os índices (financial-ratios)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Balanço"
   department: "finance"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Alerta: passivo de curto prazo cresce mais rápido que o ativo circulante
 - Sucesso: alertas identificados antes de virar crise.
 - Falha esperada: balanço que não fecha é devolvido.
 - Limites: balanço mostra uma data; não o caminho entre datas.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o balanço e as notas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** a conclusão não for revisada pelo contador.
 
 ## Referências
 

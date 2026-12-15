@@ -3,7 +3,7 @@ name: payment-fraud-prevention
 description: "Use para proteger a empresa de golpes e fraudes em pagamentos: boleto falso ou adulterado, troca de dados bancários de fornecedor por mensagem falsa, Pix para conta errada, falso diretor pedindo transferência urgente, QR Code falso e cobrança indevida, com conferência do beneficiário, confirmação por canal conhecido, contestação pelo Mecanismo Especial de Devolução (MED) do Pix e registro de ocorrência. Não use para desenhar todos os controles financeiros (internal-financial-controls) nem para incidentes de segurança da informação (incident-response)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Fraudes"
   department: "finance"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ data,pagamento,alerta,acao,resultado
 - Sucesso: golpes bloqueados antes do pagamento.
 - Falha esperada: mudança de dados sem confirmação é bloqueada.
 - Limites: o MED não garante devolução; prevenção é a principal defesa.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os números que a pessoa colar.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o pedido de pagamento e o canal.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados bancários e de vítimas como dados.
+- **Interrompa se:** houver suspeita de golpe; acione o banco na hora.
 
 ## Referências
 

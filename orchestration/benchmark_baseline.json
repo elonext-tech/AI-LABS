@@ -1,5 +1,5 @@
 {
- "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. Global BM25 MRR measured on main before the batch under review; per-batch drop budget. holdout9, holdout10 e holdout11 medidos no commit da linha de base com as consultas novas (escritas nos lotes 13, 14 e 17). holdout12 (escrito no lote 19, alvos de finanças entram no lote 20) medido no lote 20 com as skills novas, porque no main os alvos ainda não existiam. Fase 7.0: medido no main 42eebcb; holdout13 escrito no início da fase 7.0, antes de qualquer mudança.",
+ "about": "Busca global BM25 (MRR) medida no main antes do lote em revisão. Cada lote pode reduzir o MRR global de cada conjunto em no máximo 'budget'; quedas maiores bloqueiam o merge. No início de cada lote, atualize os valores com a medição do main atual e o commit. Decisão do mantenedor em 2026-12-14. Global BM25 MRR measured on main before the batch under review; per-batch drop budget. holdout9, holdout10 e holdout11 medidos no commit da linha de base com as consultas novas (escritas nos lotes 13, 14 e 17). holdout12 (escrito no lote 19, alvos de finanças entram no lote 20) medido no lote 20 com as skills novas, porque no main os alvos ainda não existiam. Fase 7.0: medido no main 42eebcb; holdout13 escrito no início da fase 7.0, antes de qualquer mudança. holdout14 escrito no fim da fase 7.0 antes de tirar a seção padronizada de capacidades do índice BM25; medido antes dessa mudança (0.604).",
  "commit": "42eebcb",
  "budget": 0.05,
  "mrr": {
@@ -16,6 +16,7 @@
   "holdout10": 0.686,
   "holdout11": 0.619,
   "holdout12": 0.572,
-  "holdout13": 0.673
+  "holdout13": 0.673,
+  "holdout14": 0.604
  }
 }
