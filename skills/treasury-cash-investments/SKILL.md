@@ -3,7 +3,7 @@ name: treasury-cash-investments
 description: "Use para cuidar da sobra de caixa da empresa: reserva de liquidez definida em meses de despesas, separação entre dinheiro do dia a dia, reserva e investimento, aplicações conservadoras com liquidez compatível (CDB com liquidez diária, títulos públicos, fundos), garantia do FGC e seus limites, política de investimento aprovada pelos sócios e acompanhamento mensal. Não use para crédito e empréstimos (business-credit-financing) nem para projetar o caixa (cash-flow-management)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Tesouraria"
   department: "finance"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Investimento,R$ 90.000,título público pós-fixado,D+1,Tesouro,sócios
 - Sucesso: caixa protegido e rendendo.
 - Falha esperada: aplicação fora da política é apontada.
 - Limites: regras e limites de garantia mudam; confira a fonte oficial.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o caixa e a política.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** a aplicação usar dinheiro da folha ou de impostos. O contador ou o responsável financeiro decide.
 
 ## Referências
 

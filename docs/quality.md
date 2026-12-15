@@ -1,21 +1,21 @@
 # Painel de qualidade 7.0 · Quality dashboard
 
-Gerado por `python3 scripts/quality7.py --write` em 2026-12-14. Não edite à mão. Generated file; do not edit by hand.
+Gerado por `python3 scripts/quality7.py --write` em 2026-12-15. Não edite à mão. Generated file; do not edit by hand.
 
 Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 exigem revisão independente, benchmark real e carregamento em clientes, registrados por uma pessoa em `docs/skills/evidence.json`. Avaliação automatizada não é certificação humana. A nota 6.0 (`skillaudit.py`, teto 83) segue inalterada.
 
 | Indicador | Valor |
 |---|---:|
 | Total de skills | 400 |
-| Auditadas individualmente (leitura) | 380 |
-| Com achados corrigidos | 380 |
-| Com os 5 tipos de cenário | 380 |
-| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 256 |
-| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 144 |
+| Auditadas individualmente (leitura) | 400 |
+| Com achados corrigidos | 400 |
+| Com os 5 tipos de cenário | 400 |
+| Nota 7.0 ≥ 75 (aprovadas na avaliação automatizada) | 274 |
+| Nota 7.0 < 75 (reprovadas na avaliação automatizada) | 126 |
 | Nota 90–100 comprovada com evidência independente | 0 |
 | Aguardando revisão independente | 400 |
 | Exemplos validados no laboratório | 209 (parciais 19, sem verificador 161, falhos 0, sem código 11) |
-| Achados corrigidos | 858 |
+| Achados corrigidos | 898 |
 | Achados abertos (crítico/alto/médio/baixo) | 0/0/1/0 |
 
 ## Por departamento · By department
@@ -33,7 +33,7 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 | delivery | 20 | 20 | 83.0 | 74.8 | 66 | 20 | 5 |
 | design | 20 | 20 | 83.0 | 73.7 | 71 | 20 | 1 |
 | education | 20 | 20 | 83.0 | 74.3 | 66 | 20 | 4 |
-| finance | 20 | 0 | 83.0 | 57.6 | 54 | 0 | 16 |
+| finance | 20 | 20 | 83.0 | 77.5 | 74 | 20 | 16 |
 | frontend | 20 | 20 | 83.0 | 76.0 | 71 | 20 | 10 |
 | games | 20 | 20 | 83.0 | 76.6 | 74 | 20 | 11 |
 | graphics | 20 | 20 | 83.0 | 77.0 | 72 | 20 | 16 |
@@ -47,14 +47,14 @@ Nota 7.0 automatizada (100 pontos, máximo automático 79). Notas de 90 a 100 ex
 
 | Critério | Máximo automático | Máximo com evidência externa | Média |
 |---|---:|---:|---:|
-| Precisão técnica | 10 | 15 | 9.8 |
-| Execução prática | 11 | 15 | 8.3 |
-| Compatibilidade entre IAs | 10 | 15 | 9.75 |
-| Testes e evidências | 10 | 15 | 9.65 |
-| Segurança e privacidade | 8 | 10 | 7.9 |
+| Precisão técnica | 10 | 15 | 10.0 |
+| Execução prática | 11 | 15 | 8.35 |
+| Compatibilidade entre IAs | 10 | 15 | 10.0 |
+| Testes e evidências | 10 | 15 | 10.0 |
+| Segurança e privacidade | 8 | 10 | 7.99 |
 | Seleção e colaboração | 10 | 10 | 9.96 |
 | Eficiência de contexto | 5 | 5 | 4.98 |
-| Tratamento de erros | 5 | 5 | 4.86 |
+| Tratamento de erros | 5 | 5 | 4.91 |
 | Documentação e fontes | 5 | 5 | 4.83 |
 | Manutenção | 5 | 5 | 5.0 |
 
@@ -84,30 +84,30 @@ Classificação: validada, simulada, parcialmente compatível, não testada ou i
 
 | Skill | Departamento | 6.0 | 7.0 | Leitura | Prioridade |
 |---|---|---:|---:|---|---|
-| `accounts-payable` | finance | 83 | 54 | pending | — |
-| `bank-reconciliation` | finance | 83 | 54 | pending | — |
-| `balance-sheet-analysis` | finance | 83 | 56 | pending | — |
-| `income-statement-dre` | finance | 83 | 56 | pending | — |
-| `accounts-receivable` | finance | 83 | 57 | pending | — |
-| `electronic-invoicing` | finance | 83 | 57 | pending | — |
-| `internal-financial-controls` | finance | 83 | 57 | pending | — |
-| `monthly-financial-close` | finance | 83 | 57 | pending | — |
-| `payment-fraud-prevention` | finance | 83 | 57 | pending | — |
-| `cash-flow-management` | finance | 83 | 58 | pending | — |
-| `tax-regime-planning` | finance | 83 | 58 | pending | — |
-| `business-budgeting` | finance | 83 | 59 | pending | — |
-| `business-credit-financing` | finance | 83 | 59 | pending | — |
-| `cost-accounting` | finance | 83 | 59 | pending | — |
-| `financial-ratios` | finance | 83 | 59 | pending | — |
-| `financial-statements-sme` | finance | 83 | 59 | pending | — |
-| `product-pricing-markup` | finance | 83 | 59 | pending | — |
-| `treasury-cash-investments` | finance | 83 | 59 | pending | — |
-| `working-capital-cycle` | finance | 83 | 59 | pending | — |
-| `investment-appraisal` | finance | 83 | 60 | pending | — |
 | `ai-in-education` | education | 83 | 66 | read | low |
 | `marketing-attribution` | marketing | 83 | 66 | read | low |
 | `marketing-consent` | marketing | 83 | 66 | read | medium |
 | `meeting-facilitation` | delivery | 83 | 66 | read | low |
 | `chat-design` | design | 83 | 71 | read | medium |
+| `context-engineering` | ai | 83 | 71 | read | medium |
+| `fullstack-development` | frontend | 83 | 71 | read | low |
+| `image-brief` | design | 83 | 71 | read | medium |
+| `liquid-glass-design` | design | 83 | 71 | read | low |
+| `regression-tester` | quality | 83 | 71 | read | low |
+| `ui-ux-designer` | design | 83 | 71 | read | medium |
+| `visual-benchmarking` | design | 83 | 71 | read | high |
+| `architecture-decision-records` | software | 83 | 72 | read | low |
+| `blog-editor` | marketing | 83 | 72 | read | low |
+| `cinematic-scroll` | graphics | 83 | 72 | read | low |
+| `lesson-design` | education | 83 | 72 | read | medium |
+| `requirements-engineering` | software | 83 | 72 | read | low |
+| `agent-handoff` | ai | 83 | 73 | read | medium |
+| `backend-engineering` | backend | 83 | 73 | read | medium |
+| `backend-for-frontend` | backend | 83 | 73 | read | medium |
+| `cloudflare-engineer` | cloud | 83 | 73 | read | low |
+| `competitive-benchmarking` | communication | 83 | 73 | read | medium |
+| `cost-optimization` | cloud | 83 | 73 | read | medium |
+| `landing-page-builder` | frontend | 83 | 73 | read | medium |
+| `online-reviews` | marketing | 83 | 73 | read | low |
 
 Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).

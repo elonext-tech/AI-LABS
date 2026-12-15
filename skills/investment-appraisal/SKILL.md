@@ -3,7 +3,7 @@ name: investment-appraisal
 description: "Use para decidir se um investimento da empresa vale a pena (máquina, loja, sistema, expansão): fluxo de caixa incremental do projeto, taxa mínima de atratividade definida, valor presente líquido (VPL), taxa interna de retorno (TIR), payback descontado, cenários e sensibilidade das premissas principais, e comparação entre alternativas pelo VPL. Não use para aplicar o caixa parado (treasury-cash-investments) nem para o plano de negócios inteiro (business-plan)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Investimentos"
   department: "finance"
   reviewed: "2026-12-14"
@@ -81,6 +81,15 @@ print(round(vpl), f"{tir:.1%}")    # 15674 17.2% -> VPL positivo na TMA de 14%
 - Sucesso: decisão apoiada em VPL com cenários.
 - Falha esperada: fluxo não incremental é apontado.
 - Limites: projeções são incertas; revise depois da implantação.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o projeto e as premissas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** a premissa for única e otimista.
 
 ## Referências
 

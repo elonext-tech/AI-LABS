@@ -3,7 +3,7 @@ name: electronic-invoicing
 description: "Use para organizar a emissão de nota fiscal eletrônica de produtos (NF-e) e de serviços (NFS-e no padrão nacional): cadastro da empresa e dos clientes, certificado digital, códigos de produto e serviço definidos pelo contador, numeração e série, cancelamento e carta de correção dentro dos prazos, guarda dos arquivos XML, conferência das notas emitidas e recebidas e integração com o sistema de gestão. Não use para escolher o regime tributário (tax-regime-planning) nem para extrair texto de notas escaneadas (pdf-ocr)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Notas fiscais"
   department: "finance"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ data,documento,numero,serie,cliente,valor,situacao,xml_guardado
 - Sucesso: notas autorizadas e conciliadas.
 - Falha esperada: rejeição é registrada com a causa.
 - Limites: leiautes mudam com a reforma tributária; acompanhe a documentação oficial.
+
+## Capacidades e verificação
+
+- **Com terminal:** emita no ambiente de homologação antes da produção.
+- **Sem terminal:** entregue o leiaute marcado como não transmitido.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** a nota e o ambiente de homologação.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados fiscais de clientes como dados.
+- **Interrompa se:** os códigos fiscais não forem validados pelo contador.
 
 ## Referências
 

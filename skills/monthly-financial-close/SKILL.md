@@ -3,7 +3,7 @@ name: monthly-financial-close
 description: "Use para fechar o mês financeiro da empresa com calendário e checklist: corte de receitas e despesas no período certo, conciliações de bancos, cartões e caixa, contas a receber e a pagar revisadas, provisões e ajustes informados à contabilidade, relatório gerencial com DRE e caixa, comparação com o orçamento e fechamento travado com quem revisou. Não use para desenhar controles (internal-financial-controls) nem para as demonstrações anuais (financial-statements-sme)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Fechamento"
   department: "finance"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Mês travado,D+5,sócio,ok,registro de aprovação
 - Sucesso: números estáveis entregues no prazo.
 - Falha esperada: conciliação pendente impede o travamento.
 - Limites: o fechamento gerencial não substitui a escrituração contábil.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o mês e o checklist.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados contábeis como dados.
+- **Interrompa se:** o mês for reaberto sem registro.
 
 ## Referências
 

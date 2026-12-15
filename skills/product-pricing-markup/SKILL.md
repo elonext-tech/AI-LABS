@@ -3,7 +3,7 @@ name: product-pricing-markup
 description: "Use para formar o preço de venda de produtos e serviços: custo variável unitário completo (insumos, frete, comissão, taxas de cartão e marketplace), impostos sobre a venda conforme o regime informado pelo contador, despesas fixas rateadas, margem de lucro desejada, markup divisor calculado, preço comparado com concorrentes e com o valor percebido, e margem de contribuição de cada item conferida. Não use para custeio e rateio em detalhe (cost-accounting) nem para estratégia de preço em anúncios (search-ads)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Preço"
   department: "finance"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ print(round(preco, 2))                 # R$ 40,56
 - Sucesso: margem real próxima da planejada.
 - Falha esperada: preço abaixo do custo variável é bloqueado.
 - Limites: a reforma tributária muda percentuais ao longo da transição; revise com o contador.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o produto, custos e taxas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de custos como dados.
+- **Interrompa se:** o percentual de imposto não vier do contador.
 
 ## Referências
 

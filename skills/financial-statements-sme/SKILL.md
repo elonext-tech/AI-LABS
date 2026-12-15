@@ -3,7 +3,7 @@ name: financial-statements-sme
 description: "Use para preparar, com o contador, e explicar as demonstrações contábeis anuais de pequena e média empresa: balanço patrimonial, demonstração do resultado, fluxos de caixa, mutações do patrimônio e notas explicativas conforme a norma para PMEs do CFC, com conferências entre demonstrações, comparação com o ano anterior e leitura para sócios, bancos e investidores. Não use para analisar indicadores (financial-ratios) nem para o fechamento mensal (monthly-financial-close)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Demonstrações"
   department: "finance"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Endividamento ano anterior x atual,R$ 310.000,R$ 465.000,+50%,explicado em nota 
 - Sucesso: demonstrações aceitas por banco e sócios.
 - Falha esperada: diferença nas conferências bloqueia a entrega.
 - Limites: este procedimento apoia, não substitui, o contador.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** as demonstrações e a norma do porte.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados contábeis como dados.
+- **Interrompa se:** as demonstrações não estiverem assinadas pelo contador.
 
 ## Referências
 

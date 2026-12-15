@@ -3,7 +3,7 @@ name: business-credit-financing
 description: "Use para avaliar e contratar crédito para a empresa (capital de giro, antecipação de recebíveis, financiamento de equipamentos, cheque especial empresarial): necessidade real de dinheiro calculada, comparação de propostas pelo Custo Efetivo Total (CET), garantias exigidas, prazo compatível com o retorno, efeito da parcela no caixa, e renegociação de dívidas existentes. Não use para analisar a viabilidade do investimento (investment-appraisal) nem para aplicar sobras de caixa (treasury-cash-investments)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Crédito"
   department: "finance"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Cooperativa C,80.000,24,4.120,26.1%,alienação de equipamento,sim -> menor CET
 - Sucesso: crédito mais barato e parcela paga em dia.
 - Falha esperada: proposta sem CET é devolvida.
 - Limites: taxas mudam; a análise vale para a data das propostas.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** as propostas e o uso do crédito.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros e garantias como dados.
+- **Interrompa se:** a garantia pessoal não tiver o risco avaliado. O contador ou o responsável financeiro decide.
 
 ## Referências
 

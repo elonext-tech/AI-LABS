@@ -2910,6 +2910,15 @@
    },
    "reviewer": "Claude (agente), revisão automatizada assistida",
    "date": "2026-12-14"
+  },
+  "information-architecture|project-preservation": {
+   "decision": "distinct",
+   "reason": "distintas: variação de IDF ao tirar a seção padronizada de capacidades do índice; project-preservation continua no top-3 e protege dados e contas numa mudança, enquanto information-architecture organiza navegação e conteúdo. Sem fusão.",
+   "signals": {
+    "selection": "nova versão do app não pode apagar as contas e os dados de quem já usa"
+   },
+   "reviewer": "Claude (agente), revisão automatizada assistida",
+   "date": "2026-12-15"
   }
  }
 }

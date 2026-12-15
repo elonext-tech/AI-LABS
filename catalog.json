@@ -5138,7 +5138,7 @@
       "pt": "Use para controlar e projetar o fluxo de caixa da empresa: entradas e saídas registradas pela data em que o dinheiro entra ou sai, saldo diário conciliado com o banco, projeção de 13 semanas e de 12 meses, separação entre caixa da empresa e dos sócios, saldo mínimo definido e alerta antecipado de falta de dinheiro. Não use para o resultado contábil do período (income-statement-dre) nem para cobrar clientes atrasados (accounts-receivable).",
       "en": "Control and forecast a company's cash flow: inflows and outflows logged on the date cash moves, a daily balance reconciled with the bank, 13-week and 12-month projections, company cash kept apart from the owners' money, a minimum balance and early warning of a cash shortfall."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5149,7 +5149,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cash-flow-management/SKILL.md",
-    "sha256": "bb9e3764da227bed513e2a88ba013f69f44e74fd14dfd8e3e952f46ea0f72f19",
+    "sha256": "7787c3b18df0544d2666f6d25771e11e514a059cf598c5614c88efcbbfd1b6c8",
     "department": "finance"
   },
   {
@@ -5161,7 +5161,7 @@
       "pt": "Use para receber o que os clientes devem: política de crédito com limite por cliente, prazos e meios de pagamento (boleto, Pix, cartão) registrados, aging da carteira por faixa de atraso, régua de cobrança com lembrete antes do vencimento, contato após atraso e negociação, multa e juros conforme contrato e lei, cobrança sem constrangimento e baixa de inadimplência com critério. Não use para o fluxo de caixa geral (cash-flow-management) nem para conciliar o extrato bancário (bank-reconciliation).",
       "en": "Manage accounts receivable and collections: a customer credit policy, invoices tracked by due date, an aging report, reminders before and after the due date, a collection schedule with written settlement agreements, fees only as contracted, respectful collection practices and bad-debt provisions agreed with the accountant."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5172,7 +5172,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accounts-receivable/SKILL.md",
-    "sha256": "1ef66434cefdb850186b8032b814bd127417e58a77eaa3d7a6414da5efd5b2f5",
+    "sha256": "c0e456e847be9cb160a1163f18fd0a8d48e95761096a7a9ba1a6248e9eabbfc4",
     "department": "finance"
   },
   {
@@ -5184,7 +5184,7 @@
       "pt": "Use para pagar fornecedores e despesas sem atraso, sem pagar duas vezes e sem fraude: lançamento só com nota fiscal e compra aprovada, agenda de pagamentos por vencimento, aprovação conforme alçada por quem não lançou, pagamento por conta cadastrada e verificada, conferência de dados bancários alterados por canal independente, comprovante arquivado e relatório de vencidos. Não use para o processo de compras e cotação (purchasing-procurement) nem para conciliar o extrato (bank-reconciliation).",
       "en": "Run accounts payable for suppliers: bills entered with an invoice and approved purchase, a payment calendar by due date, approval by someone other than the clerk who entered the bill, payment to registered supplier accounts, duplicate checks and proof of payment filed with each invoice."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5195,7 +5195,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/accounts-payable/SKILL.md",
-    "sha256": "9701afb38d57ca91c8b9149aa1987a85c50c989aabb0d374eed28cbd97177c1d",
+    "sha256": "9d7e491bfce9b00ea0defa839aace78baa678aedf92f0fa4bd4353918c7a685a",
     "department": "finance"
   },
   {
@@ -5207,7 +5207,7 @@
       "pt": "Use para conferir se o financeiro bate com o banco: extrato importado por arquivo do banco (OFX ou CNAB) ou API, casamento de cada lançamento com título pago ou recebido por valor, data e identificador (Pix, boleto, cartão), tarifas e juros lançados, recebimentos de cartão conferidos com a agenda da adquirente, diferenças investigadas no mesmo dia e saldo final igual ao extrato. Não use para projetar o caixa (cash-flow-management) nem para integrar gateways de pagamento no sistema (payment-integration).",
       "en": "Reconcile bank statements, card acquirer payouts and cash with the ledger: each statement line matched to an entry, bank fees and interest posted, differences investigated and explained, pending items listed with an owner and a closing balance that matches the bank."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5218,7 +5218,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/bank-reconciliation/SKILL.md",
-    "sha256": "5e3968f91bc50bbf832cb93d0c060aa6cdce0bbc9e5dcaeee57fdc2d060b213a",
+    "sha256": "e8b0a48f194b42531a48ef09c93707c2741062deb9a48f29609a10093dd51d0b",
     "department": "finance"
   },
   {
@@ -5230,7 +5230,7 @@
       "pt": "Use para montar e acompanhar o orçamento anual da empresa: premissas de vendas, preços e custos escritas, orçamento por área e por mês, despesas fixas e variáveis separadas, investimentos previstos, orçamento de caixa derivado, aprovação pela direção, comparação mensal de orçado contra realizado com explicação dos desvios e revisão trimestral (forecast). Não use para a projeção semanal de caixa (cash-flow-management) nem para o plano de negócios de uma empresa nova (business-plan).",
       "en": "Build an annual business budget: written assumptions, monthly revenue with seasonality, variable costs as a share of sales and fixed expenses by area, planned capital spending, a derived cash budget, monthly budget versus actual with explained variances and quarterly reforecasts."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5241,7 +5241,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/business-budgeting/SKILL.md",
-    "sha256": "07064f44c66e6e5df9f4310c7beb5eac42a495293e33399f367004843297bdcd",
+    "sha256": "13778f0dc997381611638f966c1f6d2dbc8423b7daf9007a9dff71d8234c3431",
     "department": "finance"
   },
   {
@@ -5253,7 +5253,7 @@
       "pt": "Use para montar e ler a demonstração do resultado do exercício (DRE) gerencial: receita bruta, deduções e impostos sobre vendas, receita líquida, custos variáveis, margem de contribuição, despesas fixas, resultado operacional, resultado financeiro, impostos sobre o lucro e lucro líquido por mês, em regime de competência, comparada com períodos anteriores e conferida com a contabilidade. Não use para o fluxo de caixa (cash-flow-management) nem para o balanço patrimonial (balance-sheet-analysis).",
       "en": "Prepare a management income statement (DRE) on an accrual basis: gross revenue, deductions and net revenue, variable costs and contribution margin, fixed expenses by nature, operating and financial result, profit taxes per the accountant and comparisons with prior periods and the budget."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5264,7 +5264,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/income-statement-dre/SKILL.md",
-    "sha256": "ede27ac8c01c2f0553be67e93d746ab78342e5a2ebaf9ef18094dbd46878d44e",
+    "sha256": "ae681722ba687d33939de04409b5bd651772c42a960528fc049dbe2e621255cc",
     "department": "finance"
   },
   {
@@ -5276,7 +5276,7 @@
       "pt": "Use para ler o balanço patrimonial da empresa: ativo circulante e não circulante, passivo circulante e não circulante, patrimônio líquido, equação ativo igual a passivo mais patrimônio conferida, contas relevantes explicadas (estoques, clientes, empréstimos, obrigações fiscais e trabalhistas), comparação entre datas e sinais de alerta como passivo de curto prazo crescente, com o balanço oficial elaborado pelo contador. Não use para o resultado do período (income-statement-dre) nem para calcular só os índices (financial-ratios).",
       "en": "Interpret a company's balance sheet: assets, liabilities and equity, current and non-current items, the accounting equation checked, period-over-period changes explained and warning signs such as negative equity or short-term debt funding long-term assets."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5287,7 +5287,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/balance-sheet-analysis/SKILL.md",
-    "sha256": "8bf266f1f574173f3de75d6eda6f2506f53651b1b2090aa3705e28ad7a412ded",
+    "sha256": "454c2a6bb5fd5019d84f8a4e1b94ddd3194cf75732b48b4872d0909dc9808ca8",
     "department": "finance"
   },
   {
@@ -5299,7 +5299,7 @@
       "pt": "Use para calcular e interpretar índices e indicadores da saúde financeira da empresa: liquidez corrente e seca, endividamento e composição da dívida, margens bruta, operacional e líquida, retorno sobre patrimônio (ROE) e sobre ativos, prazos médios de recebimento, pagamento e estoque, sempre com fórmula escrita, mesma base de cálculo entre períodos e comparação com o histórico. Não use para a leitura completa do balanço (balance-sheet-analysis) nem para o ciclo de capital de giro em detalhe (working-capital-cycle).",
       "en": "Calculate and interpret financial ratios: current and quick liquidity, leverage and debt composition, gross, operating and net margins, return on equity and assets, receivable, payable and inventory days, each with a written formula and trend comparison on a consistent basis."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5310,7 +5310,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/financial-ratios/SKILL.md",
-    "sha256": "b1433ff86a9fea16e5e0bef1093dae29d119aea0580dc4fc4bcbcb4a5556bd9a",
+    "sha256": "41a5a200f0d32dd07f3215259ddb8abcdcbfd24bd6d1381e51ca80ba97e22acb",
     "department": "finance"
   },
   {
@@ -5322,7 +5322,7 @@
       "pt": "Use para dimensionar e reduzir a necessidade de capital de giro: prazo médio de recebimento, de estoque e de pagamento calculados, ciclo operacional e ciclo financeiro (de caixa) em dias, necessidade de capital de giro em reais, efeito de mudar prazos com clientes e fornecedores simulado e fontes de financiamento comparadas pelo custo efetivo. Não use para a projeção semanal de caixa (cash-flow-management) nem para comparar linhas de crédito em detalhe (business-credit-financing).",
       "en": "Measure the operating and cash conversion cycle: inventory, receivable and payable days, working capital need in currency, the effect of growth on cash and levers such as payment terms, inventory turnover and receivable financing."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5333,7 +5333,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/working-capital-cycle/SKILL.md",
-    "sha256": "65f40fb7f99ad8f6a920064ffb14cc3db7ca4f206f4bebf8ccf06beb725a28c9",
+    "sha256": "8f23d00449be5ad181190a5f65c737710a26754396a2e41d6c2b91471cfb5912",
     "department": "finance"
   },
   {
@@ -5345,7 +5345,7 @@
       "pt": "Use para formar o preço de venda de produtos e serviços: custo variável unitário completo (insumos, frete, comissão, taxas de cartão e marketplace), impostos sobre a venda conforme o regime informado pelo contador, despesas fixas rateadas, margem de lucro desejada, markup divisor calculado, preço comparado com concorrentes e com o valor percebido, e margem de contribuição de cada item conferida. Não use para custeio e rateio em detalhe (cost-accounting) nem para estratégia de preço em anúncios (search-ads).",
       "en": "Set selling prices with a markup: full unit variable cost including card and marketplace fees, sales taxes provided by the accountant, fixed expenses as a share of revenue, target profit, a markup divisor, competitor and perceived value checks and discount simulations on contribution margin."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5356,7 +5356,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/product-pricing-markup/SKILL.md",
-    "sha256": "6aa528ff02010fbcdd58c120f9773f84c55fcd2dbba86de50b9afc952ce07ce5",
+    "sha256": "e3196483062de2dbe68d21f4c7fb190d5c279d540991551dc4fb28bb68d766d9",
     "department": "finance"
   },
   {
@@ -5368,7 +5368,7 @@
       "pt": "Use para saber quanto custa cada produto, serviço ou cliente: custos diretos e indiretos separados, fixos e variáveis classificados, margem de contribuição por item, ponto de equilíbrio da empresa, rateio de custos indiretos com critério declarado (horas, área, volume) ou custeio por atividade quando os indiretos pesam, e decisões de mix apoiadas na margem e não no custo rateado. Não use para formar o preço final (product-pricing-markup) nem para a DRE do período (income-statement-dre).",
       "en": "Find product and service costs and contribution margins: direct and indirect costs, fixed and variable classification, contribution margin per item, the company break-even point, overhead allocation with a stated basis or activity-based costing and product mix decisions driven by margin."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5379,7 +5379,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/cost-accounting/SKILL.md",
-    "sha256": "eb90413b7096033ccf825d2a11e613b1bbf668dac94905209ec80d8fbd9f8ecc",
+    "sha256": "10aa530181b9ab5f5e909fc96797d30cb99f51fd47fbcda62af75887b1c68bcd",
     "department": "finance"
   },
   {
@@ -5391,7 +5391,7 @@
       "pt": "Use para decidir se um investimento da empresa vale a pena (máquina, loja, sistema, expansão): fluxo de caixa incremental do projeto, taxa mínima de atratividade definida, valor presente líquido (VPL), taxa interna de retorno (TIR), payback descontado, cenários e sensibilidade das premissas principais, e comparação entre alternativas pelo VPL. Não use para aplicar o caixa parado (treasury-cash-investments) nem para o plano de negócios inteiro (business-plan).",
       "en": "Decide whether a business investment pays off: incremental project cash flows, a minimum attractive rate of return, net present value, internal rate of return and discounted payback, scenarios and sensitivity of key assumptions and alternatives compared by NPV."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5402,7 +5402,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/investment-appraisal/SKILL.md",
-    "sha256": "55f67c2253394940b07e16b1b9f92eb8f5dd5dca0b6b8116e4422dae237c9718",
+    "sha256": "09a3263082722a0800222927484de860ab54276f90eb3fb648b5f0a015a7cb3e",
     "department": "finance"
   },
   {
@@ -5414,7 +5414,7 @@
       "pt": "Use para preparar, com o contador, a escolha do regime tributário da empresa (Simples Nacional, Lucro Presumido ou Lucro Real): faturamento e folha projetados, atividades e anexos do Simples, fator R, carga estimada em cada regime com premissas declaradas, prazos de opção, e o efeito da reforma tributária do consumo (IBS, CBS e Imposto Seletivo) na transição, sem dar parecer tributário. Não use para emitir notas (electronic-invoicing) nem para formar preço (product-pricing-markup).",
       "en": "Prepare, with the accountant, the choice of Brazilian tax regime (Simples Nacional, presumed profit or actual profit): projected revenue and payroll, Simples annexes and the R factor, estimated burden under stated assumptions, election deadlines and the IBS, CBS and selective tax transition, without giving tax advice."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5425,7 +5425,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/tax-regime-planning/SKILL.md",
-    "sha256": "01a861a7a93d65381143dcf84ae973f6e9a9ecee53a38972925b118c99b2d30d",
+    "sha256": "78198f80c8a6e919ea60892239e421d85eb6903bafd3b364a0a9eb14e3c79006",
     "department": "finance"
   },
   {
@@ -5437,7 +5437,7 @@
       "pt": "Use para organizar a emissão de nota fiscal eletrônica de produtos (NF-e) e de serviços (NFS-e no padrão nacional): cadastro da empresa e dos clientes, certificado digital, códigos de produto e serviço definidos pelo contador, numeração e série, cancelamento e carta de correção dentro dos prazos, guarda dos arquivos XML, conferência das notas emitidas e recebidas e integração com o sistema de gestão. Não use para escolher o regime tributário (tax-regime-planning) nem para extrair texto de notas escaneadas (pdf-ocr).",
       "en": "Organise Brazilian electronic invoicing for goods (NF-e) and services (national NFS-e): company and customer registration, digital certificate, tax codes set by the accountant, testing in the homologation environment, cancellation and correction deadlines, XML storage and monthly invoice matching."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5448,7 +5448,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/electronic-invoicing/SKILL.md",
-    "sha256": "a89ac890419368ab21ee87de2ef4750deaaf01d2082638463f868e10e2f2cf6a",
+    "sha256": "0b0d126ccb089ca41cd71ae164ca944fd019978460e513dd558b4a27a0a0f736",
     "department": "finance"
   },
   {
@@ -5460,7 +5460,7 @@
       "pt": "Use para avaliar e contratar crédito para a empresa (capital de giro, antecipação de recebíveis, financiamento de equipamentos, cheque especial empresarial): necessidade real de dinheiro calculada, comparação de propostas pelo Custo Efetivo Total (CET), garantias exigidas, prazo compatível com o retorno, efeito da parcela no caixa, e renegociação de dívidas existentes. Não use para analisar a viabilidade do investimento (investment-appraisal) nem para aplicar sobras de caixa (treasury-cash-investments).",
       "en": "Assess and take business credit (working capital loans, receivable advances, equipment financing): the real cash need, offers compared by total effective cost (CET), guarantees, a term matching the return, the instalment tested in a pessimistic cash scenario and renegotiation of expensive debt."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5471,7 +5471,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/business-credit-financing/SKILL.md",
-    "sha256": "14cb3b00c6791e1620a15d7fdd31de9b9e4ea47a2b843070255963f3ca5691a4",
+    "sha256": "abb17e286ff2ab0c87ec1e8a41d2683e115f2dd11b0f9a77590ab46060bcb92e",
     "department": "finance"
   },
   {
@@ -5483,7 +5483,7 @@
       "pt": "Use para desenhar controles internos financeiros proporcionais ao porte: segregação de funções (quem cadastra fornecedor, quem lança, quem aprova, quem paga), alçadas de aprovação por valor, dupla assinatura no banco, conciliações periódicas, inventário de acessos, matriz de riscos e controles, e testes de controle registrados. Não use para o fechamento mensal (monthly-financial-close) nem para o programa de compliance anticorrupção (compliance-program).",
       "en": "Design proportionate internal financial controls: segregation of duties for supplier registration, entry, approval and payment, approval limits by amount, dual bank sign-off, periodic reconciliations, quarterly access reviews, a risk and control matrix and documented control tests."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5494,7 +5494,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/internal-financial-controls/SKILL.md",
-    "sha256": "e2f7d6354988a50ae3fd6c675774b081bfb044e5dbbbd4fe6aaf5c05ec9def05",
+    "sha256": "030c916b970aafe1d19833f46c882bb94624c47a1727f11f5a6190d3b17e6487",
     "department": "finance"
   },
   {
@@ -5506,7 +5506,7 @@
       "pt": "Use para fechar o mês financeiro da empresa com calendário e checklist: corte de receitas e despesas no período certo, conciliações de bancos, cartões e caixa, contas a receber e a pagar revisadas, provisões e ajustes informados à contabilidade, relatório gerencial com DRE e caixa, comparação com o orçamento e fechamento travado com quem revisou. Não use para desenhar controles (internal-financial-controls) nem para as demonstrações anuais (financial-statements-sme).",
       "en": "Close the financial month with a calendar and checklist: cut-off by accrual period, bank, card and cash reconciliations, receivables and payables reviewed, provisions sent to the accountant, a management report against budget with explained variances and a locked month."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5517,7 +5517,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/monthly-financial-close/SKILL.md",
-    "sha256": "8dda4b32aff9944bb6a199500f247942e5f7ba6ea754452634cd2f4ef8242809",
+    "sha256": "4072b8e5a7af9ea30d26e7cfb5039b839a747d3d897f1659e0cbb2706699cd7d",
     "department": "finance"
   },
   {
@@ -5529,7 +5529,7 @@
       "pt": "Use para preparar, com o contador, e explicar as demonstrações contábeis anuais de pequena e média empresa: balanço patrimonial, demonstração do resultado, fluxos de caixa, mutações do patrimônio e notas explicativas conforme a norma para PMEs do CFC, com conferências entre demonstrações, comparação com o ano anterior e leitura para sócios, bancos e investidores. Não use para analisar indicadores (financial-ratios) nem para o fechamento mensal (monthly-financial-close).",
       "en": "Prepare, with the accountant, and explain annual financial statements of a small or medium company: balance sheet, income statement, cash flows, changes in equity and notes under the CFC standard for SMEs, cross-checks between statements and plain-language summaries for owners and banks."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5540,7 +5540,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/financial-statements-sme/SKILL.md",
-    "sha256": "67ac6bcce05f39e606fac08530442f222343276cfea3a075f12b85c0aa50baeb",
+    "sha256": "b3e84488e9edee7637507e4ed282201b862dc75f230fd8f0c29ff73e116836db",
     "department": "finance"
   },
   {
@@ -5552,7 +5552,7 @@
       "pt": "Use para cuidar da sobra de caixa da empresa: reserva de liquidez definida em meses de despesas, separação entre dinheiro do dia a dia, reserva e investimento, aplicações conservadoras com liquidez compatível (CDB com liquidez diária, títulos públicos, fundos), garantia do FGC e seus limites, política de investimento aprovada pelos sócios e acompanhamento mensal. Não use para crédito e empréstimos (business-credit-financing) nem para projetar o caixa (cash-flow-management).",
       "en": "Manage a company's surplus cash: a liquidity reserve in months of fixed expenses, separate operating, reserve and investment layers, conservative liquid instruments such as bank deposit certificates and government bonds, FGC deposit guarantee limits and an owner-approved investment policy."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5563,7 +5563,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/treasury-cash-investments/SKILL.md",
-    "sha256": "43bf5239ad5b8cc24fddfcc252a4648d1ccda4f5da03fba9c4776a78e0d047b6",
+    "sha256": "1dc8700b062d2cde9440da94e778954d937f41259d095df97ed379f25313cc48",
     "department": "finance"
   },
   {
@@ -5575,7 +5575,7 @@
       "pt": "Use para proteger a empresa de golpes e fraudes em pagamentos: boleto falso ou adulterado, troca de dados bancários de fornecedor por mensagem falsa, Pix para conta errada, falso diretor pedindo transferência urgente, QR Code falso e cobrança indevida, com conferência do beneficiário, confirmação por canal conhecido, contestação pelo Mecanismo Especial de Devolução (MED) do Pix e registro de ocorrência. Não use para desenhar todos os controles financeiros (internal-financial-controls) nem para incidentes de segurança da informação (incident-response).",
       "en": "Protect the company from payment scams: fake or altered boletos, supplier bank details changed through a spoofed message, Pix to the wrong account, fake executive urgent transfer requests and fake QR codes, with payee checks, confirmation through a known channel, Pix special refund mechanism (MED) claims and incident logs."
     },
-    "version": "6.0.0",
+    "version": "7.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Markdown",
@@ -5586,7 +5586,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/payment-fraud-prevention/SKILL.md",
-    "sha256": "3cbbc8aeb679b7a7bc7bdf88bbd9c25b10f616ee2f56d11782059eaa9b3ede80",
+    "sha256": "7dbd8212e27443d886e41ef05c9b17de0b62bb7a62193dd273bf6f4bb530aff7",
     "department": "finance"
   },
   {

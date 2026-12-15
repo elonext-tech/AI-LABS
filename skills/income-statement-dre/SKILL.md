@@ -3,7 +3,7 @@ name: income-statement-dre
 description: "Use para montar e ler a demonstração do resultado do exercício (DRE) gerencial: receita bruta, deduções e impostos sobre vendas, receita líquida, custos variáveis, margem de contribuição, despesas fixas, resultado operacional, resultado financeiro, impostos sobre o lucro e lucro líquido por mês, em regime de competência, comparada com períodos anteriores e conferida com a contabilidade. Não use para o fluxo de caixa (cash-flow-management) nem para o balanço patrimonial (balance-sheet-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Finanças · Resultado"
   department: "finance"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ Lucro antes do IR/CSLL ... 28,6  (regime: confirmar com contador)
 - Sucesso: decisões de preço e custo apoiadas na margem.
 - Falha esperada: retiradas fora da DRE são apontadas.
 - Limites: a DRE gerencial não substitui a contábil.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule numa planilha ou script com os números reais e guarde as fórmulas.
+- **Sem terminal:** entregue os cálculos marcados como estimativa para conferência do contador.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite alíquota, prazo ou norma sem conferir o texto vigente.
+- **Contexto limitado:** as receitas, custos e despesas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** os impostos forem estimados sem o contador.
 
 ## Referências
 

@@ -85,12 +85,16 @@ def handoff(description):
 def own_text(body):
     """Skill text minus the parts that point to *other* skills: legacy scope
     notes ('> ...'), 'Não use …' lines and the '## Colaboração' section.
+    The standardized '## Capacidades e verificação' section (phase 7.0) is
+    skipped too: the same boilerplate in every skill flattened the IDF of
+    real topic words such as API, navegador and tentativas.
     Indexing them would rank a skill for the work it explicitly hands off."""
     out, skip = [], False
     for line in body.splitlines():
         stripped = line.lstrip()
         if stripped.startswith('## '):
-            skip = stripped[3:].strip().lower() in ('colaboração', 'colaboracao', 'collaboration')
+            skip = stripped[3:].strip().lower() in ('colaboração', 'colaboracao', 'collaboration',
+                                                    'capacidades e verificação', 'capabilities and verification')
         if skip or stripped.startswith('>') or HANDOFF.match(stripped):
             continue
         out.append(line)
