@@ -1,14 +1,25 @@
-# <img src="portal/mark.svg" width="26" alt=""> EloNext AI Labs
+# <img src="portal/mark.svg" width="26" alt=""> EloNext AI-LABS
 
 [Português](README.md) · English
 
-A collection of task guides, agent profiles and command-line tools from EloNext Tech. Browse the catalog to choose a guide or coordinate proposed changes in a local copy of a Git project.
+AI skills, agents and orchestration organized into 20 departments. Each task gets the smallest team able to do it, the right skills and approval from an auditor who did not do the work. Everything runs locally, with no model or paid service called without authorization.
 
-[Portal](https://elonext-tech.github.io/AI-LABS/) · [Topic index](docs/catalog.md) · [Usage guide](docs/ai-guide.md) · [Installation](docs/library.md) · [Orchestrator](orchestration/README.md) · [JSON](catalog.json)
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Topic index](docs/catalog.md) · [AI guide](docs/ai-guide.md) · [Install](docs/library.md) · [Orchestrator](orchestration/README.md) · [Governance](docs/governance.md) · [JSON](catalog.json)
 
-## Overview
+## What it is
 
-Start with a task. A *skill* is an instruction file you can read or supply to a compatible tool. An agent profile defines a role. Review the guide and its examples before deciding what to install. The portal lets you browse, compare and save favorites without an account.
+| Layer | What exists | Where |
+|---|---|---|
+| Skills | 400 first-party procedures, 20 per department | [skills/](skills/) |
+| Agents | 60 profiles: planner, executor and auditor in each department | [agents/](agents/) |
+| Temporary profiles | 40 (researcher and tester per department), activated only when the level calls for them | [departments.json](orchestration/departments.json) |
+| Orchestrator | Levels 1 to 5, from a single agent to cross-department work | [orchestrator.py](orchestration/orchestrator.py) |
+| Central functions | Skill selection, coordination, task memory, quality, resources and a cross-platform gateway | [central.py](orchestration/central.py) |
+| Testing Lab | Real suites recorded with their result, and the reason when not run | [lab.py](orchestration/lab.py) |
+
+The problem it addresses: AI assistants without a procedure deliver work that is hard to verify. Here each request goes through a plan, an executor with bounded retries, tests and an independent auditor, and the task record keeps the evidence.
+
+The portal presents the ecosystem, runs the orchestrator's planner in the browser (parity tested) and keeps the library with search, favorites, comparison and the studio.
 
 ## Components and capabilities
 
@@ -20,7 +31,7 @@ The [catalog](catalog.json) contains **587 entries**. Each entry identifies a fi
 
 ## Departments, agents and orchestration (AI-LABS 8.0)
 
-The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **400 of 400 skills** and **20 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development; backend and APIs; databases; design and user experience; 3D graphics and animation; mobile development; defensive cybersecurity; cloud and infrastructure; real-time communication and streaming; games and interactive experiences; automation and productivity; testing, quality and performance; project management and release; education; marketing and content; business administration; data analysis and market research; financial management). See the [responsibility matrix](docs/departments.md). The count target is met; independent human review and live-model tests remain pending.
+The library is organized into 20 departments, with 20 first-party skills and 3 agents (planner, executor, auditor) each: **400 of 400 skills** and **20 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development; backend and APIs; databases; design and user experience; 3D graphics and animation; mobile development; defensive cybersecurity; cloud and infrastructure; real-time communication and streaming; games and interactive experiences; automation and productivity; testing, quality and performance; project management and release; education; marketing and content; business administration; data analysis and market research; financial management). See the [responsibility matrix](docs/departments.md). The count target is met; independent human review and live-model tests remain pending.
 
 In phase 8.0 every agent follows an operating contract: activation level, retry limits, fallbacks without terminal, network or subagents, task record and stops that need a human decision. The executor never approves its own work. The [master orchestrator](orchestration/README.md) picks the smallest team for each task, from a single agent (level 1) to cross-department work (level 5). Two temporary profiles per department, researcher and tester, join only when the level calls for them. Real numbers are in the [portal indicators](https://elonext-tech.github.io/AI-LABS/#indicadores), [agent quality](docs/agents/quality.md) and [skill quality](docs/quality.md). Shared rules are in [governance](docs/governance.md).
 
@@ -119,7 +130,7 @@ python3 -m unittest discover -s tests
 python3 scripts/check.py
 ```
 
-[Continuous integration](.github/workflows/check.yml) runs the full suite on Ubuntu. Windows, macOS and Ubuntu also run the quality and orchestration tests with explicit UTF-8 settings. The [portal tests](tests/portal_browser.py) require separate installations of Playwright and Chromium.
+[Continuous integration](.github/workflows/check.yml) runs the full suite on Ubuntu. Windows, macOS and Ubuntu also run the quality and orchestration tests with explicit UTF-8 settings. The [portal tests](tests/portal_browser.py) require separate installations of Playwright and Chromium. `python3 scripts/standards.py` checks the publication standards in [governance](docs/governance.md): promotional signatures, temporary files, unfinished code, portal links and counts.
 
 ## Security and privacy
 

@@ -20,7 +20,7 @@ jobs:
         run: |
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/public.html"
           cmp index.html "$RUNNER_TEMP/public.html"
-          for asset in portal/{style.css,font.css,app.js,lights.js,worker.js,bm25.json,mark.svg} branding/portal.png catalog.json discovery/references.json; do
+          for asset in portal/{style.css,font.css,app.js,eco.js,lights.js,worker.js,bm25.json,ecosystem.json,mark.svg} branding/portal.png robots.txt sitemap.xml catalog.json discovery/references.json; do
             curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 25 "https://elonext-tech.github.io/AI-LABS/$asset?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live-asset"
             cmp "$asset" "$RUNNER_TEMP/live-asset"
           done

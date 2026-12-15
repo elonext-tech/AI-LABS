@@ -44,6 +44,32 @@ with sync_playwright() as pw:
         page.fill('#goal','Crie 2 exemplos e valide o resultado')
         page.click('#send')
         page.get_by_text('3/3 critérios',exact=False).wait_for()
+    # Ecosystem sections (portal/eco.js): planner demo, departments, indicators.
+    page.set_viewport_size({'width':1280,'height':800})
+    assert page.locator('#central li').count()==6
+    assert page.locator('.facts div').count()==5
+    page.locator('#samples .chip').nth(4).click()
+    page.wait_for_selector('.workflow')
+    assert page.locator('.ladder [aria-current=step]').inner_text()=='5'
+    assert page.locator('.plan-grid section').count()==2
+    page.locator('#samples .chip').nth(0).click()
+    page.locator('.ladder li[aria-current=step]',has_text='1').wait_for()
+    page.fill('#pgoal','zzqx');page.click('#planner button')
+    page.get_by_text('Nenhum departamento reconhecido',exact=False).wait_for()
+    page.locator('.dep-list button').nth(6).click()
+    assert page.locator('.dep-list [aria-pressed=true]').count()==1
+    assert page.locator('.dep-panel .chips a').count()==20
+    page.locator('.dep-panel .chips a').first.click()
+    page.wait_for_selector('dialog[open]')
+    assert page.url.split('#')[1].startswith('ficha=skills')
+    page.keyboard.press('Escape')
+    assert page.locator('#compat tbody tr').count()>=5
+    assert page.locator('#suites li').count()>=5
+    for width in [320,390]:
+        page.set_viewport_size({'width':width,'height':760})
+        page.locator('#samples .chip').nth(4).click()
+        page.wait_for_selector('.workflow')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
     page.set_viewport_size({'width':320,'height':760})
     page.click('nav a[href="#empresa"]')
     for item in page.locator('.products details').all():

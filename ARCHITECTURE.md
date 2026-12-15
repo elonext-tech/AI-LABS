@@ -13,7 +13,7 @@ Visão geral dos componentes deste repositório e de como eles se ligam. Overvie
 | `scripts/` | Ferramentas locais: `labs.py` (busca, composição, instalação), `guard.py` (vazamentos no índice e no histórico), `check.py` (catálogo e links), `trust.py` (triagem de instruções), `refresh.py` e `market.py` (hashes e página). |
 | `orchestration/` | Controlador local de tarefas entre provedores de IA, com diário privado, painel, busca, MCP e validadores isolados. Local multi-provider task controller. |
 | `discovery/` | Coleta diária de metadados públicos do GitHub para revisão humana. Metadata only, never executed. |
-| `index.html`, `portal/` | Portal estático publicado no GitHub Pages, gerado de `scripts/market.html`. Static portal. |
+| `index.html`, `portal/` | Portal estático publicado no GitHub Pages, gerado de `scripts/market.html` por `scripts/market.py`. `app.js`: biblioteca e estúdio; `eco.js`: seções do ecossistema; `worker.js`: busca BM25 e o planejador do orquestrador (mesmo algoritmo, paridade testada); `ecosystem.json` e `bm25.json`: dados gerados. Static portal. |
 | `tests/` | Testes `unittest` e a suíte Playwright do portal. |
 | `.github/` | CI, CodeQL, descoberta diária, `verify.py` e Dependabot. |
 
