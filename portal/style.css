@@ -167,6 +167,8 @@ article{gap:3px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--action);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
 .note{color:var(--soft);font-size:14px;max-width:72ch}
 .note a,.links a{text-decoration:underline;text-underline-offset:3px}
+.actions .git,.links a{display:inline-flex;align-items:center;min-height:24px}
+.products a{display:flex;width:fit-content;align-items:center;min-height:24px}
 .note a{color:var(--blue)}
 
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8d8d8;overflow-wrap:anywhere}

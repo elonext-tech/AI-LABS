@@ -1,3 +1,8 @@
+## AI-LABS · Portal no Chrome atual
+
+- A conversa do portal não consulta mais a API LanguageModel do navegador para português: o Chrome não aceita esse idioma e registrava erro no console (achado pelo laboratório isolado em contêiner com o Chromium do Playwright 1.63). A conversa segue com a busca local por termos. Portal chat no longer asks Chrome's LanguageModel for Portuguese, which it rejects with a console error.
+- Links do topo, do rodapé e dos projetos com área de toque de pelo menos 24×24 px (WCAG 2.2, 2.5.8), achado pelo laboratório de design em celulares emulados. Touch targets of header, footer and project links now meet 24×24 px.
+
 ## AI-LABS · Separação institucional
 
 - Portal reformulado como apresentação institucional: capacidades, diferenciais, seis funções centrais, áreas de atuação, os 20 departamentos, integrações comprovadas e em desenvolvimento, demonstração local, biblioteca e projetos. Números institucionais gerados dos arquivos: 400 skills especializadas, 60 agentes principais, 40 perfis sob demanda, 20 departamentos e 6 funções centrais.
