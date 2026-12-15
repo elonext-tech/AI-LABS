@@ -8709,7 +8709,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/check.yml",
-    "sha256": "b06a35f08c45f8cb47493f3826648241ba98f20242d5b0dd615705b38f90005e"
+    "sha256": "ed0d3976cf6afd41d0cca78422b4c21728f5504e299ed981ad43d1f24c247048"
   },
   {
     "name": "workflow-codeql",
