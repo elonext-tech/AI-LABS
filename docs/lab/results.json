@@ -83,9 +83,9 @@
    "exit": 0
   },
   "portal-webkit": {
-   "result": "passed",
+   "result": "failed",
    "platforms": {
-    "Linux": "passed",
+    "Linux": "failed (2 de 5 execuções)",
     "macOS": "passed"
    },
    "command": "PORTAL_BROWSER=webkit python3 tests/portal_browser.py",
@@ -93,7 +93,8 @@
    "runner": "Linux, macOS",
    "seconds": 54.3,
    "tests": null,
-   "exit": 0
+   "exit": 0,
+   "reason": "WebKit no Linux (WebKitGTK) recusou de forma intermitente CSS e scripts ao recarregar: a resposta 304 chega sem corpo e a verificação de integridade (SRI) falha. Passou nas 3 execuções no macOS."
   },
   "portal-firefox": {
    "result": "passed",

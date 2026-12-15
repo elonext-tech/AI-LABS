@@ -58,7 +58,7 @@ function indicators(){
  const suites=put($('#suites'),'ul','','suites');
  for(const [name,s] of Object.entries(eco.lab.suites).sort((a,b)=>order.indexOf(a[1].result)-order.indexOf(b[1].result))){
   const li=put(suites,'li');put(li,'code',name);pill(li,RESULT[s.result]||s.result,s.result.replace(' ','-'));
-  const d=put(li,'span',s.result==='not run'?s.reason:(s.runner?s.runner+' · ':'')+s.command,'muted');
+  const d=put(li,'span',s.reason||(s.runner?s.runner+' · ':'')+s.command,'muted');
   if(s.evidence){const a=put(d,'a',' execução →');a.href=s.evidence}
  }
  put($('#suites'),'p','Última atualização: '+eco.lab.date+'. As execuções no GitHub Actions trazem o link da evidência.','note')
