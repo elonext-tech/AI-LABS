@@ -3,7 +3,7 @@ name: deployment-engineering
 description: "Use para publicar sites, apps e serviços com segurança: pipeline de CI/CD, ambientes de staging e produção com aprovação, variáveis e segredos por ambiente, build único promovido, migrações compatíveis, smoke tests após o deploy, cache e invalidação, monitoramento e rollback para a versão anterior (GitHub Pages, Firebase Hosting, Cloudflare, servidores). Não use para gerar o pacote (release-engineering)."
 license: MIT
 metadata:
-  version: "7.0.0"
+  version: "7.0.1"
   specialty: "Cloud · implantação"
   department: "cloud"
   reviewed: "2026-12-14"
@@ -51,6 +51,8 @@ jobs:
 
 - Funciona no staging e não em produção: variável ou segredo diferente; compare a configuração, não o código.
 - Usuários veem versão antiga: cache do HTML ou do service worker.
+- GitHub Pages mostra arquivos crus (CSS ausente, variáveis de template `{{ }}` visíveis): a fonte "Deploy from a branch" publica o branch como está; site com build precisa da fonte GitHub Actions (upload-pages-artifact e deploy-pages).
+- Deploy verde e site quebrado: confira o endereço público depois de publicar (HTML e recursos com status 200, sem marcadores de template, console limpo), não só o build local.
 - Rollback impossível por migração: publique uma correção compatível em vez de voltar.
 
 ## Segurança
@@ -91,6 +93,7 @@ jobs:
 ## Referências
 
 - [Ambientes de implantação (GitHub)](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+- [Fonte de publicação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [OpenID Connect no Actions (GitHub)](https://docs.github.com/en/actions/concepts/security/openid-connect)
 - [Firebase Hosting: reverter versões](https://firebase.google.com/docs/hosting/manage-hosting-resources)
 - Origem: EloNext, MIT.

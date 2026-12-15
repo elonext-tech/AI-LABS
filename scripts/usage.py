@@ -36,7 +36,7 @@ def summarize(record):
         if skill not in skills:
             unknown[skill] += 1
         by_skill[skill][e['result']] += 1
-        agent = e.get('agent') or 'não informado'
+        agent = (e.get('agent') or 'não informado').split()[0]
         by_agent[agent][e['result']] += 1
         if e['result'] != 'worked' and e.get('note'):
             notes[skill].append(dict(task=e['task'][:200], result=e['result'], note=e['note'][:400],
