@@ -58,7 +58,7 @@ To rebuild, provide local no-checkout clones under DIRECTORY/owner/repo at the r
 
 ## Estúdio no navegador / Browser studio
 
-O portal usa o catálogo público para sugerir até três recursos. A revisão confere ação, restrições e verificação por regras locais. A conversa usa a API LanguageModel somente se o navegador confirmar que o modelo já está disponível para português. Sem esse suporte, o portal identifica a busca por termos. Nenhum serviço remoto de inferência é conectado. O painel Execuções registra até 25 tarefas na memória da aba e permite interromper a tarefa ativa. Não controla o orquestrador privado.
+O portal usa o catálogo público para sugerir até três recursos. A revisão confere ação, restrições e verificação por regras locais. A conversa só usaria a API LanguageModel do navegador para um idioma que ela aceita; o Chrome ainda não aceita português e registra erro quando recebe esse pedido, por isso o portal nem faz a consulta e identifica a busca por termos. Nenhum serviço remoto de inferência é conectado. O painel Execuções registra até 25 tarefas na memória da aba e permite interromper a tarefa ativa. Não controla o orquestrador privado.
 
 Favoritos e avaliações pessoais ficam no armazenamento deste navegador. Remova uma estrela ou selecione a opção sem nota para desfazer. A comparação é temporária. Cada referência externa aponta para a revisão indicada. As instruções integrais não são embutidas no HTML. Os documentos públicos continuam acessíveis na origem.
 

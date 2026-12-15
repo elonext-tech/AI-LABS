@@ -1,5 +1,6 @@
 'use strict';
 const workerVersion=new URL(document.currentScript.src).searchParams.get('v');
+const MODEL_LANGS=['de','en','es','fr','ja']; // languages Chrome's LanguageModel accepts; others log a console error
 const $=s=>document.querySelector(s), base='https://github.com/elonext-tech/AI-LABS/blob/main/';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const kinds={all:'Todos',skills:'Skills',plugins:'Plugins',agents:'Agentes',commands:'Comandos',tools:'Ferramentas',workflows:'Workflows',security:'Segurança'};
@@ -241,7 +242,8 @@ async function execute(){
  let worker;
  const timeout=setTimeout(()=>control.abort(),30000);
  try{
-  if(kind==='chat'&&window.LanguageModel){
+  // Chrome logs an error for languages its Prompt API does not support (Portuguese among them): ask only for listed ones
+  if(kind==='chat'&&window.LanguageModel&&MODEL_LANGS.includes('pt')){
    try{
     const config={expectedInputs:[{type:'text',languages:['pt']}],expectedOutputs:[{type:'text',languages:['pt']}]};
     if(await LanguageModel.availability(config)==='available'){
