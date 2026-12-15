@@ -300,6 +300,9 @@ class Metrics:
         unknown = set(row) - set(self.FIELDS)
         if unknown:
             raise ValueError(f'Unknown metric fields: {sorted(unknown)}')
+        for key in ('success', 'reused'):
+            if row.get(key) is not None and type(row[key]) is not bool:
+                raise ValueError(f'{key} must be a boolean or absent')
         row = {k: row.get(k) for k in self.FIELDS} | dict(at=time.time())
         with self.path.open('a', encoding='utf-8') as f:
             f.write(json.dumps(row, ensure_ascii=False) + '\n')
@@ -318,15 +321,17 @@ class Metrics:
             secs = sorted(r['seconds'] for r in rows if r['seconds'] is not None)
             measured = [r['tokens'] for r in rows if r['tokens'] is not None]
             costs = [r['usd'] for r in rows if r['usd'] is not None]
+            verified = [r['success'] for r in rows if type(r['success']) is bool]
             report[name] = dict(
-                tasks=len(rows), success_rate=round(sum(bool(r['success']) for r in rows)/len(rows), 3),
+                tasks=len(rows), success_measured=len(verified),
+                success_rate=round(sum(verified)/len(verified), 3) if verified else None,
                 seconds_median=secs[len(secs)//2] if secs else None,
                 seconds_p95=secs[min(len(secs)-1, math.ceil(.95*len(secs))-1)] if secs else None,
                 attempts_mean=round(sum(r['attempts'] or 0 for r in rows)/len(rows), 2),
                 chars_mean=round(sum(r['chars'] or 0 for r in rows)/len(rows)),
                 tokens_measured=len(measured), tokens_total=sum(measured) if measured else None,
                 usd_measured=len(costs), usd_total=sum(costs) if costs else None,
-                reused=sum(bool(r['reused']) for r in rows))
+                reused=sum(r['reused'] is True for r in rows))
         return report
 
 
