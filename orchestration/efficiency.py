@@ -47,10 +47,16 @@ def estimate_tokens(text_or_chars):
     return math.ceil(chars/CHARS_PER_TOKEN)
 
 
+CREDENTIALS = re.compile(r'\b(api keys?|chaves? de api|chaves?|keys|secrets?|segredos?|credenciais|credentials?|'
+                         r'tokens? de acesso|access tokens?|vazad[ao]s?|leak(ed)?)\b')
+
+
 def tier_of(p):
     """Complexity tier from an orchestrator plan: questions and reviews are simple,
     a single-department delivery is standard, research, testing, sensitive data,
     broad scope or several departments are complex."""
+    if p.get('credentials'):
+        return 'complex'
     if p['level'] <= 1:
         return 'simple'
     if p['level'] == 2 and not p.get('human_review'):
@@ -62,6 +68,10 @@ def resources(query):
     """Smallest resource envelope for a task. Paid calls stay disabled (usd=0)
     until a person sets a spending limit."""
     p = plan(query)
+    from .orchestrator import normalize
+    if CREDENTIALS.search(normalize(query)) and p['departments']:
+        # Credentials are never routine: full tests and a recorded human review.
+        p = dict(p, credentials=True, human_review=sorted(set(p.get('human_review', [])) | {'credentials'}))
     name = tier_of(p)
     t = TIERS[name]
     # Global ranking, not the per-department picks of plan(): it contained an
