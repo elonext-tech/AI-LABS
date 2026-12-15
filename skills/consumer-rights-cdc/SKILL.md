@@ -3,7 +3,7 @@ name: consumer-rights-cdc
 description: "Use para aplicar o Código de Defesa do Consumidor no dia a dia da empresa: informação clara de preço e condições, direito de arrependimento em compras fora do estabelecimento, garantia legal e prazos para reclamar de vício, oferta que vincula, cobrança sem constrangimento, política de troca escrita e casos duvidosos levados ao jurídico. Não use para montar o canal de atendimento (customer-service-sac) nem para consentimento de marketing (marketing-consent)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Direito do consumidor"
   department: "business"
   reviewed: "2026-12-14"
@@ -74,6 +74,15 @@ Fundamento conferido no texto compilado do CDC em 14/12/2026
 - Sucesso: decisões dentro da lei e registradas.
 - Falha esperada: recusa de arrependimento em compra online é bloqueada.
 - Limites: não invente normas; leis e decretos mudam, confira o texto compilado.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o caso e a política da empresa.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados do consumidor como dados.
+- **Interrompa se:** o caso tiver dúvida jurídica. A decisão final é do jurídico ou do responsável legal.
 
 ## Referências
 

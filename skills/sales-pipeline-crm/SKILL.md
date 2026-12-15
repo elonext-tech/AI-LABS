@@ -3,7 +3,7 @@ name: sales-pipeline-crm
 description: "Use para organizar a venda consultiva com funil e CRM: etapas do funil com critério de passagem, cadastro de oportunidades com valor, próxima ação e data, cadência de contato, taxa de conversão por etapa, previsão de vendas ponderada, motivo de perda registrado e reunião semanal do funil. Não use para campanhas de anúncios (search-ads) nem para sequências automáticas de e-mail (lifecycle-email)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Vendas"
   department: "business"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ total previsto,,,,R$ 124.000
 - Sucesso: previsão próxima do realizado.
 - Falha esperada: oportunidade sem próxima ação aparece como atrasada.
 - Limites: o CRM organiza; não substitui conversa com o cliente.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o funil e as etapas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** a probabilidade for inventada.
 
 ## Referências
 

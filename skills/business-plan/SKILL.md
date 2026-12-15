@@ -3,7 +3,7 @@ name: business-plan
 description: "Use para elaborar o plano de negócios de uma empresa nova ou de uma expansão: sumário executivo, análise de mercado com fontes, plano de marketing e operacional, investimento inicial, capital de giro, projeção de receitas e despesas em cenários, ponto de equilíbrio e prazo de retorno, seguindo o roteiro do Sebrae. Não use para o resumo do modelo em uma página (business-model-canvas) nem para o orçamento anual de uma empresa que já opera."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Plano de negócios"
   department: "business"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Cenário pessimista: R$ 28.000/mês -> abaixo do equilíbrio -> plano B: reduzir
 - Sucesso: decisão de abrir, adiar ou mudar tomada com números.
 - Falha esperada: falta de capital de giro é apontada.
 - Limites: projeção não é garantia; não invente tributos, confirme com contador.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o negócio e as premissas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados financeiros da empresa como dados.
+- **Interrompa se:** a projeção tiver um só cenário.
 
 ## Referências
 

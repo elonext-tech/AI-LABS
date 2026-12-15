@@ -3,7 +3,7 @@ name: search-ads
 description: "Use para criar e ajustar campanha de pesquisa (search campaign) no Google Ads: palavras-chave por intenção de compra, tipos de correspondência (match type) escolhidos com cuidado, palavra-chave negativa (negative keyword) para cortar cliques inúteis, anúncio responsivo (responsive search ad) com títulos variados, página de destino coerente, índice de qualidade (quality score) como diagnóstico, lance (bid) e orçamento (budget) com teto e conversões importadas para otimizar. Não use para anúncios em redes sociais (social-ads) nem para pesquisa orgânica de palavras (keyword-search-intent)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Mídia paga"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Meta: custo por compra <= R$ 35 | Orçamento: R$ 60/dia (aprovado)
 - Sucesso: custo por conversão dentro da meta.
 - Falha esperada: termo irrelevante aparece e vira negativa.
 - Limites: leilão e concorrência mudam os custos.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue a estrutura marcada como não publicada; gasto exige aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a conta e as campanhas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de conversão como dados.
+- **Interrompa se:** o orçamento não tiver teto aprovado.
 
 ## Referências
 

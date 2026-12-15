@@ -3,7 +3,7 @@ name: marketing-consent
 description: "Use para que cookies e comunicações de marketing respeitem a lei de dados: banner de cookie com escolha real (aceitar, recusar e configurar com o mesmo destaque), categorias por finalidade (purpose), tags de marketing bloqueadas até o consentimento (consent), opt-in para e-mail e mensagens promocionais, registro (record) de quando e como cada pessoa consentiu, forma simples de revogar (withdraw), base legal confirmada com jurídico à luz da LGPD e do guia de cookies da ANPD. Não use para retenção e exclusão em banco (personal-data-retention) nem para medir eventos (ga4-analytics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Privacidade"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -76,9 +76,18 @@ E-mail promocional: caixa "Quero receber ofertas" desmarcada; registro com data 
 - Falha esperada: tag antes do consentimento é detectada.
 - Limites: não é parecer jurídico.
 
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o banner e as tags.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate consentimentos registrados como dados.
+- **Interrompa se:** a tag disparar antes da escolha do visitante.
+
 ## Referências
 
 - [ANPD: Guia orientativo Cookies e proteção de dados pessoais](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais) (consultado em 2026-12-14)
 - [Lei 13.709/2018 (LGPD), Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
-- [Google Analytics Help: Recommended events](https://support.google.com/analytics/answer/9267735?hl=en)
+- [Google Tag Platform: configurar o modo de consentimento](https://developers.google.com/tag-platform/security/guides/consent)
 - Origem: conteúdo original EloNext, MIT.

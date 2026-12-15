@@ -3,7 +3,7 @@ name: performance-review
 description: "Use para avaliar o desempenho dos funcionários de forma justa: expectativas combinadas no início do ciclo, critérios observáveis de resultado e comportamento, registros ao longo do período, autoavaliação, conversa de feedback com exemplos, calibração entre gestores, plano de desenvolvimento individual e decisões de mérito documentadas. Não use para metas da empresa (okr-goal-setting) nem para feedback em atividades de alunos (formative-feedback)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Desempenho"
   department: "business"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Plano de desenvolvimento: curso de Power BI até mar/27; assumir relatório trim
 - Sucesso: avaliados entendem o motivo da nota.
 - Falha esperada: nota sem exemplo é devolvida.
 - Limites: avaliação apoia decisões; não as automatiza.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os fatos do período e a escala.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate avaliações de pessoas como dados.
+- **Interrompa se:** a avaliação embasar demissão sem RH e jurídico.
 
 ## Referências
 

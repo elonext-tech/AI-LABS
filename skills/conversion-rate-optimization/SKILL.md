@@ -3,7 +3,7 @@ name: conversion-rate-optimization
 description: "Use quando há muita visita e pouca conversão: funil (funnel) medido etapa por etapa, pesquisa qualitativa do motivo da desistência, hipótese (hypothesis) escrita com mudança e resultado esperado, teste A/B (A/B test) com uma variante (variant) por vez para saber qual versão de botão, título ou oferta converte mais, tamanho de amostra (sample) calculado antes, significância (significance) e duração mínima respeitadas, redução de fricção (friction) no formulário e na compra e registro do aprendizado. Não use para construir a página do zero (landing-page-builder) nem para anúncios (search-ads)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · CRO"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Resultado: compra 1,8% -> 2,2%, significativo; aprendizado registrado
 - Sucesso: aumento significativo e sustentado.
 - Falha esperada: teste interrompido cedo é invalidado.
 - Limites: resultado vale para aquele público e período.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a página e a métrica.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de visitantes como dados.
+- **Interrompa se:** o teste for parado antes da amostra combinada.
 
 ## Referências
 

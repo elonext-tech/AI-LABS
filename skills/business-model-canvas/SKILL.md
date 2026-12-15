@@ -3,7 +3,7 @@ name: business-model-canvas
 description: "Use para desenhar ou revisar o modelo de negócio em uma página com o Business Model Canvas: segmentos de clientes, proposta de valor, canais, relacionamento, fontes de receita, recursos, atividades e parcerias principais e estrutura de custos, com hipóteses marcadas para testar com clientes reais. Não use para o plano de negócios completo com projeções (business-plan) nem para análise de forças e fraquezas (strategic-planning-swot)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Modelo de negócio"
   department: "business"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Teste: pré-venda com 30 vagas até 20/12; meta 20 assinaturas
 - Sucesso: hipótese principal testada e canvas atualizado.
 - Falha esperada: proposta sem problema concreto é apontada.
 - Limites: o canvas resume o modelo; não substitui números nem contrato social.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o negócio e o segmento.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o canvas for tratado como verdade sem testar hipóteses.
 
 ## Referências
 

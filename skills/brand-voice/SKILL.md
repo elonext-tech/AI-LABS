@@ -3,7 +3,7 @@ name: brand-voice
 description: "Use para que todos escrevam com a mesma voz (voice) da marca (brand) em site, posts, e-mails e respostas: princípios de voz em poucas palavras com exemplo (example) do que fazer e do que evitar (avoid), tom (tone) que muda conforme a situação (venda, erro, suporte, crise), público (audience) e vocabulário, glossário de termos, guia (guide) curto acessível a todos e revisão periódica para manter a consistência (consistency). Não use para textos de interface do produto (ux-writing) nem para o calendário de posts (social-media-calendar)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Marca"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Glossário: "cliente" (não "usuário" em marketing) | "plano Pro" (não "premiu
 - Sucesso: revisão encontra poucos desvios.
 - Falha esperada: texto fora do tom é apontado.
 - Limites: voz não substitui conteúdo útil.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** os textos e o público.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o guia não tiver exemplos de certo e errado.
 
 ## Referências
 

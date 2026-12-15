@@ -3,7 +3,7 @@ name: standard-operating-procedures
 description: "Use para documentar o procedimento operacional padrão (POP) de uma tarefa que precisa sair igual com qualquer pessoa: objetivo, responsável, materiais, passo a passo com verbo no imperativo, pontos críticos e o que fazer quando dá errado, registro de execução, versão com data e aprovação, treinamento e revisão periódica. Não use para mapear o processo inteiro antes de automatizar (process-discovery) nem para documentação técnica de software."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Padronização"
   department: "business"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Responsável: estoquista do turno | Aprovado por: nutricionista
 - Sucesso: erro repetido para de acontecer.
 - Falha esperada: passo ambíguo aparece no teste com novato.
 - Limites: não invente limites técnicos; normas do setor prevalecem.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** a tarefa e quem a executa.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o limite técnico não for confirmado.
 
 ## Referências
 

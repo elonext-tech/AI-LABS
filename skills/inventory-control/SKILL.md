@@ -3,7 +3,7 @@ name: inventory-control
 description: "Use para controlar o estoque de mercadorias e insumos: cadastro com código único, curva ABC por valor, estoque mínimo e ponto de pedido calculados com consumo médio e prazo do fornecedor, entradas e saídas registradas na hora, inventário rotativo, primeiro que vence primeiro que sai e giro e cobertura acompanhados. Não use para o fluxo de cotação e compra (purchasing-procurement) nem para estoque de recursos de nuvem."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Estoque"
   department: "business"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Inventário rotativo (dez): sistema 352, físico 340 -> ajuste -12, motivo: avar
 - Sucesso: menos rupturas e menos itens vencidos.
 - Falha esperada: diferença de inventário sem motivo é bloqueada.
 - Limites: regras fiscais de estoque são do contador.
+
+## Capacidades e verificação
+
+- **Com terminal:** calcule ponto de pedido e curva ABC numa planilha ou script com os dados reais.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** os itens e as movimentações.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o ajuste de inventário não tiver motivo.
 
 ## Referências
 

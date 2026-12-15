@@ -3,7 +3,7 @@ name: keyword-search-intent
 description: "Use para descobrir o que as pessoas pesquisam antes de escrever ou ajustar uma página: lista de palavra-chave (keyword) a partir de clientes e do Keyword Planner, intenção (intent) de busca (informar, comparar, comprar, chegar a um lugar), volume e concorrência (competition) como faixas, termos de cauda longa (long tail), agrupamento de termos por página e conferência do resultado da busca (search result) real antes de decidir. Não use para problemas de indexação (technical-seo) nem para o plano editorial do trimestre (content-strategy)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · SEO"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -73,6 +73,15 @@ Não use para indexação (`technical-seo`) nem para o plano editorial (`content
 - Sucesso: página recebe buscas do grupo planejado.
 - Falha esperada: grupo com duas páginas é apontado.
 - Limites: volumes são estimativas e mudam.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** o tema e as páginas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** duas páginas disputarem o mesmo grupo.
 
 ## Referências
 

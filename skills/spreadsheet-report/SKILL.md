@@ -3,10 +3,10 @@ name: spreadsheet-report
 description: "Use para montar relatórios em planilhas e CSV a partir de dados brutos: unidade, período e fuso, chave exclusiva e duplicados, política de nulos, tipos e formato brasileiro, agregações conferidas por cálculo independente, fórmulas em vez de valores colados, trilha de transformação e gráficos legíveis. Não use para extrair dados de PDFs (pdf-ocr)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Dados · relatórios em planilhas"
   department: "data"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Relatórios em planilhas
 
@@ -75,6 +75,15 @@ Não encaminha para outras skills; recebe dados extraídos e entrega o relatóri
 - Sucesso: o total do relatório é igual ao cálculo independente após a regra de duplicados.
 - Falha esperada: a linha duplicada é contada e removida conforme a regra.
 - Limites: planilhas muito grandes pedem banco de dados ou ferramenta analítica.
+
+## Capacidades e verificação
+
+- **Com terminal:** gere a planilha com pandas e openpyxl e confira os totais.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** os dados e o formato do relatório.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** células vindas do usuário puderem injetar fórmula.
 
 ## Referências
 

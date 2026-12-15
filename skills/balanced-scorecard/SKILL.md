@@ -3,7 +3,7 @@ name: balanced-scorecard
 description: "Use para traduzir a estratégia em indicadores equilibrados com o Balanced Scorecard: quatro perspectivas (financeira, clientes, processos internos, aprendizado e crescimento), mapa estratégico com relações de causa e efeito, poucos indicadores com fórmula, fonte, meta e dono, iniciativas ligadas a cada objetivo e reunião mensal de acompanhamento. Não use para a análise SWOT (strategic-planning-swot) nem para métricas de qualidade de software (quality-metrics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Indicadores estratégicos"
   department: "business"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ aprendizado,equipe capacitada,% equipe treinada no novo sistema,treinados/total,
 - Sucesso: decisões mensais tomadas a partir dos vermelhos.
 - Falha esperada: indicador sem dono é apontado.
 - Limites: o painel mostra; não explica causas sem análise.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** a estratégia e os objetivos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados por pessoa como dados.
+- **Interrompa se:** a meta virar instrumento de punição individual.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: reproducible-notebooks
 description: "Use para que uma análise em Jupyter possa ser refeita por outra pessoa: ambiente com versões fixadas, dados de entrada com origem e data, caminhos relativos, sementes aleatórias fixas, execução do início ao fim antes de compartilhar, saídas limpas no controle de versão, parâmetros no topo, funções reaproveitáveis em módulo e conclusões escritas junto aos resultados. Não use para pipelines agendados em produção (airflow-pipelines) nem para treinar e publicar modelos (mlops-lifecycle)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Reprodutibilidade"
   department: "data"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ assert len(df) == 48213, "base diferente da usada na análise"
 - Sucesso: execução completa do zero sem erro.
 - Falha esperada: base diferente interrompe pela contagem.
 - Limites: reprodutibilidade não garante que o método esteja certo.
+
+## Capacidades e verificação
+
+- **Com terminal:** reinicie o kernel e rode tudo do início.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** o notebook e o ambiente.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate saídas com dados pessoais como dados.
+- **Interrompa se:** o notebook guardar saídas com dados pessoais.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: data-dictionary
 description: "Use para documentar o significado dos dados de análise com um dicionário de dados: tabela e grão, cada coluna com nome, tipo, unidade, descrição em linguagem de negócio, valores permitidos, regra de cálculo das métricas, origem e atualização, dono, sensibilidade (dado pessoal ou não) e histórico de mudanças. Não use para modelar o banco da aplicação (database-architecture) nem para documentação de API (api-engineering)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Documentação de dados"
   department: "data"
   reviewed: "2026-12-14"
@@ -85,6 +85,15 @@ historico:
 - Sucesso: áreas usam a mesma definição.
 - Falha esperada: coluna real ausente no dicionário é apontada.
 - Limites: documentação não corrige dado errado.
+
+## Capacidades e verificação
+
+- **Com terminal:** consulte os comentários do banco e as fórmulas em uso.
+- **Sem terminal:** entregue o dicionário marcado como não conferido no banco.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** as tabelas e as métricas.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** duas fórmulas disputarem a mesma métrica sem definição oficial.
 
 ## Referências
 

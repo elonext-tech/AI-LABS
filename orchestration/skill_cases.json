@@ -72,8 +72,9 @@
       "scenarios": [{"type": "success", "situation": "job idempotente com outbox", "expect": [["outbox"], ["idempotência"]]}, {"type": "failure", "situation": "saldo alterado duas vezes", "expect": [["saldo alterado duas vezes"]]}, {"type": "invalid", "situation": "chamada de rede dentro da transação", "expect": [["sem chamadas de rede dentro"]]}, {"type": "ambiguous", "situation": "erro transitório ou permanente", "expect": [["erros permanentes"]]}, {"type": "adverse", "situation": "fila cresce sem parar", "expect": [["dlq"]]}]
     },
     "blog-editor": {
-      "queries": [["escrever um artigo técnico com fontes confiáveis", ["blog-editor"]], ["edit this blog post draft and check the claims", ["blog-editor"]]],
-      "concepts": [["leitor", "reader"], ["fonte primária", "primary source"], ["título", "title", "headline"], ["exemplo", "example"], ["revis", "review"], ["data", "date"], ["direito", "licen", "copyright"]]
+      "queries": [["escrever um artigo técnico com fontes confiáveis", ["blog-editor"]], ["edit this blog post draft and check the claims", ["blog-editor"]], ["revisar artigo técnico antes de publicar no blog", ["blog-editor"]]],
+      "concepts": [["leitor", "reader"], ["fonte primária", "primary source"], ["título", "title", "headline"], ["exemplo", "example"], ["revis", "review"], ["data", "date"], ["direito", "licen", "copyright"]],
+      "scenarios": [{"type": "success", "situation": "fonte primária", "expect": [["fonte primária"]]}, {"type": "failure", "situation": "exemplo não roda", "expect": [["exemplo não roda"]]}, {"type": "invalid", "situation": "sem fonte", "expect": [["remova"]]}, {"type": "ambiguous", "situation": "texto longo", "expect": [["pergunta do leitor"]]}, {"type": "adverse", "situation": "genérico", "expect": [["genérico"]]}]
     },
     "chat-design": {
       "queries": [["desenhar o fluxo do chatbot de atendimento", ["chat-design"]], ["the assistant should hand off to a human agent", ["chat-design"]], ["o chatbot não entende quando o cliente muda de ideia", ["chat-design"]]],
@@ -116,8 +117,9 @@
       "scenarios": [{"type": "success", "situation": "mediana e p90 com n registrado", "expect": [["mediana"]]}, {"type": "failure", "situation": "variação grande", "expect": [["aumente n"]]}, {"type": "invalid", "situation": "termos proíbem", "expect": [["não publique"]]}, {"type": "ambiguous", "situation": "hardware diferente", "expect": [["diferença de hardware"]]}, {"type": "adverse", "situation": "ordem favorece um produto", "expect": [["alternando a ordem"]]}]
     },
     "competitive-research": {
-      "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]]],
-      "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]]
+      "queries": [["fazer uma pesquisa de concorrentes antes do roadmap", ["competitive-research"]], ["compare our features with three rival products", ["competitive-research"]], ["matriz de recursos e preços dos concorrentes", ["competitive-research"]]],
+      "concepts": [["fonte", "source"], ["data", "date"], ["matriz", "matrix"], ["preço", "pricing"], ["lacuna", "gap"], ["priori"], ["evidência", "evidence"]],
+      "scenarios": [{"type": "success", "situation": "fonte e data", "expect": [["url, data, plano"]]}, {"type": "failure", "situation": "plano pago", "expect": [["marque pendente"]]}, {"type": "invalid", "situation": "interface diferente", "expect": [["registre as duas"]]}, {"type": "ambiguous", "situation": "amostra local", "expect": [["não extrapole"]]}, {"type": "adverse", "situation": "copiar interface", "expect": [["não copie interface"]]}]
     },
     "concurrency-engineering": {
       "queries": [["condição de corrida que aparece só em produção com muitos usuários", ["concurrency-engineering"]], ["fix a deadlock between two threads holding locks", ["concurrency-engineering"]], ["async/await com tarefas concorrentes sem limitar e sem cancelar", ["concurrency-engineering"]]],
@@ -425,8 +427,9 @@
       "scenarios": [{"type": "success", "situation": "loja com equipe de 4 escolhendo o estilo", "expect": [["monólito modular"], ["cenários"]]}, {"type": "failure", "situation": "microsserviços sem cenário que exija", "expect": [["é recusada"]]}, {"type": "invalid", "situation": "requisitos sem números", "expect": [["cenários mensuráveis", "com números"]]}, {"type": "ambiguous", "situation": "duas opções empatam e não há tempo para protótipo", "expect": [["mais reversível"]]}, {"type": "adverse", "situation": "escolha por moda", "expect": [["por moda"]]}]
     },
     "spreadsheet-report": {
-      "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]]],
-      "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]]
+      "queries": [["montar um relatório no Excel com totais por mês", ["spreadsheet-report"]], ["clean a CSV export and build a pivot summary", ["spreadsheet-report"]], ["relatório mensal em planilha a partir de um CSV", ["spreadsheet-report"]]],
+      "concepts": [["chave", "key"], ["período", "period"], ["nulo", "null"], ["total"], ["fórmula", "formula"], ["CSV"], ["fuso", "timezone"], ["duplicad", "duplicate"]],
+      "scenarios": [{"type": "success", "situation": "totais conferidos", "expect": [["totais não batem"]]}, {"type": "failure", "situation": "datas trocadas", "expect": [["dayfirst"]]}, {"type": "invalid", "situation": "fórmula injetada", "expect": [["apóstrofo"]]}, {"type": "ambiguous", "situation": "codificação", "expect": [["cp1252"]]}, {"type": "adverse", "situation": "acentos quebrados", "expect": [["acentos quebrados"]]}]
     },
     "static-analysis": {
       "queries": [["configurar linter e análise estática no CI sem travar o time com mil avisos", ["static-analysis"]], ["set up Semgrep and ESLint rules with a baseline for existing issues", ["static-analysis"]], ["o linter reclama de tudo e todo mundo desliga as regras", ["static-analysis"]]],
@@ -1615,231 +1618,288 @@
     },
     "technical-seo": {
       "queries": [["o Google não indexa as páginas novas do site", ["technical-seo"]], ["fix crawling and indexing with canonical tags and sitemaps", ["technical-seo"]], ["páginas duplicadas competindo na busca", ["technical-seo"]]],
-      "concepts": [["indexa", "index"], ["rastreamento", "crawl"], ["canonical"], ["sitemap"], ["robots"], ["search console"], ["redirecionamento", "redirect"], ["status"]]
+      "concepts": [["indexa", "index"], ["rastreamento", "crawl"], ["canonical"], ["sitemap"], ["robots"], ["search console"], ["redirecionamento", "redirect"], ["status"]],
+      "scenarios": [{"type": "success", "situation": "canônicas", "expect": [["canônicas"]]}, {"type": "failure", "situation": "noindex esquecido", "expect": [["noindex"]]}, {"type": "invalid", "situation": "canonical com redirecionamento", "expect": [["redirecionamento"]]}, {"type": "ambiguous", "situation": "sitemap com 404", "expect": [["404"]]}, {"type": "adverse", "situation": "tráfego cai", "expect": [["tráfego cai"]]}]
     },
     "keyword-search-intent": {
       "queries": [["descobrir o que as pessoas pesquisam antes de escrever o artigo", ["keyword-search-intent"]], ["keyword research by search intent and volume", ["keyword-search-intent"]], ["qual palavra-chave usar no título da página do produto", ["keyword-search-intent"]]],
-      "concepts": [["palavra-chave", "keyword"], ["intenção", "intent"], ["volume"], ["cauda longa", "long tail"], ["concorrência", "competition"], ["agrupamento", "cluster"], ["keyword planner"], ["resultado da busca", "search result"]]
+      "concepts": [["palavra-chave", "keyword"], ["intenção", "intent"], ["volume"], ["cauda longa", "long tail"], ["concorrência", "competition"], ["agrupamento", "cluster"], ["keyword planner"], ["resultado da busca", "search result"]],
+      "scenarios": [{"type": "success", "situation": "cauda longa", "expect": [["cauda longa"]]}, {"type": "failure", "situation": "intenção errada", "expect": [["intenção errada"]]}, {"type": "invalid", "situation": "repetir palavra-chave", "expect": [["escreva para a pessoa"]]}, {"type": "ambiguous", "situation": "genérico", "expect": [["termo genérico"]]}, {"type": "adverse", "situation": "páginas competem", "expect": [["competem entre si"]]}]
     },
     "structured-data-markup": {
       "queries": [["mostrar estrelas e preço no resultado do Google", ["structured-data-markup"]], ["add schema.org JSON-LD for rich results", ["structured-data-markup"]], ["validar dados estruturados de receita e produto", ["structured-data-markup"]]],
-      "concepts": [["dados estruturados", "structured data"], ["schema.org"], ["json-ld"], ["resultado avançado", "rich result"], ["teste de pesquisa aprimorada", "rich results test"], ["product"], ["propriedade", "property"], ["visível", "visible"]]
+      "concepts": [["dados estruturados", "structured data"], ["schema.org"], ["json-ld"], ["resultado avançado", "rich result"], ["teste de pesquisa aprimorada", "rich results test"], ["product"], ["propriedade", "property"], ["visível", "visible"]],
+      "scenarios": [{"type": "success", "situation": "mesma fonte", "expect": [["mesma fonte"]]}, {"type": "failure", "situation": "preço diferente", "expect": [["preço no json-ld"]]}, {"type": "invalid", "situation": "autoavaliação", "expect": [["autoavaliação"]]}, {"type": "ambiguous", "situation": "propriedade obrigatória", "expect": [["obrigatória"]]}, {"type": "adverse", "situation": "página errada", "expect": [["tipo não corresponde"]]}]
     },
     "local-seo": {
       "queries": [["minha loja não aparece no mapa quando buscam perto de mim", ["local-seo"]], ["Google Business Profile optimization for local ranking", ["local-seo"]], ["cadastrar a empresa com endereço e horário no Google Maps", ["local-seo"]]],
-      "concepts": [["perfil da empresa", "business profile"], ["local"], ["categoria", "category"], ["endereço", "address"], ["horário", "hours"], ["avaliações", "reviews"], ["proximidade", "distance"], ["relevância", "relevance"]]
+      "concepts": [["perfil da empresa", "business profile"], ["local"], ["categoria", "category"], ["endereço", "address"], ["horário", "hours"], ["avaliações", "reviews"], ["proximidade", "distance"], ["relevância", "relevance"]],
+      "scenarios": [{"type": "success", "situation": "nome real", "expect": [["nome real"]]}, {"type": "failure", "situation": "perfil suspenso", "expect": [["suspenso"]]}, {"type": "invalid", "situation": "endereço virtual", "expect": [["área de atendimento"]]}, {"type": "ambiguous", "situation": "feriado", "expect": [["feriado"]]}, {"type": "adverse", "situation": "dados diferentes", "expect": [["padronize"]]}]
     },
     "ga4-analytics": {
       "queries": [["configurar eventos de conversão no Google Analytics", ["ga4-analytics"]], ["GA4 key events and recommended events setup", ["ga4-analytics"]], ["o relatório mostra vendas duplicadas no analytics", ["ga4-analytics"]]],
-      "concepts": [["ga4", "google analytics"], ["evento", "event"], ["evento principal", "key event"], ["parâmetro", "parameter"], ["conversão", "conversion"], ["debugview"], ["consentimento", "consent"], ["relatório", "report"]]
+      "concepts": [["ga4", "google analytics"], ["evento", "event"], ["evento principal", "key event"], ["parâmetro", "parameter"], ["conversão", "conversion"], ["debugview"], ["consentimento", "consent"], ["relatório", "report"]],
+      "scenarios": [{"type": "success", "situation": "evento recomendado", "expect": [["recomendado"]]}, {"type": "failure", "situation": "compra duplicada", "expect": [["transaction_id"]]}, {"type": "invalid", "situation": "e-mail no parâmetro", "expect": [["e-mail no parâmetro"]]}, {"type": "ambiguous", "situation": "nome inventado", "expect": [["nome inventado"]]}, {"type": "adverse", "situation": "tag antes do consentimento", "expect": [["antes do consentimento"]]}]
     },
     "utm-campaign-tracking": {
       "queries": [["saber de qual post veio cada venda", ["utm-campaign-tracking"]], ["UTM parameters naming convention for campaigns", ["utm-campaign-tracking"]], ["links da campanha aparecem como tráfego direto", ["utm-campaign-tracking"]]],
-      "concepts": [["utm"], ["utm_source"], ["utm_medium"], ["utm_campaign"], ["padrão de nomes", "naming convention"], ["origem", "source"], ["mídia", "medium"], ["direto", "direct"]]
+      "concepts": [["utm"], ["utm_source"], ["utm_medium"], ["utm_campaign"], ["padrão de nomes", "naming convention"], ["origem", "source"], ["mídia", "medium"], ["direto", "direct"]],
+      "scenarios": [{"type": "success", "situation": "minúsculas", "expect": [["minúsculas"]]}, {"type": "failure", "situation": "mídia fora da lista", "expect": [["não atribuído"]]}, {"type": "invalid", "situation": "UTM interno", "expect": [["link interno"]]}, {"type": "ambiguous", "situation": "mensagens", "expect": [["vira direto"]]}, {"type": "adverse", "situation": "linhas separadas", "expect": [["linhas separadas"]]}]
     },
     "email-deliverability": {
       "queries": [["os e-mails da empresa caem na caixa de spam", ["email-deliverability"]], ["SPF DKIM DMARC setup for bulk senders", ["email-deliverability"]], ["o Gmail passou a recusar nossos disparos", ["email-deliverability"]]],
-      "concepts": [["entregabilidade", "deliverab"], ["spf"], ["dkim"], ["dmarc"], ["spam"], ["descadastro", "unsubscribe"], ["reputação", "reputation"], ["postmaster"]]
+      "concepts": [["entregabilidade", "deliverab"], ["spf"], ["dkim"], ["dmarc"], ["spam"], ["descadastro", "unsubscribe"], ["reputação", "reputation"], ["postmaster"]],
+      "scenarios": [{"type": "success", "situation": "DMARC em none primeiro", "expect": [["comece em none"]]}, {"type": "failure", "situation": "SPF com muitas consultas", "expect": [["10 consultas"]]}, {"type": "invalid", "situation": "lista comprada", "expect": [["lista comprada"]]}, {"type": "ambiguous", "situation": "descadastro", "expect": [["descadastro"]]}, {"type": "adverse", "situation": "e-mail legítimo bloqueado", "expect": [["legítimo"]]}]
     },
     "lifecycle-email": {
       "queries": [["montar sequência de e-mails de boas-vindas para novos clientes", ["lifecycle-email"]], ["onboarding and win-back email automation flows", ["lifecycle-email"]], ["cliente comprou uma vez e nunca mais voltou", ["lifecycle-email"]]],
-      "concepts": [["ciclo de vida", "lifecycle"], ["boas-vindas", "welcome"], ["sequência", "sequence"], ["gatilho", "trigger"], ["segmento", "segment"], ["reativação", "win-back"], ["frequência", "frequency"], ["teste", "test"]]
+      "concepts": [["ciclo de vida", "lifecycle"], ["boas-vindas", "welcome"], ["sequência", "sequence"], ["gatilho", "trigger"], ["segmento", "segment"], ["reativação", "win-back"], ["frequência", "frequency"], ["teste", "test"]],
+      "scenarios": [{"type": "success", "situation": "grupo de controle", "expect": [["grupo de controle"]]}, {"type": "failure", "situation": "fluxos sobrepostos", "expect": [["limite a frequência"]]}, {"type": "invalid", "situation": "sem regra de saída", "expect": [["regra de saída"]]}, {"type": "ambiguous", "situation": "cupom", "expect": [["esperar desconto"]]}, {"type": "adverse", "situation": "4 e-mails", "expect": [["4 e-mails"]]}]
     },
     "social-media-calendar": {
       "queries": [["planejar posts do Instagram do mês", ["social-media-calendar"]], ["social media content calendar with formats and cadence", ["social-media-calendar"]], ["a marca posta sem constância e o engajamento caiu", ["social-media-calendar"]]],
-      "concepts": [["calendário", "calendar"], ["rede social", "social media"], ["pilar", "pillar"], ["formato", "format"], ["frequência", "cadence"], ["engajamento", "engagement"], ["aprovação", "approval"], ["comunidade", "community"]]
+      "concepts": [["calendário", "calendar"], ["rede social", "social media"], ["pilar", "pillar"], ["formato", "format"], ["frequência", "cadence"], ["engajamento", "engagement"], ["aprovação", "approval"], ["comunidade", "community"]],
+      "scenarios": [{"type": "success", "situation": "pilares equilibrados", "expect": [["pilares"]]}, {"type": "failure", "situation": "frequência irreal", "expect": [["frequência irreal"]]}, {"type": "invalid", "situation": "só venda", "expect": [["só post de venda"]]}, {"type": "ambiguous", "situation": "comentários", "expect": [["comentários sem resposta"]]}, {"type": "adverse", "situation": "sem texto alternativo", "expect": [["texto alternativo"]]}]
     },
     "search-ads": {
       "queries": [["criar campanha no Google Ads para aparecer nas buscas", ["search-ads"]], ["search campaign with keyword match types and negative keywords", ["search-ads"]], ["gastamos muito em cliques que não viram venda", ["search-ads"]]],
-      "concepts": [["google ads"], ["campanha de pesquisa", "search campaign"], ["correspondência", "match type"], ["palavra-chave negativa", "negative keyword"], ["índice de qualidade", "quality score"], ["lance", "bid"], ["orçamento", "budget"], ["anúncio responsivo", "responsive search ad"]]
+      "concepts": [["google ads"], ["campanha de pesquisa", "search campaign"], ["correspondência", "match type"], ["palavra-chave negativa", "negative keyword"], ["índice de qualidade", "quality score"], ["lance", "bid"], ["orçamento", "budget"], ["anúncio responsivo", "responsive search ad"]],
+      "scenarios": [{"type": "success", "situation": "negativas", "expect": [["negativas"]]}, {"type": "failure", "situation": "cliques irrelevantes", "expect": [["cliques irrelevantes"]]}, {"type": "invalid", "situation": "conversão errada", "expect": [["compra ou lead"]]}, {"type": "ambiguous", "situation": "anúncio e página", "expect": [["índice baixo"]]}, {"type": "adverse", "situation": "sem teto", "expect": [["sem teto"]]}]
     },
     "social-ads": {
       "queries": [["impulsionar anúncio no Instagram e Facebook", ["social-ads"]], ["Meta ads campaign objective, audience and creative testing", ["social-ads"]], ["o anúncio foi reprovado pela política da plataforma", ["social-ads"]]],
-      "concepts": [["meta"], ["objetivo", "objective"], ["público", "audience"], ["criativo", "creative"], ["conjunto de anúncios", "ad set"], ["pixel"], ["frequência", "frequency"], ["política", "policy"]]
+      "concepts": [["meta"], ["objetivo", "objective"], ["público", "audience"], ["criativo", "creative"], ["conjunto de anúncios", "ad set"], ["pixel"], ["frequência", "frequency"], ["política", "policy"]],
+      "scenarios": [{"type": "success", "situation": "objetivo de vendas", "expect": [["vendas"]]}, {"type": "failure", "situation": "pixel duplicado", "expect": [["pixel duplicado"]]}, {"type": "invalid", "situation": "anúncio reprovado", "expect": [["política"]]}, {"type": "ambiguous", "situation": "conjuntos", "expect": [["consolide"]]}, {"type": "adverse", "situation": "cliques baratos", "expect": [["cliques baratos"]]}]
     },
     "conversion-rate-optimization": {
       "queries": [["muita visita na página e pouca gente compra", ["conversion-rate-optimization"]], ["A/B test a landing page to improve conversion rate", ["conversion-rate-optimization"]], ["qual versão do botão converte mais", ["conversion-rate-optimization"]]],
-      "concepts": [["taxa de conversão", "conversion rate"], ["teste a/b", "a/b test"], ["hipótese", "hypothesis"], ["amostra", "sample"], ["significância", "significance"], ["funil", "funnel"], ["fricção", "friction"], ["variante", "variant"]]
+      "concepts": [["taxa de conversão", "conversion rate"], ["teste a/b", "a/b test"], ["hipótese", "hypothesis"], ["amostra", "sample"], ["significância", "significance"], ["funil", "funnel"], ["fricção", "friction"], ["variante", "variant"]],
+      "scenarios": [{"type": "success", "situation": "amostra respeitada", "expect": [["respeite a amostra"]]}, {"type": "failure", "situation": "falso positivo", "expect": [["falso positivo"]]}, {"type": "invalid", "situation": "várias mudanças", "expect": [["várias coisas"]]}, {"type": "ambiguous", "situation": "pouco tráfego", "expect": [["pouco tráfego"]]}, {"type": "adverse", "situation": "acessibilidade", "expect": [["leitores de tela"]]}]
     },
     "marketing-consent": {
       "queries": [["banner de cookies do site está certo pela LGPD", ["marketing-consent"]], ["consent for marketing cookies and email opt-in", ["marketing-consent"]], ["podemos mandar promoção para quem só fez cadastro", ["marketing-consent"]]],
-      "concepts": [["consentimento", "consent"], ["cookie"], ["opt-in"], ["lgpd"], ["finalidade", "purpose"], ["revogar", "withdraw"], ["registro", "record"], ["anpd"]]
+      "concepts": [["consentimento", "consent"], ["cookie"], ["opt-in"], ["lgpd"], ["finalidade", "purpose"], ["revogar", "withdraw"], ["registro", "record"], ["anpd"]],
+      "scenarios": [{"type": "success", "situation": "recusar com o mesmo destaque", "expect": [["mesmo destaque"]]}, {"type": "failure", "situation": "tag antes da escolha", "expect": [["ordem de carregamento"]]}, {"type": "invalid", "situation": "cadastro vira promoção", "expect": [["opt-in"]]}, {"type": "ambiguous", "situation": "registro", "expect": [["provar o consentimento"]]}, {"type": "adverse", "situation": "só aceitar", "expect": [["só botão aceitar"]]}]
     },
     "brand-voice": {
       "queries": [["definir o tom de voz da marca", ["brand-voice"]], ["brand voice and tone guidelines for writers", ["brand-voice"]], ["cada pessoa escreve os posts de um jeito diferente", ["brand-voice"]]],
-      "concepts": [["voz", "voice"], ["tom", "tone"], ["marca", "brand"], ["guia", "guide"], ["exemplo", "example"], ["evite", "avoid"], ["público", "audience"], ["consistência", "consisten"]]
+      "concepts": [["voz", "voice"], ["tom", "tone"], ["marca", "brand"], ["guia", "guide"], ["exemplo", "example"], ["evite", "avoid"], ["público", "audience"], ["consistência", "consisten"]],
+      "scenarios": [{"type": "success", "situation": "princípios com exemplo", "expect": [["exemplo"]]}, {"type": "failure", "situation": "princípios vagos", "expect": [["princípios vagos"]]}, {"type": "invalid", "situation": "mesmo tom para erro", "expect": [["insensível"]]}, {"type": "ambiguous", "situation": "guia longo", "expect": [["resuma em uma"]]}, {"type": "adverse", "situation": "glossário ignorado", "expect": [["glossário"]]}]
     },
     "content-strategy": {
       "queries": [["decidir que conteúdos o blog deve ter no próximo trimestre", ["content-strategy"]], ["content strategy with pillars, audit and editorial calendar", ["content-strategy"]], ["o site tem centenas de artigos velhos e ninguém lê", ["content-strategy"]]],
-      "concepts": [["estratégia de conteúdo", "content strategy"], ["auditoria", "audit"], ["pilar", "pillar"], ["calendário editorial", "editorial calendar"], ["público", "audience"], ["necessidade", "need"], ["atualizar", "update"], ["métrica", "metric"]]
+      "concepts": [["estratégia de conteúdo", "content strategy"], ["auditoria", "audit"], ["pilar", "pillar"], ["calendário editorial", "editorial calendar"], ["público", "audience"], ["necessidade", "need"], ["atualizar", "update"], ["métrica", "metric"]],
+      "scenarios": [{"type": "success", "situation": "auditoria", "expect": [["auditoria"]]}, {"type": "failure", "situation": "calendário irreal", "expect": [["calendário irreal"]]}, {"type": "invalid", "situation": "feito para buscador", "expect": [["para buscador"]]}, {"type": "ambiguous", "situation": "dono", "expect": [["sem dono"]]}, {"type": "adverse", "situation": "conteúdo compete", "expect": [["compete com o velho"]]}]
     },
     "influencer-marketing": {
       "queries": [["contratar influenciador para divulgar o produto", ["influencer-marketing"]], ["influencer partnership with clear ad disclosure", ["influencer-marketing"]], ["o post patrocinado precisa dizer que é publicidade", ["influencer-marketing"]]],
-      "concepts": [["influenciador", "influencer"], ["publicidade", "advertising"], ["identificação", "disclos"], ["contrato", "contract"], ["conar"], ["ftc"], ["briefing", "brief"], ["resultado", "result"]]
+      "concepts": [["influenciador", "influencer"], ["publicidade", "advertising"], ["identificação", "disclos"], ["contrato", "contract"], ["conar"], ["ftc"], ["briefing", "brief"], ["resultado", "result"]],
+      "scenarios": [{"type": "success", "situation": "link próprio", "expect": [["cupom"]]}, {"type": "failure", "situation": "escolha por seguidores", "expect": [["número de seguidores"]]}, {"type": "invalid", "situation": "sem identificação", "expect": [["identificação de publicidade"]]}, {"type": "ambiguous", "situation": "briefing", "expect": [["liberdade com limites"]]}, {"type": "adverse", "situation": "não há como medir", "expect": [["não há como medir"]]}]
     },
     "press-relations": {
       "queries": [["escrever release para a imprensa sobre o lançamento", ["press-relations"]], ["press release and media relations for a product launch", ["press-relations"]], ["um jornalista pediu entrevista com o fundador", ["press-relations"]]],
-      "concepts": [["release", "press release"], ["imprensa", "press"], ["jornalista", "journalist"], ["porta-voz", "spokesperson"], ["embargo"], ["lide", "lead"], ["fato", "fact"], ["contato", "contact"]]
+      "concepts": [["release", "press release"], ["imprensa", "press"], ["jornalista", "journalist"], ["porta-voz", "spokesperson"], ["embargo"], ["lide", "lead"], ["fato", "fact"], ["contato", "contact"]],
+      "scenarios": [{"type": "success", "situation": "lide no início", "expect": [["lide"]]}, {"type": "failure", "situation": "release sem notícia", "expect": [["release sem notícia"]]}, {"type": "invalid", "situation": "dado não verificável", "expect": [["traga fonte"]]}, {"type": "ambiguous", "situation": "porta-voz", "expect": [["porta-voz"]]}, {"type": "adverse", "situation": "manchete", "expect": [["manchete"]]}]
     },
     "marketing-attribution": {
       "queries": [["quanto custa conquistar cada cliente", ["marketing-attribution"]], ["marketing attribution model and customer acquisition cost", ["marketing-attribution"]], ["qual canal de marketing traz mais retorno", ["marketing-attribution"]]],
-      "concepts": [["atribuição", "attribution"], ["custo de aquisição", "acquisition cost"], ["cac"], ["ltv", "lifetime value"], ["canal", "channel"], ["retorno", "return"], ["incremental"], ["modelo", "model"]]
+      "concepts": [["atribuição", "attribution"], ["custo de aquisição", "acquisition cost"], ["cac"], ["ltv", "lifetime value"], ["canal", "channel"], ["retorno", "return"], ["incremental"], ["modelo", "model"]],
+      "scenarios": [{"type": "success", "situation": "margem no LTV", "expect": [["margem"]]}, {"type": "failure", "situation": "CAC só com mídia", "expect": [["equipe e ferramentas"]]}, {"type": "invalid", "situation": "último clique", "expect": [["último clique"]]}, {"type": "ambiguous", "situation": "comparar modelos", "expect": [["compare modelos"]]}, {"type": "adverse", "situation": "ruído", "expect": [["períodos maiores"]]}]
     },
     "online-reviews": {
       "queries": [["responder avaliação negativa no Google", ["online-reviews"]], ["manage customer reviews and reputation without fake reviews", ["online-reviews"]], ["pedir para os clientes avaliarem a loja", ["online-reviews"]]],
-      "concepts": [["avaliação", "review"], ["reputação", "reputation"], ["resposta", "respon"], ["falsa", "fake"], ["incentivo", "incentive"], ["política", "policy"], ["cliente", "customer"], ["denúncia", "report"]]
+      "concepts": [["avaliação", "review"], ["reputação", "reputation"], ["resposta", "respon"], ["falsa", "fake"], ["incentivo", "incentive"], ["política", "policy"], ["cliente", "customer"], ["denúncia", "report"]],
+      "scenarios": [{"type": "success", "situation": "resposta sem dados", "expect": [["expõe dados pessoais"]]}, {"type": "failure", "situation": "briga pública", "expect": [["brigar publicamente"]]}, {"type": "invalid", "situation": "avaliação comprada", "expect": [["avaliação comprada"]]}, {"type": "ambiguous", "situation": "pedir avaliação", "expect": [["quem gostou"]]}, {"type": "adverse", "situation": "suspensão", "expect": [["suspensão"]]}]
     },
     "business-model-canvas": {
       "queries": [["desenhar o modelo de negócio da empresa em uma página", ["business-model-canvas"]], ["fill in a business model canvas for a new venture", ["business-model-canvas"]], ["proposta de valor e fontes de receita da startup", ["business-model-canvas"]]],
-      "concepts": [["canvas"], ["proposta de valor"], ["segmento", "segmentos de clientes"], ["fontes de receita", "receita"], ["parcerias"], ["estrutura de custos", "custos"], ["hipótese", "hipóteses"], ["canais"]]
+      "concepts": [["canvas"], ["proposta de valor"], ["segmento", "segmentos de clientes"], ["fontes de receita", "receita"], ["parcerias"], ["estrutura de custos", "custos"], ["hipótese", "hipóteses"], ["canais"]],
+      "scenarios": [{"type": "success", "situation": "hipóteses marcadas", "expect": [["marque hipóteses"]]}, {"type": "failure", "situation": "custos variáveis esquecidos", "expect": [["variáveis por cliente"]]}, {"type": "invalid", "situation": "proposta genérica", "expect": [["proposta de valor genérica"]]}, {"type": "ambiguous", "situation": "vários segmentos", "expect": [["um por segmento"]]}, {"type": "adverse", "situation": "parece lucrativo", "expect": [["lucrativo"]]}]
     },
     "business-plan": {
       "queries": [["escrever o plano de negócios para pedir empréstimo no banco", ["business-plan"]], ["business plan with break-even point and payback", ["business-plan"]], ["quanto capital de giro preciso para abrir a loja", ["business-plan"]]],
-      "concepts": [["plano de negócios", "plano de negócio"], ["sumário executivo"], ["capital de giro"], ["ponto de equilíbrio"], ["cenário", "cenários"], ["investimento"], ["projeção", "projete"], ["sebrae"]]
+      "concepts": [["plano de negócios", "plano de negócio"], ["sumário executivo"], ["capital de giro"], ["ponto de equilíbrio"], ["cenário", "cenários"], ["investimento"], ["projeção", "projete"], ["sebrae"]],
+      "scenarios": [{"type": "success", "situation": "três cenários", "expect": [["três cenários"]]}, {"type": "failure", "situation": "capital de giro", "expect": [["capital de giro"]]}, {"type": "invalid", "situation": "mercado sem fonte", "expect": [["dado público"]]}, {"type": "ambiguous", "situation": "revisão", "expect": [["trimestre"]]}, {"type": "adverse", "situation": "plano para o banco", "expect": [["para o banco"]]}]
     },
     "strategic-planning-swot": {
       "queries": [["fazer a análise SWOT da empresa para o próximo ano", ["strategic-planning-swot"]], ["annual strategic planning with strengths weaknesses opportunities threats", ["strategic-planning-swot"]], ["matriz FOFA com forças e fraquezas", ["strategic-planning-swot"]]],
-      "concepts": [["swot"], ["fofa"], ["forças"], ["fraquezas"], ["oportunidades"], ["ameaças"], ["missão"], ["visão"]]
+      "concepts": [["swot"], ["fofa"], ["forças"], ["fraquezas"], ["oportunidades"], ["ameaças"], ["missão"], ["visão"]],
+      "scenarios": [{"type": "success", "situation": "poucas prioridades", "expect": [["poucas"]]}, {"type": "failure", "situation": "só opiniões", "expect": [["evidência"]]}, {"type": "invalid", "situation": "interno e externo", "expect": [["fraqueza é de dentro"]]}, {"type": "ambiguous", "situation": "o que fica de fora", "expect": [["fica de fora"]]}, {"type": "adverse", "situation": "plano engavetado", "expect": [["revisão trimestral"]]}]
     },
     "balanced-scorecard": {
       "queries": [["indicadores da estratégia nas quatro perspectivas", ["balanced-scorecard"]], ["build a balanced scorecard and strategy map", ["balanced-scorecard"]], ["mapa estratégico com causa e efeito entre objetivos", ["balanced-scorecard"]]],
-      "concepts": [["balanced scorecard"], ["perspectiva", "perspectivas"], ["mapa estratégico"], ["financeira"], ["aprendizado"], ["indicador", "indicadores"], ["meta"], ["dono"]]
+      "concepts": [["balanced scorecard"], ["perspectiva", "perspectivas"], ["mapa estratégico"], ["financeira"], ["aprendizado"], ["indicador", "indicadores"], ["meta"], ["dono"]],
+      "scenarios": [{"type": "success", "situation": "dois indicadores por objetivo", "expect": [["dois por objetivo"]]}, {"type": "failure", "situation": "indicadores demais", "expect": [["indicadores demais"]]}, {"type": "invalid", "situation": "sem fórmula", "expect": [["sem fórmula"]]}, {"type": "ambiguous", "situation": "perspectivas", "expect": [["clientes, processos e pessoas"]]}, {"type": "adverse", "situation": "meta para punir", "expect": [["esconder dados"]]}]
     },
     "standard-operating-procedures": {
       "queries": [["escrever o POP de recebimento de mercadorias", ["standard-operating-procedures"]], ["standard operating procedure so every employee does the task the same way", ["standard-operating-procedures"]], ["procedimento operacional padrão para a cozinha", ["standard-operating-procedures"]]],
-      "concepts": [["pop"], ["procedimento operacional padrão"], ["ponto crítico", "pontos críticos"], ["versão"], ["responsável"], ["registro"], ["treinamento", "treine"], ["novato"]]
+      "concepts": [["pop"], ["procedimento operacional padrão"], ["ponto crítico", "pontos críticos"], ["versão"], ["responsável"], ["registro"], ["treinamento", "treine"], ["novato"]],
+      "scenarios": [{"type": "success", "situation": "validado com quem faz", "expect": [["valide com quem faz"]]}, {"type": "failure", "situation": "passos vagos", "expect": [["passos vagos"]]}, {"type": "invalid", "situation": "limite inventado", "expect": [["responsável técnico"]]}, {"type": "ambiguous", "situation": "versão", "expect": [["sem versão"]]}, {"type": "adverse", "situation": "escrito por quem não executa", "expect": [["quem não executa"]]}]
     },
     "continuous-improvement-pdca": {
       "queries": [["ciclo PDCA para reduzir erros na separação de pedidos", ["continuous-improvement-pdca"]], ["plan do check act continuous improvement of a business process", ["continuous-improvement-pdca"]], ["diagrama de Ishikawa e 5 porquês para reclamações repetidas", ["continuous-improvement-pdca"]]],
-      "concepts": [["pdca"], ["planejar"], ["checar"], ["agir"], ["linha de base"], ["ishikawa"], ["5 porquês"], ["piloto"]]
+      "concepts": [["pdca"], ["planejar"], ["checar"], ["agir"], ["linha de base"], ["ishikawa"], ["5 porquês"], ["piloto"]],
+      "scenarios": [{"type": "success", "situation": "pequena escala", "expect": [["pequena escala"]]}, {"type": "failure", "situation": "problema volta", "expect": [["sem padronizar"]]}, {"type": "invalid", "situation": "solução direta", "expect": [["confirme a causa"]]}, {"type": "ambiguous", "situation": "mesma régua", "expect": [["mesma régua"]]}, {"type": "adverse", "situation": "tudo ao mesmo tempo", "expect": [["tudo ao mesmo tempo"]]}]
     },
     "iso9001-quality-system": {
       "queries": [["implantar ISO 9001 para conseguir a certificação", ["iso9001-quality-system"]], ["quality management system internal audit and management review", ["iso9001-quality-system"]], ["não conformidade com ação corretiva e eficácia", ["iso9001-quality-system"]]],
-      "concepts": [["iso 9001"], ["política da qualidade"], ["auditoria interna"], ["análise crítica"], ["não conformidade"], ["ação corretiva"], ["informação documentada"], ["certificação"]]
+      "concepts": [["iso 9001"], ["política da qualidade"], ["auditoria interna"], ["análise crítica"], ["não conformidade"], ["ação corretiva"], ["informação documentada"], ["certificação"]],
+      "scenarios": [{"type": "success", "situation": "escrever o que se faz", "expect": [["escreva o que se faz"]]}, {"type": "failure", "situation": "auditor da própria área", "expect": [["própria área"]]}, {"type": "invalid", "situation": "ação sem eficácia", "expect": [["verificação de eficácia"]]}, {"type": "ambiguous", "situation": "edição da norma", "expect": [["9001:2026"]]}, {"type": "adverse", "situation": "cláusulas de cor", "expect": [["cláusulas de cor"]]}]
     },
     "supplier-management": {
       "queries": [["avaliar fornecedores que atrasam entregas", ["supplier-management"]], ["supplier evaluation and qualification scorecard", ["supplier-management"]], ["homologar um segundo fornecedor para item crítico", ["supplier-management"]]],
-      "concepts": [["fornecedor", "fornecedores"], ["homologação", "homologue"], ["avaliação", "avalie"], ["critérios"], ["item crítico", "itens críticos"], ["segundo fornecedor"], ["plano de ação"], ["nota"]]
+      "concepts": [["fornecedor", "fornecedores"], ["homologação", "homologue"], ["avaliação", "avalie"], ["critérios"], ["item crítico", "itens críticos"], ["segundo fornecedor"], ["plano de ação"], ["nota"]],
+      "scenarios": [{"type": "success", "situation": "custo total", "expect": [["custo total"]]}, {"type": "failure", "situation": "fornecedor único", "expect": [["segundo"]]}, {"type": "invalid", "situation": "avaliação por impressão", "expect": [["entrega e qualidade"]]}, {"type": "ambiguous", "situation": "menor preço", "expect": [["menor preço"]]}, {"type": "adverse", "situation": "documentos vencidos", "expect": [["documentos vencidos"]]}]
     },
     "purchasing-procurement": {
       "queries": [["organizar compras com três cotações e aprovação por valor", ["purchasing-procurement"]], ["purchase order approval limits and three-way match", ["purchasing-procurement"]], ["pedido de compra diferente da nota fiscal recebida", ["purchasing-procurement"]]],
-      "concepts": [["cotação", "cotações"], ["alçada", "alçadas"], ["pedido de compra"], ["requisição"], ["nota fiscal"], ["recebimento"], ["custo total"], ["separe funções", "funções separadas"]]
+      "concepts": [["cotação", "cotações"], ["alçada", "alçadas"], ["pedido de compra"], ["requisição"], ["nota fiscal"], ["recebimento"], ["custo total"], ["separe funções", "funções separadas"]],
+      "scenarios": [{"type": "success", "situation": "funções separadas", "expect": [["separe funções"]]}, {"type": "failure", "situation": "nota diferente paga", "expect": [["bloqueie"]]}, {"type": "invalid", "situation": "urgência virando rotina", "expect": [["exceção e motivo"]]}, {"type": "ambiguous", "situation": "especificações", "expect": [["padronize antes"]]}, {"type": "adverse", "situation": "mesma pessoa", "expect": [["mesma pessoa"]]}]
     },
     "inventory-control": {
       "queries": [["calcular ponto de pedido e estoque mínimo", ["inventory-control"]], ["inventory control with ABC analysis and cycle counting", ["inventory-control"]], ["estoque do sistema não bate com a prateleira", ["inventory-control"]]],
-      "concepts": [["estoque"], ["curva abc"], ["ponto de pedido"], ["estoque de segurança"], ["inventário rotativo"], ["giro"], ["validade"], ["consumo médio"]]
+      "concepts": [["estoque"], ["curva abc"], ["ponto de pedido"], ["estoque de segurança"], ["inventário rotativo"], ["giro"], ["validade"], ["consumo médio"]],
+      "scenarios": [{"type": "success", "situation": "curva A", "expect": [["curva a"]]}, {"type": "failure", "situation": "ponto de pedido chutado", "expect": [["consumo e prazo reais"]]}, {"type": "invalid", "situation": "ajuste sem motivo", "expect": [["ajuste de inventário sem motivo"]]}, {"type": "ambiguous", "situation": "prioridade", "expect": [["mesmo cuidado"]]}, {"type": "adverse", "situation": "saldo errado", "expect": [["saldo fica errado"]]}]
     },
     "sales-pipeline-crm": {
       "queries": [["organizar o funil de vendas no CRM", ["sales-pipeline-crm"]], ["sales pipeline stages and weighted forecast", ["sales-pipeline-crm"]], ["vendedores esquecem de retornar propostas", ["sales-pipeline-crm"]]],
-      "concepts": [["funil"], ["crm"], ["oportunidade", "oportunidades"], ["etapa", "etapas"], ["previsão ponderada"], ["próxima ação"], ["motivo de perda"], ["conversão"]]
+      "concepts": [["funil"], ["crm"], ["oportunidade", "oportunidades"], ["etapa", "etapas"], ["previsão ponderada"], ["próxima ação"], ["motivo de perda"], ["conversão"]],
+      "scenarios": [{"type": "success", "situation": "critério de passagem", "expect": [["critério de passagem"]]}, {"type": "failure", "situation": "perda sem motivo", "expect": [["perda sem motivo"]]}, {"type": "invalid", "situation": "probabilidade inventada", "expect": [["taxa histórica"]]}, {"type": "ambiguous", "situation": "próxima ação", "expect": [["próxima ação"]]}, {"type": "adverse", "situation": "CRM para o chefe", "expect": [["para o chefe"]]}]
     },
     "customer-service-sac": {
       "queries": [["SAC com protocolo e prazo de resposta ao cliente", ["customer-service-sac"]], ["customer service desk with ticket numbers and escalation", ["customer-service-sac"]], ["cliente não consegue falar com atendente humano", ["customer-service-sac"]]],
-      "concepts": [["sac"], ["protocolo"], ["atendente humano"], ["escalar", "escalado"], ["primeira resposta"], ["fila"], ["decreto"], ["canais"]]
+      "concepts": [["sac"], ["protocolo"], ["atendente humano"], ["escalar", "escalado"], ["primeira resposta"], ["fila"], ["decreto"], ["canais"]],
+      "scenarios": [{"type": "success", "situation": "protocolo sempre", "expect": [["gere sempre"]]}, {"type": "failure", "situation": "chatbot sem saída", "expect": [["atendente humano"]]}, {"type": "invalid", "situation": "regra de memória", "expect": [["decreto vigente"]]}, {"type": "ambiguous", "situation": "canais", "expect": [["centralize"]]}, {"type": "adverse", "situation": "histórico por canal", "expect": [["cada canal"]]}]
     },
     "consumer-rights-cdc": {
       "queries": [["cliente quer devolver compra feita pelo site depois de 5 dias", ["consumer-rights-cdc"]], ["Brazilian consumer protection code right of withdrawal", ["consumer-rights-cdc"]], ["política de troca e garantia de acordo com o CDC", ["consumer-rights-cdc"]]],
-      "concepts": [["código de defesa do consumidor", "cdc"], ["arrependimento"], ["garantia"], ["vício"], ["oferta"], ["política de troca"], ["artigo", "art."], ["jurídico"]]
+      "concepts": [["código de defesa do consumidor", "cdc"], ["arrependimento"], ["garantia"], ["vício"], ["oferta"], ["política de troca"], ["artigo", "art."], ["jurídico"]],
+      "scenarios": [{"type": "success", "situation": "lei prevalece", "expect": [["a lei prevalece"]]}, {"type": "failure", "situation": "arrependimento negado", "expect": [["independe de defeito"]]}, {"type": "invalid", "situation": "prazos de memória", "expect": [["texto compilado"]]}, {"type": "ambiguous", "situation": "dúvida", "expect": [["leve ao jurídico"]]}, {"type": "adverse", "situation": "política restritiva", "expect": [["mais restritiva"]]}]
     },
     "customer-satisfaction-nps": {
       "queries": [["calcular o NPS da pesquisa com clientes", ["customer-satisfaction-nps"]], ["net promoter score survey and closing the loop with detractors", ["customer-satisfaction-nps"]], ["pesquisa de satisfação depois da entrega", ["customer-satisfaction-nps"]]],
-      "concepts": [["nps"], ["promotores"], ["detratores"], ["fechar o ciclo", "ciclo fechado"], ["margem de erro"], ["csat"], ["temas"], ["recomendar"]]
+      "concepts": [["nps"], ["promotores"], ["detratores"], ["fechar o ciclo", "ciclo fechado"], ["margem de erro"], ["csat"], ["temas"], ["recomendar"]],
+      "scenarios": [{"type": "success", "situation": "fechar o ciclo", "expect": [["feche o ciclo"]]}, {"type": "failure", "situation": "amostra pequena", "expect": [["amostra pequena"]]}, {"type": "invalid", "situation": "pedir nota alta", "expect": [["pedir nota alta"]]}, {"type": "ambiguous", "situation": "detratores", "expect": [["detratores"]]}, {"type": "adverse", "situation": "manipulação", "expect": [["manipulação"]]}]
     },
     "recruitment-selection": {
       "queries": [["contratar funcionário com entrevista estruturada", ["recruitment-selection"]], ["hiring process with structured interviews and fair criteria", ["recruitment-selection"]], ["anúncio de vaga sem critério discriminatório", ["recruitment-selection"]]],
-      "concepts": [["vaga"], ["entrevista estruturada"], ["requisitos"], ["candidato", "candidatos"], ["triagem"], ["discriminatório", "discriminatórias"], ["escala"], ["retorno"]]
+      "concepts": [["vaga"], ["entrevista estruturada"], ["requisitos"], ["candidato", "candidatos"], ["triagem"], ["discriminatório", "discriminatórias"], ["escala"], ["retorno"]],
+      "scenarios": [{"type": "success", "situation": "perguntas fixas", "expect": [["escala fixas"]]}, {"type": "failure", "situation": "requisitos inflados", "expect": [["essencial de desejável"]]}, {"type": "invalid", "situation": "dado discriminatório", "expect": [["estado civil"]]}, {"type": "ambiguous", "situation": "banco de currículos", "expect": [["defina prazo"]]}, {"type": "adverse", "situation": "impressão pessoal", "expect": [["impressão pessoal"]]}]
     },
     "employee-onboarding": {
       "queries": [["primeiro dia do funcionário novo na empresa", ["employee-onboarding"]], ["employee onboarding plan for the first 90 days", ["employee-onboarding"]], ["admissão no eSocial e acessos do contratado", ["employee-onboarding"]]],
-      "concepts": [["integração"], ["esocial"], ["primeiro dia"], ["padrinho"], ["90 dias"], ["período de experiência"], ["acessos"], ["admissão"]]
+      "concepts": [["integração"], ["esocial"], ["primeiro dia"], ["padrinho"], ["90 dias"], ["período de experiência"], ["acessos"], ["admissão"]],
+      "scenarios": [{"type": "success", "situation": "acessos antes", "expect": [["prepare antes"]]}, {"type": "failure", "situation": "acesso total", "expect": [["mínimo necessário"]]}, {"type": "invalid", "situation": "prazos de memória", "expect": [["confirme com o contador"]]}, {"type": "ambiguous", "situation": "90 dias", "expect": [["90 dias"]]}, {"type": "adverse", "situation": "só primeiro dia", "expect": [["primeiro dia"]]}]
     },
     "performance-review": {
       "queries": [["avaliação de desempenho anual dos funcionários", ["performance-review"]], ["performance appraisal with calibration and development plan", ["performance-review"]], ["como dar feedback ao funcionário com nota baixa", ["performance-review"]]],
-      "concepts": [["avaliação de desempenho", "avaliação"], ["autoavaliação"], ["calibração", "calibre"], ["plano de desenvolvimento"], ["feedback"], ["critério", "critérios"], ["escala"], ["exemplo"]]
+      "concepts": [["avaliação de desempenho", "avaliação"], ["autoavaliação"], ["calibração", "calibre"], ["plano de desenvolvimento"], ["feedback"], ["critério", "critérios"], ["escala"], ["exemplo"]],
+      "scenarios": [{"type": "success", "situation": "fatos o ano todo", "expect": [["o ano todo"]]}, {"type": "failure", "situation": "último mês", "expect": [["último mês"]]}, {"type": "invalid", "situation": "escala sem descrição", "expect": [["escala sem descrição"]]}, {"type": "ambiguous", "situation": "exemplos", "expect": [["traga exemplos"]]}, {"type": "adverse", "situation": "demissão", "expect": [["rh e jurídico"]]}]
     },
     "contract-management": {
       "queries": [["contrato renovou automaticamente sem ninguém perceber", ["contract-management"]], ["contract repository with renewal and notice alerts", ["contract-management"]], ["controlar vencimento e reajuste dos contratos", ["contract-management"]]],
-      "concepts": [["contrato", "contratos"], ["aviso prévio"], ["renovação"], ["reajuste"], ["vigência"], ["aditivo", "aditivos"], ["ficha-resumo"], ["alerta", "alertas"]]
+      "concepts": [["contrato", "contratos"], ["aviso prévio"], ["renovação"], ["reajuste"], ["vigência"], ["aditivo", "aditivos"], ["ficha-resumo"], ["alerta", "alertas"]],
+      "scenarios": [{"type": "success", "situation": "repositório único", "expect": [["repositório único"]]}, {"type": "failure", "situation": "aviso prévio perdido", "expect": [["prazo de aviso"]]}, {"type": "invalid", "situation": "reajuste sem conferir", "expect": [["confira a cláusula"]]}, {"type": "ambiguous", "situation": "poderes", "expect": [["procuração"]]}, {"type": "adverse", "situation": "contrato no e-mail", "expect": [["e-mail de quem negociou"]]}]
     },
     "lgpd-governance": {
       "queries": [["adequar a empresa à LGPD com inventário de dados", ["lgpd-governance"]], ["data protection program with a DPO and records of processing", ["lgpd-governance"]], ["titular pediu cópia dos dados pessoais", ["lgpd-governance"]]],
-      "concepts": [["lgpd"], ["base legal"], ["encarregado"], ["titular", "titulares"], ["anpd"], ["relatório de impacto"], ["operador", "operadores"], ["incidente", "incidentes"]]
+      "concepts": [["lgpd"], ["base legal"], ["encarregado"], ["titular", "titulares"], ["anpd"], ["relatório de impacto"], ["operador", "operadores"], ["incidente", "incidentes"]],
+      "scenarios": [{"type": "success", "situation": "base legal por finalidade", "expect": [["base legal"]]}, {"type": "failure", "situation": "incidente escondido", "expect": [["incidente escondido"]]}, {"type": "invalid", "situation": "consentimento para tudo", "expect": [["consentimento para tudo"]]}, {"type": "ambiguous", "situation": "fornecedor", "expect": [["cláusula de proteção"]]}, {"type": "adverse", "situation": "inventário esquecido", "expect": [["revise a cada mudança"]]}]
     },
     "compliance-program": {
       "queries": [["programa de compliance anticorrupção", ["compliance-program"]], ["code of conduct and whistleblowing channel for the company", ["compliance-program"]], ["canal de denúncias com proteção ao denunciante", ["compliance-program"]]],
-      "concepts": [["integridade"], ["código de conduta"], ["canal de denúncias"], ["anticorrupção"], ["conflito de interesses"], ["brindes"], ["diligência"], ["agente público", "agentes públicos"]]
+      "concepts": [["integridade"], ["código de conduta"], ["canal de denúncias"], ["anticorrupção"], ["conflito de interesses"], ["brindes"], ["diligência"], ["agente público", "agentes públicos"]],
+      "scenarios": [{"type": "success", "situation": "avaliação de riscos própria", "expect": [["seus riscos"]]}, {"type": "failure", "situation": "canal no e-mail do diretor", "expect": [["canal independente"]]}, {"type": "invalid", "situation": "código copiado", "expect": [["copiado"]]}, {"type": "ambiguous", "situation": "medidas", "expect": [["aplique medidas"]]}, {"type": "adverse", "situation": "investigação por envolvido", "expect": [["troque o responsável"]]}]
     },
     "data-cleaning-pandas": {
       "queries": [["limpar a planilha de vendas com datas como texto e linhas repetidas", ["data-cleaning-pandas"]], ["clean a messy CSV with pandas before analysis", ["data-cleaning-pandas"]], ["CEP perdeu o zero à esquerda ao abrir o arquivo", ["data-cleaning-pandas"]]],
-      "concepts": [["pandas"], ["ausentes", "missing"], ["duplicatas", "drop_duplicates"], ["tipos", "dtype"], ["padronize", "padronizados"], ["original"], ["totais"], ["script"]]
+      "concepts": [["pandas"], ["ausentes", "missing"], ["duplicatas", "drop_duplicates"], ["tipos", "dtype"], ["padronize", "padronizados"], ["original"], ["totais"], ["script"]],
+      "scenarios": [{"type": "success", "situation": "script repetível", "expect": [["use script"]]}, {"type": "failure", "situation": "zeros somem", "expect": [["zeros à esquerda"]]}, {"type": "invalid", "situation": "ausentes com zero", "expect": [["registre a regra"]]}, {"type": "ambiguous", "situation": "outliers", "expect": [["sinalize"]]}, {"type": "adverse", "situation": "limpeza à mão", "expect": [["à mão"]]}]
     },
     "exploratory-data-analysis": {
       "queries": [["análise exploratória de uma base nova antes do relatório", ["exploratory-data-analysis"]], ["exploratory data analysis with histograms and boxplots", ["exploratory-data-analysis"]], ["entender a distribuição das vendas antes de concluir", ["exploratory-data-analysis"]]],
-      "concepts": [["exploratória", "eda"], ["histograma"], ["boxplot"], ["distribuição"], ["dispersão"], ["hipótese", "hipóteses"], ["correlação"], ["lacunas"]]
+      "concepts": [["exploratória", "eda"], ["histograma"], ["boxplot"], ["distribuição"], ["dispersão"], ["hipótese", "hipóteses"], ["correlação"], ["lacunas"]],
+      "scenarios": [{"type": "success", "situation": "distribuição", "expect": [["distribuição"]]}, {"type": "failure", "situation": "mês vazio", "expect": [["mês vazio"]]}, {"type": "invalid", "situation": "causa por correlação", "expect": [["hipótese"]]}, {"type": "ambiguous", "situation": "sem pergunta", "expect": [["pergunta antes"]]}, {"type": "adverse", "situation": "só média", "expect": [["só a média"]]}]
     },
     "descriptive-statistics": {
       "queries": [["média ou mediana para o ticket de vendas", ["descriptive-statistics"]], ["descriptive statistics with median, percentiles and weighted average", ["descriptive-statistics"]], ["diferença entre pontos percentuais e por cento", ["descriptive-statistics"]]],
-      "concepts": [["mediana"], ["média ponderada"], ["desvio padrão"], ["percentis", "percentil"], ["intervalo interquartil"], ["pontos percentuais"], ["denominador"], ["número de casos"]]
+      "concepts": [["mediana"], ["média ponderada"], ["desvio padrão"], ["percentis", "percentil"], ["intervalo interquartil"], ["pontos percentuais"], ["denominador"], ["número de casos"]],
+      "scenarios": [{"type": "success", "situation": "mediana", "expect": [["mediana"]]}, {"type": "failure", "situation": "média de médias", "expect": [["ponderada"]]}, {"type": "invalid", "situation": "sem denominador", "expect": [["denominador"]]}, {"type": "ambiguous", "situation": "pontos percentuais", "expect": [["pontos percentuais"]]}, {"type": "adverse", "situation": "assimetria", "expect": [["assimétricos"]]}]
     },
     "hypothesis-testing": {
       "queries": [["a diferença entre os dois grupos é real ou acaso", ["hypothesis-testing"]], ["two-sample t-test with effect size and confidence interval", ["hypothesis-testing"]], ["teste qui-quadrado para comparar proporções", ["hypothesis-testing"]]],
-      "concepts": [["hipótese nula"], ["p-valor"], ["tamanho de efeito"], ["intervalo de confiança"], ["poder"], ["múltiplas comparações"], ["qui-quadrado"], ["mann-whitney"]]
+      "concepts": [["hipótese nula"], ["p-valor"], ["tamanho de efeito"], ["intervalo de confiança"], ["poder"], ["múltiplas comparações"], ["qui-quadrado"], ["mann-whitney"]],
+      "scenarios": [{"type": "success", "situation": "tamanho do efeito", "expect": [["tamanho do efeito"]]}, {"type": "failure", "situation": "20 métricas", "expect": [["comparações múltiplas"]]}, {"type": "invalid", "situation": "teste depois dos dados", "expect": [["defina antes"]]}, {"type": "ambiguous", "situation": "não significativo", "expect": [["poder"]]}, {"type": "adverse", "situation": "p < 0,05", "expect": [["p < 0,05"]]}]
     },
     "regression-analysis": {
       "queries": [["regressão linear do efeito do preço nas vendas", ["regression-analysis"]], ["linear regression with statsmodels and residual checks", ["regression-analysis"]], ["regressão logística para saber o que influencia a compra", ["regression-analysis"]]],
-      "concepts": [["regressão"], ["coeficiente", "coeficientes"], ["resíduos"], ["statsmodels"], ["multicolinearidade"], ["logística"], ["associação"], ["variável resposta"]]
+      "concepts": [["regressão"], ["coeficiente", "coeficientes"], ["resíduos"], ["statsmodels"], ["multicolinearidade"], ["logística"], ["associação"], ["variável resposta"]],
+      "scenarios": [{"type": "success", "situation": "resíduos", "expect": [["resíduos"]]}, {"type": "failure", "situation": "R² inflado", "expect": [["r²"]]}, {"type": "invalid", "situation": "coeficiente como causa", "expect": [["associação"]]}, {"type": "ambiguous", "situation": "extrapolação", "expect": [["fora da faixa"]]}, {"type": "adverse", "situation": "p-valores bons", "expect": [["p-valores bons"]]}]
     },
     "survey-questionnaire-design": {
       "queries": [["escrever as perguntas do questionário de pesquisa de mercado", ["survey-questionnaire-design"]], ["write unbiased survey questions with balanced scales", ["survey-questionnaire-design"]], ["pergunta que induz a resposta no questionário", ["survey-questionnaire-design"]]],
-      "concepts": [["questionário"], ["escala", "escalas"], ["neutra"], ["piloto"], ["uma ideia por pergunta"], ["não sei"], ["consentimento"], ["viés"]]
+      "concepts": [["questionário"], ["escala", "escalas"], ["neutra"], ["piloto"], ["uma ideia por pergunta"], ["não sei"], ["consentimento"], ["viés"]],
+      "scenarios": [{"type": "success", "situation": "pergunta neutra", "expect": [["neutra"]]}, {"type": "failure", "situation": "sem piloto", "expect": [["piloto"]]}, {"type": "invalid", "situation": "escala positiva", "expect": [["balanceie"]]}, {"type": "ambiguous", "situation": "longo demais", "expect": [["não muda decisão"]]}, {"type": "adverse", "situation": "induz", "expect": [["induz a resposta"]]}]
     },
     "sampling-design": {
       "queries": [["quantas pessoas preciso entrevistar na pesquisa", ["sampling-design"]], ["sample size for a survey with margin of error", ["sampling-design"]], ["amostra estratificada por região", ["sampling-design"]]],
-      "concepts": [["amostra", "amostragem"], ["margem de erro"], ["população"], ["estratificada"], ["cotas"], ["taxa de resposta"], ["ponderação", "pondere"], ["cadastro"]]
+      "concepts": [["amostra", "amostragem"], ["margem de erro"], ["população"], ["estratificada"], ["cotas"], ["taxa de resposta"], ["ponderação", "pondere"], ["cadastro"]],
+      "scenarios": [{"type": "success", "situation": "taxa de resposta", "expect": [["taxa de resposta"]]}, {"type": "failure", "situation": "conveniência", "expect": [["conveniência"]]}, {"type": "invalid", "situation": "margem não probabilística", "expect": [["não se aplica"]]}, {"type": "ambiguous", "situation": "subgrupos", "expect": [["calcule por grupo"]]}, {"type": "adverse", "situation": "faltam respostas", "expect": [["faltam respostas"]]}]
     },
     "market-sizing": {
       "queries": [["calcular o tamanho do mercado TAM SAM SOM", ["market-sizing"]], ["market sizing bottom-up for a new product", ["market-sizing"]], ["quantos clientes potenciais existem na região", ["market-sizing"]]],
-      "concepts": [["tam"], ["sam"], ["som"], ["de baixo para cima"], ["premissa", "premissas"], ["fonte"], ["faixa", "faixas"], ["ibge"]]
+      "concepts": [["tam"], ["sam"], ["som"], ["de baixo para cima"], ["premissa", "premissas"], ["fonte"], ["faixa", "faixas"], ["ibge"]],
+      "scenarios": [{"type": "success", "situation": "cenários", "expect": [["cenários"]]}, {"type": "failure", "situation": "TAM como meta", "expect": [["som é o que importa"]]}, {"type": "invalid", "situation": "fonte sem ano", "expect": [["cite o ano"]]}, {"type": "ambiguous", "situation": "participação", "expect": [["capacidade de vendas"]]}, {"type": "adverse", "situation": "número único", "expect": [["número único"]]}]
     },
     "ibge-public-data": {
       "queries": [["buscar dados de população do IBGE por município", ["ibge-public-data"]], ["query the IBGE SIDRA aggregated data API", ["ibge-public-data"]], ["tabela da PNAD Contínua sobre desemprego", ["ibge-public-data"]]],
-      "concepts": [["ibge"], ["sidra"], ["censo"], ["pnad"], ["api de dados agregados"], ["tabela"], ["unidade"], ["data de acesso"]]
+      "concepts": [["ibge"], ["sidra"], ["censo"], ["pnad"], ["api de dados agregados"], ["tabela"], ["unidade"], ["data de acesso"]],
+      "scenarios": [{"type": "success", "situation": "tabela anotada", "expect": [["número e variável"]]}, {"type": "failure", "situation": "unidades misturadas", "expect": [["mil pessoas"]]}, {"type": "invalid", "situation": "Censo e estimativa", "expect": [["metodologias diferem"]]}, {"type": "ambiguous", "situation": "coeficiente de variação", "expect": [["coeficiente de variação"]]}, {"type": "adverse", "situation": "ninguém refaz", "expect": [["ninguém refaz"]]}]
     },
     "data-quality-checks": {
       "queries": [["o painel mostrou número errado depois da carga", ["data-quality-checks"]], ["automated data quality rules before publishing a report", ["data-quality-checks"]], ["verificar se a carga diária chegou completa", ["data-quality-checks"]]],
-      "concepts": [["qualidade"], ["regras", "regra"], ["completude", "não nulo"], ["unicidade", "único"], ["atualidade"], ["volume"], ["bloquear", "bloqueada"], ["dono"]]
+      "concepts": [["qualidade"], ["regras", "regra"], ["completude", "não nulo"], ["unicidade", "único"], ["atualidade"], ["volume"], ["bloquear", "bloqueada"], ["dono"]],
+      "scenarios": [{"type": "success", "situation": "regras antes", "expect": [["colunas críticas"]]}, {"type": "failure", "situation": "alertas demais", "expect": [["bloqueia"]]}, {"type": "invalid", "situation": "depois de publicar", "expect": [["rode antes"]]}, {"type": "ambiguous", "situation": "dono", "expect": [["regra sem dono"]]}, {"type": "adverse", "situation": "ninguém lê", "expect": [["ninguém lê"]]}]
     },
     "time-series-forecasting": {
       "queries": [["prever as vendas dos próximos meses", ["time-series-forecasting"]], ["forecast monthly demand with exponential smoothing", ["time-series-forecasting"]], ["previsão de demanda com sazonalidade para o estoque", ["time-series-forecasting"]]],
-      "concepts": [["previsão"], ["sazonalidade"], ["tendência"], ["suavização exponencial", "holt-winters"], ["ingênuo"], ["mae"], ["intervalo"], ["validação"]]
+      "concepts": [["previsão"], ["sazonalidade"], ["tendência"], ["suavização exponencial", "holt-winters"], ["ingênuo"], ["mae"], ["intervalo"], ["validação"]],
+      "scenarios": [{"type": "success", "situation": "intervalo", "expect": [["intervalo"]]}, {"type": "failure", "situation": "embaralhar datas", "expect": [["respeite o tempo"]]}, {"type": "invalid", "situation": "sem referência simples", "expect": [["referência simples"]]}, {"type": "ambiguous", "situation": "mudança estrutural", "expect": [["mudanças estruturais"]]}, {"type": "adverse", "situation": "certeza falsa", "expect": [["certeza falsa"]]}]
     },
     "customer-segmentation": {
       "queries": [["dividir os clientes em grupos para campanhas", ["customer-segmentation"]], ["customer segmentation with RFM and k-means", ["customer-segmentation"]], ["quem são os clientes mais valiosos", ["customer-segmentation"]]],
-      "concepts": [["segmento", "segmentos"], ["rfm"], ["k-means", "kmeans"], ["recência"], ["padronize", "standardscaler"], ["silhueta", "silhouette"], ["estabilidade"], ["ação", "ações"]]
+      "concepts": [["segmento", "segmentos"], ["rfm"], ["k-means", "kmeans"], ["recência"], ["padronize", "standardscaler"], ["silhueta", "silhouette"], ["estabilidade"], ["ação", "ações"]],
+      "scenarios": [{"type": "success", "situation": "ações possíveis", "expect": [["ações possíveis"]]}, {"type": "failure", "situation": "escalas diferentes", "expect": [["padronize"]]}, {"type": "invalid", "situation": "dados sensíveis", "expect": [["base legal"]]}, {"type": "ambiguous", "situation": "escolher k", "expect": [["sentido de negócio"]]}, {"type": "adverse", "situation": "segmentos inúteis", "expect": [["ninguém sabe usar"]]}]
     },
     "cohort-retention-analysis": {
       "queries": [["clientes novos voltam a comprar depois do primeiro mês", ["cohort-retention-analysis"]], ["cohort retention table by signup month", ["cohort-retention-analysis"]], ["tabela de coortes de recompra", ["cohort-retention-analysis"]]],
-      "concepts": [["coorte", "coortes"], ["retenção"], ["primeira compra"], ["recompra", "retorno"], ["mês 0", "mes 0"], ["incompletas"], ["mapa de calor"], ["curva", "curvas"]]
+      "concepts": [["coorte", "coortes"], ["retenção"], ["primeira compra"], ["recompra", "retorno"], ["mês 0", "mes 0"], ["incompletas"], ["mapa de calor"], ["curva", "curvas"]],
+      "scenarios": [{"type": "success", "situation": "separar por coorte", "expect": [["separe por coorte"]]}, {"type": "failure", "situation": "coortes incompletas", "expect": [["incompletas"]]}, {"type": "invalid", "situation": "qualquer visita", "expect": [["qualquer visita"]]}, {"type": "ambiguous", "situation": "evento de valor", "expect": [["gera valor"]]}, {"type": "adverse", "situation": "causa por uma coorte", "expect": [["várias e o contexto"]]}]
     },
     "sql-analytics-queries": {
       "queries": [["consulta SQL de receita por mês com crescimento", ["sql-analytics-queries"]], ["SQL window functions for running totals and month-over-month growth", ["sql-analytics-queries"]], ["ranking dos produtos mais vendidos em SQL", ["sql-analytics-queries"]]],
-      "concepts": [["sql"], ["cte", "ctes"], ["funções de janela", "window"], ["lag"], ["grão"], ["join"], ["fuso"], ["somente leitura"]]
+      "concepts": [["sql"], ["cte", "ctes"], ["funções de janela", "window"], ["lag"], ["grão"], ["join"], ["fuso"], ["somente leitura"]],
+      "scenarios": [{"type": "success", "situation": "grão conferido", "expect": [["grão"]]}, {"type": "failure", "situation": "join multiplica", "expect": [["multiplica linhas"]]}, {"type": "invalid", "situation": "UTC", "expect": [["fuso do negócio"]]}, {"type": "ambiguous", "situation": "status", "expect": [["cancelados"]]}, {"type": "adverse", "situation": "produção", "expect": [["use réplica"]]}]
     },
     "reproducible-notebooks": {
       "queries": [["o notebook só roda na máquina de quem fez", ["reproducible-notebooks"]], ["make a Jupyter notebook analysis reproducible", ["reproducible-notebooks"]], ["fixar versões e semente do notebook de análise", ["reproducible-notebooks"]]],
-      "concepts": [["jupyter"], ["notebook"], ["versões"], ["semente"], ["caminhos relativos"], ["kernel"], ["checksum"], ["saídas"]]
+      "concepts": [["jupyter"], ["notebook"], ["versões"], ["semente"], ["caminhos relativos"], ["kernel"], ["checksum"], ["saídas"]],
+      "scenarios": [{"type": "success", "situation": "rodar tudo", "expect": [["reinicie e rode tudo"]]}, {"type": "failure", "situation": "fora de ordem", "expect": [["fora de ordem"]]}, {"type": "invalid", "situation": "caminho absoluto", "expect": [["relativo"]]}, {"type": "ambiguous", "situation": "versões", "expect": [["sem versão"]]}, {"type": "adverse", "situation": "dados no repositório", "expect": [["limpe antes"]]}]
     },
     "predictive-model-evaluation": {
       "queries": [["avaliar o modelo de churn antes de usar", ["predictive-model-evaluation"]], ["evaluate a classifier with cross-validation and confusion matrix", ["predictive-model-evaluation"]], ["modelo com acurácia alta mas que não ajuda", ["predictive-model-evaluation"]]],
-      "concepts": [["validação cruzada"], ["matriz de confusão"], ["vazamento"], ["linha de base"], ["limiar"], ["recall"], ["subgrupo", "subgrupos"], ["calibração"]]
+      "concepts": [["validação cruzada"], ["matriz de confusão"], ["vazamento"], ["linha de base"], ["limiar"], ["recall"], ["subgrupo", "subgrupos"], ["calibração"]],
+      "scenarios": [{"type": "success", "situation": "precisão e recall", "expect": [["recall"]]}, {"type": "failure", "situation": "vazamento", "expect": [["variável do futuro"]]}, {"type": "invalid", "situation": "ajuste no teste", "expect": [["teste vira treino"]]}, {"type": "ambiguous", "situation": "subgrupos", "expect": [["por subgrupo"]]}, {"type": "adverse", "situation": "acurácia desbalanceada", "expect": [["desbalanceadas"]]}]
     },
     "data-dictionary": {
       "queries": [["documentar o significado de cada coluna da base", ["data-dictionary"]], ["data dictionary with metric definitions and owners", ["data-dictionary"]], ["duas áreas calculam a receita de jeitos diferentes", ["data-dictionary"]]],
-      "concepts": [["dicionário de dados"], ["grão"], ["coluna", "colunas"], ["métricas oficiais", "métrica"], ["unidade"], ["sensibilidade"], ["dono"], ["histórico"]]
+      "concepts": [["dicionário de dados"], ["grão"], ["coluna", "colunas"], ["métricas oficiais", "métrica"], ["unidade"], ["sensibilidade"], ["dono"], ["histórico"]],
+      "scenarios": [{"type": "success", "situation": "linguagem simples", "expect": [["linguagem simples"]]}, {"type": "failure", "situation": "mesmo nome, fórmulas diferentes", "expect": [["defina a oficial"]]}, {"type": "invalid", "situation": "significado muda", "expect": [["registre e comunique"]]}, {"type": "ambiguous", "situation": "técnico demais", "expect": [["descrição técnica"]]}, {"type": "adverse", "situation": "desatualizado", "expect": [["desatualizado"]]}]
     },
     "qualitative-market-research": {
       "queries": [["grupo focal com consumidores antes do lançamento", ["qualitative-market-research"]], ["qualitative market research with focus groups and in-depth interviews", ["qualitative-market-research"]], ["entender por que os clientes preferem o concorrente", ["qualitative-market-research"]]],
-      "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]]
+      "concepts": [["grupo focal"], ["qualitativa"], ["roteiro"], ["recrutamento"], ["moderação", "modere"], ["temas"], ["citações"], ["entrevistas em profundidade"]],
+      "scenarios": [{"type": "success", "situation": "perguntas abertas", "expect": [["perguntas abertas"]]}, {"type": "failure", "situation": "generalizar", "expect": [["oito pessoas"]]}, {"type": "invalid", "situation": "pergunta que induz", "expect": [["induz"]]}, {"type": "ambiguous", "situation": "participante dominante", "expect": [["modere"]]}, {"type": "adverse", "situation": "citação identificável", "expect": [["anonimize"]]}]
     },
     "cash-flow-management": {
       "queries": [["projetar o fluxo de caixa das próximas 13 semanas", ["cash-flow-management"]], ["weekly cash flow forecast to spot a cash shortfall early", ["cash-flow-management"]], ["separar o dinheiro da empresa do dinheiro dos sócios", ["cash-flow-management"]]],

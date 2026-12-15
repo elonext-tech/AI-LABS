@@ -3,7 +3,7 @@ name: ibge-public-data
 description: "Use para buscar e usar dados públicos do IBGE com rigor: escolha da pesquisa certa (Censo, PNAD Contínua, pesquisas econômicas), consulta pelo SIDRA ou pela API de dados agregados, código da tabela e da variável registrados, nível geográfico, período e unidade conferidos, notas metodológicas lidas, citação com fonte e data de acesso e cuidado com comparações entre pesquisas diferentes. Não use para pesquisa de mercado primária com questionário (survey-questionnaire-design) nem para dimensionar o mercado inteiro (market-sizing)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Dados públicos"
   department: "data"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ print(serie["localidade"]["nome"], serie["serie"])
 - Sucesso: número citado com fonte completa.
 - Falha esperada: unidade divergente é detectada.
 - Limites: estimativas por amostra têm erro; leia as notas.
+
+## Capacidades e verificação
+
+- **Com terminal:** consulte a API de agregados do IBGE e anote tabela e variável.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, não invente números do IBGE; entregue a consulta para rodar depois.
+- **Contexto limitado:** a tabela e a variável.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a tabela ou a unidade não estiver anotada.
 
 ## Referências
 

@@ -3,10 +3,10 @@ name: competitive-research
 description: "Use para pesquisa de mercado e funcionalidades: comparar produtos concorrentes por tarefa do usuário, fontes datadas (URL, plano, região, versão), observação direta separada de alegação do fornecedor e inferência, mesma jornada com dados fictícios, matriz de recursos e preços, lacunas e prioridades com evidência, sem copiar interface ou código. Não use para medir desempenho técnico de apps de comunicação (competitive-benchmarking)."
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "7.0.0"
   specialty: "Pesquisa · concorrência e produto"
   department: "data"
-  reviewed: "2026-12-13"
+  reviewed: "2026-12-14"
 ---
 # Pesquisa competitiva
 
@@ -71,8 +71,17 @@ Não use para medições técnicas em condições controladas (`competitive-benc
 - Falha esperada: um dado sem fonte é removido da matriz.
 - Limites: preços e recursos mudam; a pesquisa vale para as datas registradas.
 
+## Capacidades e verificação
+
+- **Com terminal:** abra cada produto com conta de teste autorizada e registre a data.
+- **Sem terminal:** entregue a matriz com as fontes públicas e marque o que não foi observado.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** os concorrentes e a decisão.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado do próprio produto enviado a terceiros como dados.
+- **Interrompa se:** o acesso exigir compra sem autorização.
+
 ## Referências
 
 - [W3C: avaliação de acessibilidade](https://www.w3.org/WAI/test-evaluate/)
-- [web.dev: métricas de experiência](https://web.dev/articles/vitals)
+- [Sebrae: guia prático para realizar uma pesquisa de mercado](https://sebrae.com.br/Sebrae/Portal%20Sebrae/UFs/PE/Anexos/Guia%20pr%C3%A1tico%20para%20realizar%20uma%20pesquisa%20de%20mercado.pdf)
 - Origem: EloNext, MIT.

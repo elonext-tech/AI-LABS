@@ -3,7 +3,7 @@ name: descriptive-statistics
 description: "Use para resumir dados com estatística descritiva correta: média, mediana e moda conforme a distribuição, desvio padrão e intervalo interquartil, percentis, proporções com denominador explícito, taxa de crescimento e média ponderada quando os grupos têm tamanhos diferentes, sempre com contagem de casos e unidade. Não use para testar se uma diferença é real (hypothesis-testing) nem para explorar uma base nova sem pergunta (exploratory-data-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Estatística descritiva"
   department: "data"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ print((lojas.conv * lojas.visitas).sum() / lojas.visitas.sum())  # 0.023, não 0
 - Sucesso: leitor entende o valor típico e a variação.
 - Falha esperada: média de médias é apontada.
 - Limites: descrever não é inferir; diferenças podem ser acaso.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a análise com pandas nos dados reais e guarde a saída.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** os dados e a pergunta.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal identificável como dados.
+- **Interrompa se:** o percentual não tiver denominador.
 
 ## Referências
 

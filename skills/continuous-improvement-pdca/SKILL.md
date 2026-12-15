@@ -3,7 +3,7 @@ name: continuous-improvement-pdca
 description: "Use para melhorar um processo da empresa com o ciclo PDCA (planejar, fazer, checar, agir): problema descrito com dado, meta, causa encontrada com 5 porquês ou diagrama de Ishikawa, mudança testada em pequena escala, resultado comparado com a linha de base, padronização do que funcionou e novo ciclo. Não use para escrever o POP do zero (standard-operating-procedures) nem para causa raiz de falhas de software (root-cause-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Melhoria contínua"
   department: "business"
   reviewed: "2026-12-14"
@@ -77,9 +77,18 @@ Agir: padronizar em todos os corredores; atualizar POP-EXP-02
 - Falha esperada: causa sem dado é devolvida.
 - Limites: PDCA melhora processo; não corrige estratégia errada.
 
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o problema e a medida.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** a solução for escolhida antes de confirmar a causa.
+
 ## Referências
 
 - [ASQ: PDCA Cycle](https://asq.org/quality-resources/pdca-cycle) (consultado em 2026-12-14)
 - [ASQ: Continuous Improvement](https://asq.org/quality-resources/continuous-improvement)
-- [ISO: ISO 9001:2015 How to use it](https://committee.iso.org/files/live/sites/tc176sc2/files/documents/iso_9001-2015_-_how_to_use_it.pdf.pdf)
+- [ISO: ISO 9001:2015 How to use it (edição substituída pela 2026; o ciclo PDCA continua)](https://committee.iso.org/files/live/sites/tc176sc2/files/documents/iso_9001-2015_-_how_to_use_it.pdf.pdf)
 - Origem: conteúdo original EloNext, MIT.

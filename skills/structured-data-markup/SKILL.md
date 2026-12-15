@@ -3,7 +3,7 @@ name: structured-data-markup
 description: "Use para descrever produtos, artigos, receitas, eventos ou empresa com dados estruturados (structured data) do schema.org em JSON-LD: tipo e propriedade (property) obrigatória e recomendada conforme a documentação do Google, dados iguais ao conteúdo visível (visible) na página, validação no teste de pesquisa aprimorada (rich results test), monitoramento no Search Console e sem marcar o que não existe. Não use para indexação e canonical (technical-seo) nem para o perfil da empresa no Maps (local-seo)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · SEO"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -76,6 +76,15 @@ Não use para indexação (`technical-seo`) nem para o perfil no Maps (`local-se
 - Sucesso: aprimoramento válido no Search Console.
 - Falha esperada: preço divergente é detectado.
 - Limites: marcação válida não garante o resultado avançado.
+
+## Capacidades e verificação
+
+- **Com terminal:** valide o JSON-LD com o teste de resultados avançados.
+- **Sem terminal:** entregue o JSON-LD marcado como não validado.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** a página e o tipo.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de produtos como dados.
+- **Interrompa se:** a avaliação marcada for inventada.
 
 ## Referências
 

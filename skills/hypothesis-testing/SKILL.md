@@ -3,7 +3,7 @@ name: hypothesis-testing
 description: "Use para decidir se uma diferença entre grupos é real ou acaso com teste de hipótese: hipóteses e nível de significância definidos antes, teste escolhido pelo tipo de dado (t de Student, Mann-Whitney, qui-quadrado, proporções), premissas conferidas, tamanho de efeito com intervalo de confiança, poder e tamanho de amostra e correção para múltiplas comparações. Não use para planejar e rodar testes A/B de página (conversion-rate-optimization) nem para resumir dados (descriptive-statistics)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Inferência estatística"
   department: "data"
   reviewed: "2026-12-14"
@@ -78,6 +78,15 @@ print(round(r.pvalue, 4), round(diff, 1), [round(x, 1) for x in ci])
 - Sucesso: decisão tomada com efeito e incerteza claros.
 - Falha esperada: teste escolhido depois do resultado é apontado.
 - Limites: dados observacionais não provam causa.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o teste com scipy e guarde a saída.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** o desenho e o teste escolhido antes.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados dos participantes como dados.
+- **Interrompa se:** o teste for escolhido depois de ver os dados.
 
 ## Referências
 

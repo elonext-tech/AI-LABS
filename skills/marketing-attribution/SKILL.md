@@ -3,7 +3,7 @@ name: marketing-attribution
 description: "Use para saber quanto custa conquistar cada cliente e qual canal (channel) traz retorno (return): custo de aquisição (acquisition cost, CAC) com todos os custos, valor do cliente no tempo (LTV, lifetime value) com margem, modelo (model) de atribuição (attribution) escolhido e explicado, comparação entre modelos, testes incrementais (incremental) quando possível e decisão de orçamento com faixas de incerteza. Não use para configurar eventos (ga4-analytics) nem para marcar links (utm-campaign-tracking)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Marketing · Métricas de marketing"
   department: "marketing"
   reviewed: "2026-12-14"
@@ -75,6 +75,15 @@ Teste incremental redes (região sul pausada 3 semanas): queda de 6% nas vendas
 - Sucesso: orçamento move para canais com retorno comprovado.
 - Falha esperada: CAC sem custos de equipe é apontado.
 - Limites: atribuição é estimativa, não verdade.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre o material que a pessoa colar.
+- **Sem terminal:** entregue o texto ou o plano marcado como rascunho para aprovação.
+- **Sem navegação ou API:** sem rede, use as políticas registradas e marque a data; regras de plataforma mudam.
+- **Contexto limitado:** os canais e os custos.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** a decisão usar só uma semana de dados.
 
 ## Referências
 

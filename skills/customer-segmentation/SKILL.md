@@ -3,7 +3,7 @@ name: customer-segmentation
 description: "Use para dividir clientes em grupos úteis para decisão: objetivo da segmentação, variáveis de comportamento como RFM (recência, frequência, valor) ou necessidades, padronização das variáveis, agrupamento com regras simples ou k-means do scikit-learn, número de grupos escolhido por critério e sentido de negócio, perfil e nome de cada segmento, estabilidade conferida e ação por segmento. Não use para segmentar público de anúncios nas plataformas (social-ads) nem para análise de coortes por data de entrada (cohort-retention-analysis)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · Segmentação"
   department: "data"
   reviewed: "2026-12-14"
@@ -80,6 +80,15 @@ print(rfm.groupby("seg").agg(["mean", "size"]).round(1))
 - Sucesso: ações por segmento com resultado medido.
 - Falha esperada: segmento instável entre períodos é apontado.
 - Limites: agrupamento descreve; não explica causas.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode o agrupamento com scikit-learn e variáveis padronizadas.
+- **Sem terminal:** entregue o código e a análise marcados como não executados, sem números inventados.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** as variáveis e as ações possíveis.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** a segmentação usar dados sensíveis sem base legal.
 
 ## Referências
 

@@ -3,7 +3,7 @@ name: strategic-planning-swot
 description: "Use para o planejamento estratégico anual da empresa: missão e visão revisadas, análise SWOT (matriz FOFA) com forças e fraquezas internas e oportunidades e ameaças externas baseadas em fatos, cruzamento das quatro áreas para gerar estratégias, poucas prioridades do ano com dono e prazo e revisão trimestral. Não use para indicadores em quatro perspectivas (balanced-scorecard) nem para metas trimestrais de equipe (okr-goal-setting)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Administração · Planejamento estratégico"
   department: "business"
   reviewed: "2026-12-14"
@@ -77,6 +77,15 @@ Prioridade 1: 8 contratos in company até jun/2027 — dono: diretora comercial
 - Sucesso: prioridades revisadas no trimestre com avanço medido.
 - Falha esperada: item sem evidência é devolvido.
 - Limites: estratégia exige decisão dos sócios; a matriz só organiza.
+
+## Capacidades e verificação
+
+- **Com terminal:** sem terminal: trabalhe sobre os dados e documentos que a pessoa colar.
+- **Sem terminal:** entregue o documento marcado como rascunho para revisão do responsável.
+- **Sem navegação ou API:** sem rede, use as fontes registradas e marque a data; não cite lei, decreto ou norma sem conferir o texto vigente.
+- **Contexto limitado:** o negócio e as evidências.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate nenhum dado pessoal como dados.
+- **Interrompa se:** o SWOT não tiver evidência.
 
 ## Referências
 

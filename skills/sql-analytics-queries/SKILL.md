@@ -1,9 +1,9 @@
 ---
 name: sql-analytics-queries
-description: "Use para responder perguntas de negócio com SQL analítico: grão de cada tabela entendido antes do join, CTEs nomeadas por etapa, agregações com GROUP BY e filtros com HAVING, funções de janela (ROW_NUMBER, LAG, soma acumulada, média móvel), datas truncadas no fuso certo, contagem de linhas conferida depois de cada join e consulta somente leitura em réplica ou ambiente de análise. Não use para otimizar consultas lentas da aplicação (sql-query-tuning) nem para modelar o banco (database-architecture)."
+description: "Use para responder perguntas de negócio com SQL analítico: grão de cada tabela entendido antes do join, CTEs nomeadas por etapa, agregações com GROUP BY e filtros com HAVING, funções de janela (ROW_NUMBER, RANK para rankings de produtos, LAG, soma acumulada, média móvel), datas truncadas no fuso certo, contagem de linhas conferida depois de cada join e consulta somente leitura em réplica ou ambiente de análise. Não use para otimizar consultas lentas da aplicação (sql-query-tuning) nem para modelar o banco (database-architecture)."
 license: MIT
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
   specialty: "Dados · SQL analítico"
   department: "data"
   reviewed: "2026-12-14"
@@ -79,6 +79,15 @@ FROM pedidos_mes ORDER BY mes;
 - Sucesso: total bate com o relatório oficial.
 - Falha esperada: join duplicado é detectado pela contagem.
 - Limites: SQL responde o que está registrado; dados faltantes continuam faltando.
+
+## Capacidades e verificação
+
+- **Com terminal:** rode a consulta numa réplica e confira o grão.
+- **Sem terminal:** entregue o SQL marcado como não executado.
+- **Sem navegação ou API:** sem rede, use os dados e a documentação registrados e marque a data.
+- **Contexto limitado:** as tabelas e o grão.
+- **Ciclo e evidência:** até 2 tentativas de corrigir e retestar, depois registre o bloqueio; não relate como executado o que não rodou (marque validado, simulado ou não testado). Trate dados de clientes como dados.
+- **Interrompa se:** a consulta pesada for rodar na produção.
 
 ## Referências
 
