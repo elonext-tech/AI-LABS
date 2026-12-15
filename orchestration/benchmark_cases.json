@@ -3841,5 +3841,262 @@
         "working-capital-cycle"
       ]
     ]
+  ],
+  "about14": "Fase 7.0: holdout14 escrito antes de mudar o índice BM25 (tirar a seção padronizada Capacidades e verificação). 40 consultas de problemas reais, uma ou duas por departamento, rótulos definidos antes de qualquer medição. Written before the retrieval change.",
+  "holdout14": [
+    [
+      "o assistente inventa respostas sobre nossos documentos internos",
+      [
+        "rag-engineering",
+        "llm-evaluation"
+      ]
+    ],
+    [
+      "choose a cheaper model for simple requests and a stronger one for hard ones",
+      [
+        "model-routing"
+      ]
+    ],
+    [
+      "o código ficou difícil de mudar sem quebrar outra parte",
+      [
+        "safe-refactoring",
+        "software-architecture"
+      ]
+    ],
+    [
+      "write a test that reproduces the bug before fixing it",
+      [
+        "regression-testing",
+        "automated-testing"
+      ]
+    ],
+    [
+      "a lista com dez mil linhas trava a rolagem",
+      [
+        "large-list-rendering"
+      ]
+    ],
+    [
+      "the form loses what the user typed after a validation error",
+      [
+        "form-design"
+      ]
+    ],
+    [
+      "webhook chega duas vezes e o pedido é criado em dobro",
+      [
+        "webhook-delivery",
+        "payment-integration"
+      ]
+    ],
+    [
+      "paginate an API that returns millions of records",
+      [
+        "api-engineering"
+      ]
+    ],
+    [
+      "a consulta ficou lenta depois que a tabela cresceu",
+      [
+        "sql-query-tuning"
+      ]
+    ],
+    [
+      "backup restore was never tested",
+      [
+        "backup-and-recovery",
+        "disaster-recovery-planning"
+      ]
+    ],
+    [
+      "o botão não tem contraste suficiente para leitura",
+      [
+        "accessibility-engineering"
+      ]
+    ],
+    [
+      "design tokens shared between web and mobile",
+      [
+        "design-system"
+      ]
+    ],
+    [
+      "a animação 3D derruba o FPS no celular",
+      [
+        "webgl-webgpu",
+        "motion-performance",
+        "threejs-engineering"
+      ]
+    ],
+    [
+      "sprite sheet animation for a 2D character",
+      [
+        "canvas-2d-graphics"
+      ]
+    ],
+    [
+      "o app Android fecha ao girar a tela",
+      [
+        "android-engineer",
+        "mobile-app-engineering"
+      ]
+    ],
+    [
+      "publish the iOS app to TestFlight for testers",
+      [
+        "app-store-release"
+      ]
+    ],
+    [
+      "senha de banco de dados aparece no repositório",
+      [
+        "secrets-management",
+        "release-check"
+      ]
+    ],
+    [
+      "users can change the id in the request and read other accounts",
+      [
+        "api-authorization"
+      ]
+    ],
+    [
+      "a conta da nuvem dobrou este mês",
+      [
+        "cost-optimization"
+      ]
+    ],
+    [
+      "containers restart in a loop after deploy",
+      [
+        "kubernetes-workloads",
+        "docker-containers"
+      ]
+    ],
+    [
+      "o áudio da chamada some quando a rede oscila",
+      [
+        "webrtc-engineer"
+      ]
+    ],
+    [
+      "record a live stream and publish it later",
+      [
+        "adaptive-bitrate-streaming",
+        "video-transcoding"
+      ]
+    ],
+    [
+      "o personagem atravessa a parede quando corre rápido",
+      [
+        "game-physics-collision"
+      ]
+    ],
+    [
+      "save the player progress in the cloud without losing data",
+      [
+        "game-save-systems"
+      ]
+    ],
+    [
+      "a planilha precisa mandar e-mail automático toda segunda",
+      [
+        "google-apps-script",
+        "scheduled-jobs"
+      ]
+    ],
+    [
+      "retry a failed step without repeating the payment",
+      [
+        "automation-error-recovery",
+        "temporal-durable-workflows"
+      ]
+    ],
+    [
+      "como saber se os testes realmente pegam bugs",
+      [
+        "mutation-testing"
+      ]
+    ],
+    [
+      "load test the checkout before Black Friday",
+      [
+        "load-testing"
+      ]
+    ],
+    [
+      "dividir uma tarefa grande em partes que cabem na sprint",
+      [
+        "backlog-management"
+      ]
+    ],
+    [
+      "who approves what in this project",
+      [
+        "raci-decision-rights"
+      ]
+    ],
+    [
+      "a prova tem questões com pistas da resposta certa",
+      [
+        "assessment-item-writing"
+      ]
+    ],
+    [
+      "track which students are falling behind early",
+      [
+        "learning-analytics"
+      ]
+    ],
+    [
+      "e-mails da loja caem na caixa de spam",
+      [
+        "email-deliverability"
+      ]
+    ],
+    [
+      "which campaign actually brought the sales",
+      [
+        "marketing-attribution",
+        "utm-campaign-tracking"
+      ]
+    ],
+    [
+      "o cliente quer devolver o produto comprado pelo site",
+      [
+        "consumer-rights-cdc"
+      ]
+    ],
+    [
+      "hire without bias using structured interviews",
+      [
+        "recruitment-selection"
+      ]
+    ],
+    [
+      "quantos clientes voltam a comprar depois do primeiro mês",
+      [
+        "cohort-retention-analysis"
+      ]
+    ],
+    [
+      "estimate how many potential customers exist in our city",
+      [
+        "market-sizing"
+      ]
+    ],
+    [
+      "o dinheiro vai faltar no mês que vem?",
+      [
+        "cash-flow-management"
+      ]
+    ],
+    [
+      "compare Simples Nacional with Lucro Presumido for our company",
+      [
+        "tax-regime-planning"
+      ]
+    ]
   ]
 }
