@@ -30,22 +30,99 @@
   },
   "mcp": {
    "result": "passed",
-   "exit": 0,
-   "seconds": 2.8,
+   "platforms": {
+    "Linux": "passed"
+   },
+   "command": "python3 -m tests.runtime_integrations --mcp-only",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux",
+   "seconds": 3.0,
    "tests": null,
-   "command": "python3 -m tests.runtime_integrations --mcp-only"
+   "exit": 0
   },
   "isolation": {
-   "result": "not run",
-   "reason": "missing: docker"
+   "result": "passed",
+   "platforms": {
+    "Linux": "passed"
+   },
+   "command": "python3 -m tests.runtime_integrations",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux",
+   "seconds": 4.5,
+   "tests": null,
+   "exit": 0
   },
   "portal-browser": {
-   "result": "not run",
-   "reason": "missing: chromium, playwright"
+   "result": "passed",
+   "platforms": {
+    "Linux": "passed",
+    "Windows": "passed",
+    "macOS": "passed"
+   },
+   "command": "python3 tests/portal_browser.py",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux, Windows, macOS",
+   "seconds": 52.4,
+   "tests": null,
+   "exit": 0
   },
   "live-models": {
    "result": "not run",
-   "reason": "missing: credentials, budget"
+   "reason": "aguarda autorização do mantenedor: limite de gasto (live_usd) e chaves ELONEXT_CODEX_KEY e ELONEXT_CLAUDE_KEY"
+  },
+  "portal-devices": {
+   "result": "passed",
+   "platforms": {
+    "Linux": "passed"
+   },
+   "command": "python3 tests/portal_devices.py",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux",
+   "seconds": 4.6,
+   "tests": null,
+   "exit": 0
+  },
+  "portal-webkit": {
+   "result": "failed",
+   "platforms": {
+    "Linux": "failed (2 de 5 execuções)",
+    "macOS": "passed"
+   },
+   "command": "PORTAL_BROWSER=webkit python3 tests/portal_browser.py",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux, macOS",
+   "seconds": 54.3,
+   "tests": null,
+   "exit": 0,
+   "reason": "WebKit no Linux (WebKitGTK) recusou de forma intermitente CSS e scripts ao recarregar: a resposta 304 chega sem corpo e a verificação de integridade (SRI) falha. Passou nas 3 execuções no macOS."
+  },
+  "portal-firefox": {
+   "result": "passed",
+   "platforms": {
+    "Linux": "passed",
+    "Windows": "passed",
+    "macOS": "passed"
+   },
+   "command": "PORTAL_BROWSER=firefox python3 tests/portal_browser.py",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux, Windows, macOS",
+   "seconds": 57.7,
+   "tests": null,
+   "exit": 0
+  },
+  "clients": {
+   "result": "passed",
+   "platforms": {
+    "Linux": "passed",
+    "Windows": "passed",
+    "macOS": "passed"
+   },
+   "command": "python3 scripts/clients.py",
+   "evidence": "https://github.com/elonext-tech/AI-LABS/actions/runs/49489072024",
+   "runner": "Linux, Windows, macOS",
+   "seconds": 14.8,
+   "tests": null,
+   "exit": 0
   }
  },
  "date": "2026-12-15",

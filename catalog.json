@@ -1515,7 +1515,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/deployment-engineering/SKILL.md",
-    "sha256": "b7873f97dc7917f7acb59bf8177bc9f7406cfc78656cfc4ed77884c0aa57c9e2",
+    "sha256": "443de3d8e1ed0a55ddd0e77f85c1add95dfa05f314be34489cefa7c19912e2d9",
     "department": "cloud"
   },
   {
@@ -2458,7 +2458,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gsap-motion/SKILL.md",
-    "sha256": "d0259f508584d1b815b6bae9c4efce526a5b99773d4b90334725b1ccaf90cb5e",
+    "sha256": "92132f423c983829d5b584d95e0e887e266933f5f0366724cee13bb1851076fc",
     "department": "graphics"
   },
   {
@@ -3056,7 +3056,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-performance/SKILL.md",
-    "sha256": "4f185f6d9b4276ef776a97fcdad6ebc962f782508011686f91cc88106d1e8780",
+    "sha256": "3c2584bd28fd66355b7a6320ffa89cfc8ccf7a97a2b744257ca70044a37e518b",
     "department": "graphics"
   },
   {
@@ -6552,7 +6552,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/pbr-materials/SKILL.md",
-    "sha256": "1cb22819f2e7a764636dc154231f426f97dc12d7a8e8ecfdc7724408bac26513",
+    "sha256": "3d4783a4cee2441ec3b036379c82afbd9cdd50bffacc59bca1c6765bac62fed1",
     "department": "graphics"
   },
   {
@@ -8709,7 +8709,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": ".github/workflows/check.yml",
-    "sha256": "b06a35f08c45f8cb47493f3826648241ba98f20242d5b0dd615705b38f90005e"
+    "sha256": "ed0d3976cf6afd41d0cca78422b4c21728f5504e299ed981ad43d1f24c247048"
   },
   {
     "name": "workflow-codeql",

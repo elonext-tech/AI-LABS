@@ -3,7 +3,7 @@ name: gsap-motion
 description: "Use para animações com GSAP: timelines com rótulos e sobreposição, reversão e interrupção, Flip para mudanças de layout, ScrollTrigger, gsap.matchMedia para movimento reduzido e breakpoints, gsap.context ou useGSAP para limpeza em React, transform e opacity, e licença Standard No Charge. Não use para efeitos simples que CSS resolve (motion-performance avalia o custo) nem para narrativa de rolagem completa (cinematic-scroll)."
 license: MIT
 metadata:
-  version: "7.0.0"
+  version: "7.0.1"
   specialty: "Animação · GSAP"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -51,6 +51,7 @@ export function entrarSecao(secao) {
 ## Erros e alternativas
 
 - Salto no primeiro quadro: estilos iniciais diferentes entre CSS e `from`; use `gsap.set` ou `fromTo`, e espere fontes quando medidas dependem delas.
+- Estado de CSS ignorado depois da animação: `from` renderiza na hora (`immediateRender`), lê o valor final calculado e deixa o resultado inline, que vence classes e `:hover`; use `fromTo` com valores explícitos ou `clearProps` ao terminar.
 - Animação dupla em React: falta limpeza; use `useGSAP` ou retorne `ctx.revert()`.
 - ScrollTrigger fora de posição: chame `ScrollTrigger.refresh()` após carregar imagens e fontes.
 

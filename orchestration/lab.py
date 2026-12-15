@@ -45,7 +45,18 @@ SUITES = {
     'portal-browser': dict(cmd=[PY, 'tests/portal_browser.py'], needs=['chromium', 'playwright'], timeout=600,
                            serve=8086,
                            what='Portal no Chromium: navegação, busca, teclado e telas pequenas.'),
-    'live-models': dict(cmd=None, needs=['credentials', 'budget'], timeout=0,
+    'portal-firefox': dict(cmd=[PY, 'tests/portal_browser.py'], needs=['playwright', 'browser:firefox'], timeout=600,
+                           serve=8086, env={'PORTAL_BROWSER': 'firefox'},
+                           what='Mesma suíte do portal no Firefox (build do Playwright).'),
+    'portal-webkit': dict(cmd=[PY, 'tests/portal_browser.py'], needs=['playwright', 'browser:webkit'], timeout=600,
+                          serve=8086, env={'PORTAL_BROWSER': 'webkit'},
+                          what='Mesma suíte do portal no WebKit, o motor do Safari (build do Playwright).'),
+    'portal-devices': dict(cmd=[PY, 'tests/portal_devices.py'], needs=['playwright', 'browser:chromium', 'browser:webkit'],
+                           timeout=600, serve=8086,
+                           what='Portal em celulares e tablet emulados (Pixel 7, Galaxy S9+, iPhone 15, iPhone SE, iPad Mini); emulação, não aparelho real.'),
+    'clients': dict(cmd=[PY, 'scripts/clients.py'], needs=['gemini', 'codex'], timeout=900,
+                    what='Carregamento das skills em clientes reais sem credenciais: validador oficial Agent Skills, Gemini CLI e Codex CLI.'),
+    'live-models': dict(cmd=None, needs=['credentials', 'budget'], timeout=1800,
                         what='Ensaio com modelos reais (benchmark --authorize-live-usd). Exige credenciais e orçamento aprovados.'),
 }
 
@@ -66,8 +77,25 @@ def available(need):
         import importlib.util
         return importlib.util.find_spec('playwright') is not None
     if need == 'chromium':
-        return bool(os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'))
-    return False  # credentials and budget are never assumed
+        return bool(os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')) or available('browser:chromium')
+    if need.startswith('browser:'):  # a Playwright browser build installed with `playwright install`
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as pw:
+                return os.path.exists(getattr(pw, need.split(':')[1]).executable_path)
+        except Exception:
+            return False
+    if need in ('gemini', 'codex'):
+        return bool(os.environ.get(need.upper() + '_BIN') or shutil.which(need))
+    if need == 'credentials':  # both CLIs of the benchmark, with keys set by the maintainer
+        from .providers import available as provider
+        return provider('codex') and provider('claude')
+    if need == 'budget':  # explicit spending limit approved by the maintainer
+        try:
+            return float(os.environ.get('ELONEXT_LIVE_USD', '0')) > 0
+        except ValueError:
+            return False
+    return False
 
 
 def status():
@@ -84,12 +112,20 @@ def run(names):
             continue
         start = time.time()
         server = None
+        cmd = spec['cmd'] or [PY, '-m', 'orchestration.benchmark', '--authorize-live-usd', os.environ['ELONEXT_LIVE_USD']]
+        env = dict(os.environ, **spec.get('env', {}))
         if spec.get('serve'):  # local static server for the portal, stopped afterwards
             server = subprocess.Popen([PY, '-m', 'http.server', str(spec['serve']), '--bind', '127.0.0.1'],
                                       cwd=BASE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            time.sleep(1)
+            import urllib.request
+            for _ in range(40):  # wait until the server answers (slow runners need more than 1 s)
+                try:
+                    urllib.request.urlopen(f"http://127.0.0.1:{spec['serve']}/", timeout=2).close()
+                    break
+                except OSError:
+                    time.sleep(0.5)
         try:
-            proc = subprocess.run(spec['cmd'], cwd=BASE, capture_output=True, text=True, timeout=spec['timeout'])
+            proc = subprocess.run(cmd, cwd=BASE, capture_output=True, text=True, timeout=spec['timeout'], env=env)
             text, code = proc.stdout + proc.stderr, proc.returncode
         except subprocess.TimeoutExpired:
             text, code = '', 'timeout'
@@ -100,7 +136,15 @@ def run(names):
         m = re.search(r'Ran (\d+) tests?', text)
         out[name] = dict(result='passed' if code == 0 else 'failed', exit=code,
                          seconds=round(time.time() - start, 1), tests=int(m.group(1)) if m else None,
-                         command=' '.join(c.replace(PY, 'python3') for c in spec['cmd']))
+                         command=' '.join(f'{k}={v}' for k, v in spec.get('env', {}).items()).strip() + (' ' if spec.get('env') else '')
+                         + ' '.join(c.replace(PY, 'python3') for c in cmd))
+        if os.environ.get('GITHUB_RUN_ID'):  # evidence: the public CI run that produced the result
+            out[name]['evidence'] = '{}/{}/actions/runs/{}'.format(os.environ.get('GITHUB_SERVER_URL', 'https://github.com'),
+                                                                 os.environ.get('GITHUB_REPOSITORY', ''), os.environ['GITHUB_RUN_ID'])
+            out[name]['runner'] = os.environ.get('RUNNER_OS', '')
+        if code != 0:  # where the suite stopped, then the end of its output
+            where = [line.strip() for line in text.splitlines() if re.search(r'File ".*tests[/\\\\]', line)]
+            out[name]['tail'] = '\n'.join(where[-3:]) + '\n' + text[-900:]
     return out
 
 
@@ -177,6 +221,7 @@ def main():
     r = sub.add_parser('run')
     r.add_argument('names', nargs='*')
     r.add_argument('--write', action='store_true')
+    r.add_argument('--notice', action='store_true', help='print each result as a GitHub Actions notice')
     t = sub.add_parser('teams')
     t.add_argument('--write', action='store_true')
     args = ap.parse_args()
@@ -191,6 +236,13 @@ def main():
             ap.error(f'unknown suites: {sorted(unknown)}')
         result = run(names)
         print(json.dumps(result, ensure_ascii=False, indent=1))
+        if args.notice:
+            for key, value in result.items():
+                value = {k: v for k, v in value.items() if k != 'tail'}
+                print(f'::notice title=lab {key}::' + json.dumps(value, ensure_ascii=True).replace('%', '%25'))
+                if result[key].get('tail'):
+                    tail = result[key]['tail'].replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+                    print(f'::error title=lab {key} output::' + tail)
         data.setdefault('suites', {}).update(result)
         failed = any(v['result'] == 'failed' for v in result.values())
     else:

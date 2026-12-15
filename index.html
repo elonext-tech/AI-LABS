@@ -16,10 +16,10 @@
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="portal/mark.svg">
 <link rel="stylesheet" href="portal/font.css?v=42912b0fc4469426" integrity="sha384-LMaK6iVyAgbGY6Rc4g1GgTVzftbBNSAnjJyPr08URwK/HjhfjCGBBSWPwDSaruIs">
-<link rel="stylesheet" href="portal/style.css?v=862017224f974655" integrity="sha384-JOQjvL5zOQRIeuV30RM1qYqf4BGOPU2bUrrf58HOWk/Y2nXEs9D8mDOqTPq8cDwl">
-<script defer src="portal/lights.js?v=04ede9e48ea67751" integrity="sha384-QlpJSsSJAJ3YqMsVEBThm3ivlv84GyiGkvjvUKCVBJSSQafJTGAQdTieFWf2WEor"></script>
-<script defer src="portal/app.js?v=2004c4834460ddcb" integrity="sha384-Ee0oeofA2Dltb7FwY2qQbPHnwrKoqVrS65EF9ktBOtPhtrF5ZWiVoGVWWekV/9Xl"></script>
-<script defer src="portal/eco.js?v=b66f4072f1038144" integrity="sha384-6q7lpjZdZxhSEcPjgKpeC+0T4an3g238/1dxOk6zVUiaaiPhySm4oCVMQhIgq7uD"></script>
+<link rel="stylesheet" href="portal/style.css?v=bd195d5e8dfd4301" integrity="sha384-BwX5hgoI75MZjvXhv66uTUv495W54QQpJQDJzEYm7rMrcWmKWPLZ78G0qoaM4x80">
+<script defer src="portal/lights.js?v=2524743967ae8cd6" integrity="sha384-bXkSRucksgoIAVnYznQjSrY2COPhV5gxNQKvXlKrbLCKh6lO9GunqsU95T2OrHMJ"></script>
+<script defer src="portal/app.js?v=173e2f92c0e433cf" integrity="sha384-Ee0oeofA2Dltb7FwY2qQbPHnwrKoqVrS65EF9ktBOtPhtrF5ZWiVoGVWWekV/9Xl"></script>
+<script defer src="portal/eco.js?v=8cd78aa5b697a034" integrity="sha384-v9yDOZ1e3CYrCSxCtfNWkC5Wb9eyhHoZQNOCZAelzNdwhDVZrDe2DJHIenqzqon3"></script>
 </head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
@@ -74,11 +74,11 @@
 </div></section>
 <div class="wrap"><section id="acervo">
 <div class="heading"><h2>Biblioteca</h2><button class="light" id="compare">Comparar (0)</button></div>
-<label class="search"><input id="query" type="search" placeholder="Buscar por nome, área ou plataforma" aria-label="Buscar no acervo"><kbd>/</kbd></label>
+<label class="search"><input id="query" type="search" autocomplete="off" placeholder="Buscar por nome, área ou plataforma" aria-label="Buscar no acervo"><kbd>/</kbd></label>
 <div id="tabs" class="tabs" role="group" aria-label="Tipo de recurso"></div>
 <div class="bar"><div class="filters">
-<select id="scope" aria-label="Coleção"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
-<select id="area" aria-label="Área"></select><select id="platform" aria-label="Plataforma"></select><button id="reset">Limpar filtros</button></div>
+<select id="scope" aria-label="Coleção" autocomplete="off"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
+<select id="area" aria-label="Área" autocomplete="off"></select><select id="platform" aria-label="Plataforma" autocomplete="off"></select><button id="reset">Limpar filtros</button></div>
 <output id="count" aria-live="polite">Carregando biblioteca…</output></div>
 <div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
@@ -90,8 +90,8 @@
 <div><dt>Agentes</dt><dd><strong>60</strong><span>60 no contrato 8.0; nota média 78,7 de 80 automáticos</span></dd></div>
 <div><dt>Departamentos</dt><dd><strong>20</strong><span>cada um com planejador, executor, auditor e dois perfis temporários</span></dd></div>
 <div><dt>Funções centrais</dt><dd><strong>6</strong><span>seletor, coordenador, memória, qualidade, recursos e gateway, com testes automatizados</span></dd></div>
-<div><dt>Suítes do laboratório</dt><dd><strong>8</strong><span>5 aprovadas, 0 reprovadas, 3 não executadas (em 2026-12-15)</span></dd></div>
-</dl><h3>Compatibilidade por plataforma</h3><div id="compat" class="compat-wrap"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/compatibility.json">Tabela de compatibilidade →</a></div><h3>Suítes do laboratório</h3><div id="suites"></div><p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige credenciais e orçamento aprovados) e carregamento em cada cliente.</p><div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/agents/quality.md">Qualidade dos agentes →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/quality.md">Qualidade das skills →</a></div></section>
+<div><dt>Suítes do laboratório</dt><dd><strong>12</strong><span>10 aprovadas, 1 reprovadas, 1 não executadas (em 2026-12-15)</span></dd></div>
+</dl><h3>Compatibilidade por plataforma</h3><div id="compat" class="compat-wrap"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/compatibility.json">Tabela de compatibilidade →</a></div><h3>Suítes do laboratório</h3><div id="suites"></div><p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige chaves e limite de gasto) e agentes no Claude Code.</p><div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/agents/quality.md">Qualidade dos agentes →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/quality.md">Qualidade das skills →</a></div></section>
 <section id="empresa" aria-labelledby="em-t"><div class="eyebrow">Empresa</div><h2 id="em-t">Projetos EloNext</h2>
 <div class="products">
 <section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>

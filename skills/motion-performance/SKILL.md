@@ -3,7 +3,7 @@ name: motion-performance
 description: "Use para investigar e corrigir animações que engasgam, no celular ou no computador: gravação no painel Performance, quadros perdidos, tarefas longas e Long Animation Frames, custo de estilo, layout, paint e composição, propriedades seguras (transform, opacity), will-change com moderação, camadas, partículas e cenas invisíveis, memória que cresce. Não use para Core Web Vitals de carregamento (performance-engineering)."
 license: MIT
 metadata:
-  version: "7.0.0"
+  version: "7.0.1"
   specialty: "Animação · desempenho"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -50,6 +50,7 @@ requestAnimationFrame(amostrar);
 
 - Resultados variam muito: máquina ocupada ou aquecimento; repita com o navegador limpo e separe a primeira execução.
 - Ainda engasga com `transform`: elemento grande demais repintado, imagem decodificada no meio ou filtro; confira Paint flashing.
+- Cena 3D gastando sem ninguém ver: pare o loop de renderização quando um modal ou painel cobre o canvas e quando ele sai da tela (IntersectionObserver); com movimento reduzido, desenhe um quadro estático e não recalcule instâncias a cada quadro.
 - Sem aparelho fraco: use limitação de CPU 4× a 6× e declare a limitação.
 
 ## Segurança

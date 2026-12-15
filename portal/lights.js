@@ -31,5 +31,11 @@
    }
   }
  }
- new ResizeObserver(draw).observe(canvas)
+ // Redraw once per frame and only when the size changes: resizing the canvas inside
+ // the observer callback would otherwise trigger another observation (loop warning).
+ let size=0,frame=0;
+ new ResizeObserver(()=>{
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{if(canvas.clientWidth!==size){size=canvas.clientWidth;draw()}})
+ }).observe(canvas)
 })();

@@ -1,0 +1,191 @@
+{
+ "project": "elonext-world",
+ "ai_labs_commit": "a736420",
+ "entries": 20,
+ "totals": {
+  "worked": 10,
+  "not_used": 2,
+  "partial": 8
+ },
+ "skills": {
+  "accessibility-engineering": {
+   "worked": 1
+  },
+  "automated-testing": {
+   "worked": 1
+  },
+  "browser-compatibility": {
+   "partial": 1
+  },
+  "browser-security-headers": {
+   "worked": 1
+  },
+  "cinematic-scroll": {
+   "not_used": 1,
+   "worked": 1
+  },
+  "frontend-build-tooling": {
+   "worked": 1
+  },
+  "gsap-motion": {
+   "partial": 1
+  },
+  "interaction-3d": {
+   "worked": 1,
+   "partial": 1
+  },
+  "motion-performance": {
+   "partial": 1
+  },
+  "pbr-materials": {
+   "partial": 2
+  },
+  "performance-engineering": {
+   "partial": 1
+  },
+  "progressive-web-app": {
+   "worked": 1
+  },
+  "release-check": {
+   "partial": 1
+  },
+  "rendering-strategies": {
+   "not_used": 1
+  },
+  "threejs-engineering": {
+   "worked": 2
+  },
+  "xss-prevention": {
+   "worked": 1
+  }
+ },
+ "agents": {
+  "frontend_auditor": {
+   "partial": 1
+  },
+  "graphics_auditor": {
+   "worked": 1
+  },
+  "udp_accessibility": {
+   "worked": 1
+  },
+  "udp_frontend": {
+   "worked": 2,
+   "not_used": 1
+  },
+  "udp_graphics": {
+   "worked": 2,
+   "partial": 4
+  },
+  "udp_motion": {
+   "not_used": 1,
+   "worked": 1,
+   "partial": 1
+  },
+  "udp_performance": {
+   "partial": 1
+  },
+  "udp_release": {
+   "partial": 1
+  },
+  "udp_security": {
+   "worked": 2
+  },
+  "udp_testing": {
+   "worked": 1
+  }
+ },
+ "agents_known": [
+  "frontend_auditor",
+  "graphics_auditor",
+  "udp_accessibility",
+  "udp_frontend",
+  "udp_graphics",
+  "udp_motion",
+  "udp_performance",
+  "udp_release",
+  "udp_security",
+  "udp_testing"
+ ],
+ "needs_work": {
+  "browser-compatibility": [
+   {
+    "task": "Testing Lab e auditoria independente das prévias",
+    "result": "partial",
+    "note": "Localmente só Chromium; Firefox e WebKit rodam no CI do PR.",
+    "evidence": "CI em Chromium, Firefox e WebKit"
+   }
+  ],
+  "cinematic-scroll": [
+   {
+    "task": "Conceito A · Digital Universe (/conceito-a/)",
+    "result": "not_used",
+    "note": "O conceito A é navegação espacial sem rolagem; a skill foi sugerida pela palavra \"cinematic\" na tarefa.",
+    "evidence": "docs/orquestracao/plano-conceito-a.json"
+   }
+  ],
+  "gsap-motion": [
+   {
+    "task": "Conceito B · Cinematic Experience (/conceito-b/)",
+    "result": "partial",
+    "note": "A skill não alerta que gsap.from lê o valor final do CSS computado e o fixa inline, conflitando com estados CSS.",
+    "evidence": "Achado alto do frontend_auditor: gsap.from(opacity) deixava opacity 0.5 inline nos capítulos"
+   }
+  ],
+  "interaction-3d": [
+   {
+    "task": "Conceito B · Cinematic Experience (/conceito-b/)",
+    "result": "partial",
+    "note": "Uso mínimo: o conceito B é guiado por rolagem; só a paralaxe do ponteiro se aplica.",
+    "evidence": "Paralaxe por ponteiro no conceito B"
+   }
+  ],
+  "motion-performance": [
+   {
+    "task": "Conceito A · Digital Universe (/conceito-a/)",
+    "result": "partial",
+    "note": "Faltou orientar parar o loop quando um modal cobre a cena e não recalcular instâncias com movimento reduzido (achados do auditor).",
+    "evidence": "DPR adaptativo por p90 do tempo de quadro"
+   }
+  ],
+  "pbr-materials": [
+   {
+    "task": "Conceito A · Digital Universe (/conceito-a/)",
+    "result": "partial",
+    "note": "Transmissão física custa um passe extra por quadro; o auditor pediu material alternativo no tier medium. A skill deveria trazer a variante barata para celular como padrão.",
+    "evidence": "src/concepts/a/scene.js (tiers high/medium)"
+   },
+   {
+    "task": "Conceito B · Cinematic Experience (/conceito-b/)",
+    "result": "partial",
+    "note": "Vidro sobre fundo preto renderiza cinza chapado; foi preciso um fundo em shader para a transmissão ter o que refratar. A skill deveria citar isso.",
+    "evidence": "Logotipo em vidro (transmissão, dispersão, iridescência no tier high)"
+   }
+  ],
+  "performance-engineering": [
+   {
+    "task": "Testing Lab e auditoria independente das prévias",
+    "result": "partial",
+    "note": "Sem GPU no contêiner (SwiftShader): FPS é piso, não medida de aparelho. Lighthouse não foi executado.",
+    "evidence": "Métricas de carga, transferência, FPS e memória no relatório"
+   }
+  ],
+  "release-check": [
+   {
+    "task": "Corrigir publicação quebrada (CSS, logo, {{variáveis}}, 3D)",
+    "result": "partial",
+    "note": "Não foi sugerida pelo orquestrador para \"corrigir publicação\"; o roteador escolheu só frontend. A checagem pós-deploy deveria vir junto.",
+    "evidence": "Validação Playwright da URL pública: 0 erros de console, 0 respostas 4xx/5xx"
+   }
+  ],
+  "rendering-strategies": [
+   {
+    "task": "Corrigir publicação quebrada (CSS, logo, {{variáveis}}, 3D)",
+    "result": "not_used",
+    "note": "Sugerida pelo orquestrador, mas o site já era pré-renderizado em build; o problema era configuração do GitHub Pages, que nenhuma skill do departamento cobre.",
+    "evidence": "docs/orquestracao/plano-correcao.json"
+   }
+  ]
+ },
+ "unknown_skills": {}
+}

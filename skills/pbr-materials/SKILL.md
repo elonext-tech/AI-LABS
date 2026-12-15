@@ -3,7 +3,7 @@ name: pbr-materials
 description: "Use para materiais e iluminação realistas em 3D na web: fluxo PBR metal e rugosidade (metalness, roughness), mapas de cor, normal, oclusão e emissivo com o espaço de cor certo (sRGB para cor, linear para dados), mapa de ambiente HDR pré-filtrado, tone mapping e exposição, luzes físicas e sombras com orçamento, e comparação com referência. Não use para preparar e comprimir o modelo (asset-pipeline-3d) nem para efeitos de pós-processamento (postprocessing-effects)."
 license: MIT
 metadata:
-  version: "7.0.0"
+  version: "7.0.1"
   specialty: "Gráficos 3D · materiais PBR e iluminação"
   department: "graphics"
   reviewed: "2026-12-14"
@@ -56,6 +56,8 @@ const metal = new THREE.MeshStandardMaterial({
 - Cores lavadas: textura de cor marcada como linear, ou tone mapping aplicado duas vezes.
 - Relevo invertido: convenção do mapa de normal diferente (OpenGL × DirectX); inverta o canal verde.
 - Quadros caindo: sombras em muitas luzes ou mapas de sombra enormes.
+- Vidro caro no celular: transmissão física (`transmission`) desenha a cena em um passe extra a cada quadro; no nível médio e baixo use por padrão material sem transmissão (opacidade, mapa de ambiente e rugosidade).
+- Vidro cinza sobre fundo preto: a transmissão só refrata o que está atrás; dê ao vidro um fundo, objetos ou mapa de ambiente para refratar.
 
 ## Segurança
 

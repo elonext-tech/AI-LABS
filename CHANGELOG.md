@@ -1,3 +1,11 @@
+## AI-LABS · Validação prática
+
+- `.github/workflows/lab.yml`: isolamento com Docker e a imagem fixada, o portal no Chromium, Firefox e WebKit (Linux, Windows e macOS; WebKit só onde o Safari existe), celulares e tablet emulados e o carregamento das skills em clientes reais. O ensaio com modelos reais só roda por disparo manual com limite de gasto e chaves cadastradas pelo mantenedor.
+- `scripts/clients.py`: validador oficial Agent Skills (400/400), `gemini skills list` (400/400) e `codex debug prompt-input` (20/20 por departamento; 335 de 400 com tudo no mesmo projeto), sem credenciais.
+- `orchestration/lab.py`: novas suítes, link da execução como evidência, espera do servidor local. Achados corrigidos: laço do ResizeObserver no WebKit, filtros restaurados pelo Firefox ao recarregar e Option+Tab no WebKit.
+- `scripts/usage.py` e `docs/lab/validation/`: registro de uso de projetos reais. ELONEXT WORLD: 20 registros; `gsap-motion`, `pbr-materials`, `motion-performance` e `deployment-engineering` corrigidas (7.0.1).
+- Portal: compatibilidade agrupada por situação e suítes com selos, sem tabela cortada. Practical validation on GitHub Actions and in real clients.
+
 ## AI-LABS · Reconstrução do portal e padrões de publicação
 
 - Página inicial do portal reorganizada como plataforma do ecossistema: o que é, como funciona (pedido, orquestrador, time, evidência), números gerados dos arquivos (400 skills, 60 agentes, 40 perfis temporários, 20 departamentos, 6 funções centrais) e navegação para orquestração, departamentos, biblioteca, indicadores e empresa. Biblioteca, estúdio, favoritos, comparação e fichas preservados.
