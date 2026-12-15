@@ -1,3 +1,9 @@
+## AI-LABS 8.0 · Agentes e orquestração
+
+- Governança central em `docs/governance.md` (preservação, validação, segurança, identidade e aprovações), referenciada por `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` sem duplicar regras.
+- Casos do orquestrador (`orchestration/plan_cases.json`, 60 tarefas com nível e departamentos) versionados antes do código de planejamento.
+- Agentes 8.0: `scripts/agentaudit.py` (14 critérios, 100 pontos, máximo automático 80), linha de base antes das mudanças, leitura individual dos 60 agentes em `docs/agents/audit.json` e painel `docs/agents/quality.md`. Contrato 8.0 em todos: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa (`orchestration/task_schema.json`), conteúdo externo tratado como dados e parada obrigatória por departamento. `business_operations` e `data_analyst` passam a proibir a aprovação do próprio trabalho; `finance_planner`, a do próprio plano. Versão dos agentes 8.0.0. Agents upgraded to the 8.0 contract.
+
 ## AI-LABS 7.0 · Excelência das skills
 
 - Linha de base antes de qualquer mudança: `holdout13` (60 consultas, 3 por departamento) gravado primeiro; `docs/skills/quality/baseline-7.0.json` com a nota 6.0 e a nota 7.0 inicial de cada uma das 400 skills (média 7.0: 54,8 de 100, máximo automático 79).

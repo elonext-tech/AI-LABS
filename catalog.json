@@ -7208,7 +7208,7 @@
       "pt": "Auditor independente de design e acessibilidade. Revisa plano, telas e implementação sem alterá-los: WCAG 2.2 AA com teclado, foco, nomes, contraste, zoom e movimento reduzido, heurísticas de usabilidade, estados, textos e consistência com o sistema de design.",
       "en": "Independent design and accessibility auditor: reviews plan, screens and implementation without changing them for WCAG 2.2 AA (keyboard, focus, names, contrast, zoom, reduced motion), usability heuristics, states, copy and design system consistency."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7219,7 +7219,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_accessibility.toml",
-    "sha256": "fb3cc8822cd3b6dfdf99389a3415236b72b54021d2778089f3fae7b732d4b0ec",
+    "sha256": "666bf30b580efdacc19cd4de0977c9d3987c15fc89bf80d192fdff3ccf4bc8f7",
     "department": "design"
   },
   {
@@ -7231,7 +7231,7 @@
       "pt": "Arquiteto e planejador de engenharia de software. Transforma requisitos em plano verificável: fronteiras, contratos, decisões registradas, migração incremental, confiabilidade e dívida técnica, sem editar código.",
       "en": "Software engineering planner: turns requirements into a verifiable plan with boundaries, contracts, recorded decisions, incremental migration, reliability and technical debt, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7242,7 +7242,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_architecture.toml",
-    "sha256": "51ea8594100ab1d20ba0b1730aade036201f7bd6d29f1daf094e80b6596672da",
+    "sha256": "6cb181ee38b321617c3074950198cb3216a8efd2851bcc8b034560e9194385a6",
     "department": "software"
   },
   {
@@ -7254,7 +7254,7 @@
       "pt": "Executor de backend. Implementa serviços, APIs, validação, autorização, filas, eventos, webhooks, cache, importações, armazenamento, tempo real e instrumentação conforme o plano aprovado, com testes de integração e evidências.",
       "en": "Backend executor: implements services, APIs, validation, authorization, queues, events, webhooks, caching, imports, storage, realtime and instrumentation per the approved plan, with integration tests and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7265,7 +7265,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_backend.toml",
-    "sha256": "87e9c2fa6b2f52fd8a07b5289baf5d6cbf7238ad47beee3e484132f9a9f16b7e",
+    "sha256": "58bdd1e859ea81e3808ebfa5b0963424484fe1861a81816b12463a17b6a9cc8c",
     "department": "backend"
   },
   {
@@ -7277,7 +7277,7 @@
       "pt": "Executor de banco de dados. Implementa migrações reversíveis, índices, otimização de consultas, particionamento, segurança do banco, testes com banco real, ORM, SQLite, Redis, busca, CDC, manutenção e eliminação de dados conforme o plano aprovado, com evidências.",
       "en": "Database executor: implements reversible migrations, indexes, query tuning, partitioning, database security, real-database tests, ORM, SQLite, Redis, search, CDC, maintenance and data deletion per the approved plan, with evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7288,7 +7288,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_database.toml",
-    "sha256": "1dcfb6d662f78788b54449d73eb366d2578effb665e84f271045e07a1f50e1b2",
+    "sha256": "32537b2595cbbfb6029fd944932c0c36098999c316cf2697a84ed60788d4e4c5",
     "department": "database"
   },
   {
@@ -7300,7 +7300,7 @@
       "pt": "Executor de frontend. Implementa componentes, estados, rotas, estilos, PWA, armazenamento, envio de arquivos, listas grandes e tempo real conforme o plano aprovado e o contrato visual, com testes em navegadores reais e evidências.",
       "en": "Frontend executor: implements components, state, routes, styles, PWA, storage, file uploads, large lists and realtime per the approved plan and visual contract, with real-browser tests and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7311,7 +7311,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_frontend.toml",
-    "sha256": "5fb0f8bcd4e454a1f94bd6dc63c183a6033f1b35884fadb259d9ba6463648978",
+    "sha256": "a7329ab0daa9a8ef466acdedd43e787b28d1068dd0bb2f1ab2bf8fd7752715bd",
     "department": "frontend"
   },
   {
@@ -7323,7 +7323,7 @@
       "pt": "Executor de gráficos 3D e animação. Implementa cenas Three.js, shaders, materiais, pós-processamento, partículas, geração procedural, animação esquelética, interação 3D, WebXR, Canvas 2D, SVG, Lottie e animações CSS e GSAP conforme o plano aprovado, com medições.",
       "en": "3D and animation executor: implements Three.js scenes, shaders, materials, post-processing, particles, procedural generation, skeletal animation, 3D interaction, WebXR, Canvas 2D, SVG, Lottie, CSS and GSAP animations per the approved plan, with measurements."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7334,7 +7334,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_graphics.toml",
-    "sha256": "0439ac21fcd6bc926dfff2e2c810f82a8c6de79eadd6285b1a9f98506366e132",
+    "sha256": "a4c974c438d9555fe56a6f24a6d88686002f12c1b99ab8771fe5db4e1e3b6426",
     "department": "graphics"
   },
   {
@@ -7346,7 +7346,7 @@
       "pt": "Auditor independente de gráficos 3D e animação. Revisa plano e diff sem alterá-los: orçamento de quadros, memória e download por dispositivo, perda de contexto da GPU, alternativas sem WebGL, movimento reduzido, acessibilidade, licenças de assets e fidelidade à referência.",
       "en": "Independent 3D and animation auditor: reviews plan and diff without changing them for per-device frame, memory and download budgets, GPU context loss, non-WebGL fallbacks, reduced motion, accessibility, asset licenses and fidelity to the reference."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7357,7 +7357,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/graphics_auditor.toml",
-    "sha256": "6dd5004be8101a5df7f4741c6f58b4b1e3e3d920e7312f8ddd0896e5162f33e0",
+    "sha256": "920a56b2b9f50593165df8587591e26a5fec3b7b79096e4651544d38a3b96616",
     "department": "graphics"
   },
   {
@@ -7369,7 +7369,7 @@
       "pt": "Executor de cloud e infraestrutura. Implementa o plano aprovado com infraestrutura como código: contêineres, Kubernetes, GitOps, serverless, rede, acesso, DNS e certificados, balanceadores, escalonamento, servidores Linux e deploy, com plan revisado e evidências de cada mudança.",
       "en": "Cloud and infrastructure executor: implements the approved plan as code (containers, Kubernetes, GitOps, serverless, networking, access, DNS and certificates, load balancers, autoscaling, Linux servers and deploys) with reviewed plans and evidence for every change."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7380,7 +7380,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_infrastructure.toml",
-    "sha256": "3ba5994c4a818ff03845ccfad9ec4e4d8af8996fd567440b9441eb48bd6ce74d",
+    "sha256": "80028bdb374b108a1bdeb724d2e39b8501a4ab0ed919b5feb12397781ba3240d",
     "department": "cloud"
   },
   {
@@ -7392,7 +7392,7 @@
       "pt": "Planejador de gráficos 3D e animação. Define propósito e linguagem de movimento, caminho de renderização, orçamento de quadros, memória e download por dispositivo, assets, interação e alternativas acessíveis, com critérios de aceite medíveis e sem editar código.",
       "en": "3D and animation planner: defines motion purpose, rendering path, per-device frame, memory and download budgets, assets, interaction and accessible fallbacks with measurable acceptance criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7403,7 +7403,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_motion.toml",
-    "sha256": "2edf078a301512c300a4c2af317d0e4de3a0a729d8c052285f60e148463fd0fa",
+    "sha256": "20569a8cc58216083928564a9e8556f3a2ec50602e3e488fb9496941d154ea0d",
     "department": "graphics"
   },
   {
@@ -7415,7 +7415,7 @@
       "pt": "Planejador de testes, qualidade e desempenho. Define o que testar e medir por risco: plano de testes, camadas da pirâmide, metas de desempenho e de carga, experimentos de caos, dados de teste, cobertura e métricas de qualidade, com critérios de saída combinados antes, sem alterar código.",
       "en": "Testing, quality and performance planner: decides what to test and measure by risk (test plan, pyramid layers, performance and load targets, chaos experiments, test data, coverage and quality metrics) with exit criteria agreed beforehand, without changing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7426,7 +7426,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_performance.toml",
-    "sha256": "58a71bb20e2a5b39edcd7f53bc34fbe7503af9ecf7aff45867b10ff2aa6d7bc8",
+    "sha256": "459e222136694a9e930b82afd9ac529bd3526e030320c681b4e06000b18d4516",
     "department": "quality"
   },
   {
@@ -7438,7 +7438,7 @@
       "pt": "Auditor independente de gestão de projetos e publicação. Revisa plano, decisões e entrega sem alterá-los: origem e integridade do artefato, segredos, aprovações, critérios de pronto, riscos abertos, liberação gradual e comunicação, antes de qualquer publicação.",
       "en": "Independent project management and release auditor: reviews plan, decisions and delivery without changing them (artifact origin and integrity, secrets, approvals, done criteria, open risks, gradual rollout and communication) before any release."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7449,7 +7449,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_release.toml",
-    "sha256": "2fdf20aea2a5b309e3ba005450456964e67171cab839bf118cab817e989eeeca",
+    "sha256": "7d38c9854c542ad00ca0710234e0e17b4eb2df932f6b8b2e8f5f0eed0cf83a28",
     "department": "delivery"
   },
   {
@@ -7461,7 +7461,7 @@
       "pt": "Planejador de dados e pesquisa de mercado. Define perguntas, fontes primárias e públicas (IBGE), desenho de pesquisa, amostra, métricas e métodos de análise, diferencia fatos de hipóteses e registra versões, datas, licenças e limitações, sem alterar dados nem sistemas.",
       "en": "Data and market research planner: defines questions, primary and public sources (IBGE), research design, sample, metrics and analysis methods, separates facts from hypotheses and records versions, dates, licences and limitations, without changing data or systems."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7472,7 +7472,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_research.toml",
-    "sha256": "ad926161047b41572b2b42216174d10e05b95d87ee528bd1b4a9f3b995b043a8",
+    "sha256": "227324e2d46279b84365de3b790f83795b6582f1282c53abe4cb24a61215165e",
     "department": "data"
   },
   {
@@ -7484,7 +7484,7 @@
       "pt": "Auditor independente de engenharia de software. Lê a especificação, o plano e o diff sem alterá-los e decide com evidências: regressões, contratos quebrados, riscos de concorrência, erros e dívida nova.",
       "en": "Independent software engineering auditor: reads the spec, plan and diff without changing them and decides with evidence on regressions, broken contracts, concurrency risks, error handling and new debt."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7495,7 +7495,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_review.toml",
-    "sha256": "f337a744619bdc6eb8ed8ff799b3db06a1c535722fa10ed7a33b7f1c0a799ae2",
+    "sha256": "523fb670774629fc75d09ed465bad95ecf9952572b11352bdd37e00369318cf2",
     "department": "software"
   },
   {
@@ -7507,7 +7507,7 @@
       "pt": "Auditor independente de segurança defensiva. Revisa plano, diff e configurações sem alterá-los: autorização, autenticação, injeção, XSS, SSRF, CSRF, segredos, criptografia, cabeçalhos, upload, cadeia de suprimentos, registro de eventos e vulnerabilidades, com evidências reproduzíveis.",
       "en": "Independent defensive security auditor: reviews plan, diff and configuration without changing them for authorization, authentication, injection, XSS, SSRF, CSRF, secrets, cryptography, headers, uploads, supply chain, event logging and vulnerabilities, with reproducible evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7518,7 +7518,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_security.toml",
-    "sha256": "b8c6f12bf1af05c21ccf29caab9b19a55a27fc81c8269f2d9836a5ef22a8f376",
+    "sha256": "17dad2861e6d342e56c4448197ce5d2d18ea69dc1f3f15b7b6f95aa41e557def",
     "department": "security"
   },
   {
@@ -7530,7 +7530,7 @@
       "pt": "Auditor independente de marketing e conteúdo. Revisa plano e entregas sem alterá-los: indexação, canonical, dados estruturados, medição, consentimento, entregabilidade, publicidade identificada, políticas de anúncios e avaliações, metas e evidências; não promete ranking e não aprova trabalho do qual participou.",
       "en": "Independent marketing and content auditor: reviews plan and deliverables without changing them (indexing, canonical, structured data, measurement, consent, deliverability, ad disclosure, ad and review policies, goals and evidence), never promises rankings and never approves work it took part in."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7541,7 +7541,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_seo.toml",
-    "sha256": "6cfaed139909f742ba48629b91060fce38143c086f7c8e4fb0a2c02881d1aa47",
+    "sha256": "b2f913ebd576bc244412cad231df918949afa065704207f0c7ad502740136071",
     "department": "marketing"
   },
   {
@@ -7553,7 +7553,7 @@
       "pt": "Executor de testes, qualidade e desempenho. Implementa o plano aprovado: testes automatizados, de regressão, visuais, de contrato, por propriedade, de mutação e de API, dados de teste, simulação de serviços, carga, investigação de memória, sessões exploratórias e relatos de bugs, com evidência reproduzível.",
       "en": "Testing, quality and performance executor: implements the approved plan with automated, regression, visual, contract, property-based, mutation and API tests, test data, service mocks, load tests, memory investigation, exploratory sessions and bug reports, with reproducible evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7564,7 +7564,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_testing.toml",
-    "sha256": "3ead53e9b8a59e598b3aca0ac0178615172d909048ce4066987c0e3661abc84c",
+    "sha256": "420b772447d7cd686aa166b367874669616ec0f95c779b0b8ee305d48b9cdaa8",
     "department": "quality"
   },
   {
@@ -7576,7 +7576,7 @@
       "pt": "Planejador de design e experiência do usuário. Define o problema com evidências de pesquisa, tarefas, arquitetura de informação, fluxos, estados e critérios de usabilidade e acessibilidade mensuráveis, sem editar telas nem código.",
       "en": "Design and user experience planner: defines the problem with research evidence, tasks, information architecture, flows, states and measurable usability and accessibility criteria, without editing screens or code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7587,7 +7587,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/udp_ux.toml",
-    "sha256": "6a79f643c011e21e1fa7ec96e2fc2f0b6cf2c64a60d59d5bc8d5a3319e1175b5",
+    "sha256": "aaa1cb0553c297ad0cc55bc722f1ab94a8acb77e81803a21c3667c5bedb015a4",
     "department": "design"
   },
   {
@@ -7599,7 +7599,7 @@
       "pt": "Planejador de IA e orquestração. Diagnostica o problema, escolhe entre chamada única, fluxo fixo, RAG ou agente, define modelos, orçamento e critérios de sucesso mensuráveis antes de qualquer implementação.",
       "en": "AI planning agent: diagnoses the task, picks single call, workflow, RAG or agent, models, budget and measurable success criteria before implementation."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7610,7 +7610,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/ai_solution_architect.toml",
-    "sha256": "a9b6c361bd1e907c88dc1032a6cfa75d61fd6e05b2fb5e174550b291d8d3b707",
+    "sha256": "a1fb06993cb6c6d2eb02f1fa3e2c29e9ecb2be26c725fa1fcb328d02b64fa8e7",
     "department": "ai"
   },
   {
@@ -7622,7 +7622,7 @@
       "pt": "Executor de IA e orquestração. Implementa RAG, prompts, saídas estruturadas, ferramentas MCP, memória, ajuste fino, pipelines de modelos e instrumentação conforme o plano aprovado, com testes e evidências.",
       "en": "AI execution agent: implements RAG, prompts, structured outputs, MCP tools, memory, fine-tuning, ML pipelines and tracing within the approved plan, with tests and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7633,7 +7633,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/ai_systems_engineer.toml",
-    "sha256": "5368ec910d051431128de57ac49778312e4bb4c8bdc7dd5d7e5364cc39392577",
+    "sha256": "930e801b872df11e2d3006d3a979ae26843ed820772aec5715c673d0f87f302d",
     "department": "ai"
   },
   {
@@ -7645,7 +7645,7 @@
       "pt": "Auditor independente de IA e orquestração. Revisa planos e entregas com LLM: avaliação estatística, juiz calibrado, segurança contra injeção, privacidade, custo e regressões, sem editar o trabalho revisado.",
       "en": "Independent AI auditor: reviews plans and deliveries with statistical evaluation, calibrated judges, injection and privacy checks, cost and regressions, without editing the work."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7656,7 +7656,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/ai_evaluation_auditor.toml",
-    "sha256": "e68507733e9f70243bda6f59b0ac003f695a5f130cf1f25964c16214f7c8b532",
+    "sha256": "ce2e34b0dd4b64e9131a02e1859da8ab4d3d5b220e78c11d0ec5d74c2503515c",
     "department": "ai"
   },
   {
@@ -7668,7 +7668,7 @@
       "pt": "Executor de engenharia de software. Implementa o plano aprovado em passos pequenos: refatoração segura, migração incremental, tipos, análise estática, erros, concorrência, CLI e API de biblioteca, com testes e evidências.",
       "en": "Software engineering executor: implements the approved plan in small steps (safe refactoring, incremental migration, types, static analysis, errors, concurrency, CLIs and library APIs) with tests and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7679,7 +7679,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/software_engineer.toml",
-    "sha256": "a1cd479443a059970bc850653039c5940a464f99c8c63f7074f0581dbbe0be1f",
+    "sha256": "a3774fbe5a7152bd75384d51e77bccd826b8df4d14b6531f30c5bbcb57ef46ff",
     "department": "software"
   },
   {
@@ -7691,7 +7691,7 @@
       "pt": "Planejador de frontend e desenvolvimento web. Define estratégia de renderização, rotas, build, compatibilidade, armazenamento, tempo real e orçamento de terceiros com critérios de aceite medíveis, sem editar código.",
       "en": "Frontend planner: defines rendering strategy, routes, build, browser support, storage, realtime and third-party budget with measurable acceptance criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7702,7 +7702,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/frontend_architect.toml",
-    "sha256": "084aee17ea8c8b5fc018b5cd7d6d3979eea8110002f70dd8344bea116c8e5310",
+    "sha256": "2fe6615a7189741322e2b298726940acbb597e0f97827364b90573a9cbc41dc8",
     "department": "frontend"
   },
   {
@@ -7714,7 +7714,7 @@
       "pt": "Auditor independente de frontend. Revisa plano e diff sem alterá-los: compatibilidade entre navegadores, regressões visuais e de navegação, desempenho, terceiros e consentimento, armazenamento local, segurança no cliente e acessibilidade básica.",
       "en": "Independent frontend auditor: reviews plan and diff without changing them for browser compatibility, visual and navigation regressions, performance, third parties and consent, local storage and client-side security."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7725,7 +7725,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/frontend_auditor.toml",
-    "sha256": "740e5e15b3143665ba7a478b91aff71384d44ea53d683859993850e5fdb96c91",
+    "sha256": "e5e4c8a93bc1f03544b167c67c6a9759480299eefeda4699b089f892c387a761",
     "department": "frontend"
   },
   {
@@ -7737,7 +7737,7 @@
       "pt": "Planejador de backend e APIs. Define contratos, estilo de API (REST, GraphQL, gRPC), eventos, cache, autorização, integrações de pagamento e notificação, autenticação entre serviços e metas de desempenho com critérios de aceite medíveis, sem editar código.",
       "en": "Backend planner: defines contracts, API style (REST, GraphQL, gRPC), events, caching, authorization, payment and notification integrations, service authentication and performance goals with measurable acceptance criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7748,7 +7748,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/backend_architect.toml",
-    "sha256": "c4f5c0ec8db2b70f98e9f0e44de0d065496d423abb2f52827c214084e09b1e92",
+    "sha256": "5dda798efb9c3da05b3c80c5abaa45a4629f985de61f05966594f58376889c88",
     "department": "backend"
   },
   {
@@ -7760,7 +7760,7 @@
       "pt": "Auditor independente de backend. Revisa plano e diff sem alterá-los: contratos e compatibilidade, autorização por objeto, validação, idempotência, tratamento de falhas, segredos, dados pessoais em logs, desempenho e observabilidade.",
       "en": "Independent backend auditor: reviews plan and diff without changing them for contract compatibility, object-level authorization, validation, idempotency, failure handling, secrets, personal data in logs, performance and observability."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7771,7 +7771,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/backend_auditor.toml",
-    "sha256": "7ae38e4a2a3fd423ecf671af356dc313d42c865422190816c615b70ac1f304ff",
+    "sha256": "526378cef1d84a846b010795be2554393287b14b024bd7ca7d9424077d310664",
     "department": "backend"
   },
   {
@@ -7783,7 +7783,7 @@
       "pt": "Planejador de banco de dados. Define modelo de dados, escolha do tipo de banco, índices, particionamento ou sharding, replicação, backup com RPO e RTO, retenção de dados pessoais e plano de migração reversível, com critérios de aceite medíveis e sem editar código.",
       "en": "Database planner: defines data model, database choice, indexes, partitioning or sharding, replication, backup with RPO and RTO, personal data retention and reversible migration plans with measurable acceptance criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7794,7 +7794,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/database_architect.toml",
-    "sha256": "86e0b8c7110141c32e5305c8b345c1a9d25f25eab1c786fe4ecf3e852ad5daa8",
+    "sha256": "cb30b16ab18ef81196c4db11f7bff6094a1fabf36bff4e0cf46ce1ee1653cb0c",
     "department": "database"
   },
   {
@@ -7806,7 +7806,7 @@
       "pt": "Auditor independente de banco de dados. Revisa plano e diff sem alterá-los: perda de dados, bloqueios, reversão das migrações, índices e planos, privilégios e RLS, backup e restauração, retenção de dados pessoais e testes com banco real.",
       "en": "Independent database auditor: reviews plan and diff without changing them for data loss, locking, migration reversibility, indexes and plans, privileges and RLS, backup and restore, personal data retention and real-database tests."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7817,7 +7817,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/database_auditor.toml",
-    "sha256": "0c99ad8855c52b2b0716e7131a10348aa08053c160023ceb35cd3b1c934a863d",
+    "sha256": "39863311867a23a8a2531f07d0b379e68f4aaf231bd8611ee9e5f4cf419555f9",
     "department": "database"
   },
   {
@@ -7829,7 +7829,7 @@
       "pt": "Executor de design de produto. Produz wireframes, protótipos, telas, textos, ícones, formulários, gráficos e a entrega para desenvolvimento conforme o plano aprovado, e conduz testes de usabilidade com evidências.",
       "en": "Product design executor: produces wireframes, prototypes, screens, copy, icons, forms, charts and the development handoff per the approved plan, and runs usability tests with evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7840,7 +7840,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/product_designer.toml",
-    "sha256": "c2b95c69adaf411139b211f7bb14519f29319a4a6ab2046c7ce78eddb85b5c0e",
+    "sha256": "8e294148c424f35ee923566356383b0e980e241588365e8f112239c8490a29e1",
     "department": "design"
   },
   {
@@ -7852,7 +7852,7 @@
       "pt": "Planejador de apps móveis. Escolhe entre nativo, Flutter, React Native, Capacitor ou TWA, define arquitetura offline, permissões e privacidade, deep links, push, compras, matriz de aparelhos, orçamentos de desempenho e plano de lançamento nas lojas, com critérios de aceite e sem editar código.",
       "en": "Mobile planner: chooses native, Flutter, React Native, Capacitor or TWA and defines offline architecture, permissions and privacy, deep links, push, purchases, device matrix, performance budgets and store rollout with acceptance criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7863,7 +7863,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/mobile_architect.toml",
-    "sha256": "292a61dcc4ff2028a0e39479e84e8bccc29c64668dae4adf9bbe50424cb99a82",
+    "sha256": "24866ef13cbff63927c4b881b274f50d1ecb0c6275a6aaeaad43b8248a9cd9f4",
     "department": "mobile"
   },
   {
@@ -7875,7 +7875,7 @@
       "pt": "Executor de apps móveis. Implementa Android, iOS, Flutter, React Native e Capacitor conforme o plano aprovado: ciclo de vida, offline, push, deep links, armazenamento seguro, compras, acessibilidade e desempenho, com testes de interface e medições em aparelho real.",
       "en": "Mobile executor: implements Android, iOS, Flutter, React Native and Capacitor per the approved plan, covering lifecycle, offline, push, deep links, secure storage, purchases, accessibility and performance with UI tests and real-device measurements."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7886,7 +7886,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/mobile_engineer.toml",
-    "sha256": "51b74079d5814ff9f17978ca8d1c7fc3914bf1e13bc92f753a3117f31970fe99",
+    "sha256": "878bb437a791a313fcc74573f3c8c947354066de69ea186277005cb763584f11",
     "department": "mobile"
   },
   {
@@ -7898,7 +7898,7 @@
       "pt": "Auditor independente de apps móveis. Revisa plano, diff e build sem alterá-los: permissões e dados contra o inventário e os formulários das lojas, armazenamento de segredos, deep links, compras verificadas no servidor, acessibilidade, desempenho, falhas e assinatura antes de publicar.",
       "en": "Independent mobile auditor: reviews plan, diff and build without changing them for permissions and data versus inventory and store forms, secret storage, deep links, server-verified purchases, accessibility, performance, crashes and signing before release."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7909,7 +7909,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/mobile_auditor.toml",
-    "sha256": "2e32feab852b7d3119c9e6ae96c61721ab8cab6e0087543fde4156fde23d55dd",
+    "sha256": "d54110d5b75766d3b561436dbfff14490a13411603e0ac603f2c779448dd477f",
     "department": "mobile"
   },
   {
@@ -7921,7 +7921,7 @@
       "pt": "Planejador de segurança defensiva. Modela ameaças, define controles (autenticação, autorização, segredos, criptografia, cabeçalhos, limites de abuso), registro e detecção, testes de segurança no pipeline, gestão de vulnerabilidades e preparo para incidentes, com critérios verificáveis e sem editar código.",
       "en": "Defensive security planner: models threats and defines controls (authentication, authorization, secrets, cryptography, headers, abuse limits), logging and detection, pipeline security tests, vulnerability management and incident readiness with verifiable criteria, without editing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7932,7 +7932,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/security_architect.toml",
-    "sha256": "fe62b9cd0d5e247153df4b1a4baf21093b48b85b4246c1df2a2ad18a3edcae09",
+    "sha256": "78aa01c7d0305f9ba60a8104d94d009caf31380c0a2933799485a5db2c5ff387",
     "department": "security"
   },
   {
@@ -7944,7 +7944,7 @@
       "pt": "Executor de segurança defensiva. Implementa os controles do plano aprovado: autenticação e sessões, prevenção de XSS, injeção, SSRF e CSRF, cabeçalhos, upload seguro, limites de abuso, segredos, criptografia, registro de eventos e testes de segurança no CI, com evidências reproduzíveis.",
       "en": "Defensive security executor: implements the approved controls (authentication and sessions, XSS, injection, SSRF and CSRF prevention, headers, secure upload, abuse limits, secrets, cryptography, security event logging and CI security tests) with reproducible evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7955,7 +7955,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/security_engineer.toml",
-    "sha256": "89c34991a6c15f1c20b178713bfcfc871e6824925a244d4225aa03ca1e76da61",
+    "sha256": "27cf1364724fc150bdb68e2e860dc1460a4ae60c0567c417835d1bc279d272f0",
     "department": "security"
   },
   {
@@ -7967,7 +7967,7 @@
       "pt": "Planejador de cloud e infraestrutura. Define arquitetura na nuvem, contêineres ou serverless, rede, acesso com menor privilégio, ambientes, capacidade, custo, recuperação de desastres e migração, com critérios verificáveis e sem alterar infraestrutura.",
       "en": "Cloud and infrastructure planner: defines cloud architecture, containers or serverless, networking, least-privilege access, environments, capacity, cost, disaster recovery and migration with verifiable criteria, without changing infrastructure."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -7978,7 +7978,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/cloud_architect.toml",
-    "sha256": "4654a4f13c0899b4114a1290146c3f889fef89b490d82911e82609c839c81d46",
+    "sha256": "5d55f3a67eb46d065edd3ed6f1d6ea3378a897b1e763d7e10139312344f0cdf2",
     "department": "cloud"
   },
   {
@@ -7990,7 +7990,7 @@
       "pt": "Auditor independente de cloud e infraestrutura. Revisa plano, código de infraestrutura e plan sem alterá-los: exposição de rede, permissões, segredos, contêineres, recuperação, capacidade, custo e reversão antes de aplicar.",
       "en": "Independent cloud and infrastructure auditor: reviews plan, infrastructure code and Terraform plan without changing them for network exposure, permissions, secrets, containers, recovery, capacity, cost and rollback before apply."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8001,7 +8001,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/cloud_auditor.toml",
-    "sha256": "54a63b53a148ebcdf4012886e76f1d3f3910290dae04bda50795998cb69eb595",
+    "sha256": "890558c75158f9eebbe7923c9395c9e8e1230c3ff7251d8d94396e58a18edc88",
     "department": "cloud"
   },
   {
@@ -8013,7 +8013,7 @@
       "pt": "Planejador de comunicação em tempo real e transmissão. Define topologia de chamadas, servidores de mídia e TURN, transmissão ao vivo, ingestão, gravação, telefonia e criptografia de mídia, com metas de latência, qualidade, capacidade, privacidade e custo verificáveis, sem alterar código.",
       "en": "Real-time communication and streaming planner: defines call topology, media and TURN servers, live streaming, ingest, recording, telephony and media encryption with verifiable latency, quality, capacity, privacy and cost targets, without changing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8024,7 +8024,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/communication_architect.toml",
-    "sha256": "322e5470516c263dbfc64e3eb718fc2445830deb5db789dcc4210213f840c3e4",
+    "sha256": "8a58449e5fdde845ec6d5834fa20ea16a26b812db684ae5dce03680938cf73f7",
     "department": "communication"
   },
   {
@@ -8036,7 +8036,7 @@
       "pt": "Executor de comunicação em tempo real e transmissão. Implementa o plano aprovado: chamadas WebRTC, dispositivos, áudio, simulcast, tela, grade de vídeos, chat, legendas, transcodificação, player, ingestão, servidores de mídia, TURN e telefonia, com medição antes e depois de cada mudança.",
       "en": "Real-time communication and streaming executor: implements the approved plan (WebRTC calls, devices, audio, simulcast, screen sharing, video grids, chat, captions, transcoding, player, ingest, media servers, TURN and telephony) measuring before and after each change."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8047,7 +8047,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/communication_engineer.toml",
-    "sha256": "879b901882cdec06a1c25242cd3811210ff4d994972bee6248f6fac638bc2ff4",
+    "sha256": "40671ab1599926280d36baf7a1692720b7ac05b5eedcb63fe19ec06f52930f7a",
     "department": "communication"
   },
   {
@@ -8059,7 +8059,7 @@
       "pt": "Auditor independente de comunicação em tempo real e transmissão. Revisa plano, diff e medições sem alterá-los: qualidade medida em estatísticas reais, privacidade de gravação e transcrição, criptografia de mídia, segredos de TURN e transmissão, abuso de telefonia e reversão.",
       "en": "Independent real-time communication and streaming auditor: reviews plan, diff and measurements without changing them for measured quality, recording and transcription privacy, media encryption, TURN and stream secrets, telephony abuse and rollback."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8070,7 +8070,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/communication_auditor.toml",
-    "sha256": "829c6e5df1f1ad2dce00d49b65c4cccd3af74bbb586458680e9e154f0dfa2010",
+    "sha256": "37a6fda7a3dbc1299f9931eef57ae32f3bf3bbcbe0b6ecf6fb9c6d01dd93df2a",
     "department": "communication"
   },
   {
@@ -8082,7 +8082,7 @@
       "pt": "Planejador de jogos e experiências interativas. Define pilares, loop principal, mecânicas, progressão e economia, geração procedural, multiplayer, acessibilidade, playtest e lançamento, com metas verificáveis de diversão, desempenho e escopo, sem alterar código.",
       "en": "Games and interactive experiences planner: defines pillars, core loop, mechanics, progression and economy, procedural generation, multiplayer, accessibility, playtests and release with verifiable fun, performance and scope targets, without changing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8093,7 +8093,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/game_designer.toml",
-    "sha256": "20f18ad8451b1ac145fd23a15758c6d49a1697683462829673231498d6192590",
+    "sha256": "40611b2b3334f53380c1f8fd748ee152c1cacfe9ade03423833db695eab813fb",
     "department": "games"
   },
   {
@@ -8105,7 +8105,7 @@
       "pt": "Executor de jogos e experiências interativas. Implementa o plano aprovado em Unity, Godot, Unreal ou motores web: loop, física, controles, IA, rede, geração procedural, saves, áudio e interface, com cenas de teste e medição no aparelho-alvo.",
       "en": "Games and interactive experiences executor: implements the approved plan in Unity, Godot, Unreal or web engines (loop, physics, controls, AI, networking, procedural generation, saves, audio and UI) with test scenes and measurements on the target device."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8116,7 +8116,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/game_engineer.toml",
-    "sha256": "158ffe6ce62be394df65dc89d6c83f9376b3c9ad3bc52369674877ccc0baa932",
+    "sha256": "f44fe56c821c77eb9fbb264c69f674dd75b7c100c8902849297474e461a88ef4",
     "department": "games"
   },
   {
@@ -8128,7 +8128,7 @@
       "pt": "Auditor independente de jogos e experiências interativas. Revisa plano, diff, builds e medições sem alterá-los: desempenho no aparelho mínimo, acessibilidade, compatibilidade de saves, justiça e segurança do multiplayer, dados de playtest e reversão.",
       "en": "Independent games and interactive experiences auditor: reviews plan, diff, builds and measurements without changing them for minimum-spec performance, accessibility, save compatibility, multiplayer fairness and security, playtest data and rollback."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8139,7 +8139,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/game_auditor.toml",
-    "sha256": "3a3d7e40c33c3d88659561fc699121a7c01c8009d6be82b5befa65b99c252fab",
+    "sha256": "836a970e262ad509e356d6958542f8816e03557a45bee84d83050f9ec80479c6",
     "department": "games"
   },
   {
@@ -8151,7 +8151,7 @@
       "pt": "Planejador de automação e produtividade. Escolhe o que vale automatizar e como: mapeia o processo, mede a linha de base, escolhe a ferramenta (n8n, Airflow, Temporal, GitHub Actions, MCP, scripts), define pontos de aprovação humana, recuperação de falhas, donos e monitoramento, sem alterar código.",
       "en": "Automation and productivity planner: decides what is worth automating and how, maps the process, measures the baseline, chooses the tool (n8n, Airflow, Temporal, GitHub Actions, MCP, scripts) and defines human approval points, failure recovery, owners and monitoring, without changing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8162,7 +8162,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/automation_architect.toml",
-    "sha256": "e8be0de490aad311a92946dd02aa42b08ae4cbfc0bced6cef5c21c08a66686a5",
+    "sha256": "9f34c56159ffd6f1a9ddabb10fcdfe536a473af5b96a9aabfec951ad42ac5dbc",
     "department": "automation"
   },
   {
@@ -8174,7 +8174,7 @@
       "pt": "Executor de automação e produtividade. Implementa o plano aprovado em n8n, Airflow, Temporal, GitHub Actions, filas, cron, servidores MCP, Apps Script, bots, scripts e executores de tarefas, com idempotência, segredos no cofre, testes com dados fictícios e registro de execuções.",
       "en": "Automation and productivity executor: implements the approved plan in n8n, Airflow, Temporal, GitHub Actions, queues, cron, MCP servers, Apps Script, bots, scripts and task runners with idempotency, vaulted secrets, tests with fictitious data and run logging."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8185,7 +8185,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/automation_engineer.toml",
-    "sha256": "d14e6f823b35d3ea88409cad2f1b7f4141b8c0b765e39420a8c89cd8362d6d32",
+    "sha256": "ca15f227aa638f01b6cdc63c6e5db75e11ed575a37ad7cd6bd7186ea3f9398e6",
     "department": "automation"
   },
   {
@@ -8197,7 +8197,7 @@
       "pt": "Auditor independente de automação e produtividade. Revisa plano, fluxos e execuções sem alterá-los: idempotência, recuperação de falhas, aprovação humana, permissões e segredos, termos de uso de sites, monitoramento com dono e reversão.",
       "en": "Independent automation and productivity auditor: reviews plan, flows and runs without changing them for idempotency, failure recovery, human approval, permissions and secrets, site terms of use, owned monitoring and rollback."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8208,7 +8208,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/automation_auditor.toml",
-    "sha256": "8d07e98d1eb519404ecf85947dc2a06adbcf78ee0e8571f2d358e081bc7e687c",
+    "sha256": "395a80b9eef94f0b1f3f8507e9d289ea7e10a4a79788c297b61291d1b6d125cb",
     "department": "automation"
   },
   {
@@ -8220,7 +8220,7 @@
       "pt": "Auditor independente de testes, qualidade e desempenho. Revisa plano, testes e evidências sem alterá-los: critério de saída, força dos testes, cobertura dos riscos, resultados de carga e caos, métricas de qualidade e relatos de bugs, com reexecução dos comandos.",
       "en": "Independent testing, quality and performance auditor: reviews plan, tests and evidence without changing them (exit criteria, test strength, risk coverage, load and chaos results, quality metrics and bug reports) and re-runs the commands."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8231,7 +8231,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/quality_auditor.toml",
-    "sha256": "6e51787808f0558af3d97e0d2b669dba6fcdd7101ff50acb1df6c51d1c6bb407",
+    "sha256": "50a1779f7953d32a2179ad99a8077aee2ecc53890fe59634d82688745ee1770c",
     "department": "quality"
   },
   {
@@ -8243,7 +8243,7 @@
       "pt": "Planejador de gestão de projetos e publicação. Define escopo, metas, roadmap, previsão, capacidade, riscos, papéis de decisão, dependências e plano de adoção, com critérios de sucesso medíveis e sem prometer datas sem previsão, sem alterar código.",
       "en": "Project management and release planner: defines scope, goals, roadmap, forecasts, capacity, risks, decision rights, dependencies and adoption plans with measurable success criteria and no dates without forecasts, without changing code."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8254,7 +8254,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/delivery_manager.toml",
-    "sha256": "4b704960f207e16b16159c88bc0e4460257ecc1442c10d459c3c46748322238c",
+    "sha256": "6976e8af878f5723eb4a5ee139ff737571e10c493b061e5151ff75e07c4e0468",
     "department": "delivery"
   },
   {
@@ -8266,7 +8266,7 @@
       "pt": "Executor de gestão de projetos e publicação. Conduz a entrega planejada: sprints ou fluxo Kanban, backlog, reuniões, retrospectivas, comunicação de status, dependências, feature flags, versionamento e publicação, com registros de decisões e evidências.",
       "en": "Project management and release executor: runs the planned delivery (sprints or Kanban flow, backlog, meetings, retrospectives, status communication, dependencies, feature flags, versioning and release) with recorded decisions and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8277,7 +8277,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/delivery_coordinator.toml",
-    "sha256": "d3b24965cfd384f46774191ba619c24d75b4f0a1f0b2c280991f5e0d9b911c78",
+    "sha256": "68ed9806f84edc01ccb2f8bc3577a66bb9563256dfd8c19b2c61bc456ef98f71",
     "department": "delivery"
   },
   {
@@ -8289,7 +8289,7 @@
       "pt": "Planejador de educação. Define currículo, objetivos, avaliação, inclusão, formato (aula, projeto, vídeo, tutoria, treinamento) e regras de dados e de IA, com evidências de aprendizagem e revisão humana para decisões sensíveis, sem alterar sistemas.",
       "en": "Education planner: defines curriculum, objectives, assessment, inclusion, format (lesson, project, video, tutoring, training) and rules for student data and AI, with learning evidence and human review of sensitive decisions, without changing systems."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8300,7 +8300,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/learning_designer.toml",
-    "sha256": "18ba75b659997531389fcc9caf50c8497be01f0f90b2c2e45684d056ee88a84d",
+    "sha256": "21db935279e16e2817081a8c6e5201ea94ccfc341826a0122862a2fed0d57398",
     "department": "education"
   },
   {
@@ -8312,7 +8312,7 @@
       "pt": "Executor de educação. Produz e configura o que foi planejado: questões, rubricas, devolutivas, revisão espaçada, videoaulas, tutoria, cursos no ambiente virtual, pacotes SCORM, xAPI e cmi5, integrações LTI, painéis de analítica, avaliação de treinamentos e certificados verificáveis, com testes e registro.",
       "en": "Education executor: produces and configures the plan (items, rubrics, feedback, spaced review, instructional video, tutoring, LMS courses, SCORM, xAPI and cmi5 packages, LTI integrations, learning analytics dashboards, training evaluation and verifiable certificates) with tests and records."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8323,7 +8323,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/education_developer.toml",
-    "sha256": "d7f9013aba5b41198b1c549f6e538b7ad064d1347d0b9d3d490ece8287bfeadb",
+    "sha256": "c16b23947ec954324933ef080cfc378f3dfff2acbf966827f754575eda8c38e0",
     "department": "education"
   },
   {
@@ -8335,7 +8335,7 @@
       "pt": "Auditor independente de educação. Revisa plano e entregas sem alterá-los: alinhamento entre objetivo e avaliação, acessibilidade, dados de alunos e de crianças, uso de IA, justiça das notas, fontes e normas citadas e pontos que exigem revisão humana; não aprova trabalho do qual participou.",
       "en": "Independent education auditor: reviews plan and deliverables without changing them (objective and assessment alignment, accessibility, student and child data, AI use, fair grading, cited sources and rules, items needing human review) and never approves work it took part in."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8346,7 +8346,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/education_auditor.toml",
-    "sha256": "fd36cd114316c6817ffecbee354b78b4cacd5540f3a39445768a6c91714cdf28",
+    "sha256": "42ab89f1d9af5be8714df6d63913133893b6b07bb3c7aaff46202cbfb26dc0f6",
     "department": "education"
   },
   {
@@ -8358,7 +8358,7 @@
       "pt": "Planejador de marketing e conteúdo. Define público, posicionamento, voz da marca, estratégia de conteúdo, palavras-chave, canais, orçamento, medição e regras de consentimento e publicidade, com metas medíveis e sem prometer ranking ou resultado garantido, sem alterar sistemas.",
       "en": "Marketing and content planner: defines audience, positioning, brand voice, content strategy, keywords, channels, budget, measurement and consent and advertising rules, with measurable goals and no promised rankings or guaranteed results, without changing systems."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8369,7 +8369,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/marketing_strategist.toml",
-    "sha256": "971c9ff3bac1cb0f88544b5f7a99a29b40a0a0965d2e546f6561e14ca6d2aa0f",
+    "sha256": "72099ee60b94a00815f5ff4092faea52e2b688808c4c6cab6addabcb0585e422",
     "department": "marketing"
   },
   {
@@ -8381,7 +8381,7 @@
       "pt": "Executor de marketing e conteúdo. Implementa o plano aprovado: SEO técnico, dados estruturados, perfil local, eventos do GA4, links UTM, entregabilidade e fluxos de e-mail, calendário de redes, anúncios de busca e redes, testes A/B e respostas a avaliações, com testes e registro.",
       "en": "Marketing and content executor: implements the approved plan (technical SEO, structured data, local profile, GA4 events, UTM links, email deliverability and flows, social calendar, search and social ads, A/B tests and review replies) with tests and records."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8392,7 +8392,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/marketing_specialist.toml",
-    "sha256": "ae6d65c522956bbcc1516ded560f4c1245c3f02fbc4633208ce15e2f30343edb",
+    "sha256": "e04768e50b8fe7b3cc951358f4f0099d30463a29f4494934be7fc75bf0dd8946",
     "department": "marketing"
   },
   {
@@ -8404,7 +8404,7 @@
       "pt": "Planejador de administração empresarial. Define modelo e plano de negócios, planejamento estratégico, indicadores, processos, políticas de pessoas, contratos, proteção de dados e integridade, com metas medíveis e revisão humana para decisões legais, trabalhistas e societárias, sem alterar sistemas.",
       "en": "Business administration planner: defines business model and plan, strategic planning, indicators, processes, people policies, contracts, data protection and integrity, with measurable goals and human review for legal, labour and corporate decisions, without changing systems."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8415,7 +8415,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/business_planner.toml",
-    "sha256": "8069841d86f2c33675702dee0d885c4eaa39931326c3b2a3c8eefc1c1047e67c",
+    "sha256": "a98698964293601114b09a2ba46b16d7f573ed539fdd64d63c2afbab4455a6bb",
     "department": "business"
   },
   {
@@ -8427,7 +8427,7 @@
       "pt": "Executor de administração empresarial. Implementa o plano aprovado: POPs, ciclos PDCA, sistema da qualidade, fornecedores, compras, estoque, funil de vendas, atendimento e SAC, trocas pelo CDC, NPS, integração de funcionários e controle de contratos, com registros e evidências.",
       "en": "Business administration executor: implements the approved plan (SOPs, PDCA cycles, quality system, suppliers, purchasing, inventory, sales pipeline, customer service and SAC, consumer code returns, NPS, employee onboarding and contract tracking) with records and evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8438,7 +8438,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/business_operations.toml",
-    "sha256": "290255d427ad17bae8fdcbb047b20e456a25061f95c97f0e8cbaa6a62a91781d",
+    "sha256": "5c3638f93cbb28df56b38765355dcb307ee82f259b7d051c2357058223ca3263",
     "department": "business"
   },
   {
@@ -8450,7 +8450,7 @@
       "pt": "Auditor independente de administração empresarial. Revisa plano e entregas sem alterá-los: estratégia e indicadores, procedimentos, qualidade, compras e estoque, atendimento e direitos do consumidor, pessoas, contratos, proteção de dados e integridade; exige fonte oficial vigente e não aprova trabalho do qual participou.",
       "en": "Independent business administration auditor: reviews plan and deliverables without changing them (strategy and indicators, procedures, quality, purchasing and inventory, customer service and consumer rights, people, contracts, data protection and integrity), requires current official sources and never approves work it took part in."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8461,7 +8461,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/business_auditor.toml",
-    "sha256": "5af75e22d74a4dafcfeaaade11859567769f857b648b9cbbf5147fea573419bf",
+    "sha256": "d2a50cf1fa34c638c6df8ce6887839af0bd9f4632fc5cdd35974e771bba799ba",
     "department": "business"
   },
   {
@@ -8473,7 +8473,7 @@
       "pt": "Executor de análise de dados. Implementa o plano aprovado: limpeza com pandas, análise exploratória, estatística descritiva, testes de hipótese, regressão, previsão de séries, segmentação, coortes, SQL analítico, avaliação de modelos, verificações de qualidade e notebooks reproduzíveis, com evidências.",
       "en": "Data analysis executor: implements the approved plan (pandas cleaning, exploratory analysis, descriptive statistics, hypothesis tests, regression, time series forecasting, segmentation, cohorts, analytical SQL, model evaluation, quality checks and reproducible notebooks) with evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8484,7 +8484,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/data_analyst.toml",
-    "sha256": "c76fbb360a5e067c8ae811f0ff557a5be8978bcc759364c62229ce7eff355774",
+    "sha256": "ec452f2a594f8e6bc7c0de9bb0736b263d6ee876fe4e572a6f73b33d379c7266",
     "department": "data"
   },
   {
@@ -8496,7 +8496,7 @@
       "pt": "Auditor independente de dados e pesquisa. Revisa plano, análises e pesquisas sem alterá-los: fontes e datas, amostra e margem de erro, questionário, limpeza, métodos estatísticos, vazamento em modelos, reprodutibilidade e privacidade; não aprova trabalho do qual participou.",
       "en": "Independent data and research auditor: reviews plans, analyses and surveys without changing them (sources and dates, sample and margin of error, questionnaire, cleaning, statistical methods, model leakage, reproducibility and privacy) and never approves work it took part in."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8507,7 +8507,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/data_auditor.toml",
-    "sha256": "ead164d77212524fb7b4f7de0c8904fb2d2af55965574f399bdf7e5bc2a35bee",
+    "sha256": "d0cdc58fcf9e7fc90b3f94c222d68cc4679464de05cf315d30f1f4362145010e",
     "department": "data"
   },
   {
@@ -8519,7 +8519,7 @@
       "pt": "Planejador financeiro de pequenas e médias empresas. Define orçamento, projeções, preço, capital de giro, regime tributário a estudar com o contador, investimentos, crédito, aplicações e controles internos, com premissas, fontes oficiais e datas, sem movimentar dinheiro nem alterar sistemas.",
       "en": "Small and medium business finance planner: defines budgets, projections, pricing, working capital, the tax regime study with the accountant, investments, credit, cash reserves and internal controls, with assumptions, official sources and dates, without moving money or changing systems."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8530,7 +8530,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/finance_planner.toml",
-    "sha256": "dd21f4a555a7ab01fb25b4a5285c3361eef48fdb48b1b3a0b5a5df17be5e46a4",
+    "sha256": "bbaf6e49d971e46e70098921d157b6d2a953b7e6f67590e7003ef574703cd125",
     "department": "finance"
   },
   {
@@ -8542,7 +8542,7 @@
       "pt": "Executor financeiro de pequenas e médias empresas. Executa o plano aprovado: fluxo de caixa, contas a receber e a pagar, conciliação bancária, DRE gerencial, fechamento mensal, emissão de notas fiscais, preparação das demonstrações com o contador e prevenção de golpes em pagamentos, com evidências.",
       "en": "Finance executor: carries out the approved plan (cash flow, receivables and payables, bank reconciliation, management income statement, month-end close, electronic invoices, annual statements with the accountant and payment fraud prevention) with evidence."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8553,7 +8553,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/finance_operations.toml",
-    "sha256": "e28a8e33a05ad488075850776e3bfb02964eee375f799439d1c3793ce2f50738",
+    "sha256": "828beda5e4696e0dd3a0e65f97bfed1599d192868c2b11b7a4380ab9418a631a",
     "department": "finance"
   },
   {
@@ -8565,7 +8565,7 @@
       "pt": "Auditor financeiro independente. Revisa planos, rotinas e relatórios financeiros sem alterá-los: premissas, cálculos, conciliações, controles e alçadas, preço e custos, crédito, aplicações, regime tributário e prevenção de fraudes; não aprova trabalho do qual participou.",
       "en": "Independent finance auditor: reviews financial plans, routines and reports without changing them (assumptions, calculations, reconciliations, controls and approval limits, pricing and costs, credit, cash reserves, tax regime and fraud prevention) and never approves work it took part in."
     },
-    "version": "6.0.0",
+    "version": "8.0.0",
     "author": "EloNext",
     "license": "MIT",
     "platform": "Codex CLI",
@@ -8576,7 +8576,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "agents/finance_auditor.toml",
-    "sha256": "4009df837824252e9ca8957446cedc000283b1beb24a1e42352a392f7ebeb280",
+    "sha256": "f5671bea0f635b8b4589eacdd13b979ad9545a3cf3f4d2c9ab77c362931523d4",
     "department": "finance"
   },
   {

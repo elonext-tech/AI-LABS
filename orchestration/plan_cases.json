@@ -1,0 +1,439 @@
+{
+ "about": "Casos do orquestrador 8.0, escritos em 2026-12-15 antes de existir o código de planejamento e sem executar nenhuma busca. Cada caso tem o nível de ativação esperado e os departamentos que a tarefa exige (o primeiro é o principal). Regras de rótulo: nível 1 = pergunta, explicação ou revisão curta sem mudança; nível 2 = uma entrega ou mudança reversível em um departamento, sem dados pessoais, dinheiro ou produção; nível 3 = um departamento e também pesquisa atual (versões, normas, comparação de fornecedores), reprodução e teste dedicados (falha intermitente, regressão, lentidão) ou risco sensível (dados pessoais, pagamento, produção, dados de alunos); nível 4 = um departamento com escopo amplo (sistema novo do zero, migração inteira, auditoria completa da área), que pede pesquisa e teste; nível 5 = a entrega pede trabalho de dois ou mais departamentos. dev serve para ajustar; holdout só para medir. Planner cases for 8.0, written before the planning code existed.",
+ "dev": [
+  [
+   "o que é RAG e quando vale a pena usar",
+   1,
+   [
+    "ai"
+   ]
+  ],
+  [
+   "qual a diferença entre teste de carga e teste de estresse",
+   1,
+   [
+    "quality"
+   ]
+  ],
+  [
+   "explain what a CDN does in simple terms",
+   1,
+   [
+    "cloud"
+   ]
+  ],
+  [
+   "o que significa margem de contribuição",
+   1,
+   [
+    "finance"
+   ]
+  ],
+  [
+   "revise o texto do botão de cadastro da página",
+   1,
+   [
+    "design"
+   ]
+  ],
+  [
+   "adicionar paginação na lista de pedidos da API",
+   2,
+   [
+    "backend"
+   ]
+  ],
+  [
+   "criar um índice para a consulta de clientes por cidade",
+   2,
+   [
+    "database"
+   ]
+  ],
+  [
+   "make the pricing table responsive on small screens",
+   2,
+   [
+    "frontend"
+   ]
+  ],
+  [
+   "escrever um roteiro de aula sobre frações para o sexto ano",
+   2,
+   [
+    "education"
+   ]
+  ],
+  [
+   "montar o calendário editorial de posts do mês no Instagram",
+   2,
+   [
+    "marketing"
+   ]
+  ],
+  [
+   "animate the logo entrance with reduced motion support",
+   2,
+   [
+    "graphics"
+   ]
+  ],
+  [
+   "planilha de fluxo de caixa semanal para a loja",
+   2,
+   [
+    "finance"
+   ]
+  ],
+  [
+   "o login às vezes falha só no Safari e não sabemos por quê",
+   3,
+   [
+    "frontend"
+   ]
+  ],
+  [
+   "a API ficou lenta depois da última versão, descobrir o que regrediu",
+   3,
+   [
+    "backend"
+   ]
+  ],
+  [
+   "vale atualizar o React Native para a versão nova antes da publicação?",
+   3,
+   [
+    "mobile"
+   ]
+  ],
+  [
+   "guardar CPF e endereço dos clientes no banco com segurança",
+   3,
+   [
+    "database"
+   ]
+  ],
+  [
+   "integrar pagamento com Pix no checkout",
+   3,
+   [
+    "backend"
+   ]
+  ],
+  [
+   "comparar fornecedores de servidor TURN para nossas chamadas de vídeo",
+   3,
+   [
+    "communication"
+   ]
+  ],
+  [
+   "revisar a política de senhas contra as recomendações atuais",
+   3,
+   [
+    "security"
+   ]
+  ],
+  [
+   "coletar notas dos alunos numa planilha compartilhada com os pais",
+   3,
+   [
+    "education"
+   ]
+  ],
+  [
+   "migrar toda a infraestrutura da Heroku para a AWS",
+   4,
+   [
+    "cloud"
+   ]
+  ],
+  [
+   "auditoria completa de segurança da aplicação antes do lançamento",
+   4,
+   [
+    "security"
+   ]
+  ],
+  [
+   "construir do zero um jogo multiplayer de cartas para navegador",
+   4,
+   [
+    "games"
+   ]
+  ],
+  [
+   "create a full test strategy for the new banking app release",
+   4,
+   [
+    "quality"
+   ]
+  ],
+  [
+   "reestruturar todo o processo de contas a pagar da empresa",
+   4,
+   [
+    "finance"
+   ]
+  ],
+  [
+   "lançar o app nas lojas com campanha de divulgação e página de vendas",
+   5,
+   [
+    "mobile",
+    "marketing"
+   ]
+  ],
+  [
+   "chatbot de atendimento que consulta pedidos no banco e responde no WhatsApp",
+   5,
+   [
+    "ai",
+    "backend"
+   ]
+  ],
+  [
+   "painel de vendas com dados do ERP e previsão de caixa para a diretoria",
+   5,
+   [
+    "data",
+    "finance"
+   ]
+  ],
+  [
+   "curso online com vídeos ao vivo, matrícula e cobrança mensal",
+   5,
+   [
+    "education",
+    "communication",
+    "backend"
+   ]
+  ],
+  [
+   "automate weekly invoice emails from the billing database with approval before sending",
+   5,
+   [
+    "automation",
+    "finance"
+   ]
+  ]
+ ],
+ "holdout": [
+  [
+   "como funciona o cache de um service worker",
+   1,
+   [
+    "frontend"
+   ]
+  ],
+  [
+   "o que é ponto de equilíbrio de uma empresa",
+   1,
+   [
+    "finance"
+   ]
+  ],
+  [
+   "what is a deadlock in a database",
+   1,
+   [
+    "database"
+   ]
+  ],
+  [
+   "diferença entre OKR e KPI",
+   1,
+   [
+    "business"
+   ]
+  ],
+  [
+   "explica o que é taxa de quadros num jogo",
+   1,
+   [
+    "games"
+   ]
+  ],
+  [
+   "trocar a fonte do título da página inicial",
+   2,
+   [
+    "design"
+   ]
+  ],
+  [
+   "add a health check endpoint to the service",
+   2,
+   [
+    "backend"
+   ]
+  ],
+  [
+   "criar um gráfico de barras com as vendas por região",
+   2,
+   [
+    "data"
+   ]
+  ],
+  [
+   "write unit tests for the date formatting helper",
+   2,
+   [
+    "quality"
+   ]
+  ],
+  [
+   "configurar um backup diário do banco de testes",
+   2,
+   [
+    "database"
+   ]
+  ],
+  [
+   "roteiro de uma reunião de planejamento da sprint",
+   2,
+   [
+    "delivery"
+   ]
+  ],
+  [
+   "criar um prompt para resumir atas de reunião",
+   2,
+   [
+    "ai"
+   ]
+  ],
+  [
+   "o app trava ao abrir a câmera em alguns celulares Android",
+   3,
+   [
+    "mobile"
+   ]
+  ],
+  [
+   "a campanha de anúncios parou de registrar conversões desde ontem",
+   3,
+   [
+    "marketing"
+   ]
+  ],
+  [
+   "escolher entre Postgres e MongoDB para o novo módulo de estoque",
+   3,
+   [
+    "database"
+   ]
+  ],
+  [
+   "o vídeo da live fica travando para quem assiste pelo celular",
+   3,
+   [
+    "communication"
+   ]
+  ],
+  [
+   "a automação de planilhas enviou e-mails duplicados para clientes",
+   3,
+   [
+    "automation"
+   ]
+  ],
+  [
+   "atualizar o contrato de trabalho remoto conforme a lei atual",
+   3,
+   [
+    "business"
+   ]
+  ],
+  [
+   "check whether our cookie banner follows current consent rules",
+   3,
+   [
+    "marketing"
+   ]
+  ],
+  [
+   "o modelo começou a inventar respostas depois que trocamos de provedor",
+   3,
+   [
+    "ai"
+   ]
+  ],
+  [
+   "desenhar do zero o sistema de design da empresa com tokens e componentes",
+   4,
+   [
+    "design"
+   ]
+  ],
+  [
+   "migrar o banco MySQL inteiro para PostgreSQL sem parar o sistema",
+   4,
+   [
+    "database"
+   ]
+  ],
+  [
+   "build a complete analytics pipeline for customer churn",
+   4,
+   [
+    "data"
+   ]
+  ],
+  [
+   "implantar a ISO 9001 na empresa",
+   4,
+   [
+    "business"
+   ]
+  ],
+  [
+   "criar a plataforma de agentes de IA da empresa com avaliação e monitoramento",
+   4,
+   [
+    "ai"
+   ]
+  ],
+  [
+   "site institucional com blog otimizado para busca e formulário que grava no CRM",
+   5,
+   [
+    "frontend",
+    "marketing",
+    "backend"
+   ]
+  ],
+  [
+   "app de delivery com pagamento, notificações e painel do restaurante",
+   5,
+   [
+    "mobile",
+    "backend"
+   ]
+  ],
+  [
+   "treinamento interno em segurança da informação com trilha e avaliação",
+   5,
+   [
+    "education",
+    "security"
+   ]
+  ],
+  [
+   "jogo educativo de matemática para escolas com relatório para professores",
+   5,
+   [
+    "games",
+    "education"
+   ]
+  ],
+  [
+   "reduce cloud costs and report the savings to the finance team every month",
+   5,
+   [
+    "cloud",
+    "finance"
+   ]
+  ]
+ ]
+}
