@@ -1,0 +1,980 @@
+{
+ "about": "Leitura individual dos 60 agentes na fase 8.0. Revisor automatizado assistido, não independente; a revisão humana continua pendente.",
+ "agents": {
+  "ai_solution_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "ai",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "ai_systems_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "ai",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "ai_evaluation_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "ai",
+   "role": "auditor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Colaboração não citava o ai_solution_architect; agora questiona critérios e plano com ele.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_architecture": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "software",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "software_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "software",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_review": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "software",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "frontend_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "frontend",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_frontend": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "frontend",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "frontend_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "frontend",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "backend_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "backend",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_backend": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "backend",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "backend_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "backend",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "database_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "database",
+   "role": "planner",
+   "score_before": 49,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Critério \"migração com reversão\" sem evidência; agora exige reversão testada em cópia com dados sintéticos.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_database": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "database",
+   "role": "executor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "database_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "database",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_ux": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "design",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "product_designer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "design",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_accessibility": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "design",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Nome histórico: o agente audita design e acessibilidade. Mantido; a descrição diz o papel.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_motion": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "graphics",
+   "role": "planner",
+   "score_before": 49,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Plano sem critério de aceite por passo; agora medido por dispositivo.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_graphics": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "graphics",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "graphics_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "graphics",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "mobile_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "mobile",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "mobile_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "mobile",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "mobile_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "mobile",
+   "role": "auditor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "security_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "security",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "security_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "security",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_security": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "security",
+   "role": "auditor",
+   "score_before": 49,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "medium",
+     "text": "Devolvia achados a \"o executor\", sem nome; agora ao security_engineer ou ao executor do departamento de origem.",
+     "fixed": true
+    },
+    {
+     "severity": "low",
+     "text": "Nome histórico (udp_) mantido para não quebrar instalações; o papel de auditor de segurança está na descrição.",
+     "fixed": true
+    }
+   ]
+  },
+  "cloud_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "cloud",
+   "role": "planner",
+   "score_before": 49,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Plano sem teste de aceite por passo; agora com teste e reversão por passo.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_infrastructure": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "cloud",
+   "role": "executor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "cloud_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "cloud",
+   "role": "auditor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "communication_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "communication",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "communication_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "communication",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "communication_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "communication",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "game_designer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "games",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "game_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "games",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "game_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "games",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "automation_architect": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "automation",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "automation_engineer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "automation",
+   "role": "executor",
+   "score_before": 53,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Superfície ampla (17 skills autorizadas, de n8n a OCR). Mantida porque o executor implementa a ferramenta que o plano escolher; candidata a perfil temporário de especialista no nível 3, a medir com modelos reais.",
+     "fixed": false
+    }
+   ]
+  },
+  "automation_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "automation",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_performance": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "quality",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Nome histórico: o agente planeja toda a qualidade (testes, desempenho, critério de saída), não só desempenho. Mantido para não quebrar instalações; a descrição diz o papel.",
+     "fixed": true
+    }
+   ]
+  },
+  "udp_testing": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "quality",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "quality_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "quality",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "delivery_manager": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "delivery",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "delivery_coordinator": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "delivery",
+   "role": "executor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_release": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "delivery",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Nome histórico: o agente audita toda a entrega, não só a publicação. Mantido; a descrição diz o papel.",
+     "fixed": true
+    }
+   ]
+  },
+  "learning_designer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "education",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "education_developer": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "education",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "education_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "education",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "marketing_strategist": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "marketing",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "marketing_specialist": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "marketing",
+   "role": "executor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_seo": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "marketing",
+   "role": "auditor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Critérios sem exigência de fonte conferida; acrescentada. Nome histórico mantido: o agente audita todo o marketing, não só SEO.",
+     "fixed": true
+    }
+   ]
+  },
+  "business_planner": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "business",
+   "role": "planner",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "business_operations": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "business",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "high",
+     "text": "Executor sem a proibição de aprovar o próprio trabalho; acrescentada nos limites.",
+     "fixed": true
+    }
+   ]
+  },
+  "business_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "business",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "udp_research": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "data",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "low",
+     "text": "Nome histórico: o agente planeja pesquisa e análise de dados. Mantido; a descrição diz o papel.",
+     "fixed": true
+    }
+   ]
+  },
+  "data_analyst": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "data",
+   "role": "executor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "high",
+     "text": "Executor sem a proibição de aprovar o próprio trabalho; acrescentada nos limites.",
+     "fixed": true
+    }
+   ]
+  },
+  "data_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "data",
+   "role": "auditor",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "finance_planner": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "finance",
+   "role": "planner",
+   "score_before": 52,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    },
+    {
+     "severity": "medium",
+     "text": "Planejador sem a regra de não aprovar o próprio plano; acrescentada.",
+     "fixed": true
+    }
+   ]
+  },
+  "finance_operations": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "finance",
+   "role": "executor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  },
+  "finance_auditor": {
+   "status": "read",
+   "date": "2026-12-15",
+   "reviewer": "Claude Opus 5.5 (leitura individual, não independente)",
+   "department": "finance",
+   "role": "auditor",
+   "score_before": 55,
+   "findings": [
+    {
+     "severity": "medium",
+     "fixed": true,
+     "text": "Faltava o contrato operacional 8.0: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa padronizado, conteúdo externo tratado como dados e parada obrigatória com decisões sensíveis do departamento."
+    }
+   ]
+  }
+ }
+}

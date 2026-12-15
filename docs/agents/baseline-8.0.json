@@ -1,0 +1,666 @@
+{
+ "date": "2026-12-15",
+ "about": "Notas 8.0 antes de qualquer mudança nos agentes.",
+ "agents": {
+  "ai_solution_architect": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "ai_systems_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "ai_evaluation_auditor": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_architecture": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "software_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_review": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "frontend_architect": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_frontend": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "frontend_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "backend_architect": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_backend": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "backend_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "database_architect": {
+   "score": 49,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_database": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "database_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_ux": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "product_designer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_accessibility": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_motion": {
+   "score": 49,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_graphics": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "graphics_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "mobile_architect": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "mobile_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "mobile_auditor": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "security_architect": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "security_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_security": {
+   "score": 49,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "cloud_architect": {
+   "score": 49,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_infrastructure": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "cloud_auditor": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "communication_architect": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "communication_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "communication_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "game_designer": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "game_engineer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "game_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "automation_architect": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "automation_engineer": {
+   "score": 53,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "automation_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_performance": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_testing": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "quality_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "delivery_manager": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "delivery_coordinator": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_release": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "learning_designer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "education_developer": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "education_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "marketing_strategist": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "marketing_specialist": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_seo": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "business_planner": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "business_operations": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "business_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "udp_research": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "data_analyst": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "data_auditor": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "finance_planner": {
+   "score": 52,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "finance_operations": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  },
+  "finance_auditor": {
+   "score": 55,
+   "missing_8": [
+    "Nível de ativação",
+    "Recuperação de falhas",
+    "Capacidades e alternativas",
+    "Registro de tarefa",
+    "Conteúdo externo",
+    "Parada obrigatória"
+   ]
+  }
+ }
+}
