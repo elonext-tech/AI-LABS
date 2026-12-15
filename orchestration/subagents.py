@@ -1,0 +1,79 @@
+"""Subagent coordination (central function 02) for local workers.
+
+run_plan() executes the steps of an orchestrator plan in waves: every step whose
+dependencies are done runs, in parallel when ready_steps() allows it (different
+departments and owners). Each step receives the outputs of the steps it depends
+on (its inbox), and the result goes back to the caller with timings.
+
+Workers are plain callables chosen by the caller: a local command, a check, or a
+model adapter that a person approved. An audit step never runs the executor's
+callable: it calls the auditor callable, which must verify the evidence on its
+own, and VerificationLoop refuses approval by the executor.
+"""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+import time
+
+from .central import VerificationLoop, ready_steps
+
+
+class StepFailed(RuntimeError):
+    pass
+
+
+def _timed(worker, step, inbox):
+    t0 = time.perf_counter()
+    result = worker(step, inbox)
+    return result, time.perf_counter() - t0
+
+
+def run_plan(steps, workers, max_parallel=4, timeout=None):
+    """workers maps a step kind ('plan', 'execute', 'test', 'audit', 'research',
+    'answer', 'review') to callable(step, inbox) -> dict(ok=bool, evidence=str, ...).
+    Returns dict(trace=[...], waves=n, seconds=float, ok=bool)."""
+    ids = {s['id'] for s in steps}
+    for s in steps:
+        missing = set(s['after']) - ids
+        if missing:
+            raise ValueError(f"{s['id']} depends on unknown steps {sorted(missing)}")
+        if s['kind'] not in workers:
+            raise ValueError(f"No worker for step kind {s['kind']}")
+    done, outputs, trace, waves = set(), {}, [], 0
+    start = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=max(1, max_parallel)) as pool:
+        while len(done) < len(steps):
+            wave = ready_steps(steps, done)[:max_parallel]
+            if not wave:
+                raise ValueError('Cycle or unsatisfiable dependencies in the plan')
+            waves += 1
+            futures = {}
+            for s in wave:
+                inbox = {a: outputs[a] for a in s['after']}
+                futures[s['id']] = (s, pool.submit(_timed, workers[s['kind']], s, inbox))
+            for sid, (s, fut) in futures.items():
+                result, seconds = fut.result(timeout=timeout)
+                if not isinstance(result, dict) or 'ok' not in result:
+                    raise StepFailed(f'{sid}: worker returned no ok field')
+                outputs[sid] = result
+                trace.append(dict(id=sid, owner=s['owner'], kind=s['kind'], wave=waves, ok=bool(result['ok']),
+                                  seconds=round(seconds, 3),
+                                  evidence=str(result.get('evidence', ''))[:500]))
+                if not result['ok']:
+                    return dict(trace=trace, waves=waves, ok=False, failed=sid,
+                                seconds=round(time.perf_counter() - start, 3))
+                done.add(sid)
+    return dict(trace=trace, waves=waves, ok=True, seconds=round(time.perf_counter() - start, 3))
+
+
+def audited(executor, auditor, test_ok, evidence, auditor_verdict, findings=''):
+    """Pass one executed step through VerificationLoop: the test needs evidence and
+    only the independent auditor can approve."""
+    loop = VerificationLoop(executor, auditor)
+    for phase in ('plan', 'select', 'execute', 'test'):
+        loop.advance(phase)
+    nxt = loop.test_result(test_ok, evidence)
+    if nxt != 'audit':
+        return nxt
+    loop.advance('audit')
+    return loop.audit(auditor, auditor_verdict, findings)

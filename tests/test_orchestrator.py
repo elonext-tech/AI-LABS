@@ -54,6 +54,27 @@ class Missions(unittest.TestCase):
         self.assertIn('ai', ids)
         self.assertTrue(state['departments']['multi'])
 
+    def test_prompt_sends_core_sections_only(self):
+        self.create()
+        core = self.c._prompt(self.c.log.load(), 'develop')
+        self.c2 = Controller(self.state.parent/'state-all', 'demo')
+        self.c2.create(self.repo, self.spec, dict(self.cfg, skill_sections='all'))
+        full = self.c2._prompt(self.c2.log.load(), 'develop')
+        self.assertLess(len(core), len(full))
+        self.assertIn('release-check', core)
+        from orchestration.core import DEFAULTS
+        from orchestration.skillparts import select
+        base = Path(__file__).resolve().parents[1]/'skills'
+        for skill in sorted(base.iterdir()):
+            text = (skill/'SKILL.md').read_text('utf-8')
+            sent = select(text, DEFAULTS['skill_sections'])
+            for line in text.splitlines():
+                if line.startswith(('- **Interrompa se:**', '- **Ciclo e evidência:**')):
+                    self.assertIn(line, sent, skill.name)
+        with self.assertRaises(ValueError):
+            Controller(self.state.parent/'bad', 'demo').create(self.repo, self.spec,
+                                                                 dict(self.cfg, skill_sections='../x'))
+
     def test_codex_unavailable(self):
         self.create()
         self.available.side_effect = lambda n: n != 'codex'
