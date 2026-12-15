@@ -1,0 +1,128 @@
+{
+ "suites": {
+  "guard": {
+   "result": "passed",
+   "exit": 0,
+   "seconds": 5.5,
+   "tests": null,
+   "command": "python3 scripts/guard.py --history"
+  },
+  "catalog": {
+   "result": "passed",
+   "exit": 0,
+   "seconds": 2.4,
+   "tests": null,
+   "command": "python3 scripts/check.py"
+  },
+  "skills-audit": {
+   "result": "passed",
+   "exit": 0,
+   "seconds": 4.0,
+   "tests": null,
+   "command": "python3 scripts/skillaudit.py --strict"
+  },
+  "agents-audit": {
+   "result": "passed",
+   "exit": 0,
+   "seconds": 0.1,
+   "tests": null,
+   "command": "python3 scripts/agentaudit.py"
+  },
+  "mcp": {
+   "result": "passed",
+   "exit": 0,
+   "seconds": 2.8,
+   "tests": null,
+   "command": "python3 -m tests.runtime_integrations --mcp-only"
+  },
+  "isolation": {
+   "result": "not run",
+   "reason": "missing: docker"
+  },
+  "portal-browser": {
+   "result": "not run",
+   "reason": "missing: chromium, playwright"
+  },
+  "live-models": {
+   "result": "not run",
+   "reason": "missing: credentials, budget"
+  }
+ },
+ "date": "2026-12-15",
+ "environment": {
+  "python": "3.13",
+  "platform": "linux"
+ },
+ "teams": {
+  "A": {
+   "label": "IA sem skills",
+   "calls_per_task": 1.0,
+   "context_chars_per_task": 0,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "B": {
+   "label": "IA com skills",
+   "calls_per_task": 1.0,
+   "context_chars_per_task": 7574,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "C": {
+   "label": "IA com skills e agente individual",
+   "calls_per_task": 1.0,
+   "context_chars_per_task": 11312,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "D": {
+   "label": "Equipe de 3 agentes",
+   "calls_per_task": 3.0,
+   "context_chars_per_task": 33662,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "E": {
+   "label": "Equipe de 4 agentes",
+   "calls_per_task": 4.0,
+   "context_chars_per_task": 41636,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "F": {
+   "label": "Equipe de 5 agentes",
+   "calls_per_task": 5.0,
+   "context_chars_per_task": 49610,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  },
+  "G": {
+   "label": "Sistema completo com orquestração dinâmica",
+   "calls_per_task": 3.8,
+   "context_chars_per_task": 39406,
+   "success_rate": "não medido (exige execução com modelos)",
+   "quality": "não medido (exige execução com modelos)",
+   "tokens": "não medido (exige execução com modelos)",
+   "cost": "não medido (exige execução com modelos)",
+   "time": "não medido (exige execução com modelos)"
+  }
+ }
+}

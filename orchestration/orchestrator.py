@@ -142,8 +142,9 @@ def team(dep_id, level, s):
         profiles = ['researcher'] if s['research'] and not s['testing'] else ['tester']
     elif level == 5:
         profiles = [p for p, on in (('researcher', s['research']), ('tester', s['testing'])) if on]
+    focus = registry()[dep_id].get('profiles', {})
     return dict(agents=by_role, profiles=[dict(id=f'{dep_id}_{p}', role=p, duty=PROFILES[p],
-                                               temporary=True) for p in profiles])
+                                               focus=focus.get(p, ''), temporary=True) for p in profiles])
 
 
 def steps(level, teams, primary):

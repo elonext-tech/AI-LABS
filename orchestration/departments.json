@@ -22,7 +22,11 @@
     "ai_systems_engineer": "executor",
     "ai_evaluation_auditor": "auditor"
    },
-   "keywords": "inteligência artificial IA LLM modelo de linguagem chatbot assistente agente agentes prompt RAG embeddings OpenAI Claude Gemini alucinação ajuste fino machine learning AI model"
+   "keywords": "inteligência artificial IA LLM modelo de linguagem chatbot assistente agente agentes prompt RAG embeddings OpenAI Claude Gemini alucinação ajuste fino machine learning AI model",
+   "profiles": {
+    "researcher": "documentação atual dos provedores de modelos, preços e limites, artigos de avaliação e mudanças de API",
+    "tester": "conjuntos de avaliação congelados, testes de injeção, schema da saída e custo por chamada"
+   }
   },
   {
    "id": "software",
@@ -36,7 +40,11 @@
     "software_engineer": "executor",
     "udp_review": "auditor"
    },
-   "keywords": "código refatoração arquitetura de software legado modularização dívida técnica biblioteca CLI tipos concorrência código-fonte software engineering refactor codebase"
+   "keywords": "código refatoração arquitetura de software legado modularização dívida técnica biblioteca CLI tipos concorrência código-fonte software engineering refactor codebase",
+   "profiles": {
+    "researcher": "notas de versão, guias de migração e decisões registradas de bibliotecas e linguagens",
+    "tester": "testes de caracterização, regressão, análise estática e reprodução de falhas"
+   }
   },
   {
    "id": "frontend",
@@ -50,7 +58,11 @@
     "udp_frontend": "executor",
     "frontend_auditor": "auditor"
    },
-   "keywords": "site página web navegador HTML CSS JavaScript React Vue Safari Chrome Firefox interface web responsivo PWA service worker browser website webpage"
+   "keywords": "site página web navegador HTML CSS JavaScript React Vue Safari Chrome Firefox interface web responsivo PWA service worker browser website webpage",
+   "profiles": {
+    "researcher": "dados de suporte de navegadores (Baseline), especificações web e guias dos frameworks",
+    "tester": "testes nos três motores de navegador, Web Vitals, teclado e telas pequenas"
+   }
   },
   {
    "id": "backend",
@@ -64,7 +76,11 @@
     "udp_backend": "executor",
     "backend_auditor": "auditor"
    },
-   "keywords": "API servidor endpoint REST GraphQL webhook microsserviço serviço backend fila autenticação de API paginação server health check"
+   "keywords": "API servidor endpoint REST GraphQL webhook microsserviço serviço backend fila autenticação de API paginação server health check",
+   "profiles": {
+    "researcher": "RFCs, especificações de API e documentação de provedores de pagamento e mensageria",
+    "tester": "testes de contrato, autorização com dois usuários, idempotência e carga local"
+   }
   },
   {
    "id": "database",
@@ -78,7 +94,11 @@
     "udp_database": "executor",
     "database_auditor": "auditor"
    },
-   "keywords": "banco de dados SQL PostgreSQL MySQL MongoDB Redis índice consulta tabela migração de banco backup do banco esquema database query index"
+   "keywords": "banco de dados SQL PostgreSQL MySQL MongoDB Redis índice consulta tabela migração de banco backup do banco esquema database query index",
+   "profiles": {
+    "researcher": "documentação do banco e da versão, notas de upgrade e guias de manutenção",
+    "tester": "migrações nos dois sentidos com dados sintéticos, planos de consulta, locks e restauração"
+   }
   },
   {
    "id": "design",
@@ -92,7 +112,11 @@
     "product_designer": "executor",
     "udp_accessibility": "auditor"
    },
-   "keywords": "design UX UI interface usuário protótipo wireframe tipografia fonte cores layout usabilidade texto do botão sistema de design tokens Figma"
+   "keywords": "design UX UI interface usuário protótipo wireframe tipografia fonte cores layout usabilidade texto do botão sistema de design tokens Figma",
+   "profiles": {
+    "researcher": "diretrizes de plataforma, WCAG e pesquisas de usabilidade publicadas",
+    "tester": "testes de usabilidade com roteiro, contraste, foco e leitura por leitor de tela"
+   }
   },
   {
    "id": "graphics",
@@ -106,7 +130,11 @@
     "udp_graphics": "executor",
     "graphics_auditor": "auditor"
    },
-   "keywords": "3D animação Three.js WebGL shader modelo 3D movimento cena partículas logo animado motion animation"
+   "keywords": "3D animação Three.js WebGL shader modelo 3D movimento cena partículas logo animado motion animation",
+   "profiles": {
+    "researcher": "documentação de Three.js, WebGL, WebGPU e formatos de asset, licenças de modelos e texturas",
+    "tester": "quadros por segundo e memória no aparelho mínimo, movimento reduzido e alternativa sem WebGL"
+   }
   },
   {
    "id": "mobile",
@@ -120,7 +148,11 @@
     "mobile_engineer": "executor",
     "mobile_auditor": "auditor"
    },
-   "keywords": "app aplicativo celular Android iOS iPhone loja Play Store App Store React Native Flutter câmera mobile smartphone"
+   "keywords": "app aplicativo celular Android iOS iPhone loja Play Store App Store React Native Flutter câmera mobile smartphone",
+   "profiles": {
+    "researcher": "políticas das lojas, requisitos de versão do SDK e guias oficiais de Android e iOS",
+    "tester": "testes em emulador e aparelho real, permissões, modo offline e falhas de inicialização"
+   }
   },
   {
    "id": "security",
@@ -134,7 +166,11 @@
     "security_engineer": "executor",
     "udp_security": "auditor"
    },
-   "keywords": "segurança senha senhas vulnerabilidade ataque invasão criptografia LGPD proteção pentest ameaça incidente security password vulnerability threat"
+   "keywords": "segurança senha senhas vulnerabilidade ataque invasão criptografia LGPD proteção pentest ameaça incidente security password vulnerability threat",
+   "profiles": {
+    "researcher": "avisos de vulnerabilidade, OWASP, NIST e documentação de dependências",
+    "tester": "testes negativos de controles, varredura de dependências e segredos em ambiente autorizado"
+   }
   },
   {
    "id": "cloud",
@@ -148,7 +184,11 @@
     "udp_infrastructure": "executor",
     "cloud_auditor": "auditor"
    },
-   "keywords": "nuvem cloud AWS Azure Google Cloud Heroku servidor infraestrutura Kubernetes Docker CDN DNS hospedagem deploy custo de nuvem hosting"
+   "keywords": "nuvem cloud AWS Azure Google Cloud Heroku servidor infraestrutura Kubernetes Docker CDN DNS hospedagem deploy custo de nuvem hosting",
+   "profiles": {
+    "researcher": "documentação e preços dos provedores de nuvem, limites de serviço e guias de arquitetura",
+    "tester": "plan de infraestrutura revisado, testes de recuperação e verificação de permissões mínimas"
+   }
   },
   {
    "id": "communication",
@@ -162,7 +202,11 @@
     "communication_engineer": "executor",
     "communication_auditor": "auditor"
    },
-   "keywords": "chamada de vídeo videoconferência live transmissão streaming áudio WebRTC TURN reunião online voz chat vídeo ao vivo"
+   "keywords": "chamada de vídeo videoconferência live transmissão streaming áudio WebRTC TURN reunião online voz chat vídeo ao vivo",
+   "profiles": {
+    "researcher": "especificações de WebRTC, protocolos de streaming e documentação de servidores de mídia",
+    "tester": "estatísticas de chamada sob perda e latência simuladas, reprodução em celular e gravação com aviso"
+   }
   },
   {
    "id": "games",
@@ -176,7 +220,11 @@
     "game_engineer": "executor",
     "game_auditor": "auditor"
    },
-   "keywords": "jogo game jogador multiplayer Unity Godot Unreal fase nível gameplay taxa de quadros"
+   "keywords": "jogo game jogador multiplayer Unity Godot Unreal fase nível gameplay taxa de quadros",
+   "profiles": {
+    "researcher": "documentação dos motores, políticas das lojas e regras de classificação etária",
+    "tester": "cenas de teste reproduzíveis, quadros no aparelho alvo, salvamento de progresso e trapaça"
+   }
   },
   {
    "id": "automation",
@@ -190,7 +238,11 @@
     "automation_engineer": "executor",
     "automation_auditor": "auditor"
    },
-   "keywords": "automação automatizar fluxo n8n Zapier robô script agendado tarefa repetitiva e-mails automáticos integração entre sistemas automate workflow"
+   "keywords": "automação automatizar fluxo n8n Zapier robô script agendado tarefa repetitiva e-mails automáticos integração entre sistemas automate workflow",
+   "profiles": {
+    "researcher": "documentação das APIs e ferramentas de fluxo, limites de uso e termos dos serviços",
+    "tester": "execução com dados fictícios, repetição sem efeito duplicado, falha visível e desligamento seguro"
+   }
   },
   {
    "id": "quality",
@@ -204,7 +256,11 @@
     "udp_testing": "executor",
     "quality_auditor": "auditor"
    },
-   "keywords": "teste testes testar QA qualidade regressão desempenho carga estresse estratégia de testes unit test bug cobertura test testing"
+   "keywords": "teste testes testar QA qualidade regressão desempenho carga estresse estratégia de testes unit test bug cobertura test testing",
+   "profiles": {
+    "researcher": "guias de teste, ferramentas de carga e práticas de confiabilidade publicadas",
+    "tester": "testes determinísticos, carga e caos em ambiente autorizado, regressão contra a linha de base"
+   }
   },
   {
    "id": "delivery",
@@ -218,7 +274,11 @@
     "delivery_coordinator": "executor",
     "udp_release": "auditor"
    },
-   "keywords": "projeto prazo sprint scrum kanban cronograma entrega reunião de planejamento roadmap gestão de projetos release stakeholders"
+   "keywords": "projeto prazo sprint scrum kanban cronograma entrega reunião de planejamento roadmap gestão de projetos release stakeholders",
+   "profiles": {
+    "researcher": "práticas de gestão publicadas e políticas de publicação das plataformas",
+    "tester": "checagem de critérios de saída, artefato aprovado, reversão ensaiada e comunicação"
+   }
   },
   {
    "id": "education",
@@ -232,7 +292,11 @@
     "education_developer": "executor",
     "education_auditor": "auditor"
    },
-   "keywords": "aula curso alunos professor escola ensino aprendizagem trilha avaliação treinamento educação matrícula plano de aula lesson"
+   "keywords": "aula curso alunos professor escola ensino aprendizagem trilha avaliação treinamento educação matrícula plano de aula lesson",
+   "profiles": {
+    "researcher": "normas curriculares vigentes, diretrizes de acessibilidade e regras de dados de alunos",
+    "tester": "piloto de material com roteiro, acessibilidade do conteúdo e alinhamento entre objetivo e avaliação"
+   }
   },
   {
    "id": "marketing",
@@ -246,7 +310,11 @@
     "marketing_specialist": "executor",
     "udp_seo": "auditor"
    },
-   "keywords": "marketing campanha anúncios redes sociais Instagram SEO conteúdo blog divulgação conversões marca e-mail marketing cookies consentimento ads"
+   "keywords": "marketing campanha anúncios redes sociais Instagram SEO conteúdo blog divulgação conversões marca e-mail marketing cookies consentimento ads",
+   "profiles": {
+    "researcher": "políticas das plataformas de anúncio, regras de consentimento e publicidade e guias de busca",
+    "tester": "medição sem duplicação, tags só após consentimento, páginas indexáveis e links de campanha"
+   }
   },
   {
    "id": "business",
@@ -260,7 +328,11 @@
     "business_operations": "executor",
     "business_auditor": "auditor"
    },
-   "keywords": "empresa administração processos ISO contrato RH recursos humanos fornecedores vendas atendimento estratégia OKR KPI compliance lei trabalhista"
+   "keywords": "empresa administração processos ISO contrato RH recursos humanos fornecedores vendas atendimento estratégia OKR KPI compliance lei trabalhista",
+   "profiles": {
+    "researcher": "textos oficiais de normas e leis vigentes e guias de gestão de fontes reconhecidas",
+    "tester": "conferência de procedimentos contra a norma, indicadores calculados e registros completos"
+   }
   },
   {
    "id": "data",
@@ -274,7 +346,11 @@
     "data_analyst": "executor",
     "data_auditor": "auditor"
    },
-   "keywords": "dados análise painel dashboard gráfico relatório indicadores pesquisa de mercado estatística churn pipeline de dados BI analytics"
+   "keywords": "dados análise painel dashboard gráfico relatório indicadores pesquisa de mercado estatística churn pipeline de dados BI analytics",
+   "profiles": {
+    "researcher": "fontes primárias de dados, metodologias publicadas e documentação de ferramentas de análise",
+    "tester": "reprodução da análise, checagens de qualidade dos dados, sensibilidade e vieses"
+   }
   },
   {
    "id": "finance",
@@ -288,7 +364,11 @@
     "finance_operations": "executor",
     "finance_auditor": "auditor"
    },
-   "keywords": "finanças financeiro caixa fluxo de caixa orçamento custo margem preço lucro contas a pagar faturamento notas fiscais impostos ponto de equilíbrio invoice billing"
+   "keywords": "finanças financeiro caixa fluxo de caixa orçamento custo margem preço lucro contas a pagar faturamento notas fiscais impostos ponto de equilíbrio invoice billing",
+   "profiles": {
+    "researcher": "normas contábeis e fiscais vigentes com o contador, taxas e regras oficiais publicadas",
+    "tester": "reconciliação de valores, recálculo de indicadores e cenários pessimistas"
+   }
   }
  ],
  "standard_6": [

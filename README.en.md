@@ -18,14 +18,17 @@ The [catalog](catalog.json) contains **587 entries**. Each entry identifies a fi
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
 
-## Departments (AI-LABS 6.0)
+## Departments, agents and orchestration (AI-LABS 8.0)
 
 The library is being organized into 20 departments, targeting 20 first-party skills and 3 agents (planner, executor, auditor) each. Real progress: **400 of 400 skills** and **20 of 20 complete departments** (AI and orchestration; software engineering; frontend and web development; backend and APIs; databases; design and user experience; 3D graphics and animation; mobile development; defensive cybersecurity; cloud and infrastructure; real-time communication and streaming; games and interactive experiences; automation and productivity; testing, quality and performance; project management and release; education; marketing and content; business administration; data analysis and market research; financial management). See the [responsibility matrix](docs/departments.md). The count target is met; independent human review and live-model tests remain pending.
+
+In phase 8.0 every agent follows an operating contract: activation level, retry limits, fallbacks without terminal, network or subagents, task record and stops that need a human decision. The executor never approves its own work. The [master orchestrator](orchestration/README.md) picks the smallest team for each task, from a single agent (level 1) to cross-department work (level 5). Two temporary profiles per department, researcher and tester, join only when the level calls for them. Real numbers are in the [portal indicators](https://elonext-tech.github.io/AI-LABS/#indicadores), [agent quality](docs/agents/quality.md) and [skill quality](docs/quality.md). Shared rules are in [governance](docs/governance.md).
 
 ## Platforms
 
 - **Codex** — the `elonext-labs` 4.0.0 [manifest](plugins/elonext/plugin.json) declares skills. The packager includes all 400 first-party skills. Review and configure the [60 agent profiles](agents/) separately.
 - **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode and Codex CLI** — the controller has experimental adapters tested with simulated responses. Check the client version before authorizing a run.
+- **Agent export** — `python3 -c "from orchestration.central import export_agent; print(export_agent('udp_review', 'claude'))"` prints the agent for `.claude/agents/` (Claude Code), or with `'gemini'` for `.gemini/agents/` (Gemini CLI). The formats follow the official docs. Loading in each client is not tested yet. See [compatibility](docs/compatibility.json) for each platform's status.
 - **Cursor and other assistants** — hand off context manually. To use a skill in Claude Code, review the Portuguese text and adapt it to your environment. Codex TOML profiles are platform-specific.
 
 ## Requirements

@@ -18,14 +18,17 @@ O [catálogo](catalog.json) contém **587 entradas**. Cada entrada identifica um
 - **118 entradas de terceiros** incluem 73 skills, 37 comandos e 8 fichas de plugins. A [edição incorporada](upstream/README.md) preserva a autoria e registra adaptações.
 - **8.682 referências externas** ficam em um [índice separado](discovery/references.json). São 6.718 registros de skills e 1.964 de plugins de 11 repositórios. O índice aponta para revisões específicas.
 
-## Departamentos (AI-LABS 6.0)
+## Departamentos, agentes e orquestração (AI-LABS 8.0)
 
 A biblioteca está sendo organizada em 20 departamentos, com meta de 20 skills próprias e 3 agentes (planejador, executor e auditor) em cada um. Progresso real: **400 de 400 skills** e **20 de 20 departamentos completos** (inteligência artificial e orquestração; engenharia de software; frontend e desenvolvimento web; backend e APIs; banco de dados; design e experiência do usuário; gráficos 3D e animações; desenvolvimento mobile; cibersegurança defensiva; cloud e infraestrutura; comunicação e transmissão digital; jogos e experiências interativas; automação e produtividade; testes, qualidade e desempenho; gestão de projetos e publicação; educação; marketing e produção de conteúdo; administração empresarial; análise de dados e pesquisa de mercado; gestão financeira). A [matriz de responsabilidades](docs/departments.md) mostra o que existe e o que falta. A meta de quantidade está atingida; revisão humana independente e testes com modelos reais continuam pendentes.
+
+Na fase 8.0, cada agente segue um contrato operacional: nível de ativação, limite de tentativas, alternativas sem terminal, rede ou subagentes, registro de tarefa e paradas que exigem decisão humana. O executor nunca aprova o próprio trabalho. O [orquestrador mestre](orchestration/README.md) escolhe o menor time para cada tarefa, do agente individual (nível 1) à colaboração entre departamentos (nível 5). Dois perfis temporários por departamento, pesquisador e testador, entram só quando o nível pede. Os números reais estão nos [indicadores do portal](https://elonext-tech.github.io/AI-LABS/#indicadores), em [qualidade dos agentes](docs/agents/quality.md) e em [qualidade das skills](docs/quality.md). As regras comuns estão em [governança](docs/governance.md).
 
 ## Plataformas
 
 - **Codex** — o [manifesto](plugins/elonext/plugin.json) do `elonext-labs` 4.0.0 declara skills. O empacotador inclui as 400 skills próprias. Os [60 perfis de agentes](agents/) exigem revisão e configuração separadas.
 - **Claude Code, Gemini CLI, GitHub Copilot CLI, OpenCode e Codex CLI** — o controlador tem adaptadores experimentais testados com respostas simuladas. Confira a versão do cliente antes de autorizar uma execução.
+- **Exportação de agentes** — `python3 -c "from orchestration.central import export_agent; print(export_agent('udp_review', 'claude'))"` gera o agente para `.claude/agents/` (Claude Code) ou, com `'gemini'`, para `.gemini/agents/` (Gemini CLI). Os formatos seguem a documentação oficial. O carregamento em cada cliente ainda não foi testado. A situação de cada plataforma está em [compatibilidade](docs/compatibility.json).
 - **Cursor e outros assistentes** — transfira o contexto manualmente. Para usar uma skill no Claude Code, consulte o texto em português e adapte as instruções ao ambiente. Os perfis TOML do Codex são específicos dessa plataforma.
 
 ## Requisitos
