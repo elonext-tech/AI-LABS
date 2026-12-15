@@ -61,3 +61,18 @@ python3 -m tests.runtime_integrations --mcp-only   # requer / requires the MCP S
 ```
 
 Se alterar um arquivo catalogado, rode `python3 scripts/refresh.py` e `python3 scripts/market.py` (gera `index.html` e `portal/bm25.json`). If a cataloged file changes, run both scripts.
+
+## Identidade do repositório / Repository identity
+
+O ambiente do agente não pode alterar as configurações do repositório. Proposta de descrição e tópicos para o mantenedor aplicar, se aprovar:
+
+The agent environment cannot change repository settings. Proposed description and topics for the maintainer to apply if approved:
+
+```sh
+gh repo edit elonext-tech/AI-LABS \
+  --description "EloNext AI-LABS: 400 skills, 60 agents and a local orchestrator for AI-assisted engineering across 20 departments, with audits and tests." \
+  --add-topic agent-skills --add-topic ai-agents --add-topic mcp --add-topic multi-agent \
+  --add-topic orchestration --add-topic llm --add-topic developer-tools
+```
+
+Na fase 8.0, `python3 -m orchestration.lab run` substitui a lista acima para as suítes locais e registra o resultado em `docs/lab/results.json`. In phase 8.0, the lab command runs the local suites and records results.

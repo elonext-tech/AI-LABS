@@ -16,14 +16,14 @@
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="portal/mark.svg">
 <link rel="stylesheet" href="portal/font.css?v=42912b0fc4469426" integrity="sha384-LMaK6iVyAgbGY6Rc4g1GgTVzftbBNSAnjJyPr08URwK/HjhfjCGBBSWPwDSaruIs">
-<link rel="stylesheet" href="portal/style.css?v=6c7c775ad8836b5e" integrity="sha384-B4kt/GpA8XpsBRx0tQuT9P05/hUYXN0bGqfTyZRFBDPNHP4qV+nTQiVwPzu5z1AT">
+<link rel="stylesheet" href="portal/style.css?v=4bad3544f3eb70d5" integrity="sha384-ynNZK+onL2HCUs4WLfkX3uR29GixxjIlIcvxgnhJA9B6Ke34A0eligG9keVaX09u">
 <script defer src="portal/lights.js?v=04ede9e48ea67751" integrity="sha384-QlpJSsSJAJ3YqMsVEBThm3ivlv84GyiGkvjvUKCVBJSSQafJTGAQdTieFWf2WEor"></script>
 <script defer src="portal/app.js?v=a2a69af4a93f511a" integrity="sha384-Ee0oeofA2Dltb7FwY2qQbPHnwrKoqVrS65EF9ktBOtPhtrF5ZWiVoGVWWekV/9Xl"></script>
 </head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
-<nav aria-label="Principal"><a href="#acervo">Biblioteca</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
+<nav aria-label="Principal"><a href="#acervo">Biblioteca</a><a href="#indicadores">Indicadores</a><button id="help">Como usar</button><a href="#empresa">Empresa</a></nav>
 <div class="actions"><a class="git" href="https://github.com/elonext-tech/AI-LABS">GitHub →</a><button id="favorites">Favoritos</button></div></header>
 <main id="conteudo">
 <section class="hero">
@@ -57,6 +57,28 @@
 <output id="count" aria-live="polite">Carregando biblioteca…</output></div>
 <div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
+<section id="indicadores" aria-labelledby="ind-title"><div class="eyebrow">Indicadores</div>
+<h2 id="ind-title">AI-LABS em números verificáveis</h2>
+<p class="note">Gerados dos arquivos do repositório a cada atualização. As notas são automáticas, sem revisão humana independente, e nenhum modelo foi executado nos testes.</p>
+<dl class="metrics">
+<div><dt>Skills próprias</dt><dd><strong>400</strong><span>400 lidas e auditadas; nota 7.0 média 76,0 de 79 automáticos</span></dd></div>
+<div><dt>Agentes</dt><dd><strong>60</strong><span>60 no contrato 8.0; nota média 78,7 de 80 automáticos</span></dd></div>
+<div><dt>Departamentos</dt><dd><strong>20</strong><span>cada um com planejador, executor, auditor e dois perfis temporários</span></dd></div>
+<div><dt>Funções centrais</dt><dd><strong>6</strong><span>seletor, coordenador, memória, qualidade, recursos e gateway, com testes automatizados</span></dd></div>
+<div><dt>Suítes do laboratório</dt><dd><strong>8</strong><span>5 aprovadas, 0 reprovadas, 3 não executadas (em 2026-12-15)</span></dd></div>
+</dl><h3>Compatibilidade por plataforma</h3><table class="compat"><thead><tr><th scope="col">Plataforma</th><th scope="col">Situação</th><th scope="col">Evidência</th></tr></thead><tbody>
+<tr><td>MCP (protocolo)</td><td>validada</td><td>Servidor stdio testado com o SDK oficial 2.3.0: tests/runtime_integrations.py --mcp-only, incluindo plan_task.</td></tr>
+<tr><td>OpenAI Codex</td><td>parcialmente validada</td><td>Agentes em TOML no formato do Codex e skills no formato Agent Skills conferidos por testes estruturais; adaptador de provedor testado só com respostas simuladas.</td></tr>
+<tr><td>Claude Code</td><td>parcialmente validada</td><td>Skills no formato Agent Skills e exportação de agentes para .claude/agents conferidas por testes contra a documentação oficial; carregamento no cliente não testado.</td></tr>
+<tr><td>Gemini CLI</td><td>parcialmente validada</td><td>Exportação para .gemini/agents conferida por testes contra a documentação oficial; GEMINI.md importa AGENTS.md; carregamento no cliente não testado.</td></tr>
+<tr><td>GitHub Copilot</td><td>simulada</td><td>Adaptador de provedor testado só com respostas simuladas.</td></tr>
+<tr><td>OpenCode</td><td>simulada</td><td>Adaptador de provedor testado só com respostas simuladas.</td></tr>
+<tr><td>Cursor</td><td>não testada</td><td>Passagem manual documentada; sem teste.</td></tr>
+<tr><td>ChatGPT</td><td>não testada</td><td>Uso manual das skills por texto documentado; sem teste.</td></tr>
+<tr><td>Claude (app)</td><td>não testada</td><td>Uso manual das skills por texto; sem teste.</td></tr>
+<tr><td>Windsurf, Cline</td><td>não testada</td><td>Clientes com MCP, mas sem teste.</td></tr>
+<tr><td>DeepSeek, Qwen, Llama, Mistral, modelos locais</td><td>não testada</td><td>Sem adaptador nem teste; uso possível por texto ou por um cliente MCP.</td></tr>
+</tbody></table><p class="note">Pendências: revisão humana independente, ensaio com modelos reais (exige credenciais e orçamento aprovados) e carregamento em cada cliente. <a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/agents/quality.md">Qualidade dos agentes →</a> <a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/quality.md">Qualidade das skills →</a></p></section>
 <section id="empresa"><div class="eyebrow">Empresa</div><h2>Produtos EloNext</h2>
 <div class="products">
 <section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>
