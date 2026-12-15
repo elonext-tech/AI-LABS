@@ -2,6 +2,9 @@
 
 - Governança central em `docs/governance.md` (preservação, validação, segurança, identidade e aprovações), referenciada por `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` sem duplicar regras.
 - Casos do orquestrador (`orchestration/plan_cases.json`, 60 tarefas com nível e departamentos) versionados antes do código de planejamento.
+- Orquestrador mestre (`orchestration/orchestrator.py`, ferramenta MCP `plan_task`): níveis de ativação 1 a 5, equipe mínima, perfis temporários pesquisador e testador, até três skills por departamento e etapas com dependências. Holdout de `plan_cases.json`: nível certo em 24 de 30, departamento principal em 22 de 30. `departments.json` ganha `keywords` por departamento.
+- Funções centrais (`orchestration/central.py`): seletor de skills, coordenador com conflitos e duplicidades, `TaskStore` com campos travados, lock e handoff, ciclo de verificação com tentativas limitadas e aprovação independente, orçamento e autorização com aprovação humana, detecção de capacidades e exportação dos agentes para Claude Code e Gemini CLI.
+- `tests/runtime_integrations.py`: a busca por departamento lia só o primeiro item de conteúdo, que no SDK MCP 2.x traz um nome por item; o teste agora junta todos.
 - Agentes 8.0: `scripts/agentaudit.py` (14 critérios, 100 pontos, máximo automático 80), linha de base antes das mudanças, leitura individual dos 60 agentes em `docs/agents/audit.json` e painel `docs/agents/quality.md`. Contrato 8.0 em todos: nível de ativação, limite de tentativas e escalonamento, alternativas sem terminal, rede ou subagentes, registro de tarefa (`orchestration/task_schema.json`), conteúdo externo tratado como dados e parada obrigatória por departamento. `business_operations` e `data_analyst` passam a proibir a aprovação do próprio trabalho; `finance_planner`, a do próprio plano. Versão dos agentes 8.0.0. Agents upgraded to the 8.0 contract.
 
 ## AI-LABS 7.0 · Excelência das skills

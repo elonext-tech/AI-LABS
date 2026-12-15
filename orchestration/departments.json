@@ -21,7 +21,8 @@
     "ai_solution_architect": "planner",
     "ai_systems_engineer": "executor",
     "ai_evaluation_auditor": "auditor"
-   }
+   },
+   "keywords": "inteligência artificial IA LLM modelo de linguagem chatbot assistente agente agentes prompt RAG embeddings OpenAI Claude Gemini alucinação ajuste fino machine learning AI model"
   },
   {
    "id": "software",
@@ -34,7 +35,8 @@
     "udp_architecture": "planner",
     "software_engineer": "executor",
     "udp_review": "auditor"
-   }
+   },
+   "keywords": "código refatoração arquitetura de software legado modularização dívida técnica biblioteca CLI tipos concorrência código-fonte software engineering refactor codebase"
   },
   {
    "id": "frontend",
@@ -47,7 +49,8 @@
     "frontend_architect": "planner",
     "udp_frontend": "executor",
     "frontend_auditor": "auditor"
-   }
+   },
+   "keywords": "site página web navegador HTML CSS JavaScript React Vue Safari Chrome Firefox interface web responsivo PWA service worker browser website webpage"
   },
   {
    "id": "backend",
@@ -60,7 +63,8 @@
     "backend_architect": "planner",
     "udp_backend": "executor",
     "backend_auditor": "auditor"
-   }
+   },
+   "keywords": "API servidor endpoint REST GraphQL webhook microsserviço serviço backend fila autenticação de API paginação server health check"
   },
   {
    "id": "database",
@@ -73,7 +77,8 @@
     "database_architect": "planner",
     "udp_database": "executor",
     "database_auditor": "auditor"
-   }
+   },
+   "keywords": "banco de dados SQL PostgreSQL MySQL MongoDB Redis índice consulta tabela migração de banco backup do banco esquema database query index"
   },
   {
    "id": "design",
@@ -86,7 +91,8 @@
     "udp_ux": "planner",
     "product_designer": "executor",
     "udp_accessibility": "auditor"
-   }
+   },
+   "keywords": "design UX UI interface usuário protótipo wireframe tipografia fonte cores layout usabilidade texto do botão sistema de design tokens Figma"
   },
   {
    "id": "graphics",
@@ -99,7 +105,8 @@
     "udp_motion": "planner",
     "udp_graphics": "executor",
     "graphics_auditor": "auditor"
-   }
+   },
+   "keywords": "3D animação Three.js WebGL shader modelo 3D movimento cena partículas logo animado motion animation"
   },
   {
    "id": "mobile",
@@ -112,7 +119,8 @@
     "mobile_architect": "planner",
     "mobile_engineer": "executor",
     "mobile_auditor": "auditor"
-   }
+   },
+   "keywords": "app aplicativo celular Android iOS iPhone loja Play Store App Store React Native Flutter câmera mobile smartphone"
   },
   {
    "id": "security",
@@ -125,7 +133,8 @@
     "security_architect": "planner",
     "security_engineer": "executor",
     "udp_security": "auditor"
-   }
+   },
+   "keywords": "segurança senha senhas vulnerabilidade ataque invasão criptografia LGPD proteção pentest ameaça incidente security password vulnerability threat"
   },
   {
    "id": "cloud",
@@ -138,7 +147,8 @@
     "cloud_architect": "planner",
     "udp_infrastructure": "executor",
     "cloud_auditor": "auditor"
-   }
+   },
+   "keywords": "nuvem cloud AWS Azure Google Cloud Heroku servidor infraestrutura Kubernetes Docker CDN DNS hospedagem deploy custo de nuvem hosting"
   },
   {
    "id": "communication",
@@ -151,7 +161,8 @@
     "communication_architect": "planner",
     "communication_engineer": "executor",
     "communication_auditor": "auditor"
-   }
+   },
+   "keywords": "chamada de vídeo videoconferência live transmissão streaming áudio WebRTC TURN reunião online voz chat vídeo ao vivo"
   },
   {
    "id": "games",
@@ -164,7 +175,8 @@
     "game_designer": "planner",
     "game_engineer": "executor",
     "game_auditor": "auditor"
-   }
+   },
+   "keywords": "jogo game jogador multiplayer Unity Godot Unreal fase nível gameplay taxa de quadros"
   },
   {
    "id": "automation",
@@ -177,7 +189,8 @@
     "automation_architect": "planner",
     "automation_engineer": "executor",
     "automation_auditor": "auditor"
-   }
+   },
+   "keywords": "automação automatizar fluxo n8n Zapier robô script agendado tarefa repetitiva e-mails automáticos integração entre sistemas automate workflow"
   },
   {
    "id": "quality",
@@ -190,7 +203,8 @@
     "udp_performance": "planner",
     "udp_testing": "executor",
     "quality_auditor": "auditor"
-   }
+   },
+   "keywords": "teste testes testar QA qualidade regressão desempenho carga estresse estratégia de testes unit test bug cobertura test testing"
   },
   {
    "id": "delivery",
@@ -203,7 +217,8 @@
     "delivery_manager": "planner",
     "delivery_coordinator": "executor",
     "udp_release": "auditor"
-   }
+   },
+   "keywords": "projeto prazo sprint scrum kanban cronograma entrega reunião de planejamento roadmap gestão de projetos release stakeholders"
   },
   {
    "id": "education",
@@ -216,7 +231,8 @@
     "learning_designer": "planner",
     "education_developer": "executor",
     "education_auditor": "auditor"
-   }
+   },
+   "keywords": "aula curso alunos professor escola ensino aprendizagem trilha avaliação treinamento educação matrícula plano de aula lesson"
   },
   {
    "id": "marketing",
@@ -229,7 +245,8 @@
     "marketing_strategist": "planner",
     "marketing_specialist": "executor",
     "udp_seo": "auditor"
-   }
+   },
+   "keywords": "marketing campanha anúncios redes sociais Instagram SEO conteúdo blog divulgação conversões marca e-mail marketing cookies consentimento ads"
   },
   {
    "id": "business",
@@ -242,7 +259,8 @@
     "business_planner": "planner",
     "business_operations": "executor",
     "business_auditor": "auditor"
-   }
+   },
+   "keywords": "empresa administração processos ISO contrato RH recursos humanos fornecedores vendas atendimento estratégia OKR KPI compliance lei trabalhista"
   },
   {
    "id": "data",
@@ -255,7 +273,8 @@
     "udp_research": "planner",
     "data_analyst": "executor",
     "data_auditor": "auditor"
-   }
+   },
+   "keywords": "dados análise painel dashboard gráfico relatório indicadores pesquisa de mercado estatística churn pipeline de dados BI analytics"
   },
   {
    "id": "finance",
@@ -268,7 +287,8 @@
     "finance_planner": "planner",
     "finance_operations": "executor",
     "finance_auditor": "auditor"
-   }
+   },
+   "keywords": "finanças financeiro caixa fluxo de caixa orçamento custo margem preço lucro contas a pagar faturamento notas fiscais impostos ponto de equilíbrio invoice billing"
   }
  ],
  "standard_6": [

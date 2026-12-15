@@ -7,6 +7,7 @@ import re
 
 from .policies import BASE, skills
 from .departments import registry, route
+from .orchestrator import plan
 from .retrieval import rank
 from .skillparts import select
 
@@ -46,6 +47,15 @@ def route_task(query):
     return route(query)
 
 
+def plan_task(query):
+    """Smallest team plan for a task: activation level 1 to 5, departments, agents,
+    temporary profiles, up to three skills per department, ordered steps and the
+    points that need human review. Names only; nothing is executed."""
+    if not isinstance(query, str) or not 1 <= len(query.strip()) <= 512:
+        raise ValueError('Invalid query')
+    return plan(query)
+
+
 def skill_info(name):
     """Public catalog metadata for one first-party skill."""
     if not isinstance(name, str) or not NAME.fullmatch(name):
@@ -72,7 +82,7 @@ def server():
     except ImportError:  # SDK 1.x
         from mcp.server.fastmcp import FastMCP as Server
     service = Server('EloNext Labs')
-    for tool in (find_skills, skill_info, skill_procedure, list_departments, route_task):
+    for tool in (find_skills, skill_info, skill_procedure, list_departments, route_task, plan_task):
         service.tool()(tool)
     return service
 

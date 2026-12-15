@@ -78,3 +78,33 @@ Review the pinned image before pulling it into a trusted local Docker daemon. Th
 A opção `--authorize-live-usd` do benchmark exige uma reserva positiva, Docker e os dois clientes configurados. Use somente após autorizar dados e gastos e configurar limites nos provedores. Pode enviar até quatro chamadas pagas. O valor é dividido em quatro reservas locais e não limita a fatura. O teste cria repositórios temporários com dados fictícios e avalia uma soma fixa. A revisão verifica apenas a menção ao resultado. Não publique saídas privadas.
 
 The live option reserves one quarter of the supplied amount per call. Each direction tests a proposal and an independent review on the same synthetic task with roles reversed. The isolated validator compares the proposed JSON to the expected answer. A reviewer mentioning the expected number does not prove reasoning quality. This is a smoke test, not a model ranking or an induced provider outage. Set external spending controls first. When a provider fails, inspect the status before retrying. The dashboard lists the last 30 recorded attempts, including model identifiers when supplied.
+
+## Orquestrador mestre e funções centrais (8.0) / Master orchestrator and central functions
+
+`python3 -m orchestration.orchestrator "descrição da tarefa"` (ou a ferramenta MCP `plan_task`) devolve o menor plano capaz de cumprir a tarefa. O plano tem:
+
+- **Nível de ativação:** 1, um agente, para pergunta ou revisão curta; 2, planejador, executor e auditor do departamento; 3, mais um perfil temporário (pesquisador ou testador); 4, mais os dois perfis; 5, equipes de dois ou três departamentos coordenadas pelo planejador principal.
+- **Escolhas:** departamentos, agentes por papel e até três skills por departamento.
+- **Etapas com dependências:** pesquisa, plano, execução, teste, auditoria e, no nível 5, integração e auditoria final.
+- **Pontos de revisão humana:** departamentos regulados e riscos sensíveis.
+
+Nada é executado e nenhum modelo é chamado. O departamento combina um índice BM25 de um documento por departamento (nomes, `keywords` de `departments.json`, missão, competências e ativação dos três agentes) com a melhor skill do departamento.
+
+`orchestration/plan_cases.json` (60 tarefas) foi escrito antes do código. Os sinais e os parâmetros foram escolhidos só no conjunto dev. Medido no holdout:
+
+- nível certo em 24 de 30 (sempre nível 2 acerta 7);
+- departamento principal em 22 de 30 (só a melhor skill acerta 19);
+- conjunto de departamentos em 22 de 30.
+
+Os rótulos são de uma pessoa só; trate os números como sinal de regressão.
+
+`orchestration/central.py` implementa as seis funções centrais como módulos determinísticos:
+
+1. **Seletor de skills:** `select_skills` e `load_cores`, no máximo três núcleos por carga.
+2. **Coordenador:** `ready_steps`, `conflicts` (dois agentes no mesmo arquivo) e `duplicates`.
+3. **Memória:** `TaskStore`, com registros no formato de `task_schema.json` fora do Git, histórico, campos travados (objetivo, critérios, permissões), lock de escrita e `handoff` para outra IA continuar.
+4. **Qualidade:** `VerificationLoop`, com tentativas limitadas, evidência obrigatória, comparação com a linha de base e aprovação só pelo auditor designado.
+5. **Recursos e segurança:** `Budget` e `authorize`, em que planejador e auditor não escrevem, ações sensíveis exigem aprovação humana registrada e nenhum agente concede permissão a si mesmo.
+6. **Gateway entre IAs:** `detect` (capacidades locais sem rede) e `export_agent`, que gera o mesmo agente para Codex (TOML), Claude Code (`.claude/agents/*.md`) e Gemini CLI (`.gemini/agents/*.md`). Os formatos foram conferidos na documentação oficial; o carregamento em cada cliente ainda não foi testado.
+
+`plan_task` returns the smallest plan: activation level, teams, temporary researcher and tester profiles, up to three skills per department, ordered steps and human review points. Nothing runs and no model is called. `central.py` holds the six central functions: router, coordinator, task store with locked fields and handoff, bounded verification loop, budget and authorization, capability detection and agent export for Codex, Claude Code and Gemini CLI. Export formats follow the official docs; loading in each client is untested.
