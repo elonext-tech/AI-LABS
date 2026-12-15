@@ -1,6 +1,6 @@
 'use strict';
-// Ecosystem sections: central functions, local planner demo, departments,
-// compatibility and lab suites. Data: portal/ecosystem.json (scripts/market.py).
+// Ecosystem sections: central functions, areas, departments, integrations
+// and the local planner demo. Data: portal/ecosystem.json (scripts/market.py).
 (()=>{
 const version=new URL(document.currentScript.src).searchParams.get('v');
 const $=s=>document.querySelector(s);
@@ -17,7 +17,7 @@ const names={};
 function central(){
  const list=$('#central');
  for(const f of eco.central){
-  const li=put(list,'li');put(li,'span',f.id,'num');put(li,'b',f.name);put(li,'span',f.text);put(li,'code',f.api)
+  const li=put(list,'li');put(li,'span',f.id,'num');put(li,'b',f.name);put(li,'span',f.text)
  }
 }
 
@@ -42,26 +42,24 @@ function departments(){
  select(eco.departments[0],buttons[0])
 }
 
-const STATUS=['validada','parcialmente validada','simulada','não testada'];
-const RESULT={passed:'aprovada',failed:'reprovada','not run':'não executada'};
-function pill(root,text,kind){return put(root,'span',text,'pill '+kind)}
-function indicators(){
+function services(){
+ const root=$('#services');
+ for(const a of eco.areas){
+  const card=put(root,'section');put(card,'h3',a.name);put(card,'p',a.text);
+  const ul=put(card,'ul');for(const d of a.departments)put(ul,'li',names[d])
+ }
+}
+
+const GROUP={verified:['Integrações comprovadas','Cada integração indica o que foi conferido em ambiente real.'],
+ developing:['Em desenvolvimento','Tecnologias em preparação, ainda sem validação publicada.']};
+function integrations(){
  const box=$('#compat');box.replaceChildren();
- const groups=put(box,'div','','groups');
- for(const status of STATUS){
-  const rows=eco.compat.filter(r=>r.status===status);if(!rows.length)continue;
-  const g=put(groups,'section');const h=put(g,'h4');pill(h,status,status.split(' ')[0]);put(h,'span',String(rows.length),'count');
+ for(const [key,[title,text]] of Object.entries(GROUP)){
+  const rows=eco.compat.filter(r=>r.group===key);if(!rows.length)continue;
+  const g=put(box,'section','',key);put(g,'h3',title);put(g,'p',text,'muted');
   const ul=put(g,'ul');
-  for(const r of rows){const li=put(ul,'li');put(li,'b',r.name);put(li,'span',r.evidence,'muted')}
+  for(const r of rows){const li=put(ul,'li'),b=put(li,'b',r.name);if(key==='verified'){put(b,'small',r.proof,'proof');put(li,'span',r.summary)}}
  }
- const order=['passed','failed','not run'];
- const suites=put($('#suites'),'ul','','suites');
- for(const [name,s] of Object.entries(eco.lab.suites).sort((a,b)=>order.indexOf(a[1].result)-order.indexOf(b[1].result))){
-  const li=put(suites,'li');put(li,'code',name);pill(li,RESULT[s.result]||s.result,s.result.replace(' ','-'));
-  const d=put(li,'span',s.reason||(s.runner?s.runner+' · ':'')+s.command,'muted');
-  if(s.evidence){const a=put(d,'a',' execução →');a.href=s.evidence}
- }
- put($('#suites'),'p','Última atualização: '+eco.lab.date+'. As execuções no GitHub Actions trazem o link da evidência.','note')
 }
 
 function depth(steps){
@@ -115,11 +113,11 @@ function plan(text){
 async function start(){
  try{const r=await fetch('portal/ecosystem.json?v='+version);if(!r.ok)throw Error(r.status);eco=await r.json()}
  catch{
-  for(const s of ['#central','#deps','#plan'])put($(s),'p','Não foi possível carregar os dados do ecossistema. Recarregue a página.','note');
+  for(const s of ['#central','#services','#deps','#compat','#plan'])put($(s),'p','Não foi possível carregar os dados do ecossistema. Recarregue a página.','note');
   $('#planner').onsubmit=e=>e.preventDefault();for(const el of $('#planner').elements)el.disabled=true;return
  }
  for(const d of eco.departments)names[d.id]=d.pt;
- central();departments();indicators();
+ central();services();departments();integrations();
  const samples=$('#samples');
  for(const s of SAMPLES)put(samples,'button',s,'chip').onclick=()=>{$('#pgoal').value=s;plan(s)};
  $('#planner').onsubmit=e=>{e.preventDefault();const v=$('#pgoal').value.trim();if(v)plan(v)}

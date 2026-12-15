@@ -55,13 +55,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('record')
     ap.add_argument('--project', default='project')
-    ap.add_argument('--write', action='store_true', help='save to docs/lab/validation/PROJECT.json')
+    ap.add_argument('--write', action='store_true', help='save to the private records, validation/PROJECT.json')
     args = ap.parse_args()
     summary = summarize(json.loads(Path(args.record).read_text('utf-8')))
     text = json.dumps(dict(project=args.project, **summary), ensure_ascii=False, indent=1) + '\n'
     print(text)
     if args.write:
-        out = ROOT/'docs'/'lab'/'validation'/f'{args.project}.json'
+        sys.path.insert(0, str(ROOT))
+        from orchestration.private import private_path
+        out = private_path('validation', f'{args.project}.json')
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, 'utf-8')
     return 0

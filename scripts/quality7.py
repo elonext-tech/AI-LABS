@@ -3,7 +3,7 @@
 The 6.0 audit (skillaudit.py, ceiling 83 without external evidence) is not
 changed. This script reads its records and adds the 7.0 checks: capability
 fallbacks, verification loop, scenario cases, example lab, routing and the
-individual audit notes in docs/skills/quality/audit.json.
+individual audit notes in the private records (orchestration/private.py).
 
 Points that need an independent person or a live-model run are granted only
 from records a person writes in docs/skills/evidence.json. Without them the
@@ -11,7 +11,7 @@ automated maximum is 79, so no skill can reach 90 from this script alone.
 The score is an automated structural assessment, not a human certification.
 
 Usage: python3 scripts/quality7.py [--write] [--date YYYY-MM-DD]
---write updates docs/skills/quality/inventory.json and docs/quality.md.
+--write updates the private records quality/skills-inventory.json and quality/skills.md.
 """
 import argparse
 import datetime
@@ -28,10 +28,12 @@ import skillaudit  # noqa: E402
 from examplelab import lab  # noqa: E402
 from orchestration.skillparts import CORE, plain, sections  # noqa: E402
 
-QUALITY = ROOT/'docs'/'skills'/'quality'
-AUDIT = QUALITY/'audit.json'
-INVENTORY = QUALITY/'inventory.json'
-DASHBOARD = ROOT/'docs'/'quality.md'
+from orchestration.private import private_path  # noqa: E402
+
+# Individual scores and audit notes are private records (orchestration/private.py).
+AUDIT = private_path('quality', 'skills-audit.json')
+INVENTORY = private_path('quality', 'skills-inventory.json')
+DASHBOARD = private_path('quality', 'skills.md')
 CASES = ROOT/'orchestration'/'skill_cases.json'
 EVIDENCE = ROOT/'docs'/'skills'/'evidence.json'
 
@@ -290,7 +292,7 @@ def dashboard(inv, today):
               '|---|---|---:|---:|---|---|']
     for n, r in sorted(inv.items(), key=lambda x: (x[1]['score_7'], x[0]))[:25]:
         lines.append(f'| `{n}` | {r["department"]} | {r["score_6"]} | {r["score_7"]} | {r["audit"]} | {r["priority"] or "—"} |')
-    lines += ['', 'Inventário completo, com evidências por critério: [docs/skills/quality/inventory.json](skills/quality/inventory.json).', '']
+    lines += ['', 'Inventário completo, com evidências por critério: `skills-inventory.json`, nesta mesma pasta.', '']
     return '\n'.join(lines)
 
 
@@ -302,7 +304,7 @@ def main():
     today = datetime.date.fromisoformat(args.date) if args.date else datetime.date.today()
     inv = evaluate(today)
     if args.write:
-        QUALITY.mkdir(parents=True, exist_ok=True)
+        INVENTORY.parent.mkdir(parents=True, exist_ok=True)
         rows = ',\n'.join(json.dumps(n, ensure_ascii=False)+': '+json.dumps(r, ensure_ascii=False) for n, r in sorted(inv.items()))
         INVENTORY.write_text('{"date": "%s", "skills": {\n%s\n}}\n' % (today, rows), 'utf-8')  # one skill per line
         DASHBOARD.write_text(dashboard(inv, today), 'utf-8')

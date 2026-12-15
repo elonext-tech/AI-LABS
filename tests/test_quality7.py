@@ -29,6 +29,7 @@ class Score(unittest.TestCase):
         self.assertEqual(sum(a+e for a, e in quality7.WEIGHTS.values()), 100)
         self.assertEqual(sum(a for a, _ in quality7.WEIGHTS.values()), 79)
 
+    @unittest.skipUnless(quality7.INVENTORY.exists(), 'private records not checked out (runs in ELONEXT-INTERNAL CI)')
     def test_inventory(self):
         inv = json.loads(quality7.INVENTORY.read_text('utf-8'))['skills']
         self.assertEqual(len(inv), len(list((ROOT/'skills').glob('*/SKILL.md'))))
@@ -52,6 +53,7 @@ class Score(unittest.TestCase):
                 self.assertTrue(n.get('date') and n.get('reviewer'), name)
                 self.assertIn('não independente', n['reviewer'], name)
 
+    @unittest.skipUnless(quality7.DASHBOARD.exists(), 'private records not checked out (runs in ELONEXT-INTERNAL CI)')
     def test_dashboard(self):
         text = quality7.DASHBOARD.read_text('utf-8')
         self.assertIn('| Total de skills | 400 |', text)

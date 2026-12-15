@@ -7,7 +7,7 @@ Single source of engineering, identity, security and validation rules for every 
 ## 1. Preservação / Preservation
 
 - Não apague funcionalidades, conhecimento, dados, testes, históricos ou evidências. Consolide duplicidades só com prova e sem regressão.
-- Uma pessoa ou agente por arquivo por vez (campo `lock` do registro de tarefa). Leia `docs/progress.md` ao começar e atualize-o no mesmo PR.
+- Uma pessoa ou agente por arquivo por vez (campo `lock` do registro de tarefa). Leia o registro privado de progresso (`ELONEXT-INTERNAL/ai-labs/progress.md`, seção 7) ao começar e atualize-o ao terminar.
 - Critérios de qualidade, pisos de benchmark e respostas esperadas não baixam para um teste passar. Mudança no algoritmo de seleção exige um conjunto de validação novo, versionado antes.
 
 ## 2. Validação e honestidade / Validation and honesty
@@ -40,7 +40,7 @@ Single source of engineering, identity, security and validation rules for every 
 | `scripts/` | Auditorias, catálogo, portal e ferramentas locais |
 | `portal/` | Estilos, scripts e dados públicos do portal (gerados por `scripts/market.py`) |
 | `tests/` | Testes `unittest` e do portal |
-| `docs/` | Documentação, inventários de qualidade, plataformas e registro de progresso |
+| `docs/` | Documentação técnica, plataformas, compatibilidade e linhas de base usadas pelos testes |
 | `upstream/` | Material de terceiros com licença e procedência |
 
 Arquivos temporários, caches, logs e estados locais são bloqueados pelo `.gitignore` e por `scripts/guard.py`.
@@ -52,7 +52,23 @@ Verificados a cada push por `scripts/standards.py` (via `tests/test_standards.py
 - Sem assinaturas promocionais opcionais de ferramentas ou fornecedores, sem texto conversacional de assistente, sem arquivos temporários ou de cache e sem marcadores de código inacabado em código próprio.
 - Credenciais, caminhos privados e padrões de token bloqueados por `scripts/guard.py`, inclusive no histórico.
 - Links do portal para arquivos do repositório precisam existir; contagens do README precisam bater com `catalog.json`.
-- Indicadores só a partir de arquivos do repositório (`scripts/market.py`): cada plataforma com situação conhecida e evidência, cada suíte com resultado e, se não executada, o motivo.
+- Números do portal só a partir de arquivos do repositório (`scripts/market.py`); cada plataforma com situação conhecida e evidência em `docs/compatibility.md`.
 - Demonstrações do portal dizem se são locais, simuladas ou reais. O planejador do portal é o mesmo algoritmo de `orchestration/orchestrator.py`, com paridade testada (`tests/test_portal_plan.py`).
 - Portal: CSP sem `unsafe-inline` nem `eval`, SRI nos scripts e estilos, sem `innerHTML`, HTML inicial abaixo de 12 000 bytes, WCAG 2.2 AA (axe sem violações), sem rolagem horizontal de 320 a 1920 px e movimento reduzido respeitado. `tests/portal_browser.py` cobre o comportamento no Chromium.
 - Plataformas sem ambiente de teste disponível são declaradas como não testadas, nunca como compatíveis.
+
+## 7. Separação institucional / Public and internal layers
+
+Regra permanente para o AI-LABS, o ELONEXT-WORLD e os próximos projetos institucionais da EloNext (decisão do mantenedor, 2026-12-15). Permanent rule for every EloNext institutional project.
+
+| Camada | Conteúdo | Onde |
+|---|---|---|
+| Apresentação pública | Capacidades, skills e agentes, departamentos, serviços, projetos, demonstrações, integrações comprovadas, diferenciais e números institucionais verificáveis | Portal (GitHub Pages) e README |
+| Documentação técnica | Requisitos, limitações por plataforma, segurança, arquitetura, guias e licenças | `docs/`, `SECURITY.md`, `ARCHITECTURE.md` |
+| Operações internas | Resultados de testes aprovados e reprovados, notas individuais, erros, logs, pendências, benchmarks detalhados, diagnósticos, planos de correção, auditorias e relatórios | Repositório privado `ELONEXT-INTERNAL` (`ai-labs/`, `elonext-world/`, …), com acesso só do mantenedor |
+
+- Dado interno nunca entra no HTML, nos scripts, nos JSON publicados nem em arquivo deste repositório público. Esconder com CSS ou JavaScript não conta como proteção.
+- Os scripts gravam resultados internos em `orchestration/private.py` (`ELONEXT_INTERNAL`, padrão `../ELONEXT-INTERNAL/ai-labs`). `tests/test_public_layer.py` bloqueia a volta desses arquivos e campos à camada pública.
+- As linhas de base que travam regressão nos testes (`docs/skills/baseline.json`, `docs/skills/quality/baseline-7.0.json`, `docs/agents/baseline-8.0.json`, `orchestration/benchmark_baseline.json`) continuam públicas, porque todo PR precisa ser conferido contra elas.
+- Problemas continuam registrados, investigados e corrigidos na camada interna. Nada é apagado: o histórico Git anterior a esta separação permanece como registro de auditoria e não é reescrito.
+- A camada pública não apresenta recurso não testado como aprovado: integrações sem validação aparecem como "em desenvolvimento", e as limitações ficam na documentação técnica.

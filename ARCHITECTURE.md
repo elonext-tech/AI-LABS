@@ -64,6 +64,6 @@ Detalhes em [orchestration/README.md](orchestration/README.md). Regras em [docs/
 
 ## Público e privado / Public and private
 
-Este repositório contém só material publicável. Diários de tarefas, checkpoints, perfis de pontuação, prompts internos e credenciais ficam fora do Git, em diretório privado. O registro público de continuidade é [docs/progress.md](docs/progress.md).
+Este repositório contém só material publicável. Diários de tarefas, checkpoints, resultados de testes, notas individuais, auditorias, relatórios, prompts internos e credenciais ficam fora dele: os registros de engenharia ficam no repositório privado `ELONEXT-INTERNAL`, e credenciais nunca vão para o Git. Veja a seção 7 de [docs/governance.md](docs/governance.md).
 
-This repository holds publishable material only. Task journals, checkpoints, private profiles and credentials stay outside Git.
+This repository holds publishable material only. Engineering records (test results, scores, audits, reports, the handoff log) live in the private ELONEXT-INTERNAL repository; credentials never enter Git.

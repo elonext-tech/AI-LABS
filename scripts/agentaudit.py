@@ -8,7 +8,7 @@ records the automated maximum is 80, so no agent reaches 90 from this script.
 The score is a structural assessment, not a certification of model behaviour.
 
 Usage: python3 scripts/agentaudit.py [--write] [--date YYYY-MM-DD] [--baseline]
---write updates docs/agents/inventory.json and docs/agents/quality.md.
+--write updates the private records quality/agents-inventory.json and quality/agents.md.
 --baseline writes docs/agents/baseline-8.0.json instead (before changes).
 """
 import argparse
@@ -20,11 +20,16 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from orchestration.private import private_path  # noqa: E402
+
 OUT = ROOT/'docs'/'agents'
-INVENTORY = OUT/'inventory.json'
-DASHBOARD = OUT/'quality.md'
+# The regression floor stays public so every pull request is checked against it;
+# current scores, notes and the dashboard are private records.
 BASELINE = OUT/'baseline-8.0.json'
-AUDIT = OUT/'audit.json'
+INVENTORY = private_path('quality', 'agents-inventory.json')
+DASHBOARD = private_path('quality', 'agents.md')
+AUDIT = private_path('quality', 'agents-audit.json')
 EVIDENCE = OUT/'evidence.json'
 
 CONTRACT_8 = ('Nível de ativação', 'Recuperação de falhas', 'Capacidades e alternativas',
@@ -215,6 +220,7 @@ def main():
                                                     for n, r in rows.items()}),
                                        ensure_ascii=False, indent=1) + '\n', 'utf-8')
     if args.write:
+        INVENTORY.parent.mkdir(parents=True, exist_ok=True)
         INVENTORY.write_text(json.dumps(dict(date=args.date, agents=rows), ensure_ascii=False, indent=1) + '\n', 'utf-8')
         DASHBOARD.write_text(dashboard(rows, audit, args.date), 'utf-8')
     scores = [r['score'] for r in rows.values()]

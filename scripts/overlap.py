@@ -196,7 +196,7 @@ def markdown():
              f'Progresso real da expansão 6.0: **{total} de {goal} skills próprias**, **{assigned} de {agent_goal} agentes** '
              f'associados a um papel, **{done} de {len(deps["departments"])} departamentos completos** '
              '(20 skills e os três papéis). '
-             + ('A meta de quantidade foi atingida; revisão humana independente continua pendente.'
+             + ('A meta de quantidade foi atingida.'
                 if (total, assigned, done) == (goal, agent_goal, len(deps['departments']))
                 else 'A meta não está cumprida enquanto esses números não chegarem ao total.'), '',
              f'Real progress: {total}/{goal} first-party skills, {assigned}/{agent_goal} agents with a role, '

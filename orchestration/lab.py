@@ -5,7 +5,7 @@ python3 -m orchestration.lab run [names]     runs local suites and records real 
 python3 -m orchestration.lab teams           compares the 7 configurations of the 8.0 brief
                                              on what can be measured without a model
 
-Results go to docs/lab/results.json (public: counts, durations and commands only).
+Results go to the private records (orchestration/private.py), never to this repository.
 Suites that need Docker, a browser, credentials or a paid model are reported as
 not run, never as passed. Nothing here calls a model or the network.
 """
@@ -25,7 +25,10 @@ from .orchestrator import plan
 from .policies import BASE, skills as verified
 from .skillparts import select
 
-RESULTS = BASE/'docs'/'lab'/'results.json'
+from .private import private_path
+
+# Suite results are private engineering records (docs/governance.md, section 7).
+RESULTS = private_path('lab', 'results.json')
 PY = sys.executable
 SUITES = {
     'unit': dict(cmd=[PY, '-m', 'unittest', 'discover', '-s', 'tests'], needs=[], timeout=900,
@@ -255,7 +258,7 @@ def main():
         data['date'] = datetime.date.today().isoformat()
         data['environment'] = dict(python=f'{sys.version_info.major}.{sys.version_info.minor}',
                                    platform=sys.platform)
-        RESULTS.parent.mkdir(exist_ok=True)
+        RESULTS.parent.mkdir(parents=True, exist_ok=True)
         RESULTS.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', 'utf-8')
     if failed:
         raise SystemExit(1)

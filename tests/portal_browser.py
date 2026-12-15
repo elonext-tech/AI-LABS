@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         print('Catalog did not render in',NAME,errors,page.inner_text('#count'))
         raise
     assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('references.json'))")
-    assert page.locator('.products strong').count()==3
+    assert page.locator('.products strong').count()==4
     assert page.evaluate("document.querySelectorAll('main').length===1 && !!document.querySelector('main #results') && !!document.querySelector('main #studio')")
     page.keyboard.press('Tab')
     if NAME=='webkit' and page.evaluate("document.activeElement.className!=='skip'"):
@@ -88,19 +88,23 @@ with sync_playwright() as pw:
     page.wait_for_selector('dialog[open]')
     assert page.url.split('#')[1].startswith('ficha=skills')
     page.keyboard.press('Escape')
-    assert page.locator('#compat li').count()>=5
-    assert page.locator('#suites li').count()>=5
+    # Public layer: integrations and areas, never test results or internal diagnostics.
+    assert page.locator('#compat .verified li').count()>=1
+    assert page.locator('#compat .developing li').count()>=1
+    assert page.locator('#services section').count()==6
+    assert page.locator('#suites, #indicadores').count()==0
+    body=page.inner_text('body')
+    for word in ['reprovada','não executada','Pendências','nota média']:
+        assert word not in body, word
     for width in [320,390]:
         page.set_viewport_size({'width':width,'height':760})
         page.locator('#samples .chip').nth(4).click()
         page.wait_for_selector('.workflow')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
     page.set_viewport_size({'width':320,'height':760})
-    page.click('nav a[href="#empresa"]')
-    for item in page.locator('.products details').all():
-        item.locator('summary').click()
-        assert item.evaluate('el=>el.open')
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('nav a[href="#projetos"]')
+    assert page.locator('.products > section').count()>=4
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     for panel in ['library','saved','compare','runs','home']:
         page.click(f'[data-panel="{panel}"]')
         assert page.locator('aside [aria-current=true]').get_attribute('data-panel')==panel
@@ -119,7 +123,7 @@ with sync_playwright() as pw:
     page.click('[data-panel=runs]')
     assert 'Conversa' in page.inner_text('#detail')
     page.click('#close')
-    page.click('a[href="#acervo"].primary')
+    page.click('nav a[href="#acervo"]')
     page.select_option('#scope','external')
     page.wait_for_selector('article')
     page.locator('.row').first.click()
@@ -167,10 +171,9 @@ with sync_playwright() as pw:
         t.evaluate('document.fonts.ready')
         t.screenshot(path=os.environ['LAB_CAPTURE']+'/EloNext-Mobile.png')
     if os.getenv('LAB_CAPTURE'):
-        t.click('nav a[href="#empresa"]')
-        t.locator('.products summary').first.click()
-        t.locator('#empresa').screenshot(path=os.environ['LAB_CAPTURE']+'/Portfolio.png')
-    t.click('a.primary')
+        t.click('nav a[href="#projetos"]')
+        t.locator('#projetos').screenshot(path=os.environ['LAB_CAPTURE']+'/Portfolio.png')
+    t.click('nav a[href="#acervo"]')
     t.click('#load')
     t.get_by_text('Referências indisponíveis.',exact=False).wait_for()
     t.fill('#query','threejs')

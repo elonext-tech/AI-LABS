@@ -1,18 +1,15 @@
 # Roteiro · Roadmap
 
-Prioridades abertas, sem datas prometidas. Cada item vira um PR pequeno com testes. O estado detalhado e as decisões ficam em [docs/progress.md](docs/progress.md).
+Prioridades abertas do produto, sem datas prometidas. Cada item vira um PR pequeno com testes.
 
-Open priorities, no promised dates. Each item ships as a small, tested PR. See the progress log for detail.
+Open product priorities, no promised dates. Each item ships as a small, tested PR.
 
 ## Próximos / Next
 
-1. **Conferência da publicação**: após cada merge, rodar manualmente o workflow "Validate library", que compara os arquivos publicados no GitHub Pages com o `main`.
-2. **Ensaio real entre provedores.** Rodar `python3 -m orchestration.benchmark --authorize-live-usd` com credenciais e limite de gasto aprovados pelo mantenedor. Até lá, a integração com provedores é testada só com respostas simuladas.
-3. **Comparação com e sem skills.** Mesmo conjunto de tarefas sintéticas, com e sem as skills selecionadas, medindo correção, tempo e tokens informados pelo provedor. Depende do item 2.
-4. **Proteção do `main`, relato privado e Dependabot**: aplicar pelo mantenedor com os comandos de [docs/maintenance.md](docs/maintenance.md) (o ambiente do agente não tem acesso administrativo).
-5. **Padronizar as skills curtas** (procedimento, exemplo, critérios de aprovação e testes) sem perder o conteúdo atual.
-6. **Portal em Firefox e WebKit** além do Chromium já coberto.
-7. **Documentos institucionais** ainda ausentes (privacidade, governança, suporte), redigidos com o mantenedor para não inventar contatos ou responsabilidades.
+1. **Ensaio com modelos reais entre provedores**, com credenciais e limite de gasto aprovados pelo mantenedor.
+2. **Comparação com e sem skills** no mesmo conjunto de tarefas: correção, tempo e tokens informados pelo provedor.
+3. **Integrações em desenvolvimento** (GitHub Copilot, OpenCode, Cursor e outros clientes) promovidas só com validação real.
+4. **Documentos institucionais** de privacidade e suporte, redigidos com o mantenedor.
 
 ## Fora do escopo / Out of scope
 

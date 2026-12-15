@@ -2,7 +2,7 @@
 
 Gerado por `python3 scripts/overlap.py --write-matrix`. Não edite à mão. Generated file; do not edit by hand.
 
-Progresso real da expansão 6.0: **400 de 400 skills próprias**, **60 de 60 agentes** associados a um papel, **20 de 20 departamentos completos** (20 skills e os três papéis). A meta de quantidade foi atingida; revisão humana independente continua pendente.
+Progresso real da expansão 6.0: **400 de 400 skills próprias**, **60 de 60 agentes** associados a um papel, **20 de 20 departamentos completos** (20 skills e os três papéis). A meta de quantidade foi atingida.
 
 Real progress: 400/400 first-party skills, 60/60 agents with a role, 20/20 complete departments.
 

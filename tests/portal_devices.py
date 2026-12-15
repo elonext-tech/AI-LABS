@@ -32,8 +32,10 @@ with sync_playwright() as pw:
         page.tap('#results article .row >> nth=0')
         page.wait_for_selector('dialog[open]')
         page.tap('#close')
-        page.tap('nav a[href="#indicadores"]')
+        page.tap('nav a[href="#integracoes"]')
         assert page.locator('#compat li').count() >= 5
+        page.tap('nav a[href="#projetos"]')
+        assert page.locator('.products > section').count() >= 4
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), device
         assert not errors, (device, errors)
         print(f'{device} ({engine}, emulated) OK')
