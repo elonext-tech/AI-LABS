@@ -32,7 +32,11 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
     """workers maps a step kind ('plan', 'execute', 'test', 'audit', 'research',
     'answer', 'review') to callable(step, inbox) -> dict(ok=bool, evidence=str, ...).
     Returns dict(trace=[...], waves=n, seconds=float, ok=bool)."""
+    if type(max_parallel) is not int or max_parallel < 1:
+        raise ValueError('max_parallel must be a positive integer')
     ids = {s['id'] for s in steps}
+    if len(ids) != len(steps):
+        raise ValueError('Duplicate step IDs in the plan')
     for s in steps:
         missing = set(s['after']) - ids
         if missing:
@@ -53,8 +57,11 @@ def run_plan(steps, workers, max_parallel=4, timeout=None):
                 futures[s['id']] = (s, pool.submit(_timed, workers[s['kind']], s, inbox))
             for sid, (s, fut) in futures.items():
                 result, seconds = fut.result(timeout=timeout)
-                if not isinstance(result, dict) or 'ok' not in result:
-                    raise StepFailed(f'{sid}: worker returned no ok field')
+                if not isinstance(result, dict) or type(result.get('ok')) is not bool:
+                    raise StepFailed(f'{sid}: worker must return a boolean ok field')
+                if result['ok'] and (not isinstance(result.get('evidence'), str)
+                                     or not result['evidence'].strip()):
+                    raise StepFailed(f'{sid}: successful worker returned no evidence')
                 outputs[sid] = result
                 trace.append(dict(id=sid, owner=s['owner'], kind=s['kind'], wave=waves, ok=bool(result['ok']),
                                   seconds=round(seconds, 3),
@@ -77,3 +84,4 @@ def audited(executor, auditor, test_ok, evidence, auditor_verdict, findings=''):
         return nxt
     loop.advance('audit')
     return loop.audit(auditor, auditor_verdict, findings)
+
