@@ -88,9 +88,13 @@ def route(query, ratio=0.53, limit=5, per_department=3):
         raise ValueError('Invalid routing parameters')
     values = scores(query)
     reg = registry()
+    membership = {}
+    for key, dep in reg.items():
+        for skill in dep["skills"]:
+            membership.setdefault(skill, key)
     best = {}
     for name, value in sorted(values.items(), key=lambda x: (-x[1], x[0])):
-        key = department_of(name)
+        key = membership.get(name)
         if key is None:
             continue
         best.setdefault(key, []).append((value, name))

@@ -106,6 +106,17 @@ class Routing(unittest.TestCase):
         self.assertGreaterEqual(recall, 0.8)  # 0.85 on 2026-12-14
         self.assertTrue(route(CASES['multi'][0][0])['multi'])
 
+    def test_one_registry_per_route(self):
+        from unittest.mock import patch
+        from orchestration import departments
+        query = 'pipeline de RAG com citações'
+        with patch.object(departments, 'registry', wraps=registry) as lookup:
+            result = route(query)
+            self.assertEqual(result['departments'][0]['id'], 'ai')
+            lookup.assert_called_once_with()
+            route('Android')
+            self.assertEqual(lookup.call_count, 2)
+
     def test_route_precision(self):
         # A longer route list would raise recall for free; keep it short.
         # 2026-12-14, limit 5: 3.26 departments on average (2.92 with limit 4).
