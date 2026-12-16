@@ -80,7 +80,8 @@ const plan=(query,index,eco)=>{
   if(deps.length>1){
    const lead=teams[primary].agents;
    steps.push({id:'integrate',owner:lead.executor,after:steps.filter(x=>x.kind==='audit').map(x=>x.id),kind:'execute'});
-   steps.push({id:'final_audit',owner:lead.auditor,after:['integrate'],kind:'audit'})
+   steps.push({id:'integration_test',owner:lead.executor,after:['integrate'],kind:'test'});
+   steps.push({id:'final_audit',owner:lead.auditor,after:['integration_test'],kind:'audit'})
   }
  }
  const human=[...new Set([...deps.filter(d=>reg[d].regulated),...(s.sensitive?['sensitive']:[])])].sort();
