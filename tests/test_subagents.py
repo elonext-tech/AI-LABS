@@ -23,7 +23,8 @@ class Coordinator(unittest.TestCase):
 
     def workers(self, seconds=0.2):
         w = command_worker(seconds)
-        return {k: w for k in ('plan', 'execute', 'test', 'audit', 'research')}
+        return {k: command_worker(seconds) if k == 'audit' else w
+                for k in ('plan', 'execute', 'test', 'audit', 'research')}
 
     def test_dependencies_respected_and_inbox_delivered(self):
         r = run_plan(self.p['steps'], self.workers(0), max_parallel=4)
@@ -68,3 +69,4 @@ class IndependentAudit(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
