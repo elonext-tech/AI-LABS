@@ -1,3 +1,7 @@
+## AI-LABS · Roteamento / Routing
+
+- O roteador consulta o registro de departamentos uma vez por pedido e preserva a ordem das skills. The router reads the department registry once per request and preserves skill order.
+
 ## AI-LABS · Motor de eficiência
 
 - `orchestration/efficiency.py`: classifica a tarefa em simples, padrão ou complexa (tarefas com credenciais são sempre complexas e pedem revisão humana) e define o mínimo necessário (nível de modelo, até 1, 2 ou 3 skills, perfis temporários, escopo de testes e orçamento com gasto em dinheiro desligado por padrão). Carrega só o núcleo das skills escolhidas, mapeia o repositório por hash de blob do Git para não reler arquivos que não mudaram, reaproveita o resultado de uma verificação enquanto a árvore não muda, gera o texto de continuação para outra IA a partir do registro da tarefa e guarda métricas fora do Git (tokens e custo só quando o provedor informa). Casos rotulados de complexidade em `orchestration/efficiency_cases.json`, escritos antes do código.
