@@ -20,6 +20,27 @@ def launch(pw,args=()):
 
 with sync_playwright() as pw:
     browser=launch(pw)
+    static=browser.new_page(java_script_enabled=False)
+    static.goto(URL)
+    assert static.locator('.highlights a').count()==6
+    static.close()
+    preview=browser.new_page(viewport={'width':360,'height':760})
+    preview.route('**/catalog.json*',lambda route:route.abort())
+    def activity(route):
+        url=route.request.url
+        data=([{'tag_name':'v-test'}] if '/releases?' in url else
+              {'sha':'123456789'} if '/commits/' in url else {'stargazers_count':7})
+        route.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*'})
+    preview.route('https://api.github.com/**',activity)
+    preview.goto(URL)
+    preview.locator('#samples button').nth(1).click()
+    preview.wait_for_selector('.workflow')
+    assert 'udp_review' in preview.inner_text('#plan')
+    assert preview.locator('.highlights a').count()==6
+    preview.click('#activity')
+    preview.wait_for_selector('#activity:enabled')
+    assert '7 estrelas · Último commit 1234567 · Versão v-test' in preview.inner_text('#activity-data')
+    preview.close()
     page=browser.new_page(reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -72,8 +93,8 @@ with sync_playwright() as pw:
     # Ecosystem sections (portal/eco.js): planner demo, departments, indicators.
     page.set_viewport_size({'width':1280,'height':800})
     assert page.locator('#central li').count()==6
-    assert page.locator('.facts div').count()==5
-    page.locator('#samples .chip').nth(4).click()
+    assert page.locator('.facts div').count()==3
+    page.locator('#samples .chip').nth(3).click()
     page.wait_for_selector('.workflow')
     assert page.locator('.ladder [aria-current=step]').inner_text()=='5'
     assert page.locator('.plan-grid section').count()==2
@@ -98,7 +119,7 @@ with sync_playwright() as pw:
         assert word not in body, word
     for width in [320,390]:
         page.set_viewport_size({'width':width,'height':760})
-        page.locator('#samples .chip').nth(4).click()
+        page.locator('#samples .chip').nth(3).click()
         page.wait_for_selector('.workflow')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
     page.set_viewport_size({'width':320,'height':760})

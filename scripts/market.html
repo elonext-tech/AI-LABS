@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com/repos/elonext-tech/AI-LABS https://api.github.com/repos/elonext-tech/AI-LABS/">
 <title>EloNext AI-LABS — Engenharia de IA com método</title>
-<meta name="description" content="400 skills, 60 agentes e orquestração inteligente em 20 departamentos, com auditor separado do executor. Código aberto da EloNext Tech.">
+<meta name="description" content="%SKILLS% skills, %AGENTS% agentes e orquestração inteligente em %DEPS% departamentos, com auditor separado do executor. Código aberto da EloNext Tech.">
 <link rel="canonical" href="https://elonext-tech.github.io/AI-LABS/">
 <meta property="og:title" content="EloNext AI-LABS">
 <meta property="og:description" content="Skills, agentes e orquestração de IA organizados em departamentos, com auditor separado do executor.">
@@ -54,7 +54,7 @@
 <section id="areas" aria-labelledby="ar-t"><div class="eyebrow">Áreas de atuação</div>
 <h2 id="ar-t">%DEPS% departamentos, um mesmo padrão</h2>
 <div id="services" class="services"></div>
-<p class="note">Cada departamento reúne 20 skills, um planejador, um executor, um auditor e dois especialistas sob demanda.</p>
+<p class="note">%AGENTS% agentes principais e %PROFILES% perfis especializados sob demanda. Cada departamento reúne 20 skills, um planejador, um executor, um auditor e dois especialistas temporários.</p>
 <div id="deps" class="deps"></div>
 </section>
 <section id="integracoes" aria-labelledby="in-t"><div class="eyebrow">Integrações</div>
@@ -64,7 +64,12 @@
 </section>
 <section id="orquestracao" aria-labelledby="or-t"><div class="eyebrow">Demonstração</div>
 <h2 id="or-t">Planeje uma tarefa</h2>
-<p class="note">O plano é montado no seu navegador, com o mesmo algoritmo do orquestrador. Nada é enviado.</p>
+<p class="note">Escolha um exemplo para gerar o plano no navegador. Sua tarefa fica neste aparelho.</p>
+<div class="trace">
+<div><small>Pedido</small>Auditar a segurança de uma API</div>
+<div><small>Plano local</small>udp_architecture planeja. software_engineer executa e testa.</div>
+<div><small>Auditoria prevista</small>udp_review deve avaliar os testes antes de aprovar. O simulador não executa a tarefa nem emite parecer.</div>
+</div>
 <form id="planner"><input id="pgoal" required maxlength="500" aria-label="Tarefa para planejar" placeholder="Ex.: criar um app de agendamento com login e pagamento" autocomplete="off"><button class="primary">Planejar</button></form>
 <div id="samples" class="chips" role="group" aria-label="Exemplos"></div>
 <div id="plan" aria-live="polite"></div>
@@ -92,21 +97,22 @@
 <div class="bar"><div class="filters">
 <select id="scope" aria-label="Coleção" autocomplete="off"><option value="all">Todo o acervo</option><option value="local">Biblioteca EloNext</option><option value="external">Referências externas</option><option value="fav">Favoritos</option></select>
 <select id="area" aria-label="Área" autocomplete="off"></select><select id="platform" aria-label="Plataforma" autocomplete="off"></select><button id="reset">Limpar filtros</button></div>
-<output id="count" aria-live="polite">Carregando biblioteca…</output></div>
-<div id="results"></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
+<output id="count" aria-live="polite">6 destaques da biblioteca</output></div>
+<div id="results"><!--HIGHLIGHTS--></div><button class="light" id="more" hidden>Ver mais ↓</button><button class="light" id="load">Consultar referências externas</button>
 </section>
-<section id="projetos" aria-labelledby="pj-t"><div class="eyebrow">Projetos</div><h2 id="pj-t">Construído pela EloNext</h2>
+<section id="projetos" aria-labelledby="pj-t"><div class="eyebrow">Projetos</div><h2 id="pj-t">Projetos da EloNext</h2>
+<p class="note">Veja como aplicar os métodos do AI-LABS em cada produto.</p>
 <div class="products">
 <section><div><small>Vitrine institucional</small><strong>EloNext World</strong></div>
 <div><span>O universo tecnológico da EloNext, desenvolvido com apoio das skills do AI-LABS.</span>
 <a href="https://elonext-tech.github.io/ELONEXT-WORLD/">Visitar EloNext World ↗</a></div></section>
 <section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>
-<div><span>Organize times, registre resultados e publique a classificação.</span>
+<div><span>Na gestão de campeonatos, use a skill de Firebase para revisar quem pode publicar a tabela e quais dados chegam ao público.</span>
 <a href="https://elonext-tech.github.io/ANALISTA-PRO.github.io/">Abrir Analista Pro ↗</a></div></section>
 <section><div><small>Transmissão · Android</small><strong>Analista Pro Live</strong></div>
-<div><span>Compartilhe a partida com quem acompanha a tabela pública.</span></div></section>
+<div><span>Use as skills de Android para testar o que acontece com a transmissão quando o celular perde a conexão.</span></div></section>
 <section><div><small>Comunicação em equipe</small><strong>LineVoz</strong></div>
-<div><span>Converse por voz e compartilhe a tela durante a partida.</span>
+<div><span>Aplique os testes de acessibilidade aos controles de microfone e compartilhamento de tela durante a partida.</span>
 <a href="https://github.com/elonext-tech/LINE-VOZ">Conhecer o projeto ↗</a></div></section>
 </div>
 </section>
@@ -115,6 +121,8 @@
 <div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CONTRIBUTING.md">Como contribuir →</a><a href="https://github.com/elonext-tech/AI-LABS/issues">Contato →</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/SECURITY.md">Segurança →</a></div>
 </section>
 </div></main>
+<div class="activity"><a href="https://github.com/elonext-tech/AI-LABS/tree/main/skills">%SKILLS% skills próprias ↗</a>
+<button class="chip" id="activity" hidden>Consultar atividade no GitHub</button><output id="activity-data" aria-live="polite"></output></div>
 <footer><span>© EloNext Tech · MIT</span><div class="links"><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/ai-guide.md">Guia de uso</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/ARCHITECTURE.md">Arquitetura</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/compatibility.md">Compatibilidade</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/docs/governance.md">Governança</a><a href="https://github.com/elonext-tech/AI-LABS/blob/main/CHANGELOG.md">Mudanças</a></div></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
-<noscript>Ative JavaScript para consultar o acervo ou abra o índice no GitHub.</noscript></body></html>
+<noscript>Os destaques abrem no GitHub. A busca e o planejador precisam de JavaScript.</noscript></body></html>

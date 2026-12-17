@@ -1,4 +1,5 @@
 """Generate a small entry point with integrity checks for local assets."""
+from html import escape
 import base64
 import hashlib
 import json
@@ -110,18 +111,32 @@ def counts():
 
 
 def facts(n):
-    rows=[(n['SKILLS'],'skills especializadas'),(n['AGENTS'],'agentes principais'),(n['PROFILES'],'perfis especializados sob demanda'),
-          (n['DEPS'],'departamentos tecnológicos'),(n['CENTRAL'],'funções centrais')]
+    rows=[(n['DEPS'],'departamentos tecnológicos'),(n['SKILLS'],'skills especializadas'),
+          (n['AGENTS']+n['PROFILES'],'perfis de agentes')]
     return ('<div class="band"><dl class="facts">'
             +''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for value,label in rows)+'</dl>'
             '<ul class="pillars"><li>Orquestração inteligente</li><li>Infraestrutura integrada de qualidade</li>'
             '</ul></div>')
 
 
+def highlights():
+    names = ('technical-seo', 'accessibility-engineering', 'library-api-design',
+             'android-engineer', 'firebase-engineering', 'release-check')
+    catalog = {e['name']: e for e in read() if e['category']=='skills' and e['author']=='EloNext'}
+    links = []
+    for name in names:
+        item = catalog[name]
+        folder = (ROOT/'skills'/name)
+        if not (folder/'SKILL.md').is_file():
+            raise ValueError(name)
+        links.append(f'<a href="https://github.com/elonext-tech/AI-LABS/tree/main/skills/{name}">{escape(item["title"])} ↗</a>')
+    return '<nav class="highlights" aria-label="Skills em destaque">'+''.join(links)+'</nav>'
+
+
 def build():
     page=(ROOT/'scripts/market.html').read_text('utf8')
     n=counts()
-    page=page.replace('<!--FACTS-->',facts(n))
+    page=page.replace('<!--FACTS-->',facts(n)).replace('<!--HIGHLIGHTS-->',highlights())
     for key,value in n.items():
         page=page.replace('%'+key+'%',str(value))
     for name in ('style.css','app.js','eco.js','lights.js','font.css'):

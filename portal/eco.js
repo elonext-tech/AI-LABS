@@ -6,9 +6,8 @@ const version=new URL(document.currentScript.src).searchParams.get('v');
 const $=s=>document.querySelector(s);
 const ROLE={planner:'Planejador',executor:'Executor',auditor:'Auditor',researcher:'Pesquisador',tester:'Testador'};
 const KIND={research:'Pesquisa',plan:'Plano',execute:'Execução',test:'Teste',audit:'Auditoria',answer:'Resposta',review:'Revisão'};
-const SAMPLES=['o que é RAG e quando vale a pena usar','escrever um roteiro de aula sobre frações para o sexto ano',
- 'o login às vezes falha só no Safari e não sabemos por quê','migrar toda a infraestrutura da Heroku para a AWS',
- 'lançar o app nas lojas com campanha de divulgação e página de vendas'];
+const SAMPLES=['o que é RAG e quando vale a pena usar','Auditar a segurança de uma API',
+ 'Estruturar um pipeline de CI/CD','lançar o app nas lojas com campanha de divulgação e página de vendas'];
 function put(root,tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;root.append(n);return n}
 function skillLink(root,name){const a=put(root,'a',name,'chip');a.href='#ficha='+encodeURIComponent('skills/'+name);return a}
 let eco;
@@ -123,4 +122,27 @@ async function start(){
  $('#planner').onsubmit=e=>{e.preventDefault();const v=$('#pgoal').value.trim();if(v)plan(v)}
 }
 start();
+})();
+
+// Consulta opcional. Nenhum texto do planejador é incluído nas requisições.
+(()=>{
+ const button=document.querySelector('#activity'),output=document.querySelector('#activity-data');
+ button.hidden=false;
+ button.onclick=async()=>{
+  button.disabled=true;
+  output.textContent='Consultando…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  async function get(path){
+   const res=await fetch('https://api.github.com/repos/elonext-tech/AI-LABS'+path,
+    {credentials:'omit',redirect:'error',signal:controller.signal});
+   if(!res.ok)throw Error();
+   return res.json()
+  }
+  try{
+   const [repo,commit,releases]=await Promise.all([get(''),get('/commits/main'),get('/releases?per_page=1')]);
+   output.textContent=repo.stargazers_count+' estrelas · Último commit '+commit.sha.slice(0,7)+' · '+
+    (releases.length?'Versão '+releases[0].tag_name:'Sem release publicada');
+  }catch{output.textContent='Atividade indisponível. Tente novamente.'}
+  finally{clearTimeout(timer);button.disabled=false}
+ };
 })();
