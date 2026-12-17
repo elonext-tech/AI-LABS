@@ -23,6 +23,9 @@ with sync_playwright() as pw:
     static=browser.new_page(java_script_enabled=False)
     static.goto(URL)
     assert static.locator('.highlights a').count()==6
+    assert static.locator('#central li').count()==6
+    assert static.locator('#central b').first.inner_text()=='Seletor de skills'
+    assert 'SEO técnico' in static.inner_text('#projetos')
     static.close()
     preview=browser.new_page(viewport={'width':360,'height':760})
     preview.route('**/catalog.json*',lambda route:route.abort())

@@ -1,5 +1,5 @@
 'use strict';
-// Ecosystem sections: central functions, areas, departments, integrations
+// Ecosystem sections: areas, departments, integrations
 // and the local planner demo. Data: portal/ecosystem.json (scripts/market.py).
 (()=>{
 const version=new URL(document.currentScript.src).searchParams.get('v');
@@ -12,13 +12,6 @@ function put(root,tag,text,cls){const n=document.createElement(tag);if(text)n.te
 function skillLink(root,name){const a=put(root,'a',name,'chip');a.href='#ficha='+encodeURIComponent('skills/'+name);return a}
 let eco;
 const names={};
-
-function central(){
- const list=$('#central');
- for(const f of eco.central){
-  const li=put(list,'li');put(li,'span',f.id,'num');put(li,'b',f.name);put(li,'span',f.text)
- }
-}
 
 function departments(){
  const root=$('#deps'),list=put(root,'div','','dep-list'),panel=put(root,'div','','dep-panel');
@@ -112,11 +105,11 @@ function plan(text){
 async function start(){
  try{const r=await fetch('portal/ecosystem.json?v='+version);if(!r.ok)throw Error(r.status);eco=await r.json()}
  catch{
-  for(const s of ['#central','#services','#deps','#compat','#plan'])put($(s),'p','Não foi possível carregar os dados do ecossistema. Recarregue a página.','note');
+  for(const s of ['#services','#deps','#compat','#plan'])put($(s),'p','Não foi possível carregar os dados do ecossistema. Recarregue a página.','note');
   $('#planner').onsubmit=e=>e.preventDefault();for(const el of $('#planner').elements)el.disabled=true;return
  }
  for(const d of eco.departments)names[d.id]=d.pt;
- central();services();departments();integrations();
+ services();departments();integrations();
  const samples=$('#samples');
  for(const s of SAMPLES)put(samples,'button',s,'chip').onclick=()=>{$('#pgoal').value=s;plan(s)};
  $('#planner').onsubmit=e=>{e.preventDefault();const v=$('#pgoal').value.trim();if(v)plan(v)}
