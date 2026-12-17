@@ -34,8 +34,9 @@ class Portal(unittest.TestCase):
         self.assertIn("default-src 'none'",html)
         self.assertNotIn('unsafe-inline',html)
         self.assertNotIn('innerHTML',html)
-        self.assertLess(len(html.encode()),12000)
+        self.assertLess(len(html.encode()),15000)
         self.assertNotIn('SKILL.md',html)
+        self.assertEqual(html.count("tree/main/skills/"),6)
         self.assertNotIn('DATA_HERE',html)
         for name in ('app.js','lights.js','font.css','style.css'):
             body=(ROOT/'portal'/name).read_bytes()

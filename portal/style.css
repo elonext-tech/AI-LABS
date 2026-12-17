@@ -172,7 +172,7 @@ article{gap:3px}
 .note a{color:var(--blue)}
 
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8d8d8;overflow-wrap:anywhere}
-.facts{width:min(1120px,91%);margin:8px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+.facts{width:min(1120px,91%);margin:8px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
 .facts div{padding:26px 0 24px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column-reverse;gap:4px}
 .facts div:first-child{border-left:0;padding-left:0}
 .facts dd{margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
@@ -292,3 +292,14 @@ nav>*{text-align:left;font-size:13.5px}
 .band .facts dt{min-height:2.9em}
 .band{margin-bottom:12px}
 .integrations .proof{margin-left:10px;font:11.5px/1 ui-monospace,monospace;color:#a9c2ff;border:1px solid #3a5fae;border-radius:999px;padding:3px 8px;vertical-align:2px;white-space:nowrap}
+
+.trace,.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0}
+.trace div,.highlights a{border-top:1px solid var(--line);padding:1rem 0;font-size:.95rem;overflow-wrap:anywhere}
+.trace small{display:block;color:var(--soft);margin-bottom:.5rem}
+.activity{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;width:min(1120px,91%);margin:2rem auto;font-size:.875rem}
+.activity output{color:var(--soft)}
+#activity[hidden]{display:none}
+@media(max-width:680px){
+ .trace,.highlights{grid-template-columns:1fr;gap:0}
+ #samples .chip{white-space:normal;text-align:left;height:auto}
+}

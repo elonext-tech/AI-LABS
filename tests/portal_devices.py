@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         page.wait_for_selector('.row')
         page.wait_for_selector('#central li')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), device
-        page.tap('#samples .chip >> nth=4')
+        page.tap('#samples .chip >> nth=3')
         page.wait_for_selector('.workflow')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), device
         page.tap('.dep-list button >> nth=3')
