@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="portal/style.css?v=025861c2c8443955" integrity="sha384-1IxaJgdmqs5Ih88sVAYvW7UFFpkimz6TJyDrwEDmzdzY9r8YCuNA1ATMl4X41EDO">
 <script defer src="portal/lights.js?v=2524743967ae8cd6" integrity="sha384-bXkSRucksgoIAVnYznQjSrY2COPhV5gxNQKvXlKrbLCKh6lO9GunqsU95T2OrHMJ"></script>
 <script defer src="portal/app.js?v=f9c68f11fa9a38b8" integrity="sha384-Q3ZHMf9gK+FKGTmzgRuwxILTgVYImfMwKuM8O2qmpb5WLOeZ/ZPrmGlnj4wwglDr"></script>
-<script defer src="portal/eco.js?v=1d076d7f9c24bb9d" integrity="sha384-RMn1odoKdYQE2Dhl248OUOn2mj1vSgbpdO/PFkPdePqAEJ2eM2CkGhRYPQRymvu7"></script>
+<script defer src="portal/eco.js?v=08b601c8d375d655" integrity="sha384-btiFvN/2obQHOpOwZNfNa0vUoFJbH+txUv5WZMfhhzRxkjoDg30dAx0S9q/7HuHH"></script>
 </head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header><a class="brand" href="./"><img src="portal/mark.svg" alt="" width="32" height="32">EloNext</a>
@@ -49,7 +49,7 @@
 <li><b>Padrão aberto</b><span>Skills no formato Agent Skills, com licença e autoria em cada uma.</span></li>
 <li><b>Controle humano</b><span>As regras dos agentes exigem decisão humana para gastos, credenciais e produção.</span></li>
 </ul>
-<h3>Seis funções centrais</h3><ol id="central" class="central"></ol>
+<h3>Seis funções centrais</h3><ol id="central" class="central"><li><span class="num">01</span><b>Seletor de skills</b><span>Ordena as skills próprias por BM25 e carrega o núcleo de no máximo três por departamento.</span></li><li><span class="num">02</span><b>Coordenador de agentes</b><span>Libera etapas cujas dependências terminaram e aponta arquivos com dois editores.</span></li><li><span class="num">03</span><b>Memória de tarefas</b><span>Guarda registros de tarefa fora do Git, com campos travados, histórico e passagem de turno.</span></li><li><span class="num">04</span><b>Qualidade e evidências</b><span>Limita tentativas e exige aprovação de um auditor diferente do executor.</span></li><li><span class="num">05</span><b>Recursos e segurança</b><span>Aplica orçamento e pede decisão humana para gastos, credenciais e produção.</span></li><li><span class="num">06</span><b>Gateway entre plataformas</b><span>Detecta clientes instalados e exporta agentes para Claude Code e Gemini CLI.</span></li></ol>
 </section>
 <section id="areas" aria-labelledby="ar-t"><div class="eyebrow">Áreas de atuação</div>
 <h2 id="ar-t">20 departamentos, um mesmo padrão</h2>
@@ -67,8 +67,8 @@
 <p class="note">Escolha um exemplo para gerar o plano no navegador. Sua tarefa fica neste aparelho.</p>
 <div class="trace">
 <div><small>Pedido</small>Auditar a segurança de uma API</div>
-<div><small>Plano local</small>udp_architecture planeja. software_engineer executa e testa.</div>
-<div><small>Auditoria prevista</small>udp_review deve avaliar os testes antes de aprovar. O simulador não executa a tarefa nem emite parecer.</div>
+<div><small>Plano local</small>O planejador define o escopo da revisão. O engenheiro de software executa o plano e testa a API.</div>
+<div><small>Auditoria prevista</small>Um auditor independente avalia os resultados dos testes antes de aprovar o trabalho. O simulador não executa a tarefa nem emite parecer.</div>
 </div>
 <form id="planner"><input id="pgoal" required maxlength="500" aria-label="Tarefa para planejar" placeholder="Ex.: criar um app de agendamento com login e pagamento" autocomplete="off"><button class="primary">Planejar</button></form>
 <div id="samples" class="chips" role="group" aria-label="Exemplos"></div>
@@ -104,7 +104,7 @@
 <p class="note">Veja como aplicar os métodos do AI-LABS em cada produto.</p>
 <div class="products">
 <section><div><small>Vitrine institucional</small><strong>EloNext World</strong></div>
-<div><span>O universo tecnológico da EloNext, desenvolvido com apoio das skills do AI-LABS.</span>
+<div><span>Use a skill de SEO técnico para verificar se os buscadores conseguem ler as páginas de cada produto sem JavaScript.</span>
 <a href="https://elonext-tech.github.io/ELONEXT-WORLD/">Visitar EloNext World ↗</a></div></section>
 <section><div><small>Gestão de campeonatos</small><strong>Analista Pro</strong></div>
 <div><span>Na gestão de campeonatos, use a skill de Firebase para revisar quem pode publicar a tabela e quais dados chegam ao público.</span>

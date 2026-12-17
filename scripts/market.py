@@ -137,6 +137,11 @@ def build():
     page=(ROOT/'scripts/market.html').read_text('utf8')
     n=counts()
     page=page.replace('<!--FACTS-->',facts(n)).replace('<!--HIGHLIGHTS-->',highlights())
+    functions = ''.join(
+        f'<li><span class="num">{escape(number)}</span><b>{escape(name)}</b><span>{escape(description)}</span></li>'
+        for number, name, _, description in CENTRAL
+    )
+    page=page.replace('<!--CENTRAL-->',functions)
     for key,value in n.items():
         page=page.replace('%'+key+'%',str(value))
     for name in ('style.css','app.js','eco.js','lights.js','font.css'):
