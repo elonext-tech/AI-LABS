@@ -89,7 +89,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "scripts/anime_motion.py",
-    "sha256": "7a1b6fdf15f60469c6cdce221775d197f11b30431c359ecc01cca5ae83d903bc",
+    "sha256": "8b84eb60ced2bda57be94a152a5cab2e2393348cd2e854b6bd3538c3546b6a1e",
     "commands": [
       "/mangaanimation",
       "/sakuga",

@@ -69,6 +69,7 @@ class OfflinePreview(unittest.TestCase):
                     self.assertTrue(result['output']['audio'])
                     if command == '/frameinterpolation':
                         self.assertEqual(result['output']['avg_frame_rate'], '48/1')
+                        self.assertAlmostEqual(result['output']['video_seconds'], 1.0, places=3)
                     with self.assertRaises(ValueError):
                         engine.render(engine.plan(command, path=src), src, out)
             self.assertEqual(src.read_bytes(), original)

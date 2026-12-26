@@ -513,7 +513,7 @@ def probe(path):
         raise ValueError("Expected a local image or clip up to 512 MiB")
     source = ["-protocol_whitelist", "file", "-f", kind, "-i", str(path.resolve())]
     data = json.loads(run(["ffprobe", "-v", "error", "-show_entries",
-                           "stream=codec_type,width,height,avg_frame_rate:format=duration",
+                           "stream=codec_type,width,height,avg_frame_rate,duration:format=duration",
                            "-of", "json", *source]))
     video = next((s for s in data["streams"] if s["codec_type"] == "video"), {})
     if not (0 < video.get("width", 0) <= 8192 and 0 < video.get("height", 0) <= 8192):
@@ -522,7 +522,7 @@ def probe(path):
     duration = 3.0 if still else float(data["format"].get("duration", 0))
     if not 0 < duration < 86400:
         raise ValueError("Missing or invalid duration")
-    return source, dict(video, still=still, duration=duration, seconds=min(duration, 10),
+    return source, dict(video, still=still, video_seconds=float(video.get("duration", duration)), duration=duration, seconds=min(duration, 10),
                         audio=any(s["codec_type"] == "audio" for s in data["streams"]))
 
 
@@ -560,6 +560,8 @@ def plan(command, value=None, path=None):
         filters = run(["ffmpeg", "-hide_banner", "-filters"])
         names = {line.split()[1] for line in filters.splitlines() if len(line.split()) >= 2}
         required = {FILTERS[command], "scale", "setsar", "fps", "format", "pad"}
+        if command == "/frameinterpolation":
+            required.add("tpad")
         if command == "/speedramping" and info["audio"]:
             required.add("atempo")
         codecs = run(["ffmpeg", "-hide_banner", "-encoders"])
@@ -615,7 +617,8 @@ def render(report, path, output):
           f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2", "setsar=1", "format=yuv420p"]
     af = []
     if command == "/frameinterpolation":
-        vf += [f"minterpolate=fps={fps}"]
+        # Supply lookahead at EOF, then cap the output at the original duration.
+        vf += ["tpad=stop_mode=clone:stop=3", f"minterpolate=fps={fps}"]
     else:
         vf += ["fps=24"]
     if command == "/speedramping":
@@ -647,7 +650,8 @@ def render(report, path, output):
         run([*args, str(tmp)])
         _, result = probe(tmp)
         if ((result["width"], result["height"]) != (w, h) or result["audio"] != info["audio"]
-                or abs(result["duration"] - seconds) > .25):
+                or abs(result["duration"] - seconds) > .25
+                or abs(result["video_seconds"] - seconds) > 1.1 / fps):
             raise ValueError("Preview failed stream or duration checks")
         os.link(tmp, output)
     report.update(preview="rendered", output=result, approval="pending human review")
