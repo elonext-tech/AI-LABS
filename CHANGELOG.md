@@ -1,5 +1,11 @@
 ## AI-LABS · Roteamento / Routing
 
+## Anime Motion & VFX — ULTRA · 1.0.0
+
+14 especializações em skills existentes, 26 comandos internos e prévias offline.
+14 specializations in existing skills, 26 internal commands and offline previews.
+
+
 - O roteador consulta o registro de departamentos uma vez por pedido e preserva a ordem das skills. The router reads the department registry once per request and preserves skill order.
 
 ## AI-LABS · Motor de eficiência

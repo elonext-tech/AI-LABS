@@ -33,6 +33,14 @@ Não use para um fade simples que CSS ou Web Animations resolvem, nem para plane
 8. `gsap.matchMedia()` para `prefers-reduced-motion` e breakpoints; com movimento reduzido mostre o estado final.
 9. Teste montar e desmontar duas vezes, interromper no meio e alternar a preferência de movimento durante a execução.
 
+### Motion Graphics Designer · /animecompositing
+
+No fluxo de anime e VFX do EloNext, use GSAP + Blender. Separe título, personagem e partículas. Ancore entradas a marcas musicais e prepare variante com movimento reduzido.
+
+Exemplo — Título em três batidas a 120 BPM e 24 fps. Confira entradas nos quadros 0, 12 e 24 e contraste mínimo de 4,5 para 1 para texto comum.
+
+**EN** — Align title cues to beats and check contrast after compositing. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```js

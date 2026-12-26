@@ -32,6 +32,14 @@ Não use para dividir trabalho entre agentes (`multi-ai-orchestration`) nem para
 7. Registre a decisão por pedido (tarefa, modelo, motivo, escalonou, custo) sem guardar o conteúdo sensível, para revisar a matriz.
 8. Reavalie quando um provedor muda preço ou versão de modelo: modelos são aposentados, e um nome sem versão pode mudar de comportamento.
 
+### Generative Video Engineer · /motiontransfer
+
+No fluxo de anime e VFX do EloNext, use ComfyUI + Wan. Registre versão dos pesos, licença, resolução e memória livre. Teste um único plano curto com referência autorizada antes do lote.
+
+Exemplo — Transferência de uma passada lateral. Exija contato dos pés nos mesmos quadros da guia com tolerância de um quadro e registre o pico de VRAM.
+
+**EN** — Gate batch generation on model rights, memory and foot contact timing. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```python

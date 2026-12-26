@@ -6,6 +6,8 @@ Skills, agentes e orquestração de IA organizados em 20 departamentos. Cada tar
 
 [Portal](https://elonext-tech.github.io/AI-LABS/) · [Catálogo por área](docs/catalog.md) · [Guia de uso](docs/ai-guide.md) · [Instalação](docs/library.md) · [Orquestrador](orchestration/README.md) · [Governança](docs/governance.md) · [JSON](catalog.json)
 
+[Anime Motion & VFX — ULTRA](docs/anime-motion.md)
+
 ## O que é
 
 | Camada | O que existe | Onde |
@@ -24,9 +26,9 @@ O portal mostra o ecossistema, roda no navegador o mesmo planejador do orquestra
 
 ## Componentes e capacidades
 
-O [catálogo](catalog.json) contém **587 entradas**. Cada entrada identifica um arquivo no repositório. A contagem não indica instalações ou execuções.
+O [catálogo](catalog.json) contém **588 entradas**. Cada entrada identifica um arquivo no repositório. A contagem não indica instalações ou execuções.
 
-- **469 entradas da EloNext** incluem 400 skills, 60 perfis TOML, 4 ferramentas, 3 fluxos de trabalho, 1 verificador de segurança e 1 manifesto de plugin.
+- **470 entradas da EloNext** incluem 400 skills, 60 perfis TOML, 5 ferramentas, 3 fluxos de trabalho, 1 verificador de segurança e 1 manifesto de plugin.
 - **118 entradas de terceiros** incluem 73 skills, 37 comandos e 8 fichas de plugins. A [edição incorporada](upstream/README.md) preserva a autoria e registra adaptações.
 - **8.682 referências externas** ficam em um [índice separado](discovery/references.json). São 6.718 registros de skills e 1.964 de plugins de 11 repositórios. O índice aponta para revisões específicas.
 

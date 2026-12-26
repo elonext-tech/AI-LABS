@@ -6,6 +6,8 @@ AI skills, agents and orchestration organized into 20 departments. Each task get
 
 [Portal](https://elonext-tech.github.io/AI-LABS/) · [Topic index](docs/catalog.md) · [AI guide](docs/ai-guide.md) · [Install](docs/library.md) · [Orchestrator](orchestration/README.md) · [Governance](docs/governance.md) · [JSON](catalog.json)
 
+[Anime Motion & VFX — ULTRA](docs/anime-motion.md)
+
 ## What it is
 
 | Layer | What exists | Where |
@@ -23,9 +25,9 @@ The portal presents the ecosystem, runs the orchestrator's planner in the browse
 
 ## Components and capabilities
 
-The [catalog](catalog.json) contains **587 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
+The [catalog](catalog.json) contains **588 entries**. Each entry identifies a file in the repository. The count does not measure installations or executions.
 
-- **469 EloNext entries** include 400 skills, 60 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
+- **470 EloNext entries** include 400 skills, 60 TOML profiles, 5 tools, 3 workflows, 1 security checker and 1 plugin manifest.
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
 

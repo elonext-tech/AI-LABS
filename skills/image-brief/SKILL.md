@@ -32,6 +32,14 @@ Não use para compressão e carregamento de imagens prontas (`performance-engine
 7. Para geração por IA: descrição completa com os itens acima, proporção, lista do que evitar; confira os termos da ferramenta e a política de uso comercial.
 8. Entrega: formatos (AVIF/WebP + JPEG de reserva), tamanhos para `srcset` e o texto alternativo de cada uso.
 
+### Character Consistency Engine · /characterconsistency
+
+No fluxo de anime e VFX do EloNext, use Krita. Monte uma folha de frente, perfil e costas com roupas, proporções e amostras de cor. Indique mudanças aprovadas por corte.
+
+Exemplo — Rotação de perfil com broche assimétrico. Compare cada pose-chave com o ângulo correspondente e recuse inversão do broche ou troca de roupa.
+
+**EN** — Check asymmetry and wardrobe against matched turnaround angles. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 > Hero 16:9 e card 1:1. Mãos de uma ceramista modelando uma xícara no torno, luz natural lateral da esquerda, fim de tarde, tons terrosos com fundo neutro desfocado. Ponto focal à direita; terço esquerdo livre e escuro para o título. Sem logotipos, sem texto. Alt: "Ceramista modela uma xícara no torno." Arquivos: `hero-1600.avif 1600w, hero-800.avif 800w`.

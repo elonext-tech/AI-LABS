@@ -31,6 +31,14 @@ Não use para escrever a animação em CSS ou GSAP (`css-animation`, `gsap-motio
 7. Movimento reduzido: defina a versão de cada padrão para `prefers-reduced-motion` (fade curto ou nada); evite paralaxe, zoom grande e rotação contínua, que causam desconforto vestibular.
 8. Documente cada padrão com vídeo de referência, tokens e versão reduzida, e revise animações novas contra eles.
 
+### Anime Motion Director · /sakuga
+
+No fluxo de anime e VFX do EloNext, use Blender Grease Pencil. Marque antecipação, contato e recuperação na folha de exposição. Desenhe poses-chave e ajuste espaçamentos antes dos intervalos.
+
+Exemplo — Soco em 12 quadros, contato no 7. Sobreponha os desenhos e confirme pé de apoio fixo a até 2 px no plano de chão.
+
+**EN** — Check planted feet against the exposure sheet before adding inbetweens. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```text

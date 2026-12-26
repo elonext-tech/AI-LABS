@@ -32,6 +32,14 @@ Não use para players e streaming (`video-player-engineering`) nem para legendas
 7. Inclua audiodescrição (audio description) ou narração do que só aparece na imagem.
 8. Termine com uma pergunta de checagem e confira as métricas de retenção da plataforma.
 
+### Automated Video Editor · /speedramping
+
+No fluxo de anime e VFX do EloNext, use FFmpeg. Monte lista de decisões com tempos de origem e destino. Recorte por plano, preserve a relação áudio e vídeo e revise a montagem antes de codificar.
+
+Exemplo — Dois segundos de ação acelerados para um segundo. Conte quadros e compare o último transiente com a imagem, tolerância de um quadro.
+
+**EN** — Map source to output times and check final sync within one frame. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```markdown
