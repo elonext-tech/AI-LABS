@@ -70,6 +70,56 @@
     "department": "design"
   },
   {
+    "name": "anime-motion",
+    "category": "tools",
+    "area": "Gráficos 3D e animações",
+    "title": "ELONEXT ANIME MOTION & VFX ENGINE — ULTRA",
+    "description": {
+      "pt": "Anime, mangá, sakuga e VFX. Comandos internos, planejamento de planos e prévias locais com FFmpeg.",
+      "en": "Anime, manga, sakuga and VFX. Internal commands, shot planning and offline FFmpeg previews."
+    },
+    "version": "1.0.0",
+    "author": "EloNext",
+    "license": "MIT",
+    "platform": "Python 3.11+",
+    "compatibility": "Python 3.11+ • optional FFmpeg and FFprobe",
+    "dependencies": [],
+    "install": "python3 scripts/anime_motion.py --help",
+    "docs": "docs/anime-motion.md",
+    "status": "Experimental",
+    "history": "CHANGELOG.md",
+    "path": "scripts/anime_motion.py",
+    "sha256": "7a1b6fdf15f60469c6cdce221775d197f11b30431c359ecc01cca5ae83d903bc",
+    "commands": [
+      "/mangaanimation",
+      "/sakuga",
+      "/impactframes",
+      "/energyvfx",
+      "/particlephysics",
+      "/gravitationalensing",
+      "/blackholevfx",
+      "/spatialdistortion",
+      "/realityshatter",
+      "/shockwave",
+      "/dimensionalportal",
+      "/energyaura",
+      "/cinematicmotion",
+      "/speedramping",
+      "/animecompositing",
+      "/characterconsistency",
+      "/temporalconsistency",
+      "/motiontransfer",
+      "/rigging",
+      "/frameinterpolation",
+      "/volumetriclighting",
+      "/sounddesign",
+      "/antiflicker",
+      "/antighosting",
+      "/identitypreservation",
+      "/zeroailook"
+    ]
+  },
+  {
     "name": "advanced-ui-ux",
     "category": "skills",
     "area": "Design e experiência do usuário",
@@ -2297,8 +2347,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/game-audio-design/SKILL.md",
-    "sha256": "a3df0c9bfdad15e4fa0eff83d6644668216a0f9637bd8d7b69dd033c4d41fd73",
-    "department": "games"
+    "sha256": "6825a84d3a7311d642bd363a345a17578672e4f4bc44d24f641f8c731168faa4",
+    "department": "games",
+    "specializations": [
+      "Professional Sound Designer"
+    ]
   },
   {
     "name": "game-ui-hud",
@@ -2458,8 +2511,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/gsap-motion/SKILL.md",
-    "sha256": "92132f423c983829d5b584d95e0e887e266933f5f0366724cee13bb1851076fc",
-    "department": "graphics"
+    "sha256": "6c1b3df51ea1931f1b2c5d5f1ea785b5ca90ae33e95f6b4829206de115eb2f99",
+    "department": "graphics",
+    "specializations": [
+      "Motion Graphics Designer"
+    ]
   },
   {
     "name": "image-brief",
@@ -2481,8 +2537,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/image-brief/SKILL.md",
-    "sha256": "a2d781a1f08d27d93d02e6bd19d02ff2eb81da7bd3da083db26c8ee11b51fcb2",
-    "department": "design"
+    "sha256": "04aee132041a24a48ed3fba260288002801fd0e021a27d51b74085a892d067fa",
+    "department": "design",
+    "specializations": [
+      "Character Consistency Engine"
+    ]
   },
   {
     "name": "interactive-portfolio",
@@ -2826,8 +2885,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/educational-video/SKILL.md",
-    "sha256": "c6f215010e2241d28e50771e10019963a7132d5a8190fc5110431fcaf96ce59f",
-    "department": "education"
+    "sha256": "ae67d479060e03b4ca9fefc5e7e84960a1bfa619516f685b4fab47478153d58e",
+    "department": "education",
+    "specializations": [
+      "Automated Video Editor"
+    ]
   },
   {
     "name": "tutoring-mentoring",
@@ -4689,8 +4751,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/shader-development/SKILL.md",
-    "sha256": "8ae3a911ebb976db8a637e62fb1c574474a4feae3c5f0eb42f84c195ec5ddc87",
-    "department": "graphics"
+    "sha256": "701549c52acbc6948ab02ee65c2dc35f9b040acc255883811d59671c58a9a489",
+    "department": "graphics",
+    "specializations": [
+      "Cinematic VFX Supervisor"
+    ]
   },
   {
     "name": "spreadsheet-report",
@@ -5632,8 +5697,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/threejs-engineering/SKILL.md",
-    "sha256": "1c8fe02ac81fbae1a8424682554300e998563530ba676d5e334ab05bfe8b28c7",
-    "department": "graphics"
+    "sha256": "1fe0cea56e25d581d83964f88a3fafbc91c0652fd52d92aa2efaea01cfa2b403",
+    "department": "graphics",
+    "specializations": [
+      "Camera Motion Director"
+    ]
   },
   {
     "name": "token-optimization",
@@ -6138,8 +6206,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-benchmarking/SKILL.md",
-    "sha256": "ad1102f1469148604df349f69c811e5b50029ee259d20bafda693bd27dc33a6c",
-    "department": "design"
+    "sha256": "f09774287b043431e7bb089f27b7b881e5e400e01d07ad9e3158d00304fe2564",
+    "department": "design",
+    "specializations": [
+      "Zero AI Look Supervisor"
+    ]
   },
   {
     "name": "visual-regression",
@@ -6161,8 +6232,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/visual-regression/SKILL.md",
-    "sha256": "75858d23e05fba117080374959538a4979c5a266f37591a6df351fe157bedb99",
-    "department": "quality"
+    "sha256": "93b8e782e702d30fe5ca447657202127bd29e31ea586ede84d18ecf94cde8f3f",
+    "department": "quality",
+    "specializations": [
+      "Temporal Quality Inspector"
+    ]
   },
   {
     "name": "load-testing",
@@ -6644,8 +6718,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/canvas-2d-graphics/SKILL.md",
-    "sha256": "026bfcb31f7e102ee2abacbe7065edfad302621c748d96113fd1f9902a5747a0",
-    "department": "graphics"
+    "sha256": "c7309ad2ad858bcec2c61ebfc3f41f07e2d9ee25c4ab30e5bb55a3cf004d8b3d",
+    "department": "graphics",
+    "specializations": [
+      "Manga Animation Engine"
+    ]
   },
   {
     "name": "css-animation",
@@ -6736,8 +6813,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/particle-systems/SKILL.md",
-    "sha256": "bc4f5efd4a06c134b9d6100336867420ba4651838026cd6af71ab47151e0ade8",
-    "department": "graphics"
+    "sha256": "a99df2691955fba1d1d63e9a4a9fce2250f3d0a6cc49233acdd6424e9103a4ec",
+    "department": "graphics",
+    "specializations": [
+      "Particle Physics Designer"
+    ]
   },
   {
     "name": "interaction-3d",
@@ -6805,8 +6885,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/motion-design/SKILL.md",
-    "sha256": "549d9e529b0375a850c3f391672ab866e55ef6c49eda04088f59964af161963e",
-    "department": "graphics"
+    "sha256": "d66a5f0921528840a2edc2d4f22dc8d3157f72c15b8e9a7f1960c4e244cd28ac",
+    "department": "graphics",
+    "specializations": [
+      "Anime Motion Director"
+    ]
   },
   {
     "name": "webrtc-engineer",
@@ -6920,8 +7003,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/video-transcoding/SKILL.md",
-    "sha256": "220632ce6de84077b3e6a07d57719e73ed72ba3ecbb0521bd40333901d8a8e73",
-    "department": "communication"
+    "sha256": "dc9a10caec821b4cf05916f0a901f446faa123ef6690738df69753c66e224f9c",
+    "department": "communication",
+    "specializations": [
+      "Video Restoration Engine"
+    ]
   },
   {
     "name": "live-ingest-protocols",
@@ -8621,7 +8707,7 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "scripts/labs.py",
-    "sha256": "a4dfdf15828840e4039b98426ae848a1b35af2bc59fd0a8d6fe4f4dcfb949ccd"
+    "sha256": "d107144bf8ad00d33338772a5ec7e94f91e1cd5579697ca555fa997a17ec64f9"
   },
   {
     "name": "mission",
@@ -8821,8 +8907,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/prompt-engineering/SKILL.md",
-    "sha256": "8ccf8aff627d7f9af3a4b6e62ee9ad23eac44d9ecdf9102c89238c60ebedfa6f",
-    "department": "ai"
+    "sha256": "765d639ebb7ad678b2e3319b6611c67b26975aa7b4e3548d593f5e92b558a1e1",
+    "department": "ai",
+    "specializations": [
+      "Prompt Engineering Director"
+    ]
   },
   {
     "name": "model-routing",
@@ -8844,8 +8933,11 @@
     "status": "Experimental",
     "history": "CHANGELOG.md",
     "path": "skills/model-routing/SKILL.md",
-    "sha256": "64f042e25a51ff58953f13f72d828033a730a7c80fd78ecc323f8f8ff0eefb50",
-    "department": "ai"
+    "sha256": "f6024ba4632a6c5662ba160692a25cec9e002bc71d8e4fa2d9d9a422555ed97b",
+    "department": "ai",
+    "specializations": [
+      "Generative Video Engineer"
+    ]
   },
   {
     "name": "agent-memory",

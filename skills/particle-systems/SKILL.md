@@ -31,6 +31,14 @@ Não use para gerar terrenos e cenários por regras (`procedural-graphics`) nem 
 7. Texturas pequenas em atlas, com mipmaps; evite overdraw de partículas grandes cobrindo a tela.
 8. Pause e oculte sistemas fora da tela ou com a aba oculta; respeite `prefers-reduced-motion` para efeitos decorativos.
 
+### Particle Physics Designer · /particlephysics
+
+No fluxo de anime e VFX do EloNext, use Blender. Fixe a semente e a unidade em metros. Calcule o passo pelo raio da menor colisão e armazene a simulação.
+
+Exemplo — Faísca de 2 m/s contra uma placa. Duplique os subpassos e compare o ponto de contato, com desvio inferior a um raio.
+
+**EN** — Double substeps and compare the first contact to the particle radius. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```javascript

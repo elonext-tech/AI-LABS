@@ -177,6 +177,8 @@ def markdown():
         for e in entries:
             title=e.get('title',e['name'])
             info=e['description']['pt'].replace('|','/').replace('\n',' ')
+            if e.get('commands'):
+                info += f" [Comandos internos / Internal commands](../{e['docs']})"
             rows.append(f"[{title}](../{e['path']}) | {e['category']} | {info}")
         rows.append('')
     return '\n'.join(rows)

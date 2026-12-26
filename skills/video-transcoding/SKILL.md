@@ -31,6 +31,14 @@ Não use para a playlist e a CDN (`adaptive-bitrate-streaming`) nem para validar
 7. Meça a aceleração por hardware contra software em qualidade e custo antes de adotar.
 8. Isole o ffmpeg (contêiner, usuário sem privilégios, limites de CPU e tempo): arquivos enviados são entrada não confiável.
 
+### Video Restoration Engine · /antighosting
+
+No fluxo de anime e VFX do EloNext, use FFmpeg + Real-ESRGAN. Separe cortes e reverta mesclas temporais na origem antes da ampliação. Compare recortes em escala nativa e ampliada.
+
+Exemplo — Contorno preto atravessando fundo claro. Inspecione cinco quadros adjacentes a 200% e recuse um segundo contorno ausente na fonte.
+
+**EN** — Inspect five adjacent frames at double size before upscaling. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```bash

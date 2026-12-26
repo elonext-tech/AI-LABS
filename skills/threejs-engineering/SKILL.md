@@ -33,6 +33,14 @@ Não use para escrever GLSL/WGSL (`shader-development`) nem para a API gráfica 
 8. WebGPU: `WebGPURenderer` (de `three/webgpu`) usa WebGL 2 como alternativa automática; materiais personalizados nele usam TSL. Teste os dois caminhos.
 9. Sem WebGL: pôster estático com o mesmo conteúdo essencial.
 
+### Camera Motion Director · /cinematicmotion
+
+No fluxo de anime e VFX do EloNext, use Blender + Three.js. Desenhe a trajetória da câmera 3D e fixe alvo, horizonte e escala. Exporte prévia com grade antes de adicionar vibração.
+
+Exemplo — Dolly de 3 m para 2 m com 50 mm para 33,3 mm. Meça a altura do alvo nos extremos, tolerância de 2% no dolly zoom.
+
+**EN** — Pair focal length with camera distance and measure subject size. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```js

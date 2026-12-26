@@ -31,6 +31,14 @@ Não use para eco e ruído de chamada (`voice-audio-processing`) nem para o conj
 7. No navegador, use Web Audio, crie o contexto após interação e pré-decodifique sons curtos.
 8. Escolha formato e qualidade por plataforma e meça a memória de áudio.
 
+### Professional Sound Designer · /sounddesign
+
+No fluxo de anime e VFX do EloNext, use Audacity + FFmpeg. Monte pistas de ambiente, ataque e cauda em 48 kHz. Alinhe transientes ao contato e escute em mono.
+
+Exemplo — Golpe no quadro 12 a 24 fps, amostra 24000. Confira atraso de até um quadro e pico verdadeiro até −1 dBTP na entrega web proposta.
+
+**EN** — Align impacts by sample and check true peak after encoding. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```javascript

@@ -34,6 +34,14 @@ def select(query, catalog, platform=None):
     2026-12-14, batch 11: the extra title and area keyword bonus let a shared
     word ("tela", "call") outrank BM25; removed after holdout8 was written,
     chosen on dev and holdout3, checked on holdout6 to holdout8."""
+    # Explicit catalog aliases are addresses, like a slash command. Preserve
+    # BM25 ordering for free text, department routing and all other requests.
+    exact = query.strip().casefold()
+    for item in catalog:
+        aliases = item.get('commands', []) + item.get('specializations', [])
+        if any(exact == label.casefold() for label in aliases):
+            if item['status'] != 'Deprecated' and (not platform or platform.casefold() in item['platform'].casefold()):
+                return [item]
     tokens = words(query)
     relevance = scores(query) if tokens else {}
     def rank(e):

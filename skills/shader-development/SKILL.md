@@ -33,6 +33,14 @@ Não use para carregar modelos, câmera e luzes (`threejs-engineering`) nem para
 8. WGSL: respeite alinhamento de structs uniformes (vec3 ocupa 16 bytes) ao preencher o buffer na CPU.
 9. Compare com imagem de referência fixa (sem animação) e meça no aparelho mais fraco; ofereça material padrão como alternativa.
 
+### Cinematic VFX Supervisor · /energyvfx
+
+No fluxo de anime e VFX do EloNext, use Blender Compositor. Separe emissão, máscara de oclusão e luz refletida em passes lineares. Some a emissão antes da transformação de exibição.
+
+Exemplo — Descarga atrás de uma silhueta. Alterne o passe de emissão e exija diferença nula no interior da máscara opaca.
+
+**EN** — Composite emission in linear light and test opaque holdouts. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```js

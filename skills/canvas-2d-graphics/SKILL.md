@@ -31,6 +31,14 @@ Não use para cenas 3D (`threejs-engineering`) nem para programas de GPU (`shade
 7. Imagens e fontes carregadas antes de desenhar (`img.decode()`, `document.fonts.load`); limite o tamanho do canvas para não estourar memória no celular.
 8. Acessibilidade: o canvas é uma imagem para leitores de tela; ofereça texto alternativo, conteúdo equivalente no DOM (tabela, lista) e controles por teclado fora do canvas.
 
+### Manga Animation Engine · /mangaanimation
+
+No fluxo de anime e VFX do EloNext, use Krita + Blender. Separe tinta, retícula, balões e fundo. Reconstrua o fundo oculto e fixe cada pivô no plano correspondente.
+
+Exemplo — Travelling de 24 px sobre dois painéis. Confira nos extremos se há zero bordas vazias e se todos os balões cabem na área segura.
+
+**EN** — Rebuild hidden backgrounds and inspect both ends of a layered panel move. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```javascript

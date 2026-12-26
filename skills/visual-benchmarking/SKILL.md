@@ -31,6 +31,14 @@ Não use para comparar funcionalidades, preços ou mercado (`competitive-researc
 6. Traduza princípios, não aparência: decisão autoral com justificativa e teste de aceitação.
 7. Registre o que foi descartado e por quê.
 
+### Zero AI Look Supervisor · /zeroailook
+
+No fluxo de anime e VFX do EloNext, use Krita + Resolve. Congele a referência aprovada. Compare rosto, mãos, roupa, retícula e direção de luz em cada corte e oclusão. Refaça só o trecho reprovado.
+
+Exemplo — Mão cobrindo e revelando um olho. Exija zero mudanças de identidade sem justificativa e aprovação humana quadro a quadro e em velocidade normal.
+
+**EN** — Reject identity drift across occlusions and require human playback review. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 | Referência | Estado | Padrão | Por que funciona | Decisão |

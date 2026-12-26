@@ -33,6 +33,14 @@ Não use para seleção e confiança do contexto (`context-engineering`), para o
 7. Ambiguidade: diga o que fazer quando faltar informação (perguntar, assumir com aviso ou recusar).
 8. Compare variantes nos casos de teste com a mesma configuração, guarde o prompt vencedor com versão e data e registre o motivo da mudança.
 
+### Prompt Engineering Director · /identitypreservation
+
+No fluxo de anime e VFX do EloNext, use ComfyUI. Separe atributos invariáveis, ação, câmera e proibições. Mude uma variável por vez mantendo versão, referência e semente.
+
+Exemplo — Plano médio de personagem original com cachecol verde, apenas vento suave. Compare três variações e descarte qualquer troca de cor, roupa ou enquadramento não solicitado.
+
+**EN** — Hold seed and reference fixed while changing one prompt attribute. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```text

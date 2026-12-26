@@ -31,6 +31,14 @@ Não use para comportamento funcional (`regression-testing`) nem para avaliar se
 6. Ao falhar, abra esperado, obtido e diferença. Classifique: intencional (atualize com `--update-snapshots` e justifique no PR), regressão (corrija) ou ruído (estabilize a origem).
 7. Limiar mínimo: `maxDiffPixelRatio` ou `threshold` baixos e justificados; nunca suba para fazer passar.
 
+### Temporal Quality Inspector · /antiflicker
+
+No fluxo de anime e VFX do EloNext, use FFmpeg. Delimite trechos sem corte, isole região imóvel e registre a luminância por quadro. Exclua flashes intencionais da medição.
+
+Exemplo — Fundo estático por 48 quadros. Compare o maior salto antes e depois, exija redução sem alterar a posição de cortes.
+
+**EN** — Compare peak luma jumps in a static crop, excluding intentional flashes. See the internal command guide in the AI-LABS checkout (`docs/anime-motion.md`).
+
 ## Exemplo
 
 ```ts
