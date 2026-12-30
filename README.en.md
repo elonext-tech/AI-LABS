@@ -1,5 +1,14 @@
 # <img src="portal/mark.svg" width="26" alt=""> EloNext AI-LABS
 
+<!-- elonext-badges:start -->
+[![EloNext Tech](https://img.shields.io/badge/ELONEXT-TECH-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elonext-tech)
+[![Language](https://img.shields.io/github/languages/top/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=Language)](https://github.com/elonext-tech/AI-LABS/search?type=code)
+[![Last commit](https://img.shields.io/github/last-commit/elonext-tech/AI-LABS/main?style=for-the-badge&color=EA580C&label=Last%20commit)](https://github.com/elonext-tech/AI-LABS/commits/main/)
+[![Repository size](https://img.shields.io/github/repo-size/elonext-tech/AI-LABS?style=for-the-badge&color=111827&label=Repository%20size)](https://github.com/elonext-tech/AI-LABS)
+[![License](https://img.shields.io/github/license/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=License)](https://github.com/elonext-tech/AI-LABS/blob/main/LICENSE)
+<!-- elonext-badges:end -->
+
+
 [Português](README.md) · English
 
 AI skills, agents and orchestration organized into 20 departments. Each task gets the smallest team able to do it, the right skills and approval from an auditor who did not do the work. Everything runs locally, with no model or paid service called without authorization.
