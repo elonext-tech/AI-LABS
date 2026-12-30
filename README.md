@@ -1,5 +1,18 @@
 # <img src="portal/mark.svg" width="26" alt=""> EloNext AI-LABS
 
+<!-- elonext-badges:start -->
+[![EloNext Tech](https://img.shields.io/badge/ELONEXT-TECH-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elonext-tech)
+[![Linguagem](https://img.shields.io/github/languages/top/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=Linguagem)](https://github.com/elonext-tech/AI-LABS/search?type=code)
+[![Último commit](https://img.shields.io/github/last-commit/elonext-tech/AI-LABS/main?style=for-the-badge&color=EA580C&label=%C3%9Altimo%20commit)](https://github.com/elonext-tech/AI-LABS/commits/main/)
+[![Tamanho](https://img.shields.io/github/repo-size/elonext-tech/AI-LABS?style=for-the-badge&color=111827&label=Tamanho)](https://github.com/elonext-tech/AI-LABS)
+[![Licença](https://img.shields.io/github/license/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=Licen%C3%A7a)](https://github.com/elonext-tech/AI-LABS/blob/main/LICENSE)
+<!-- elonext-badges:end -->
+
+<!-- elonext-navigation:start -->
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Catálogo](docs/catalog.md) · [Instalação](#instalação-e-início-rápido) · [Governança](docs/governance.md)
+<!-- elonext-navigation:end -->
+
+
 Português · [English](README.en.md)
 
 Skills, agentes e orquestração de IA organizados em 20 departamentos. Cada tarefa recebe o menor time capaz de resolvê-la, as skills certas e a aprovação de um auditor que não executou o trabalho. Tudo roda localmente, sem chamar modelos ou serviços pagos sem autorização.
@@ -29,6 +42,21 @@ O [catálogo](catalog.json) contém **587 entradas**. Cada entrada identifica um
 - **469 entradas da EloNext** incluem 400 skills, 60 perfis TOML, 4 ferramentas, 3 fluxos de trabalho, 1 verificador de segurança e 1 manifesto de plugin.
 - **118 entradas de terceiros** incluem 73 skills, 37 comandos e 8 fichas de plugins. A [edição incorporada](upstream/README.md) preserva a autoria e registra adaptações.
 - **8.682 referências externas** ficam em um [índice separado](discovery/references.json). São 6.718 registros de skills e 1.964 de plugins de 11 repositórios. O índice aponta para revisões específicas.
+
+
+
+<!-- elonext-architecture:start -->
+**Fluxo de trabalho — visão simplificada**
+
+```mermaid
+flowchart LR
+ P[Pedido] --> O[Orquestrador]
+ O --> T[Planejador]
+ T --> E[Executor]
+ E --> V[Testes]
+ V --> A[Auditor independente]
+```
+<!-- elonext-architecture:end -->
 
 ## Departamentos, agentes e orquestração (AI-LABS 8.0)
 

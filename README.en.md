@@ -1,5 +1,18 @@
 # <img src="portal/mark.svg" width="26" alt=""> EloNext AI-LABS
 
+<!-- elonext-badges:start -->
+[![EloNext Tech](https://img.shields.io/badge/ELONEXT-TECH-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elonext-tech)
+[![Language](https://img.shields.io/github/languages/top/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=Language)](https://github.com/elonext-tech/AI-LABS/search?type=code)
+[![Last commit](https://img.shields.io/github/last-commit/elonext-tech/AI-LABS/main?style=for-the-badge&color=EA580C&label=Last%20commit)](https://github.com/elonext-tech/AI-LABS/commits/main/)
+[![Repository size](https://img.shields.io/github/repo-size/elonext-tech/AI-LABS?style=for-the-badge&color=111827&label=Repository%20size)](https://github.com/elonext-tech/AI-LABS)
+[![License](https://img.shields.io/github/license/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=License)](https://github.com/elonext-tech/AI-LABS/blob/main/LICENSE)
+<!-- elonext-badges:end -->
+
+<!-- elonext-navigation:start -->
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Catalog](docs/catalog.md) · [Installation](#installation-and-quick-start) · [Governance](docs/governance.md)
+<!-- elonext-navigation:end -->
+
+
 [Português](README.md) · English
 
 AI skills, agents and orchestration organized into 20 departments. Each task gets the smallest team able to do it, the right skills and approval from an auditor who did not do the work. Everything runs locally, with no model or paid service called without authorization.
@@ -28,6 +41,21 @@ The [catalog](catalog.json) contains **587 entries**. Each entry identifies a fi
 - **469 EloNext entries** include 400 skills, 60 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
+
+
+
+<!-- elonext-architecture:start -->
+**Workflow — simplified view**
+
+```mermaid
+flowchart LR
+ P[Request] --> O[Orchestrator]
+ O --> T[Planner]
+ T --> E[Executor]
+ E --> V[Tests]
+ V --> A[Independent auditor]
+```
+<!-- elonext-architecture:end -->
 
 ## Departments, agents and orchestration (AI-LABS 8.0)
 
