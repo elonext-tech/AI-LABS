@@ -8,6 +8,10 @@
 [![License](https://img.shields.io/github/license/elonext-tech/AI-LABS?style=for-the-badge&color=2563EB&label=License)](https://github.com/elonext-tech/AI-LABS/blob/main/LICENSE)
 <!-- elonext-badges:end -->
 
+<!-- elonext-navigation:start -->
+[Portal](https://elonext-tech.github.io/AI-LABS/) · [Catalog](docs/catalog.md) · [Installation](#installation-and-quick-start) · [Governance](docs/governance.md)
+<!-- elonext-navigation:end -->
+
 
 [Português](README.md) · English
 
@@ -37,6 +41,21 @@ The [catalog](catalog.json) contains **587 entries**. Each entry identifies a fi
 - **469 EloNext entries** include 400 skills, 60 TOML profiles, 4 tools, 3 workflows, 1 security checker and 1 plugin manifest.
 - **118 third-party entries** include 73 skills, 37 commands and 8 plugin records. The [vendored edition](upstream/README.md) credits the authors and documents adaptations.
 - **8,682 external references** live in a [separate index](discovery/references.json). It links to specific revisions of 6,718 skill records and 1,964 plugin records across 11 repositories.
+
+
+
+<!-- elonext-architecture:start -->
+**Workflow — simplified view**
+
+```mermaid
+flowchart LR
+ P[Request] --> O[Orchestrator]
+ O --> T[Planner]
+ T --> E[Executor]
+ E --> V[Tests]
+ V --> A[Independent auditor]
+```
+<!-- elonext-architecture:end -->
 
 ## Departments, agents and orchestration (AI-LABS 8.0)
 
